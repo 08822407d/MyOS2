@@ -435,3 +435,20 @@ Owner本轮指令末段逐字：
 新方实际收到正式入口后，依同提交[225交接包](225-executor-continuation/00-C11c-to-C12a-handoff-package.md)、[完整启动词](225-executor-continuation/01-MYOS2-A-C12a-receiver-startup-prompt.md)、[226／161合同](226-user-libc-compare-read-order-contract.md)及[160主审](reviews/CORE-USER-LIBC-BOUNDED-STRING-OBJECT-GATES-160-review.md)，自己完整加载16份当前项目规则、MA有效主规范及同版十五共用全文、Mne任务局部接收/命名，完成fresh G00后连续执行161六件、唯一作者回执和实际G04，随后STOP_WRITING，回C12 Pro独审及同轮后继，不进入162。主线代备不等于旧方签认、新席已创建/接收/启动；本包不是独立业务授权源。
 
 原主线MYOS2-LEAD-002、阶段2、任务MYOS2-LEAD-002-CORE-CHECK-01、原exec分支及Draft PR17保持；仅161新增六件和唯一作者评论，不继承旧席已读或外仓写权。次一档GPT-6.2 Sol＋Extra／高推理接收执行，无需Pro；后台未认证如实UNATTESTED，不重复索取已有许可。198仓库完整材料/一个短转发入口、18普通发现先入库、63先核效果再限次重试、210/223的8与10提醒及全部口述约定继续传递。C12首次发布161计1→2；交接本身不加数，C11历史8、C10历史11不变。
+
+
+### 第23条 · 2026-11-29 · 163独审后由新C12b承担后继执行
+
+Owner本轮验收请求与补充原话分别逐字：
+
+> 请使用Pro独立验收163并同轮安排后继。
+
+> 此外C12a对话上下文已耗尽无法继续工作，下一批任务将在新开对话中开展
+
+主线执行解释：C12a／EXEC-28已公开163提交c6df323d38dc及作者7255106143；C12本轮独立验收163，并按Owner明确要求代备下一批的新执行对话。旧C12a不可继续为Owner报告，不要求旧方补签，不猜其未公开工作；161–163原作者归属及全部原件、旧评论和既有裁定保持。依Mne现行父名派生规则，下一席为「MYOS2-A-C12b 代码分析执行」，canonical执行身份顺延MYOS2-LEAD-002-CHAT-EXEC-29；主线仍MYOS2-A-C12／MYOS2-LEAD-002。
+
+新席收到本轮正式入口后，依同提交[229交接包](229-executor-continuation/00-C12a-to-C12b-handoff-package.md)、[完整启动词](229-executor-continuation/01-MYOS2-A-C12b-receiver-startup-prompt.md)、[230／164合同](230-kernel-scanf-numeric-conversion-contract.md)、[163主审](reviews/CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163-review.md)及[检查点](checkpoints/2026-11-29-scanf163-reviewed-numeric164-c12b.md)，自己完整加载16份当前项目规则、MA有效主规范及同版十五共用全文、Mne任务局部接收/命名，分别记录真实接收和刷新完成；fresh G00后连续完成164三专题十五行六件、自检、唯一作者回执和实际G04，通过后STOP_WRITING，回C12 Pro独审及同轮后继，不另等开工、不进入165。主线代备不等于旧方签认或新席已创建/接收/启动。
+
+阶段2、执行任务MYOS2-LEAD-002-CORE-CHECK-01、原claude/dazzling-cori-q0dnyt及Draft PR17保持；只新增164六件和唯一作者评论。新席使用GPT-6.2 Sol＋Extra／高推理，实际后台和effort未认证如实记录；不继承旧方的已读，不额外索取已有授权，不导入外仓业务或写权。163当前裁定与D00以同提交主审为准；R161-01/02文档闭合、R159及更早既有闭合不重开。
+
+198仓库完整材料与双向单个短入口、18普通发现先入库、63先核实际效果再有限恢复、124选模、210/223的8与10提醒及全部口述约定继续传递。C12首次成功发布164计4→5（160–164）；交接、恢复和补正不另计，C11历史8、C10历史11保留。源码/旧件/旧评论冻结，原分支/PR、运行/合并/强推/删除/外仓写/付费边界不变；完整本地P9与真实运行未认证。
