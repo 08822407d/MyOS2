@@ -1,57 +1,49 @@
 ---
-task_id: MYOS2-LEAD-002-CORE-CHECK-01
-track_id: MYOS2-LEAD-002
-conversation_display_name: MYOS2-A-C12 内核分析主线续建
-produced_by: GPT-6 Astra Pro（系统身份；实际后台与effort未独立认证）
-actual_backend_model: UNATTESTED
-actual_reasoning_effort: UNATTESTED
-date: '2026-11-29'
-date_timezone: Asia/Shanghai
+task_id: "MYOS2-LEAD-002-CORE-CHECK-01"
+track_id: "MYOS2-LEAD-002"
+conversation_display_name: "MYOS2-A-C12 内核分析主线续建"
+produced_by: "GPT-6 Astra Pro（系统身份；实际后台与effort未独立认证）"
+actual_backend_model: "UNATTESTED"
+actual_reasoning_effort: "UNATTESTED"
+date: "2026-11-30"
+date_timezone: "Asia/Shanghai"
 phase: 2
-base_snapshot: time（分支名）
-source_pin_short12: a039d9803ade
-direct_master_short12: e8e60cd19540
-lead_before_publication_short12: 7e209807516e
-execution_pin_short12: 71004e96c406
-read_channel: GitHub connector；自写有限文本/字节/整数核验
-startup_selfcheck_quote: 2. **唯一可写区**：`agent-workspace/results/<你的任务号>/`。只许**新增**文件；不改内核源码、不改
-  tasks/ 任务书、不碰其他任务号的目录、不改本公约。
-branch_canary_quotes:
-- "\t-m64 -mcmodel=kernel -fno-pie -fno-pic \\"
-- "\tthis_cpu = smp_processor_id();"
-self_check:
-  verified_claims: 0
-  quotes_reconfirmed: 0
-  downgraded_to_inferred: 0
-self_check_scope: 本轮三份主线文档无新增正式源码窗；164原83、165新45与166未来实际P6分账。
-full_local_P9: NOT_RUN
-actual_G04: PENDING_POST_PUBLICATION
+base_snapshot: "time（分支名）"
+source_pin_short12: "a039d9803ade"
+direct_master_short12: "e8e60cd19540"
+lead_before_publication_short12: "e725433a0aea"
+execution_pin_short12: "71004e96c406"
+read_channel: "GitHub connector；自写有限文本/字节/元数据核验"
+startup_selfcheck_quote: "2. **唯一可写区**：`agent-workspace/results/<你的任务号>/`。只许**新增**文件；不改内核源码、不改 tasks/ 任务书、不碰其他任务号的目录、不改本公约。"
+branch_canary_quotes: ["\t-m64 -mcmodel=kernel -fno-pie -fno-pic \\", "\tthis_cpu = smp_processor_id();"]
+self_check: {"verified_claims": 0, "quotes_reconfirmed": 0, "downgraded_to_inferred": 0}
+self_check_scope: "本轮仅恢复治理，无新增正式源码窗；00旧前缀、原165的45与旧164的83、166未来作者实际P6分账。"
+full_local_P9: "NOT_RUN"
+actual_G04: "PENDING_POST_PUBLICATION"
 owner_decisions_requested_now: []
-record_type: bounded_execution_contract
-document_number: 232
-followup_id: CORE-KERNEL-BOOL-HEX-CONVERSION-166
-status: READY_AFTER_FORMAL_RELEASE
-executor_display_name: MYOS2-A-C12b 代码分析执行
-executor_identity: MYOS2-LEAD-002-CHAT-EXEC-29
-model_per_owner: GPT-6.2 Sol＋Extra／高推理
+followup_id: "CORE-KERNEL-BOOL-HEX-CONVERSION-166"
 D00: []
+mainline_design_count: {"before_reassignment": 7, "after_reassignment": 7, "first_batches": "160–166", "next_first_release167_reaches": 8, "thresholds": [8, 10]}
+historical_counts: {"C11": 8, "C10": 11}
+record_type: "bounded_execution_contract_with_owner_directed_reassignment"
+document_number: 232
+status: "READY_AFTER_FORMAL_REASSIGNMENT"
+executor_display_name: "MYOS2-A-C12c 代码分析执行"
+executor_identity: "MYOS2-LEAD-002-CHAT-EXEC-30"
+prior_executor_identity: "MYOS2-LEAD-002-CHAT-EXEC-29"
+model_per_owner: "GPT-6.2 Sol＋Extra／高推理"
 scenarios: 3
 case_rows: 16
-allowed_result_directory: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-bool-hex-conversion-166/
-allowed_files:
-- MANIFEST.md
-- kernel-bool-hex-conversion.md
-- facts-and-boundaries.yaml
-- kernel-bool-hex-conversion-paths.dot
-- deferred-findings.yaml
-- evidence.md
-mainline_design_count_before: 6
-mainline_design_count_after_successful_release: 7
+allowed_result_directory: "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-bool-hex-conversion-166/"
+allowed_files: ["MANIFEST.md", "kernel-bool-hex-conversion.md", "facts-and-boundaries.yaml", "kernel-bool-hex-conversion-paths.dot", "deferred-findings.yaml", "evidence.md"]
+original_release: {"date": "2026-11-29", "lead_short12": "e725433a0aea", "comment_id": 7258434853, "contract_blob_short12": "ce393652dab4", "first_release_design_count_before": 6, "first_release_design_count_after": 7}
+recovery_package_id: "MYOS2-A-C12b-TO-C12c-166-20261130"
+receiver_actual_state: "NOT_OBSERVED"
 ---
 
 # 232号合同 · 第166批 · 布尔前缀、十六进制单值与成对提交
 
-**继续由同一「MYOS2-A-C12b 代码分析执行」／MYOS2-LEAD-002-CHAT-EXEC-29，次一档GPT-6.2 Sol＋Extra／高推理执行。** 实际读取同提交[165主审](reviews/CORE-KERNEL-KSTRTOX-STRICT-CONVERSION-165-review.md)、本合同及[检查点](checkpoints/2026-11-29-kstrtox165-reviewed-boolhex166.md)，本人刷新规范和fresh G00后连续完成三专题16行、六件、唯一提交、作者回执与实际G04。D00=[]，不另等开工；完成后READY_FOR_MAINLINE_REVIEW、STOP_WRITING，回C12 Pro独审并同轮后继，不进入167。
+**本次按Owner报告的C12b上下文耗尽，改由新「MYOS2-A-C12c 代码分析执行」／MYOS2-LEAD-002-CHAT-EXEC-30，使用GPT-6.2 Sol＋Extra／高推理接续原166。** 原165主审、R164两项闭合、原166首次发令和本合同技术§1–6保持。本次无166作者实物可验；旧方未公开进度UNKNOWN，不把设计READY当完成。本人完整读[233恢复包](233-executor-continuation/00-C12b-to-C12c-recovery-package.md)、[完整启动词](233-executor-continuation/01-MYOS2-A-C12c-receiver-startup-prompt.md)、本合同、[165主审](reviews/CORE-KERNEL-KSTRTOX-STRICT-CONVERSION-165-review.md)及[恢复检查点](checkpoints/2026-11-30-c12b-to-c12c-recovery-boolhex166.md)，独立接收与全文加载规范、fresh G00后连续完成三专题16行、六件、唯一提交/作者回执和实际G04。通过后READY_FOR_MAINLINE_REVIEW、STOP_WRITING，回C12 Pro独审并同轮后继，不另等开工、不进入167。
 
 ## 1. 继承裁定与技术增量
 
@@ -185,27 +177,29 @@ DOT按case隔离，有序完整表达式用LOCAL_CONTROL，直接调用及每个
 
 P1–P13全部适用。正式短窗1–5原行、单定义内部、原字节/TAB/LF/EOF/来源逐条回核；函数外typedef、enum、include、声明、guard普通定位不凑P6。P9可读1–8/11/13实际检查，9无代码/10无补丁/12非降级可NA，完整本地P9 NOT_RUN。允许自写有限文本/字节/整数检查；禁止执行项目C/ASM/脚本、宿主转换函数oracle、预处理、编译链接、Graphviz、QEMU/实机或真实I/O。
 
-## 7. 本人刷新与fresh G00
+## 7. 新席本人独立接收、全文加载与fresh G00
 
-同一已实际接收229的C12b，按79只复用本人已全文读且同版未变规范；真实变更读适用新全文，不能继承主线或他席已读。16项目1606 LF，00 d549b653c5a9/454 LF，完整路径仍见[229](229-executor-continuation/00-C12a-to-C12b-handoff-package.md)。MA master b234c6c91a2e、建设06b783861368、有效v1.4-r10.266及同版1.1-r9.260十五全文；Mne当前b5ab9c95dc4d四局部源及采用范围见检查点。fresh核版本/生效采用，不把候选当新规、不因无关Mne维护head变动自动停止。五profile保持project/meta required、Mne guidance no、receive task_local_only、naming required。
+新C12c不能继承C12b、主线或辅助席已读。按[233§3–5](233-executor-continuation/00-C12b-to-C12c-recovery-package.md)本人完整读16项目规则，共1625 LF；同提交新版00为d6073fd09091／473 LF／62594字节，含第24条，其余15共1152 LF。79的同会话同版复用，只能用于本人真正完整读过之后。MA master b234c6c91a2e、建设06b783861368，当前有效v1.4-r10.266及同版1.1-r9.260十五全文；Mne master b5ab9c95dc4d四任务局部来源。到达fresh核refs、适用采用和真实版本变化，不把候选当采用、不因无关Mne维护head变化自动停止。
 
-1. 正式入口取得最终lead；exec固定71004e96c406、timea039d9803ade、直接mastere8e60cd19540。PR16 Open/Ready、17原标题Open/Draft，原head/base master未合并，开放分页至空；不用PR.base_sha代直接master。
-2. 165六件固定/活动/API Blob与独算字节身份核合；唯一父ec46261bcc9e、compare一提交六新增。165已验收及164合读结论按本主审消费，旧模型不重跑。当前exec2723/2319非tree、本轮主线发布后预计2108/1871全部冻结。166任意身份作者及新目录入场须0。
-3. 本主线入场326评论、98正/45负；本次唯一评论增加165主审、164两项闭合及166发令三标记，执行入场应327评论、101正、50负零，完整逐字/真ID清单见检查点。165作者7257691681、165发令7256743845及本轮真实正式入口直接双读，与全分页正文/created_at/updated_at一致；旧评论逐条冻结，不能只看计数。
-4. 实核公约整句、双time金丝雀及直接master反验。写前再次fresh四refs、原两PR/开放页、全评论、全树和任意作者/目录占用，未知并行变化停相关写，不擅自覆盖。普通独立工作按18/79继续。
+MANIFEST中分列execution_handoff_receive、receiver_guidance_load与本人guidance_refresh；真实入口/固定lead、包ID/非执行源性质、本人接收时间或UNKNOWN、已读路径/版本/完整范围、当前胜任/容量、下一动作及限制据实填写。五profile明确project_guidance=required、meta_agent_guidance=required、mnemosyne_guidance=no、mnemosyne_receive_format=task_local_only、mnemosyne_naming=required；实际完成后才refresh_completed=true，不能预签或仅复制本包头部PENDING_RECEIVER。不加第七件或另发接收评论。
+
+1. 本次真实改派入口取得最终lead；exec固定71004e96c406、time a039d9803ade、直接master e8e60cd19540。PR16 Open/Ready、17原标题Open/Draft，各自原head/base master且未合并，开放分页至空；不用PR.base_sha代直接master。
+2. 165六件按固定提交/活动exec/API Blob三渠道及独算字节身份核合，唯一父ec46261bcc9e、compare一提交六新增；165已验与164合读裁定依原主审消费，不重跑旧语义模型。exec仍2723树项/2319非tree；本恢复发布后lead预计2112/1874非tree全部成为新席冻结基线。166任意身份作者及新结果目录入场须0。
+3. 恢复写前327评论/101正/50原负，本次改派唯一评论两枚新正后，入场应328评论/103正/52负零。完整旧101逐字/真ID及新增两枚、52负清单见本恢复检查点；旧165作者7257691681、原166首发7258434853和本次真实改派入口直接双读并与全分页正文、created_at及updated_at一致。所有旧评论逐条冻结，不能只看计数。
+4. 实核公约整句、双time金丝雀及直接master反验。写前再次fresh四refs、原两PR/开放页、全部评论/树和任意作者/目录占用。若旧方新增成果或未知并行变化，保全并核归属，停受影响写；不覆盖、改署、强推或重复提交。只按63恢复自身已核实相符的缺项。
 
 ## 8. 唯一提交、回执、实际G04与停止
 
-只在原exec分支以71004e96c406为唯一父，expected_sha匹配、force=false；唯一提交恰六新增，无旧对象改删，预期2730树项/2325非tree。回读固定提交/活动exec/API Blob六件，独算Blob/字节/LF/EOF及父/compare，旧2319执行和全部1871主线冻结后，发表唯一作者评论，标记为：
+只在原exec分支以71004e96c406为唯一父，expected_sha匹配、force=false；唯一提交恰六新增，无旧对象改删，预期2730树项/2325非tree。回读固定提交/活动exec/API Blob六件，独算Blob/字节/LF/EOF及父/compare，旧2319执行和全部1874主线冻结后，发表唯一作者评论，标记为：
 
-MYOS2-LEAD-002-CHAT-EXEC-29 / CORE-KERNEL-BOOL-HEX-CONVERSION-166 / FORMAL_DELIVERY
+MYOS2-LEAD-002-CHAT-EXEC-30 / CORE-KERNEL-BOOL-HEX-CONVERSION-166 / FORMAL_DELIVERY
 
-发表快照actual_G04=PENDING_POST_PUBLICATION、mainline_acceptance=PENDING；其后以真实新ID直接双读、完整评论分页、101旧正＋新作者=102、50负零，预期328评论，旧327正文及两时间冻结。再核四refs、两PR/开放页、六件三渠道、父/compare、全部旧对象。实际PASS后READY_FOR_MAINLINE_REVIEW、STOP_WRITING，不修改发表快照追签、不进入167。
+发表快照actual_G04=PENDING_POST_PUBLICATION、mainline_acceptance=PENDING；其后以真实新ID直接双读、完整评论到空，103旧正＋新作者=104、52负零，预期329评论，旧328正文及两时间冻结。再核四refs、两PR/开放页、六件三渠道、父/compare、全部旧对象。实际PASS后READY_FOR_MAINLINE_REVIEW、STOP_WRITING，不修改发表快照追签、不进入167。
 
-63按先核实际效果、再有限10/20/40秒或实质工作间隔恢复；成功写不重复。198最后原生3–6行短块，标题“166｜下面一段转发给 MYOS2-A-C12”，仅一个真实作者入口，报告新P6、D00、实际G04及停止状态，请Pro独审并同轮后继。完整材料留仓，不让Owner拼接多个长包。
+63按先核实际效果、再有限10/20/40秒或实质工作间隔恢复；成功写不重复。198最后一个原生3–6行短块，标题“166｜下面一段转发给 MYOS2-A-C12”，仅一个真实作者入口，报告新P6、D00、实际G04和停止状态，请Pro独审并同轮后继。完整材料留仓，不让Owner拼接长包。
 
-## 9. READY与边界
+## 9. 原READY、同批计数与边界
 
-主线先从裸GIVEN/固定源手推封存，再读取独立候选；另一READY席仅见裸GIVEN/固定源，先封存完整模型，再读本合同和候选比对。真实READY通过后才正式发令；封存身份、诊断及最终结果见检查点。设计端点/READY不能代签作者执行。普通执行不需Pro，实质独审回C12 Pro。
+原首发的主线手推、独立候选与盲封存READY保留；原合同ce393652dab4的技术§1–6与本版逐字节相同，19源/GIVEN/16裸输入/设计端点/六件/证据门未变。本次只核接收、身份和发布治理一致性，不冒称重新做技术READY。原READY详情在[原检查点](checkpoints/2026-11-29-kstrtox165-reviewed-boolhex166.md)；本次不重复165验收或166首次任务标记。设计端点/READY不能代签新席执行、规范加载、P6、自检或未来主线验收。
 
-C12成功首次正式发布166计6→7（160–166），8/10未到；交接/补正/重试不加数，C11历史8、C10历史11。仅本批六件和唯一作者评论写权，不改源码/旧件/旧评论/lead/PR元数据，不新建分支/PR、不合并/强推/删除、不跨仓业务写或新增付费API。完整本地P9、项目程序和真实运行NOT_RUN；实际类型/宏/编译转换/ABI/链接/对象生产、后台/effort UNKNOWN或UNATTESTED。更大输入域、其它转换函数、源注释所述用途及运行性质均未由本16行认证。
+C12原166首次成功发布计6→7（160–166）；本次同166恢复7→7，首次发布167才到8提醒，10提醒继续有效，C11历史8、C10历史11。普通接收执行无需Pro，正式实质独审回C12 Pro。仅本批六件和唯一作者评论写权，不改源码/旧件/旧评论/lead/PR元数据，不新分支/PR、不合并/强推/删除、不跨仓业务写或新增付费API。完整本地P9、项目程序与真实运行NOT_RUN；实际类型/宏/编译转换/ABI/链接/对象生产、后台/effort UNKNOWN或UNATTESTED。更大输入域、其它转换函数、注释所述用途及运行性质仍未由本16行认证。
