@@ -1,0 +1,119 @@
+{
+  "task_id": "MYOS2-LEAD-002-CORE-CHECK-01",
+  "track_id": "MYOS2-LEAD-002",
+  "followup_id": "CORE-KERNEL-BOOL-HEX-CONVERSION-166",
+  "executor_identity": "MYOS2-LEAD-002-CHAT-EXEC-30",
+  "conversation_display_name": "MYOS2-A-C12c 代码分析执行",
+  "produced_by": "GPT-6.2",
+  "model_per_owner": "GPT-6.2 Sol＋Extra／高推理",
+  "actual_backend_model": "UNATTESTED",
+  "actual_reasoning_effort": "UNATTESTED",
+  "date": "2026-11-30",
+  "date_timezone": "Asia/Shanghai",
+  "phase": 2,
+  "base_snapshot": "time（分支名）",
+  "source_pin_short12": "a039d9803ade",
+  "execution_parent_short12": "71004e96c406",
+  "lead_pin_short12": "1a1107127328",
+  "D00": [],
+  "actual_G04": "PENDING_POST_PUBLICATION",
+  "mainline_acceptance": "PENDING",
+  "full_local_P9": "NOT_RUN",
+  "record_type": "qualified deferred findings",
+  "new_D00": [],
+  "prior": [
+    {
+      "ids": [
+        "PF92-F03",
+        "PF92-U01",
+        "PF92-U02",
+        "R92-S01"
+      ],
+      "disposition": "92 qualified findings/review and unresolved boundaries preserved"
+    },
+    {
+      "ids": [
+        "SP93-U06",
+        "SP93-U08",
+        "R93-S03"
+      ],
+      "disposition": "93 original unresolved boundaries/review preserved"
+    },
+    {
+      "ids": [
+        "PK94-F01",
+        "PK94-U06",
+        "R94-S01"
+      ],
+      "disposition": "94 qualified findings/review preserved"
+    },
+    {
+      "ids": [
+        "SN163-NUMERIC",
+        "SN163-BINDING"
+      ],
+      "disposition": "scope and actual binding UNKNOWN; original bool SOURCE_HELPER_REQUEST retained"
+    },
+    {
+      "id": "DR-002R",
+      "disposition": "RETURN/incomplete_delivery; technical_truth NOT_ASSESSED"
+    },
+    {
+      "ids": [
+        "R161-01",
+        "R161-02"
+      ],
+      "disposition": "CLOSED_DOCUMENTATION_ONLY; original 161 RETURN/32/32/0 and combined PASS_PENDING_LOCAL retained"
+    },
+    {
+      "id": "162",
+      "disposition": "two original nonblocking notes retained"
+    },
+    {
+      "id": "163",
+      "disposition": "PASS_PENDING_LOCAL / PASS_BOUNDED_SOURCE_MODEL; prior bool SOURCE_HELPER_REQUEST"
+    },
+    {
+      "id": "R159-01",
+      "disposition": "CLOSED_DOCUMENTATION_ONLY_WITH_C12_RECONSTRUCTION_NOTE"
+    },
+    {
+      "ids": [
+        "R123",
+        "R152",
+        "R155",
+        "R158"
+      ],
+      "disposition": "original closed status preserved"
+    },
+    {
+      "ids": [
+        "R164-01",
+        "R164-02"
+      ],
+      "disposition": "CLOSED_DOCUMENTATION_ONLY; original 164 RETURN, D00=[], 83/83/0; combined PASS_PENDING_LOCAL"
+    },
+    {
+      "id": "165",
+      "disposition": "PASS_PENDING_LOCAL / PASS_BOUNDED_SOURCE_MODEL; 45/45/0; N165-ORDINARY-I11 not D00"
+    }
+  ],
+  "source": "165 mainline review and 233/232 §1; old files frozen; 12 named historical objects fixed identity check only",
+  "deferred": [
+    {
+      "id": "BH166-U01",
+      "state": "UNKNOWN",
+      "scope": "effective config, char set, type widths, macro selection, actual conversion, ABI/link/object production"
+    },
+    {
+      "id": "BH166-U02",
+      "state": "OUT_OF_SCOPE",
+      "scope": "larger domain, invalid objects or arbitrary count, other functions; no proof of caller objects"
+    },
+    {
+      "id": "BH166-U03",
+      "state": "NOT_RUN",
+      "scope": "machine execution, preprocessing/compiler/link, Graphviz, QEMU/physical IO or timing property"
+    }
+  ]
+}
