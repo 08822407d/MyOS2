@@ -13,7 +13,7 @@ phase: 2
 base_snapshot: time（分支名）
 source_pin_short12: a039d9803ade
 direct_master_short12: e8e60cd19540
-lead_release_short12: pending
+lead_release_short12: c3784c0a9870
 execution_parent_short12: c645b279a8cf
 executor_display_name: MYOS2-A-C12d 代码分析执行
 executor_identity: MYOS2-LEAD-002-CHAT-EXEC-31
@@ -80,7 +80,7 @@ len均≤63，不触及size_t转int边界。remaining最后一轮后可以为负
 - i从0开始，每轮加rowsize；`ptr+i`是该行输入起点。
 - linebuf容量：`32*3+2+32+1=131`字节。groupsize1时，ascii=true helper返回长度为`(rowsize*2+rowsize+1)+linelen`；ascii=false且linelen>0时为`3*linelen-1`。结合167已验收的NUL终止行为，核最大长度及NUL位置。
 - wrapper是否消费helper返回值；linebuf是否直接作为`%s`传给printk；每轮是否调用一次printk。
-- DUMP_PREFIX_NONE=0没有显式case，进入default；ADDRESS=1使用`"%s%s%p: %s\\n"`，实参level/prefix_str/ptr+i/linebuf；OFFSET=2使用`"%s%s%.8x: %s\\n"`，实参level/prefix_str/i/linebuf；其他值进入default `"%s%s%s\\n"`。
+- DUMP_PREFIX_NONE=0没有显式case，进入default；ADDRESS=1使用`"%s%s%p: %s\n"`，实参level/prefix_str/ptr+i/linebuf；OFFSET=2使用`"%s%s%.8x: %s\n"`，实参level/prefix_str/i/linebuf；其他值进入default `"%s%s%s\n"`。
 - printk返回值是否被消费。不得把printk调用等同于日志已写入设备。
 
 ## 5. 接口与类型观察
