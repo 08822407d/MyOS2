@@ -1,0 +1,80 @@
+{
+  "task_id": "MYOS2-LEAD-002-CORE-CHECK-01",
+  "track_id": "MYOS2-LEAD-002",
+  "followup_id": "CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168",
+  "executor_identity": "MYOS2-LEAD-002-CHAT-EXEC-31",
+  "date": "2026-11-30",
+  "D00": [],
+  "new_D00": [],
+  "candidate_findings": [
+    {
+      "id": "N168-P2-ANCHOR-REBASE",
+      "classification": "NONBLOCKING_EVIDENCE_ALIGNMENT",
+      "source": "237 §6 and 237a §2",
+      "fact": "Some original line ranges cross the definition-body boundary or do not align with the named macro: E001 includes the function declarator; E007 includes the closing brace/export invocation; E010's range misses __cmp at line28; E011's range contains only the tail of __cmp_once; E012/E013/E019 include adjacent blank/sibling/declarator lines.",
+      "handling": "All 19 original source locations were read and retained as contract_range metadata. The 12 formal quotes are narrowed/re-anchored to actual function/macro definition bodies. No source or contract changed.",
+      "P6_effect": "12 valid P2 windows; 7 ordinary locators remain outside P6."
+    },
+    {
+      "id": "H168-CANDIDATE-TYPE-001",
+      "classification": "STATIC_TYPE_DIAGNOSTIC_CANDIDATE",
+      "source": "print_hex_dump linebuf declaration; hex_dump_to_buffer signature",
+      "fact": "The wrapper object is unsigned char[131], while the helper's fixed parameter is char *linebuf. These pointer types are not compatible under C's function-argument constraints.",
+      "conditional_impact": "A conforming implementation is required to issue a diagnostic for the incompatible argument; whether the build continues or treats diagnostics as fatal depends on the actual compiler/options.",
+      "unverified": "No preprocessing, compile, diagnostic capture, or Werror determination."
+    },
+    {
+      "id": "H168-CANDIDATE-FORMAT-001",
+      "classification": "FORMAT_DIAGNOSTIC_CANDIDATE",
+      "source": "printk.h printk prototype; print_hex_dump printk calls",
+      "fact": "ADDRESS passes const u8 * to %p; OFFSET passes int i to %.8x; all branches pass unsigned char *linebuf to %s. printk prototype carries __printf(1,2).",
+      "conditional_impact": "Compiler format checking may report pointer/signedness differences; the precise macro expansion, compiler interpretation, and diagnostics were not observed. For the bounded nonnegative i values, do not overstate a runtime undefined-behavior conclusion.",
+      "unverified": "No compile or format-check run."
+    },
+    {
+      "id": "H168-CANDIDATE-EXPORT-001",
+      "classification": "SOURCE_SURFACE_ONLY",
+      "source": "hexdump.c line295; export.h line5",
+      "fact": "EXPORT_SYMBOL(print_hex_dump) is outside the function body; the read export.h defines EXPORT_SYMBOL(sym) as an empty macro.",
+      "conditional_impact": "This macro invocation contributes no export-registration text under the observed include definition.",
+      "unverified": "No preprocessed translation unit, link map, module loader, or symbol visibility test."
+    },
+    {
+      "id": "H168-CANDIDATE-DECL-001",
+      "classification": "HEADER_SURFACE_ONLY",
+      "source": "printk.h lines232–239",
+      "fact": "The helper and print_hex_dump prototype lines are commented; the printk prototype and DUMP_PREFIX enum are active.",
+      "conditional_impact": "The requested header surface does not provide those active prototypes in this snapshot.",
+      "unverified": "No exhaustive repository-wide declaration/caller search; no claim that no other declaration exists."
+    },
+    {
+      "id": "H168-U-001",
+      "classification": "NOT_RUN",
+      "scope": "effective CMake configuration, compiler version, preprocessor, compiler diagnostics, final link and symbol export"
+    },
+    {
+      "id": "H168-U-002",
+      "classification": "OUT_OF_SCOPE",
+      "scope": "real callers, printk internals, log ring buffer, console, device and real I/O"
+    },
+    {
+      "id": "H168-U-003",
+      "classification": "NOT_RUN",
+      "scope": "Graphviz, project scripts, QEMU, physical machine and runtime timing"
+    }
+  ],
+  "historical": {
+    "batch167": "PASS_PENDING_LOCAL / PASS_BOUNDED_SOURCE_MODEL; D00=[]; no rework",
+    "C12_history_design_count": 9,
+    "C13_current_design_count": 0
+  },
+  "scope": {
+    "scenarios": 5,
+    "cases": 12,
+    "formal_P2_P6": 12,
+    "ordinary_fixed_locators": 7,
+    "new_P6": "12/12/0",
+    "P1": 0,
+    "full_local_P9": "NOT_RUN"
+  }
+}
