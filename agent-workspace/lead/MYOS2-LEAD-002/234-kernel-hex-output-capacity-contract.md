@@ -1,8 +1,9 @@
 ---
 task_id: MYOS2-LEAD-002-CORE-CHECK-01
 track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-HEX-OUTPUT-CAPACITY-167
 conversation_display_name: MYOS2-A-C12 内核分析主线续建
-produced_by: GPT-6 Astra Pro（系统身份；实际后台与effort未独立认证）
+produced_by: GPT-6 Astra Pro（系统身份）
 actual_backend_model: UNATTESTED
 actual_reasoning_effort: UNATTESTED
 date: '2026-11-30'
@@ -11,9 +12,9 @@ phase: 2
 base_snapshot: time（分支名）
 source_pin_short12: a039d9803ade
 direct_master_short12: e8e60cd19540
-lead_before_publication_short12: 1a1107127328
-execution_pin_short12: d2d0132d9c9b
-read_channel: GitHub connector；自写有限文本/字节/整数/元数据核验
+lead_before_publication_short12: a9a40938999d
+execution_pin_short12: c524db90de89
+read_channel: GitHub connector；自写有限文本/字节/元数据核验
 startup_selfcheck_quote: 2. **唯一可写区**：`agent-workspace/results/<你的任务号>/`。只许**新增**文件；不改内核源码、不改 tasks/ 任务书、不碰其他任务号的目录、不改本公约。
 branch_canary_quotes:
 - "\t-m64 -mcmodel=kernel -fno-pie -fno-pic \\"
@@ -22,13 +23,17 @@ self_check:
   verified_claims: 0
   quotes_reconfirmed: 0
   downgraded_to_inferred: 0
-self_check_scope: 主线三件无新增正式源码短窗；作者166的27/27/0独立重核，与旧165的45及旧164的83分账。
+self_check_scope: 本轮恢复治理0新正式窗；00旧前缀2条保持，原167作者46申报与新席复核分账；未作167实质验收。
 full_local_P9: NOT_RUN
 actual_G04: PENDING_POST_PUBLICATION
+actual_G04_scope: MAINLINE_RECOVERY_PUBLICATION_ONLY
+mainline_acceptance_167: PENDING
 owner_decisions_requested_now: []
+D00: []
+D00_scope: 原167任务D00不变；本轮不作实质审查或新增正式问题编号；历史格式事实单列待审。
 mainline_design_count:
-  before: 7
-  after_first_release167: 8
+  before_reassignment: 8
+  after_reassignment: 8
   first_batches: 160–167
   thresholds:
   - 8
@@ -36,33 +41,28 @@ mainline_design_count:
 historical_counts:
   C11: 8
   C10: 11
-followup_id: CORE-KERNEL-HEX-OUTPUT-CAPACITY-167
-record_type: bounded_execution_contract
+receiver_display_name: MYOS2-A-C12d 代码分析执行
+receiver_identity: MYOS2-LEAD-002-CHAT-EXEC-31
+receiver_actual_state: NOT_OBSERVED
+old_executor_actual_G04: UNCONFIRMED
+old_executor_private_progress: UNKNOWN
+current_common_guidance: MA 1.1-r10.359 / 01–14,16
+common_adoption_authority: Owner本会话初始最新覆盖指令；00第25条记录当前版本与MyOS2范围
+PR_body_update: NOT_PERFORMED_CAPACITY_FULL_OLD_BODY_PRESERVED
+record_type: bounded_existing_delivery_resumption_contract
 document_number: 234
-status: READY
-executor_display_name: MYOS2-A-C12c 代码分析执行
-executor_identity: MYOS2-LEAD-002-CHAT-EXEC-30
-model_per_owner: GPT-6.2 Sol＋Extra／高推理
-scenarios: 3
-case_rows: 18
-D00: []
-allowed_result_directory: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-output-capacity-167/
-allowed_files:
-- MANIFEST.md
-- kernel-hex-output-capacity.md
-- facts-and-boundaries.yaml
-- kernel-hex-output-capacity-paths.dot
-- deferred-findings.yaml
-- evidence.md
-predecessor_verdict: 166 PASS_PENDING_LOCAL / PASS_BOUNDED_SOURCE_MODEL
-nonblocking_predecessor_note: N166-RECEIVE-FIELD-READING
+status: READY_FOR_RECOVERY_VERIFICATION
+executor_display_name: MYOS2-A-C12d 代码分析执行
+executor_identity: MYOS2-LEAD-002-CHAT-EXEC-31
+original_author_identity: MYOS2-LEAD-002-CHAT-EXEC-30
+current_new_file: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-output-capacity-167-continuation-exec31/continuation-verification.md
 ---
 
-# 234号合同 · 第167批 · 十六进制输出与缓冲容量
+# 234 · 第167批已发表成果接续核验任务书（C12d／EXEC-31）
 
-**继续由MYOS2-A-C12c 代码分析执行／EXEC-30，使用Owner指定GPT-6.2 Sol＋Extra／高推理，在本人规范刷新与fresh G00通过后，连续完成三专题18行、六件、唯一提交/作者回执及实际G04。** 166已由[本轮主审](reviews/CORE-KERNEL-BOOL-HEX-CONVERSION-166-review.md)裁定PASS_PENDING_LOCAL / PASS_BOUNDED_SOURCE_MODEL，新P6=27/27/0，D00=[]；原165及历史限定保持。无需另等开工。执行后STOP_WRITING，回C12 Pro独审并同轮后继，不自行进入168。
+**当前任务：核查c524db90de89的既有六件并完成本次收尾，只新增一份接续记录。** 原作者回执[7268668219](https://github.com/08822407d/MyOS2/pull/17#issuecomment-7268668219)已存在，实际G04未获确认，主线尚未验收。Owner新对话按[235恢复包](235-executor-continuation/00-C12c-to-C12d-recovery-package.md)及[完整启动词](235-executor-continuation/01-MYOS2-A-C12d-receiver-startup-prompt.md)连续执行§7–9。
 
-首次设计167令C12累计7→8，触发8批提醒；10批提醒及C11历史8/C10历史11保留。完整来源、普通排重21对象、规范与冻结清单、独立READY及恢复断点在[本轮检查点](checkpoints/2026-11-30-boolhex166-reviewed-hexoutput167.md)。本合同技术§1–6、治理§7–9共同适用，设计端点不代签作者执行。
+下列§1–6逐字保留原167技术设计与原作者六件格式。它们不再要求当前新席重交六件；当前执行者、本人加载、现时核验、唯一新增路径及停止点以本版§7–9为准。原设计READY、旧作者公开交付、新席接续和Pro主线裁定分账。
 
 ## 1. 技术增量与限定范围
 
@@ -183,42 +183,39 @@ DOT按case隔离。LOCAL_CONTROL仅表示源码确有的完整表达式或分支
 
 P1–P13按主线现行规则执行。正式短窗按原字节/TAB/LF/EOF/单定义逐条核回；全局、typedef、include、声明等普通定位不凑P6。作者自主展开可使用自己编写的有限文本/字节/整数核验；不得执行项目C/ASM/脚本、预处理、编译链接、Graphviz、QEMU/实机或真实I/O，不采用宿主转换/显示函数作为oracle。完整本地P9、真实运行、实际后台模型与推理档不能由本静态模型认证。
 
-## 7. 本人规范刷新、当前接收记录与fresh G00
+## 7. 当前改派、本人加载与fresh G00
 
-继续使用「MYOS2-A-C12c 代码分析执行」／MYOS2-LEAD-002-CHAT-EXEC-30，Owner指定GPT-6.2 Sol＋Extra／高推理。不是重新改派，不重做233接收，也不将其他席位的读取当本人已读。到达本次真实正式发令后，先核本人当下胜任/容量及可见型号；这是定性时点判断，没有精确token量测或未来容量保证。后台及effort无独立证据仍UNATTESTED。
+**本次是已发表成果的接续核验。** 新「MYOS2-A-C12d 代码分析执行」／EXEC-31按[235恢复包](235-executor-continuation/00-C12c-to-C12d-recovery-package.md)及[完整启动词](235-executor-continuation/01-MYOS2-A-C12d-receiver-startup-prompt.md)开工；旧C12c上下文耗尽，不能继续采用原“同席刷新”安排。模型要求为次一档＋高推理（沿用Owner GPT-6.2 Sol＋Extra选择；同档或更高满足专项条件可继续），只分析/核验，不执行项目程序。旧方私有进度和实际G04未知，新席不得代签。
 
-本人刷新[233§3–4](233-executor-continuation/00-C12b-to-C12c-recovery-package.md)的16项目规则及现行MA、Mne适用来源；16规则仍1625 LF（00 d6073fd09091／473 LF／62594B，其余15共1152 LF）。79允许本人同一有效会话实际全文读过且版本未变的材料复用，但必须fresh核版本并记本人真实范围；新会话或未读材料必须全文加载，不继承主线/辅助席已读。198仓库全文及双向短入口、210/223的8/10提醒、第24条原分支继续有效。
+先实际接收新包、本人判断当前胜任/容量、核型号和约束；然后完整读本次同提交16项目规则（1646 LF，其中00 494 LF/67290B/Blob 7c8b6d404ad1），MA49正式发布、84表面版及同版1.1-r10.359十五全文、模型登记和当前Mne四局部来源。MA新版本依Owner本会话“最新覆盖”既有要求在MyOS2范围采用；完整依据、15条对照与旧入口关系见235和检查点。旧v1.4-r10.266与共用1.1-r9.260仅保留原交付历史，不沿用成当前新席版本，不重写旧声明。本人完成所有必读才refresh_completed=true；五profile、package_present/package_status、current_task_preserved、missing_or_unchecked和真实时间均须明确，不继承他席已读。79同会话实际同版复用规则不适用于新席首次接收。
 
-当前MA master b234c6c91a2e、建设4a6bfc3eac19；有效链为入口881fd8c1076e→48采用03c90e03c950→47 v1.4-r10.266 e3c7e284a6c4，同版1.1-r9.260归档3492039a99ba中01–14、16共15全文。十五原件94545B/530 LF，合并FULL-RULES95293B/550 LF，统计不混用。模型登记0924de22a54d。入场381a98311004的§323及83/04、05仍作已读历史；先核590检查点f7c309c4d59b／2040 LF的L1–35、§324 L2038–2040，以及84/00正式复核全文19 LF、84/01范围全文33 LF、84/04候选包面全文35 LF，明确新共用1.1-r10.359仍待版本/范围批准。末次写前590→4a6只增补#360进度体验记录及导航，检查点c3725f7dce99仍2040 LF、§324和采用段未变；#360明确候选定版仍待决定。47/48/45未改，候选不自动采用。具体固定链接及16规则表见本轮检查点，45只读解码不算执行项目代码。
+fresh G00核：
 
-Mne master b596165ecee9：README03e50b9c9723全文44 LF、接收命令4db4a5ceaaff全文86 LF、人工批准规范058bdbbe3ccb全文272 LF、命名登记2d930f07381e的§7 L445–584；均为本任务局部来源。fresh head若变，按实际适用内容/采用决定核清，不把无关维护提交当新义务或自动阻断。五profile明确project_guidance=required、meta_agent_guidance=required、mnemosyne_guidance=no、mnemosyne_receive_format=task_local_only、mnemosyne_naming=required；Mne自身采用不自动变成本MyOS2业务规范。
+1. lead为本次正式改派真实固定提交；exec=c524db90de89、time=a039d9803ade、直接master=e8e60cd19540。原PR16 Open/Ready、PR17原标题Open/Draft、base master、未合并，开放分页至空；两body保持65532/65507字符及原指纹，不改元数据。PR.base_sha不能替代直接master。
+2. 旧167结果目录已存在且恰六件，EXEC-30的唯一FORMAL_DELIVERY固定为7268668219；不是零占用。exec完整2737树项/2331非tree。原作者c524单父d2、compare一提交六新增，原2325对象不变；本次主线预计2119树项/1880非tree全部冻结。新接续路径与EXEC-31接续标记到达/写前才应为零。
+3. PR17全页至空预计332评论、109正逐字逐真实ID各一次、60负零；完整旧107正/60负及本次两枚正的绑定方法在检查点。关键166主审/167首发7267515703、原167作者7268668219、本次改派真实ID各直接双读并与全页四字段一致；全部旧评论冻结。不得因原作者已存在误报冲突，也不得重发原作者评论。
+4. 实核公约整句、双time金丝雀和直接master反验。读本合同、235及本次检查点全文；前次166主审、原167设计检查点仅按当前状态/设计身份/历史限定定点读取并记范围，不要求重演166语义或旧READY模型。166 PASS_PENDING_LOCAL / PASS_BOUNDED_SOURCE_MODEL、27/27/0及旧165/164限定保持，N166字段说明不倒填。
 
-MANIFEST当轮显式记录任务接收与本人guidance_refresh：真实234发令URL/ID和固定lead、身份/阶段2/167/原分支、所读路径/版本/实际全文或本人同版复用范围、missing_or_unchecked、current_task_preserved、五profile及其实际状态、refresh_completed、当下胜任/容量、下一步、真实时间及时区或UNKNOWN。对于仍引用的233，明确package_present及package_status=non_execution_source_transfer_artifact，业务执行来源是Owner当前请求、原00/28/第24条与234合同；这不是重新宣称166曾有相同字段。233原接收时间及166原缺键保持历史，不倒填、不追签。不把本轮发令时刻自动当本人接收时刻；缺项确实为空才写[]，全部必读实际完成才refresh_completed=true。此落实主审N166-RECEIVE-FIELD-READING，不构成新D00或重交166。
+新席核验范围为旧六件固定c524/活动exec/API Blob三渠道一致，独算Git Blob、UTF8字节、LF/EOF；旧P6全部46窗逐窗回14固定源，定义归属、1–5原物理行/TAB/EOF与普通定位分账；facts解析及18 GIVEN/case、35帧、节点/依赖/边端点、DOT集合/多重集、读写/后缀/子返回消费条目与正文统计的结构对照。登记本人真实检查和差异，不能只复制旧作者统计。**不要求重建另一套完整18行语义模型；结构核验不代表算术/类型/控制语义已获Pro验收。** 原六件内已可读内容直接使用，不复制百万字节模型或图进新件，不要求旧C12c交付私有脚本。
 
-fresh G00必须完成：
+## 8. 本轮唯一一件接续记录、回执与实际G04
 
-1. 从本次正式评论取得真实发布lead；exec d2d0132d9c9b、time a039d9803ade、直接master e8e60cd19540。原PR16 Open/Ready、PR17原标题Open/Draft、各自原head/base master且未合并，开放分页到空。PR.base_sha不是直接master；PR顶部短导航可以是站内根路径，点击到同一真实评论，旧正文仍须冻结。
-2. 166六件按固定提交/活动exec/API Blob三渠道回读，独算Git Blob/UTF-8字节/LF/EOF；总819533B/28880LF，唯一父71004e96c406，compare一提交六新增。旧165及164合读按166主审限定消费，不重跑历史模型或重开闭合项。exec完整2730树项/2325非tree；本次主线发布后预计2115树项/1877非tree，全部作为167入场冻结基线。
-3. 发表前329评论/104正/52负零，本轮一条主线评论含两枚新增正后，入场应330评论/106正；本轮增列EXEC-24至29的167错误身份六负，合计58负零。旧104逐字及真实ID、两枚新正和58负完整清单在检查点。作者166入口7265583035、本轮真实发令与恢复入口7259320194直接双读，并与完整分页id/body/created_at/updated_at一致；旧330条全部四字段冻结。167任意身份作者和新结果目录入场为零。
-4. 实核公约整句、双time金丝雀及直接master反验；读取本次166主审、检查点及本合同全文，166正文/deferred/MANIFEST全文及六件身份；12历史对象与164–166九件的定点排重按检查点固定路径，不声称穷尽全部历史。
-5. 写前再fresh四refs、两PR/开放页、两完整树、全部评论及167任意作者/目录占用；确认无未知并行变化。若有新增成果，保全归属，停受影响写；不覆盖、改署、重发、强推。按63先核实际效果再有限恢复，成功写不重复，不把工具断连等同远端未写。
+当前只允许新增`agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-output-capacity-167-continuation-exec31/continuation-verification.md`；旧§6六件定义已由C12c完成，新席不执行旧六新增指令、不改旧件/改署或新造第二套作者成果。本件含本人接收/加载/当前判断、G00、六件身份表、旧46窗实核结果、结构核验范围与逐case摘要、candidate_findings、写前快照/重试与未来G04检查计划。新P6=0/0/0，无新正式源码短窗；旧作者46/46/0声明与本人复核账分别列。已知原作者评论两条URL含完整40位哈希，在本件给原评论行号/事实和短12等价入口；原文冻结，主线待判，不把格式问题掩成全项PASS、不自发R167或判闭。
 
-## 8. 唯一六件提交、作者回执与实际G04
+写前再fresh核四refs、原两PR/开放页、两完整树、全评论/逐枚标记和新路径占用。以c524db90de89为唯一父，expected_sha匹配、force=false，在原exec一次提交恰一新增零其它改删；预计2739树项/2332非tree，全部2331旧执行对象（含原167六件）及1880主线对象保持。若自己的目标已写成，按63只续缺项；未知并行先保全并停受影响写，不强推、不重建旧六件。
 
-只在原exec分支claude/dazzling-cori-q0dnyt，以d2d0132d9c9b为唯一父、expected_sha匹配、force=false，一次提交恰六新增。预期2737树项/2331非tree；原2325执行对象、全部1877主线对象逐path/mode/type/sha/size不变。不得写内核源码、旧成果、旧评论、lead或PR元数据，不新分支/PR、不合并/强推/删除、不跨仓业务写或新增付费API。
+提交后对新件三渠道/独算身份/单父/compare及冻结对象实核，再发唯一PR17顶层接续回执，逐字标记：
 
-提交后先回读父/compare、六件固定提交/活动exec/API Blob及全部冻结对象，再发唯一PR17顶层作者评论，逐字标记：
+MYOS2-LEAD-002-CHAT-EXEC-31 / CORE-KERNEL-HEX-OUTPUT-CAPACITY-167 / RESUMPTION_VERIFICATION_DELIVERY
 
-MYOS2-LEAD-002-CHAT-EXEC-30 / CORE-KERNEL-HEX-OUTPUT-CAPACITY-167 / FORMAL_DELIVERY
+原EXEC-30/167 FORMAL_DELIVERY仍唯一；新EXEC-31不得使用FORMAL_DELIVERY。新件/新评论发表快照actual_G04=PENDING_POST_PUBLICATION、mainline_acceptance=PENDING；收到真实新评论ID后直接双读与全页同文同两时间，预计333评论、110正/60负零、旧332评论四字段冻结，再核refs/PR/树/三渠道和唯一父/compare。**actual_G04=PASS只表示本次接续发布和现时复核检查通过，不证明旧C12c过去做完G04，不消除候选差异，不等于167技术通过。** 旧作者的两条长哈希链接客观事实和待主线状态必须仍可见。
 
-六件与评论的发表快照actual_G04=PENDING_POST_PUBLICATION、mainline_acceptance=PENDING，不提前签PASS。取得真实新评论ID后直接双读并与完整评论分页至空合读，预期331评论、107正逐字真实ID各一次、58负零，旧330条四字段保持。再核四refs、原两PR/开放页、全部旧对象、六件三渠道及唯一父/compare。实际G04通过才READY_FOR_MAINLINE_REVIEW、STOP_WRITING，不修改发表快照追签，不自行进入168。
+本轮发表G04过关后，若无阻断交付的缺件则READY_FOR_MAINLINE_REVIEW（允许携候选差异待Pro）、STOP_WRITING；发现真实缺件/证据差异应据实写结果，不能为了READY伪签。现有一件可记录待裁定差异，不能擅自扩写区或改旧结果。63先核远端实际效果，暂态错误首次加最多三次10/20/40秒或实质工作间隔恢复，明确拒权不反复撞；write_retry_log未需要时记not_needed。最终按198一个原生3–6行短块、一个真实接续评论URL，标题“167接续｜下面一段转发给 MYOS2-A-C12”，请求Pro验原167和本轮接续并同轮后继。
 
-若工具报错，63要求先核真实效果，只恢复本人已核明相符的缺项；可用10/20/40秒或实质工作间隔有限重试，遇明确拒权不反复尝试。完成后依198给Owner一个原生3–6行可单独转贴短块，标题“167｜下面一段转发给 MYOS2-A-C12”，仅一个真实作者评论URL，报告唯一提交、新P6、D00、实际G04与停止状态，要求C12 Pro独审并同轮后继；完整技术与核验账留仓，无需Owner拼接长包。
+## 9. 设计保留、计数与边界
 
-## 9. READY、计数与未认证边界
+原167三专题18行/14源/GIVEN及§1–6技术文本保持18573B，SHA256：`cbba66d96c38989a` / `f2a795e36ee85d74` / `f5c9eafcb1576058` / `4db87bb2371e8726`。原root、候选和独立READY封存及29125项比对仅证明原设计准备，不代签作者正确；本轮没有新增技术设计、重跑READY或独审167。原设计的完整私有模型/脚本仅先前工作区留存，GitHub检查点有身份和可重建输入，不能宣称远端存有全部私有模型。
 
-主线在未读候选输出前只据裸GIVEN及固定源封存手推，独立候选另封存后比对；再由未见两路输出的独立READY席先从同一裸输入和fresh源码完整建模并封存，之后才审查本合同和比较。封存身份、实际差异处理、全量核对结果与定点排重在本轮检查点。设计预演与READY均不是作者成果，不代签本人刷新、G00、P6、G04或未来主线验收；作者必须独立建模，不能照抄端点表当oracle。
+C12首次设计160–167仍8批，本次8→8；8提醒已触发，10提醒保持，C11历史8/C10历史11。新席不进入168，待本主线Pro独审原六件及接续记录后同轮安排后继。新席真实接收/加载/当前G04均尚待执行，主线167验收仍PENDING。
 
-C12原首次设计160–166共7批；本次167第一次成功发布计7→8，触发8批提醒，10批提醒保留；旧166接续7→7不再计数。C11历史8、C10历史11保持。计数提醒本身不等于上下文耗尽或需要自动开新执行对话；本次继续C12c，当前容量由其本人到达时据实判断。
-
-完整本地P9、项目程序及真实运行NOT_RUN；真实宏展开/编译转换/ABI/包含搜索/链接/对象生产、后台模型/effort未认证。外部宣称的用途、时间或系统安全性质不由本18行证明。所有对象均为有效、小容量、无并发的明确GIVEN，所选算术中间值和实际访问须逐项证明在界内；更大输入域、无效对象及未到达分支不作推断。若发现真实模型错误，保留证据提交主线，不用历史宽泛结论掩盖，也不改写已冻结成果。
+唯一新增路径和唯一接续评论外均不写；禁改源码/旧结果/旧评论/lead/PR元数据，禁新分支/PR、合并、强推、删除、外仓业务写、付费API。只允许自写有限文本/字节/整数检查，禁止项目C/ASM/脚本、预处理、编译链接、Graphviz、QEMU/实机、真实I/O。完整本地P9及实际运行NOT_RUN；实际ABI/字符集/宏/转换/链接/对象生产、后台与effort未认证。执行时有真实缺口先保全可复核断点，不把获取文件、解析或统计代作全文理解和语义验收。
