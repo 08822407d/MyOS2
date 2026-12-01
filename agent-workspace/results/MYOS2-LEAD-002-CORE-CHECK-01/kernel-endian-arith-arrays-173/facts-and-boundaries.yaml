@@ -1,0 +1,6482 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+record_type: bounded_facts_and_boundaries_173
+evidence_class: FIXED_SOURCE_AND_CONDITIONAL_TYPED_NUMERIC_FACTS
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-01'
+base_snapshot: time（分支名）
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/243-kernel-endian-arith-arrays-contract.md
+- mykernel/include/linux/kernel/byteorder/generic.h
+- mykernel/arch/x86_64/include/asm/byteorder.h
+- mykernel/include/linux/kernel/byteorder/little_endian.h
+- mykernel/include/linux/kernel/byteorder/big_endian.h
+- mykernel/include/uapi/linux/byteorder/little_endian.h
+- mykernel/include/uapi/linux/byteorder/big_endian.h
+- mykernel/include/uapi/linux/types.h
+- mykernel/include/linux/compiler/compiler_types.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- mykernel/include/linux/kernel/swab.h
+- mykernel/include/uapi/linux/swab.h
+- agent-workspace/conventions.md
+- mykernel/scripts/options_flags.cmake
+- mykernel/debug/panic.c
+- agent-workspace/lead/MYOS2-LEAD-002/00-work-order.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-SWAB-TYPED-OBJECTS-172-review.md
+status: final
+open_questions: []
+followup_id: CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-33
+published_by: MYOS2-A-X14
+client_model_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+phase: 2
+source_pin_short12: a039d9803ade
+date_timezone: Asia/Shanghai
+D00: []
+new_D00: []
+predecessor_ruling:
+  round: 172
+  technical_acceptance: PASS_BOUNDED_SOURCE_MODEL
+  formal_acceptance: PASS_PENDING_LOCAL
+  closed_items:
+  - R170-01
+  D00: []
+  mainline_commit_short12: e9f9ccd7c0fe
+  mainline_review: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-SWAB-TYPED-OBJECTS-172-review.md
+  mainline_review_lines:
+  - 42
+  - 48
+GIVEN:
+  model_headers:
+    L: mykernel/include/uapi/linux/byteorder/little_endian.h
+    B: mykernel/include/uapi/linux/byteorder/big_endian.h
+  numeric_models_independent: true
+  ordinary_C_without_annotation_numeric_effects: true
+  byte_bits: 8
+  signed_int_bits: 32
+  unsigned_int_bits: 32
+  size_t_can_represent_all_given_indices: true
+  regular_types:
+    u16: unsigned short
+    u32: unsigned int
+    u64: unsigned long long
+  annotated_unsigned_widths:
+    __le16: __u16
+    __le32: __u32
+    __le64: __u64
+    __be16: __u16
+    __be32: __u32
+    __be64: __u64
+  array_objects_naturally_aligned_allocated_initialized_and_correctly_typed: true
+  copy_objects_distinct_nonoverlapping: true
+  scalar_swap_selection:
+    arch_override: false
+    builtin: false
+    ordinary_scalar_branch: true
+    swab64_through32: false
+    mask_shift_reference: 171/172 bounded generic reversal
+  description_only_of_numeric_positions: true
+  actual_preprocessing_machine_endian_and_IO: UNATTESTED
+scalar_aliases:
+  cpu_to_le64:
+    source_line: 88
+    macro: __cpu_to_le64
+  le64_to_cpu:
+    source_line: 89
+    macro: __le64_to_cpu
+  cpu_to_le32:
+    source_line: 90
+    macro: __cpu_to_le32
+  le32_to_cpu:
+    source_line: 91
+    macro: __le32_to_cpu
+  cpu_to_le16:
+    source_line: 92
+    macro: __cpu_to_le16
+  le16_to_cpu:
+    source_line: 93
+    macro: __le16_to_cpu
+  cpu_to_be64:
+    source_line: 94
+    macro: __cpu_to_be64
+  be64_to_cpu:
+    source_line: 95
+    macro: __be64_to_cpu
+  cpu_to_be32:
+    source_line: 96
+    macro: __cpu_to_be32
+  be32_to_cpu:
+    source_line: 97
+    macro: __be32_to_cpu
+  cpu_to_be16:
+    source_line: 98
+    macro: __cpu_to_be16
+  be16_to_cpu:
+    source_line: 99
+    macro: __be16_to_cpu
+scalar_macro_routes:
+  L:
+    cpu_to_le64:
+      public: cpu_to_le64
+      public_alias_source_line: 88
+      macro: __cpu_to_le64
+      header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      header_source_line: 32
+      recipe: ((__force __le64)(__u64)(x))
+      value_path: CAST_IDENTITY
+      is_encode: true
+      encoding_type: __le64
+      value_width_bits: 64
+      logical_input_domain_type: u64
+      result_type: __le64
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path: []
+    le64_to_cpu:
+      public: le64_to_cpu
+      public_alias_source_line: 89
+      macro: __le64_to_cpu
+      header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      header_source_line: 33
+      recipe: ((__force __u64)(__le64)(x))
+      value_path: CAST_IDENTITY
+      is_encode: false
+      encoding_type: __le64
+      value_width_bits: 64
+      logical_input_domain_type: __le64
+      result_type: __u64
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path: []
+    cpu_to_le32:
+      public: cpu_to_le32
+      public_alias_source_line: 90
+      macro: __cpu_to_le32
+      header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      header_source_line: 34
+      recipe: ((__force __le32)(__u32)(x))
+      value_path: CAST_IDENTITY
+      is_encode: true
+      encoding_type: __le32
+      value_width_bits: 32
+      logical_input_domain_type: u32
+      result_type: __le32
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path: []
+    le32_to_cpu:
+      public: le32_to_cpu
+      public_alias_source_line: 91
+      macro: __le32_to_cpu
+      header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      header_source_line: 35
+      recipe: ((__force __u32)(__le32)(x))
+      value_path: CAST_IDENTITY
+      is_encode: false
+      encoding_type: __le32
+      value_width_bits: 32
+      logical_input_domain_type: __le32
+      result_type: __u32
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path: []
+    cpu_to_le16:
+      public: cpu_to_le16
+      public_alias_source_line: 92
+      macro: __cpu_to_le16
+      header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      header_source_line: 36
+      recipe: ((__force __le16)(__u16)(x))
+      value_path: CAST_IDENTITY
+      is_encode: true
+      encoding_type: __le16
+      value_width_bits: 16
+      logical_input_domain_type: u16
+      result_type: __le16
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path: []
+    le16_to_cpu:
+      public: le16_to_cpu
+      public_alias_source_line: 93
+      macro: __le16_to_cpu
+      header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      header_source_line: 37
+      recipe: ((__force __u16)(__le16)(x))
+      value_path: CAST_IDENTITY
+      is_encode: false
+      encoding_type: __le16
+      value_width_bits: 16
+      logical_input_domain_type: __le16
+      result_type: __u16
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path: []
+    cpu_to_be64:
+      public: cpu_to_be64
+      public_alias_source_line: 94
+      macro: __cpu_to_be64
+      header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      header_source_line: 38
+      recipe: ((__force __be64)__swab64((x)))
+      value_path: GENERIC_WORD_REVERSE
+      is_encode: true
+      encoding_type: __be64
+      value_width_bits: 64
+      logical_input_domain_type: u64
+      result_type: __be64
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path:
+      - __swab64
+      - __fswab64
+      - ___constant_swab64
+    be64_to_cpu:
+      public: be64_to_cpu
+      public_alias_source_line: 95
+      macro: __be64_to_cpu
+      header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      header_source_line: 39
+      recipe: __swab64((__force __u64)(__be64)(x))
+      value_path: GENERIC_WORD_REVERSE
+      is_encode: false
+      encoding_type: __be64
+      value_width_bits: 64
+      logical_input_domain_type: __be64
+      result_type: __u64
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path:
+      - __swab64
+      - __fswab64
+      - ___constant_swab64
+    cpu_to_be32:
+      public: cpu_to_be32
+      public_alias_source_line: 96
+      macro: __cpu_to_be32
+      header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      header_source_line: 40
+      recipe: ((__force __be32)__swab32((x)))
+      value_path: GENERIC_WORD_REVERSE
+      is_encode: true
+      encoding_type: __be32
+      value_width_bits: 32
+      logical_input_domain_type: u32
+      result_type: __be32
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path:
+      - __swab32
+      - __fswab32
+      - ___constant_swab32
+    be32_to_cpu:
+      public: be32_to_cpu
+      public_alias_source_line: 97
+      macro: __be32_to_cpu
+      header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      header_source_line: 41
+      recipe: __swab32((__force __u32)(__be32)(x))
+      value_path: GENERIC_WORD_REVERSE
+      is_encode: false
+      encoding_type: __be32
+      value_width_bits: 32
+      logical_input_domain_type: __be32
+      result_type: __u32
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path:
+      - __swab32
+      - __fswab32
+      - ___constant_swab32
+    cpu_to_be16:
+      public: cpu_to_be16
+      public_alias_source_line: 98
+      macro: __cpu_to_be16
+      header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      header_source_line: 42
+      recipe: ((__force __be16)__swab16((x)))
+      value_path: GENERIC_WORD_REVERSE
+      is_encode: true
+      encoding_type: __be16
+      value_width_bits: 16
+      logical_input_domain_type: u16
+      result_type: __be16
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path:
+      - __swab16
+      - __fswab16
+      - ___constant_swab16
+    be16_to_cpu:
+      public: be16_to_cpu
+      public_alias_source_line: 99
+      macro: __be16_to_cpu
+      header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      header_source_line: 43
+      recipe: __swab16((__force __u16)(__be16)(x))
+      value_path: GENERIC_WORD_REVERSE
+      is_encode: false
+      encoding_type: __be16
+      value_width_bits: 16
+      logical_input_domain_type: __be16
+      result_type: __u16
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path:
+      - __swab16
+      - __fswab16
+      - ___constant_swab16
+  B:
+    cpu_to_le64:
+      public: cpu_to_le64
+      public_alias_source_line: 88
+      macro: __cpu_to_le64
+      header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      header_source_line: 32
+      recipe: ((__force __le64)__swab64((x)))
+      value_path: GENERIC_WORD_REVERSE
+      is_encode: true
+      encoding_type: __le64
+      value_width_bits: 64
+      logical_input_domain_type: u64
+      result_type: __le64
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path:
+      - __swab64
+      - __fswab64
+      - ___constant_swab64
+    le64_to_cpu:
+      public: le64_to_cpu
+      public_alias_source_line: 89
+      macro: __le64_to_cpu
+      header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      header_source_line: 33
+      recipe: __swab64((__force __u64)(__le64)(x))
+      value_path: GENERIC_WORD_REVERSE
+      is_encode: false
+      encoding_type: __le64
+      value_width_bits: 64
+      logical_input_domain_type: __le64
+      result_type: __u64
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path:
+      - __swab64
+      - __fswab64
+      - ___constant_swab64
+    cpu_to_le32:
+      public: cpu_to_le32
+      public_alias_source_line: 90
+      macro: __cpu_to_le32
+      header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      header_source_line: 34
+      recipe: ((__force __le32)__swab32((x)))
+      value_path: GENERIC_WORD_REVERSE
+      is_encode: true
+      encoding_type: __le32
+      value_width_bits: 32
+      logical_input_domain_type: u32
+      result_type: __le32
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path:
+      - __swab32
+      - __fswab32
+      - ___constant_swab32
+    le32_to_cpu:
+      public: le32_to_cpu
+      public_alias_source_line: 91
+      macro: __le32_to_cpu
+      header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      header_source_line: 35
+      recipe: __swab32((__force __u32)(__le32)(x))
+      value_path: GENERIC_WORD_REVERSE
+      is_encode: false
+      encoding_type: __le32
+      value_width_bits: 32
+      logical_input_domain_type: __le32
+      result_type: __u32
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path:
+      - __swab32
+      - __fswab32
+      - ___constant_swab32
+    cpu_to_le16:
+      public: cpu_to_le16
+      public_alias_source_line: 92
+      macro: __cpu_to_le16
+      header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      header_source_line: 36
+      recipe: ((__force __le16)__swab16((x)))
+      value_path: GENERIC_WORD_REVERSE
+      is_encode: true
+      encoding_type: __le16
+      value_width_bits: 16
+      logical_input_domain_type: u16
+      result_type: __le16
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path:
+      - __swab16
+      - __fswab16
+      - ___constant_swab16
+    le16_to_cpu:
+      public: le16_to_cpu
+      public_alias_source_line: 93
+      macro: __le16_to_cpu
+      header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      header_source_line: 37
+      recipe: __swab16((__force __u16)(__le16)(x))
+      value_path: GENERIC_WORD_REVERSE
+      is_encode: false
+      encoding_type: __le16
+      value_width_bits: 16
+      logical_input_domain_type: __le16
+      result_type: __u16
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path:
+      - __swab16
+      - __fswab16
+      - ___constant_swab16
+    cpu_to_be64:
+      public: cpu_to_be64
+      public_alias_source_line: 94
+      macro: __cpu_to_be64
+      header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      header_source_line: 38
+      recipe: ((__force __be64)(__u64)(x))
+      value_path: CAST_IDENTITY
+      is_encode: true
+      encoding_type: __be64
+      value_width_bits: 64
+      logical_input_domain_type: u64
+      result_type: __be64
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path: []
+    be64_to_cpu:
+      public: be64_to_cpu
+      public_alias_source_line: 95
+      macro: __be64_to_cpu
+      header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      header_source_line: 39
+      recipe: ((__force __u64)(__be64)(x))
+      value_path: CAST_IDENTITY
+      is_encode: false
+      encoding_type: __be64
+      value_width_bits: 64
+      logical_input_domain_type: __be64
+      result_type: __u64
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path: []
+    cpu_to_be32:
+      public: cpu_to_be32
+      public_alias_source_line: 96
+      macro: __cpu_to_be32
+      header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      header_source_line: 40
+      recipe: ((__force __be32)(__u32)(x))
+      value_path: CAST_IDENTITY
+      is_encode: true
+      encoding_type: __be32
+      value_width_bits: 32
+      logical_input_domain_type: u32
+      result_type: __be32
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path: []
+    be32_to_cpu:
+      public: be32_to_cpu
+      public_alias_source_line: 97
+      macro: __be32_to_cpu
+      header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      header_source_line: 41
+      recipe: ((__force __u32)(__be32)(x))
+      value_path: CAST_IDENTITY
+      is_encode: false
+      encoding_type: __be32
+      value_width_bits: 32
+      logical_input_domain_type: __be32
+      result_type: __u32
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path: []
+    cpu_to_be16:
+      public: cpu_to_be16
+      public_alias_source_line: 98
+      macro: __cpu_to_be16
+      header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      header_source_line: 42
+      recipe: ((__force __be16)(__u16)(x))
+      value_path: CAST_IDENTITY
+      is_encode: true
+      encoding_type: __be16
+      value_width_bits: 16
+      logical_input_domain_type: u16
+      result_type: __be16
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path: []
+    be16_to_cpu:
+      public: be16_to_cpu
+      public_alias_source_line: 99
+      macro: __be16_to_cpu
+      header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      header_source_line: 43
+      recipe: ((__force __u16)(__be16)(x))
+      value_path: CAST_IDENTITY
+      is_encode: false
+      encoding_type: __be16
+      value_width_bits: 16
+      logical_input_domain_type: __be16
+      result_type: __u16
+      macro_has_no_C_formal_parameter_type: true
+      selected_swab_path: []
+in_place_macro_routes:
+  L:
+    ENCODE:
+      source_header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      definition_line: 95
+      macro: __cpu_to_le32s
+      recipe: do { (void)(x); } while (0)
+      selected_swab_s: null
+      selected_swab_p: null
+      pointer_expression_evaluated_if_body_entered: true
+      pointed_element_value_read_if_entered: false
+      actual_assignment_if_entered: false
+      assignment_source_line_in_UAPI_swab: null
+      value_read_source_line_in_UAPI_swab: null
+    DECODE:
+      source_header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      definition_line: 96
+      macro: __le32_to_cpus
+      recipe: do { (void)(x); } while (0)
+      selected_swab_s: null
+      selected_swab_p: null
+      pointer_expression_evaluated_if_body_entered: true
+      pointed_element_value_read_if_entered: false
+      actual_assignment_if_entered: false
+      assignment_source_line_in_UAPI_swab: null
+      value_read_source_line_in_UAPI_swab: null
+  B:
+    ENCODE:
+      source_header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      definition_line: 95
+      macro: __cpu_to_le32s
+      recipe: __swab32s((x))
+      selected_swab_s: __swab32s
+      selected_swab_p: __swab32p
+      pointer_expression_evaluated_if_body_entered: true
+      pointed_element_value_read_if_entered: true
+      actual_assignment_if_entered: true
+      assignment_source_line_in_UAPI_swab: 262
+      value_read_source_line_in_UAPI_swab: 194
+    DECODE:
+      source_header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      definition_line: 96
+      macro: __le32_to_cpus
+      recipe: __swab32s((x))
+      selected_swab_s: __swab32s
+      selected_swab_p: __swab32p
+      pointer_expression_evaluated_if_body_entered: true
+      pointed_element_value_read_if_entered: true
+      actual_assignment_if_entered: true
+      assignment_source_line_in_UAPI_swab: 262
+      value_read_source_line_in_UAPI_swab: 194
+header_selection:
+  observed_x86_scope:
+    entry: mykernel/arch/x86_64/include/asm/byteorder.h
+    physical_line: 5
+    included_wrapper: mykernel/include/linux/kernel/byteorder/little_endian.h
+  L_lexical_path:
+  - mykernel/include/linux/kernel/byteorder/generic.h
+  - mykernel/arch/x86_64/include/asm/byteorder.h
+  - mykernel/include/linux/kernel/byteorder/little_endian.h
+  - mykernel/include/uapi/linux/byteorder/little_endian.h
+  B_condition_path:
+  - mykernel/include/linux/kernel/byteorder/big_endian.h
+  - mykernel/include/uapi/linux/byteorder/big_endian.h
+  B_is_separate_numeric_model: true
+  active_toolchain_preprocessing: UNATTESTED
+cases:
+- id: L16.L
+  input_group: L16
+  model: L
+  kind: ADD
+  interface: le16_add_cpu
+  width_bits: 16
+  object_id: L16.L.var
+  encoded_object_type: __le16
+  cpu_val_type: u16
+  logical_initial_hex: fffe
+  cpu_addend_hex: '0003'
+  encoded_initial_hex: fffe
+  decoded_for_add_hex: fffe
+  decoder_public_alias: le16_to_cpu
+  decoder_macro: __le16_to_cpu
+  decoder_type: __u16
+  decoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/little_endian.h
+    line: 37
+  math_sum_exact_hex: '10001'
+  math_sum_exact_decimal: '65537'
+  C_addition:
+    expression_type: int
+    expression_width_bits: 32
+    operand_type_after_promotion: int
+    result_hex: '00010001'
+    modulo_during_addition: false
+  width_reduction_at: EXPLICIT___u16_CAST_IN_ENCODE_MACRO
+  width_reduction_changes_value: true
+  post_add_conversion_changes_value: true
+  logical_low_width_after_reduction_hex: '0001'
+  encoder_public_alias: cpu_to_le16
+  encoder_macro: __cpu_to_le16
+  encoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/little_endian.h
+    line: 36
+  encoded_once_assigned_hex: '0001'
+  store:
+    source_header: mykernel/include/linux/kernel/byteorder/generic.h
+    line: 148
+    object_id: L16.L.var
+    old_hex: fffe
+    new_hex: '0001'
+  independent_final_decode_hex: '0001'
+  final_decode_is_value_verification_only: true
+  value_reads_in_C_model: 1
+  stores_in_C_model: 1
+- id: L16.B
+  input_group: L16
+  model: B
+  kind: ADD
+  interface: le16_add_cpu
+  width_bits: 16
+  object_id: L16.B.var
+  encoded_object_type: __le16
+  cpu_val_type: u16
+  logical_initial_hex: fffe
+  cpu_addend_hex: '0003'
+  encoded_initial_hex: feff
+  decoded_for_add_hex: fffe
+  decoder_public_alias: le16_to_cpu
+  decoder_macro: __le16_to_cpu
+  decoder_type: __u16
+  decoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/big_endian.h
+    line: 37
+  math_sum_exact_hex: '10001'
+  math_sum_exact_decimal: '65537'
+  C_addition:
+    expression_type: int
+    expression_width_bits: 32
+    operand_type_after_promotion: int
+    result_hex: '00010001'
+    modulo_during_addition: false
+  width_reduction_at: IMPLICIT___u16_PARAMETER_CONVERSION_ON___fswab16_ENTRY
+  width_reduction_changes_value: true
+  post_add_conversion_changes_value: true
+  logical_low_width_after_reduction_hex: '0001'
+  encoder_public_alias: cpu_to_le16
+  encoder_macro: __cpu_to_le16
+  encoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/big_endian.h
+    line: 36
+  encoded_once_assigned_hex: '0100'
+  store:
+    source_header: mykernel/include/linux/kernel/byteorder/generic.h
+    line: 148
+    object_id: L16.B.var
+    old_hex: feff
+    new_hex: '0100'
+  independent_final_decode_hex: '0001'
+  final_decode_is_value_verification_only: true
+  value_reads_in_C_model: 1
+  stores_in_C_model: 1
+- id: L32.L
+  input_group: L32
+  model: L
+  kind: ADD
+  interface: le32_add_cpu
+  width_bits: 32
+  object_id: L32.L.var
+  encoded_object_type: __le32
+  cpu_val_type: u32
+  logical_initial_hex: 010203f0
+  cpu_addend_hex: '00000023'
+  encoded_initial_hex: 010203f0
+  decoded_for_add_hex: 010203f0
+  decoder_public_alias: le32_to_cpu
+  decoder_macro: __le32_to_cpu
+  decoder_type: __u32
+  decoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/little_endian.h
+    line: 35
+  math_sum_exact_hex: '1020413'
+  math_sum_exact_decimal: '16909331'
+  C_addition:
+    expression_type: unsigned int
+    expression_width_bits: 32
+    operand_type_after_promotion: unsigned int
+    result_hex: '01020413'
+    modulo_during_addition: true
+  width_reduction_at: UNSIGNED_ADDITION_MODULO_2^32
+  width_reduction_changes_value: false
+  post_add_conversion_changes_value: false
+  logical_low_width_after_reduction_hex: '01020413'
+  encoder_public_alias: cpu_to_le32
+  encoder_macro: __cpu_to_le32
+  encoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/little_endian.h
+    line: 34
+  encoded_once_assigned_hex: '01020413'
+  store:
+    source_header: mykernel/include/linux/kernel/byteorder/generic.h
+    line: 153
+    object_id: L32.L.var
+    old_hex: 010203f0
+    new_hex: '01020413'
+  independent_final_decode_hex: '01020413'
+  final_decode_is_value_verification_only: true
+  value_reads_in_C_model: 1
+  stores_in_C_model: 1
+- id: L32.B
+  input_group: L32
+  model: B
+  kind: ADD
+  interface: le32_add_cpu
+  width_bits: 32
+  object_id: L32.B.var
+  encoded_object_type: __le32
+  cpu_val_type: u32
+  logical_initial_hex: 010203f0
+  cpu_addend_hex: '00000023'
+  encoded_initial_hex: f0030201
+  decoded_for_add_hex: 010203f0
+  decoder_public_alias: le32_to_cpu
+  decoder_macro: __le32_to_cpu
+  decoder_type: __u32
+  decoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/big_endian.h
+    line: 35
+  math_sum_exact_hex: '1020413'
+  math_sum_exact_decimal: '16909331'
+  C_addition:
+    expression_type: unsigned int
+    expression_width_bits: 32
+    operand_type_after_promotion: unsigned int
+    result_hex: '01020413'
+    modulo_during_addition: true
+  width_reduction_at: UNSIGNED_ADDITION_MODULO_2^32
+  width_reduction_changes_value: false
+  post_add_conversion_changes_value: false
+  logical_low_width_after_reduction_hex: '01020413'
+  encoder_public_alias: cpu_to_le32
+  encoder_macro: __cpu_to_le32
+  encoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/big_endian.h
+    line: 34
+  encoded_once_assigned_hex: '13040201'
+  store:
+    source_header: mykernel/include/linux/kernel/byteorder/generic.h
+    line: 153
+    object_id: L32.B.var
+    old_hex: f0030201
+    new_hex: '13040201'
+  independent_final_decode_hex: '01020413'
+  final_decode_is_value_verification_only: true
+  value_reads_in_C_model: 1
+  stores_in_C_model: 1
+- id: L64.L
+  input_group: L64
+  model: L
+  kind: ADD
+  interface: le64_add_cpu
+  width_bits: 64
+  object_id: L64.L.var
+  encoded_object_type: __le64
+  cpu_val_type: u64
+  logical_initial_hex: fffffffffffffffe
+  cpu_addend_hex: '0000000000000005'
+  encoded_initial_hex: fffffffffffffffe
+  decoded_for_add_hex: fffffffffffffffe
+  decoder_public_alias: le64_to_cpu
+  decoder_macro: __le64_to_cpu
+  decoder_type: __u64
+  decoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/little_endian.h
+    line: 33
+  math_sum_exact_hex: '10000000000000003'
+  math_sum_exact_decimal: '18446744073709551619'
+  C_addition:
+    expression_type: unsigned long long
+    expression_width_bits: 64
+    operand_type_after_promotion: unsigned long long
+    result_hex: '0000000000000003'
+    modulo_during_addition: true
+  width_reduction_at: UNSIGNED_ADDITION_MODULO_2^64
+  width_reduction_changes_value: true
+  post_add_conversion_changes_value: false
+  logical_low_width_after_reduction_hex: '0000000000000003'
+  encoder_public_alias: cpu_to_le64
+  encoder_macro: __cpu_to_le64
+  encoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/little_endian.h
+    line: 32
+  encoded_once_assigned_hex: '0000000000000003'
+  store:
+    source_header: mykernel/include/linux/kernel/byteorder/generic.h
+    line: 158
+    object_id: L64.L.var
+    old_hex: fffffffffffffffe
+    new_hex: '0000000000000003'
+  independent_final_decode_hex: '0000000000000003'
+  final_decode_is_value_verification_only: true
+  value_reads_in_C_model: 1
+  stores_in_C_model: 1
+- id: L64.B
+  input_group: L64
+  model: B
+  kind: ADD
+  interface: le64_add_cpu
+  width_bits: 64
+  object_id: L64.B.var
+  encoded_object_type: __le64
+  cpu_val_type: u64
+  logical_initial_hex: fffffffffffffffe
+  cpu_addend_hex: '0000000000000005'
+  encoded_initial_hex: feffffffffffffff
+  decoded_for_add_hex: fffffffffffffffe
+  decoder_public_alias: le64_to_cpu
+  decoder_macro: __le64_to_cpu
+  decoder_type: __u64
+  decoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/big_endian.h
+    line: 33
+  math_sum_exact_hex: '10000000000000003'
+  math_sum_exact_decimal: '18446744073709551619'
+  C_addition:
+    expression_type: unsigned long long
+    expression_width_bits: 64
+    operand_type_after_promotion: unsigned long long
+    result_hex: '0000000000000003'
+    modulo_during_addition: true
+  width_reduction_at: UNSIGNED_ADDITION_MODULO_2^64
+  width_reduction_changes_value: true
+  post_add_conversion_changes_value: false
+  logical_low_width_after_reduction_hex: '0000000000000003'
+  encoder_public_alias: cpu_to_le64
+  encoder_macro: __cpu_to_le64
+  encoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/big_endian.h
+    line: 32
+  encoded_once_assigned_hex: '0300000000000000'
+  store:
+    source_header: mykernel/include/linux/kernel/byteorder/generic.h
+    line: 158
+    object_id: L64.B.var
+    old_hex: feffffffffffffff
+    new_hex: '0300000000000000'
+  independent_final_decode_hex: '0000000000000003'
+  final_decode_is_value_verification_only: true
+  value_reads_in_C_model: 1
+  stores_in_C_model: 1
+- id: B16.L
+  input_group: B16
+  model: L
+  kind: ADD
+  interface: be16_add_cpu
+  width_bits: 16
+  object_id: B16.L.var
+  encoded_object_type: __be16
+  cpu_val_type: u16
+  logical_initial_hex: 00ff
+  cpu_addend_hex: '0031'
+  encoded_initial_hex: ff00
+  decoded_for_add_hex: 00ff
+  decoder_public_alias: be16_to_cpu
+  decoder_macro: __be16_to_cpu
+  decoder_type: __u16
+  decoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/little_endian.h
+    line: 43
+  math_sum_exact_hex: '130'
+  math_sum_exact_decimal: '304'
+  C_addition:
+    expression_type: int
+    expression_width_bits: 32
+    operand_type_after_promotion: int
+    result_hex: '00000130'
+    modulo_during_addition: false
+  width_reduction_at: IMPLICIT___u16_PARAMETER_CONVERSION_ON___fswab16_ENTRY
+  width_reduction_changes_value: false
+  post_add_conversion_changes_value: false
+  logical_low_width_after_reduction_hex: '0130'
+  encoder_public_alias: cpu_to_be16
+  encoder_macro: __cpu_to_be16
+  encoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/little_endian.h
+    line: 42
+  encoded_once_assigned_hex: '3001'
+  store:
+    source_header: mykernel/include/linux/kernel/byteorder/generic.h
+    line: 180
+    object_id: B16.L.var
+    old_hex: ff00
+    new_hex: '3001'
+  independent_final_decode_hex: '0130'
+  final_decode_is_value_verification_only: true
+  value_reads_in_C_model: 1
+  stores_in_C_model: 1
+- id: B16.B
+  input_group: B16
+  model: B
+  kind: ADD
+  interface: be16_add_cpu
+  width_bits: 16
+  object_id: B16.B.var
+  encoded_object_type: __be16
+  cpu_val_type: u16
+  logical_initial_hex: 00ff
+  cpu_addend_hex: '0031'
+  encoded_initial_hex: 00ff
+  decoded_for_add_hex: 00ff
+  decoder_public_alias: be16_to_cpu
+  decoder_macro: __be16_to_cpu
+  decoder_type: __u16
+  decoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/big_endian.h
+    line: 43
+  math_sum_exact_hex: '130'
+  math_sum_exact_decimal: '304'
+  C_addition:
+    expression_type: int
+    expression_width_bits: 32
+    operand_type_after_promotion: int
+    result_hex: '00000130'
+    modulo_during_addition: false
+  width_reduction_at: EXPLICIT___u16_CAST_IN_ENCODE_MACRO
+  width_reduction_changes_value: false
+  post_add_conversion_changes_value: false
+  logical_low_width_after_reduction_hex: '0130'
+  encoder_public_alias: cpu_to_be16
+  encoder_macro: __cpu_to_be16
+  encoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/big_endian.h
+    line: 42
+  encoded_once_assigned_hex: '0130'
+  store:
+    source_header: mykernel/include/linux/kernel/byteorder/generic.h
+    line: 180
+    object_id: B16.B.var
+    old_hex: 00ff
+    new_hex: '0130'
+  independent_final_decode_hex: '0130'
+  final_decode_is_value_verification_only: true
+  value_reads_in_C_model: 1
+  stores_in_C_model: 1
+- id: B32.L
+  input_group: B32
+  model: L
+  kind: ADD
+  interface: be32_add_cpu
+  width_bits: 32
+  object_id: B32.L.var
+  encoded_object_type: __be32
+  cpu_val_type: u32
+  logical_initial_hex: ffffffff
+  cpu_addend_hex: '00000002'
+  encoded_initial_hex: ffffffff
+  decoded_for_add_hex: ffffffff
+  decoder_public_alias: be32_to_cpu
+  decoder_macro: __be32_to_cpu
+  decoder_type: __u32
+  decoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/little_endian.h
+    line: 41
+  math_sum_exact_hex: '100000001'
+  math_sum_exact_decimal: '4294967297'
+  C_addition:
+    expression_type: unsigned int
+    expression_width_bits: 32
+    operand_type_after_promotion: unsigned int
+    result_hex: '00000001'
+    modulo_during_addition: true
+  width_reduction_at: UNSIGNED_ADDITION_MODULO_2^32
+  width_reduction_changes_value: true
+  post_add_conversion_changes_value: false
+  logical_low_width_after_reduction_hex: '00000001'
+  encoder_public_alias: cpu_to_be32
+  encoder_macro: __cpu_to_be32
+  encoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/little_endian.h
+    line: 40
+  encoded_once_assigned_hex: '01000000'
+  store:
+    source_header: mykernel/include/linux/kernel/byteorder/generic.h
+    line: 185
+    object_id: B32.L.var
+    old_hex: ffffffff
+    new_hex: '01000000'
+  independent_final_decode_hex: '00000001'
+  final_decode_is_value_verification_only: true
+  value_reads_in_C_model: 1
+  stores_in_C_model: 1
+- id: B32.B
+  input_group: B32
+  model: B
+  kind: ADD
+  interface: be32_add_cpu
+  width_bits: 32
+  object_id: B32.B.var
+  encoded_object_type: __be32
+  cpu_val_type: u32
+  logical_initial_hex: ffffffff
+  cpu_addend_hex: '00000002'
+  encoded_initial_hex: ffffffff
+  decoded_for_add_hex: ffffffff
+  decoder_public_alias: be32_to_cpu
+  decoder_macro: __be32_to_cpu
+  decoder_type: __u32
+  decoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/big_endian.h
+    line: 41
+  math_sum_exact_hex: '100000001'
+  math_sum_exact_decimal: '4294967297'
+  C_addition:
+    expression_type: unsigned int
+    expression_width_bits: 32
+    operand_type_after_promotion: unsigned int
+    result_hex: '00000001'
+    modulo_during_addition: true
+  width_reduction_at: UNSIGNED_ADDITION_MODULO_2^32
+  width_reduction_changes_value: true
+  post_add_conversion_changes_value: false
+  logical_low_width_after_reduction_hex: '00000001'
+  encoder_public_alias: cpu_to_be32
+  encoder_macro: __cpu_to_be32
+  encoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/big_endian.h
+    line: 40
+  encoded_once_assigned_hex: '00000001'
+  store:
+    source_header: mykernel/include/linux/kernel/byteorder/generic.h
+    line: 185
+    object_id: B32.B.var
+    old_hex: ffffffff
+    new_hex: '00000001'
+  independent_final_decode_hex: '00000001'
+  final_decode_is_value_verification_only: true
+  value_reads_in_C_model: 1
+  stores_in_C_model: 1
+- id: B64.L
+  input_group: B64
+  model: L
+  kind: ADD
+  interface: be64_add_cpu
+  width_bits: 64
+  object_id: B64.L.var
+  encoded_object_type: __be64
+  cpu_val_type: u64
+  logical_initial_hex: 0123456789abcdf0
+  cpu_addend_hex: '0000000000000021'
+  encoded_initial_hex: f0cdab8967452301
+  decoded_for_add_hex: 0123456789abcdf0
+  decoder_public_alias: be64_to_cpu
+  decoder_macro: __be64_to_cpu
+  decoder_type: __u64
+  decoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/little_endian.h
+    line: 39
+  math_sum_exact_hex: 123456789abce11
+  math_sum_exact_decimal: '81985529216486929'
+  C_addition:
+    expression_type: unsigned long long
+    expression_width_bits: 64
+    operand_type_after_promotion: unsigned long long
+    result_hex: 0123456789abce11
+    modulo_during_addition: true
+  width_reduction_at: UNSIGNED_ADDITION_MODULO_2^64
+  width_reduction_changes_value: false
+  post_add_conversion_changes_value: false
+  logical_low_width_after_reduction_hex: 0123456789abce11
+  encoder_public_alias: cpu_to_be64
+  encoder_macro: __cpu_to_be64
+  encoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/little_endian.h
+    line: 38
+  encoded_once_assigned_hex: 11ceab8967452301
+  store:
+    source_header: mykernel/include/linux/kernel/byteorder/generic.h
+    line: 190
+    object_id: B64.L.var
+    old_hex: f0cdab8967452301
+    new_hex: 11ceab8967452301
+  independent_final_decode_hex: 0123456789abce11
+  final_decode_is_value_verification_only: true
+  value_reads_in_C_model: 1
+  stores_in_C_model: 1
+- id: B64.B
+  input_group: B64
+  model: B
+  kind: ADD
+  interface: be64_add_cpu
+  width_bits: 64
+  object_id: B64.B.var
+  encoded_object_type: __be64
+  cpu_val_type: u64
+  logical_initial_hex: 0123456789abcdf0
+  cpu_addend_hex: '0000000000000021'
+  encoded_initial_hex: 0123456789abcdf0
+  decoded_for_add_hex: 0123456789abcdf0
+  decoder_public_alias: be64_to_cpu
+  decoder_macro: __be64_to_cpu
+  decoder_type: __u64
+  decoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/big_endian.h
+    line: 39
+  math_sum_exact_hex: 123456789abce11
+  math_sum_exact_decimal: '81985529216486929'
+  C_addition:
+    expression_type: unsigned long long
+    expression_width_bits: 64
+    operand_type_after_promotion: unsigned long long
+    result_hex: 0123456789abce11
+    modulo_during_addition: true
+  width_reduction_at: UNSIGNED_ADDITION_MODULO_2^64
+  width_reduction_changes_value: false
+  post_add_conversion_changes_value: false
+  logical_low_width_after_reduction_hex: 0123456789abce11
+  encoder_public_alias: cpu_to_be64
+  encoder_macro: __cpu_to_be64
+  encoder_locator:
+    path: mykernel/include/uapi/linux/byteorder/big_endian.h
+    line: 38
+  encoded_once_assigned_hex: 0123456789abce11
+  store:
+    source_header: mykernel/include/linux/kernel/byteorder/generic.h
+    line: 190
+    object_id: B64.B.var
+    old_hex: 0123456789abcdf0
+    new_hex: 0123456789abce11
+  independent_final_decode_hex: 0123456789abce11
+  final_decode_is_value_verification_only: true
+  value_reads_in_C_model: 1
+  stores_in_C_model: 1
+- id: I0.L
+  input_group: I0
+  kind: IN_PLACE
+  model: L
+  array_id: I0.L.buf
+  array_type: u32[4]
+  source_start_index: 1
+  words_initial: 0
+  initial_array_hex:
+  - '11223344'
+  - '01020304'
+  - '80000001'
+  - aabbccdd
+  passes:
+  - direction: ENCODE
+    interface: cpu_to_le32_array
+    macro_source:
+      source_header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      definition_line: 95
+      macro: __cpu_to_le32s
+      recipe: do { (void)(x); } while (0)
+      selected_swab_s: null
+      selected_swab_p: null
+      pointer_expression_evaluated_if_body_entered: true
+      pointed_element_value_read_if_entered: false
+      actual_assignment_if_entered: false
+      assignment_source_line_in_UAPI_swab: null
+      value_read_source_line_in_UAPI_swab: null
+    array_before_hex:
+    - '11223344'
+    - '01020304'
+    - '80000001'
+    - aabbccdd
+    old_words_initial: 0
+    old_start_index: 1
+    steps:
+    - test_ordinal: 1
+      word_before_unsigned: 0
+      word_after_unsigned: 4294967295
+      word_after_u32_hex: ffffffff
+      condition_true: false
+      condition_source_line: 172
+      buf_index_before: 1
+      pointer_argument_evaluated: false
+      macro_kind: null
+      macro_name: null
+      rhs_element_read: false
+      element_assignment: false
+      element_index_if_read_or_written: null
+      store: null
+      start_array_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      buf_index_after: 1
+      buf_increment_performed: false
+    condition_count: 1
+    body_count: 0
+    local_buf_index_at_return: 1
+    local_words_at_return_hex: ffffffff
+    caller_index_after_call: 1
+    caller_initial_count_after_call: 0
+    pointer_expression_evaluations: 0
+    value_reads_in_C_model: 0
+    stores_in_C_model: 0
+    array_after_hex:
+    - '11223344'
+    - '01020304'
+    - '80000001'
+    - aabbccdd
+  - direction: DECODE
+    interface: le32_to_cpu_array
+    macro_source:
+      source_header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      definition_line: 96
+      macro: __le32_to_cpus
+      recipe: do { (void)(x); } while (0)
+      selected_swab_s: null
+      selected_swab_p: null
+      pointer_expression_evaluated_if_body_entered: true
+      pointed_element_value_read_if_entered: false
+      actual_assignment_if_entered: false
+      assignment_source_line_in_UAPI_swab: null
+      value_read_source_line_in_UAPI_swab: null
+    array_before_hex:
+    - '11223344'
+    - '01020304'
+    - '80000001'
+    - aabbccdd
+    old_words_initial: 0
+    old_start_index: 1
+    steps:
+    - test_ordinal: 1
+      word_before_unsigned: 0
+      word_after_unsigned: 4294967295
+      word_after_u32_hex: ffffffff
+      condition_true: false
+      condition_source_line: 164
+      buf_index_before: 1
+      pointer_argument_evaluated: false
+      macro_kind: null
+      macro_name: null
+      rhs_element_read: false
+      element_assignment: false
+      element_index_if_read_or_written: null
+      store: null
+      start_array_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      buf_index_after: 1
+      buf_increment_performed: false
+    condition_count: 1
+    body_count: 0
+    local_buf_index_at_return: 1
+    local_words_at_return_hex: ffffffff
+    caller_index_after_call: 1
+    caller_initial_count_after_call: 0
+    pointer_expression_evaluations: 0
+    value_reads_in_C_model: 0
+    stores_in_C_model: 0
+    array_after_hex:
+    - '11223344'
+    - '01020304'
+    - '80000001'
+    - aabbccdd
+  final_array_hex:
+  - '11223344'
+  - '01020304'
+  - '80000001'
+  - aabbccdd
+- id: I0.B
+  input_group: I0
+  kind: IN_PLACE
+  model: B
+  array_id: I0.B.buf
+  array_type: u32[4]
+  source_start_index: 1
+  words_initial: 0
+  initial_array_hex:
+  - '11223344'
+  - '01020304'
+  - '80000001'
+  - aabbccdd
+  passes:
+  - direction: ENCODE
+    interface: cpu_to_le32_array
+    macro_source:
+      source_header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      definition_line: 95
+      macro: __cpu_to_le32s
+      recipe: __swab32s((x))
+      selected_swab_s: __swab32s
+      selected_swab_p: __swab32p
+      pointer_expression_evaluated_if_body_entered: true
+      pointed_element_value_read_if_entered: true
+      actual_assignment_if_entered: true
+      assignment_source_line_in_UAPI_swab: 262
+      value_read_source_line_in_UAPI_swab: 194
+    array_before_hex:
+    - '11223344'
+    - '01020304'
+    - '80000001'
+    - aabbccdd
+    old_words_initial: 0
+    old_start_index: 1
+    steps:
+    - test_ordinal: 1
+      word_before_unsigned: 0
+      word_after_unsigned: 4294967295
+      word_after_u32_hex: ffffffff
+      condition_true: false
+      condition_source_line: 172
+      buf_index_before: 1
+      pointer_argument_evaluated: false
+      macro_kind: null
+      macro_name: null
+      rhs_element_read: false
+      element_assignment: false
+      element_index_if_read_or_written: null
+      store: null
+      start_array_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      buf_index_after: 1
+      buf_increment_performed: false
+    condition_count: 1
+    body_count: 0
+    local_buf_index_at_return: 1
+    local_words_at_return_hex: ffffffff
+    caller_index_after_call: 1
+    caller_initial_count_after_call: 0
+    pointer_expression_evaluations: 0
+    value_reads_in_C_model: 0
+    stores_in_C_model: 0
+    array_after_hex:
+    - '11223344'
+    - '01020304'
+    - '80000001'
+    - aabbccdd
+  - direction: DECODE
+    interface: le32_to_cpu_array
+    macro_source:
+      source_header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      definition_line: 96
+      macro: __le32_to_cpus
+      recipe: __swab32s((x))
+      selected_swab_s: __swab32s
+      selected_swab_p: __swab32p
+      pointer_expression_evaluated_if_body_entered: true
+      pointed_element_value_read_if_entered: true
+      actual_assignment_if_entered: true
+      assignment_source_line_in_UAPI_swab: 262
+      value_read_source_line_in_UAPI_swab: 194
+    array_before_hex:
+    - '11223344'
+    - '01020304'
+    - '80000001'
+    - aabbccdd
+    old_words_initial: 0
+    old_start_index: 1
+    steps:
+    - test_ordinal: 1
+      word_before_unsigned: 0
+      word_after_unsigned: 4294967295
+      word_after_u32_hex: ffffffff
+      condition_true: false
+      condition_source_line: 164
+      buf_index_before: 1
+      pointer_argument_evaluated: false
+      macro_kind: null
+      macro_name: null
+      rhs_element_read: false
+      element_assignment: false
+      element_index_if_read_or_written: null
+      store: null
+      start_array_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      buf_index_after: 1
+      buf_increment_performed: false
+    condition_count: 1
+    body_count: 0
+    local_buf_index_at_return: 1
+    local_words_at_return_hex: ffffffff
+    caller_index_after_call: 1
+    caller_initial_count_after_call: 0
+    pointer_expression_evaluations: 0
+    value_reads_in_C_model: 0
+    stores_in_C_model: 0
+    array_after_hex:
+    - '11223344'
+    - '01020304'
+    - '80000001'
+    - aabbccdd
+  final_array_hex:
+  - '11223344'
+  - '01020304'
+  - '80000001'
+  - aabbccdd
+- id: I2.L
+  input_group: I2
+  kind: IN_PLACE
+  model: L
+  array_id: I2.L.buf
+  array_type: u32[4]
+  source_start_index: 1
+  words_initial: 2
+  initial_array_hex:
+  - '11223344'
+  - '01020304'
+  - '80000001'
+  - aabbccdd
+  passes:
+  - direction: ENCODE
+    interface: cpu_to_le32_array
+    macro_source:
+      source_header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      definition_line: 95
+      macro: __cpu_to_le32s
+      recipe: do { (void)(x); } while (0)
+      selected_swab_s: null
+      selected_swab_p: null
+      pointer_expression_evaluated_if_body_entered: true
+      pointed_element_value_read_if_entered: false
+      actual_assignment_if_entered: false
+      assignment_source_line_in_UAPI_swab: null
+      value_read_source_line_in_UAPI_swab: null
+    array_before_hex:
+    - '11223344'
+    - '01020304'
+    - '80000001'
+    - aabbccdd
+    old_words_initial: 2
+    old_start_index: 1
+    steps:
+    - test_ordinal: 1
+      word_before_unsigned: 2
+      word_after_unsigned: 1
+      word_after_u32_hex: '00000001'
+      condition_true: true
+      condition_source_line: 172
+      buf_index_before: 1
+      pointer_argument_evaluated: true
+      macro_kind: POINTER_EXPRESSION_DISCARDED
+      macro_name: __cpu_to_le32s
+      rhs_element_read: false
+      element_assignment: false
+      element_index_if_read_or_written: null
+      store: null
+      start_array_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      buf_index_after: 2
+      buf_increment_performed: true
+    - test_ordinal: 2
+      word_before_unsigned: 1
+      word_after_unsigned: 0
+      word_after_u32_hex: '00000000'
+      condition_true: true
+      condition_source_line: 172
+      buf_index_before: 2
+      pointer_argument_evaluated: true
+      macro_kind: POINTER_EXPRESSION_DISCARDED
+      macro_name: __cpu_to_le32s
+      rhs_element_read: false
+      element_assignment: false
+      element_index_if_read_or_written: null
+      store: null
+      start_array_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      buf_index_after: 3
+      buf_increment_performed: true
+    - test_ordinal: 3
+      word_before_unsigned: 0
+      word_after_unsigned: 4294967295
+      word_after_u32_hex: ffffffff
+      condition_true: false
+      condition_source_line: 172
+      buf_index_before: 3
+      pointer_argument_evaluated: false
+      macro_kind: null
+      macro_name: null
+      rhs_element_read: false
+      element_assignment: false
+      element_index_if_read_or_written: null
+      store: null
+      start_array_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      buf_index_after: 3
+      buf_increment_performed: false
+    condition_count: 3
+    body_count: 2
+    local_buf_index_at_return: 3
+    local_words_at_return_hex: ffffffff
+    caller_index_after_call: 1
+    caller_initial_count_after_call: 2
+    pointer_expression_evaluations: 2
+    value_reads_in_C_model: 0
+    stores_in_C_model: 0
+    array_after_hex:
+    - '11223344'
+    - '01020304'
+    - '80000001'
+    - aabbccdd
+  - direction: DECODE
+    interface: le32_to_cpu_array
+    macro_source:
+      source_header: mykernel/include/uapi/linux/byteorder/little_endian.h
+      definition_line: 96
+      macro: __le32_to_cpus
+      recipe: do { (void)(x); } while (0)
+      selected_swab_s: null
+      selected_swab_p: null
+      pointer_expression_evaluated_if_body_entered: true
+      pointed_element_value_read_if_entered: false
+      actual_assignment_if_entered: false
+      assignment_source_line_in_UAPI_swab: null
+      value_read_source_line_in_UAPI_swab: null
+    array_before_hex:
+    - '11223344'
+    - '01020304'
+    - '80000001'
+    - aabbccdd
+    old_words_initial: 2
+    old_start_index: 1
+    steps:
+    - test_ordinal: 1
+      word_before_unsigned: 2
+      word_after_unsigned: 1
+      word_after_u32_hex: '00000001'
+      condition_true: true
+      condition_source_line: 164
+      buf_index_before: 1
+      pointer_argument_evaluated: true
+      macro_kind: POINTER_EXPRESSION_DISCARDED
+      macro_name: __le32_to_cpus
+      rhs_element_read: false
+      element_assignment: false
+      element_index_if_read_or_written: null
+      store: null
+      start_array_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      buf_index_after: 2
+      buf_increment_performed: true
+    - test_ordinal: 2
+      word_before_unsigned: 1
+      word_after_unsigned: 0
+      word_after_u32_hex: '00000000'
+      condition_true: true
+      condition_source_line: 164
+      buf_index_before: 2
+      pointer_argument_evaluated: true
+      macro_kind: POINTER_EXPRESSION_DISCARDED
+      macro_name: __le32_to_cpus
+      rhs_element_read: false
+      element_assignment: false
+      element_index_if_read_or_written: null
+      store: null
+      start_array_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      buf_index_after: 3
+      buf_increment_performed: true
+    - test_ordinal: 3
+      word_before_unsigned: 0
+      word_after_unsigned: 4294967295
+      word_after_u32_hex: ffffffff
+      condition_true: false
+      condition_source_line: 164
+      buf_index_before: 3
+      pointer_argument_evaluated: false
+      macro_kind: null
+      macro_name: null
+      rhs_element_read: false
+      element_assignment: false
+      element_index_if_read_or_written: null
+      store: null
+      start_array_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      buf_index_after: 3
+      buf_increment_performed: false
+    condition_count: 3
+    body_count: 2
+    local_buf_index_at_return: 3
+    local_words_at_return_hex: ffffffff
+    caller_index_after_call: 1
+    caller_initial_count_after_call: 2
+    pointer_expression_evaluations: 2
+    value_reads_in_C_model: 0
+    stores_in_C_model: 0
+    array_after_hex:
+    - '11223344'
+    - '01020304'
+    - '80000001'
+    - aabbccdd
+  final_array_hex:
+  - '11223344'
+  - '01020304'
+  - '80000001'
+  - aabbccdd
+- id: I2.B
+  input_group: I2
+  kind: IN_PLACE
+  model: B
+  array_id: I2.B.buf
+  array_type: u32[4]
+  source_start_index: 1
+  words_initial: 2
+  initial_array_hex:
+  - '11223344'
+  - '01020304'
+  - '80000001'
+  - aabbccdd
+  passes:
+  - direction: ENCODE
+    interface: cpu_to_le32_array
+    macro_source:
+      source_header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      definition_line: 95
+      macro: __cpu_to_le32s
+      recipe: __swab32s((x))
+      selected_swab_s: __swab32s
+      selected_swab_p: __swab32p
+      pointer_expression_evaluated_if_body_entered: true
+      pointed_element_value_read_if_entered: true
+      actual_assignment_if_entered: true
+      assignment_source_line_in_UAPI_swab: 262
+      value_read_source_line_in_UAPI_swab: 194
+    array_before_hex:
+    - '11223344'
+    - '01020304'
+    - '80000001'
+    - aabbccdd
+    old_words_initial: 2
+    old_start_index: 1
+    steps:
+    - test_ordinal: 1
+      word_before_unsigned: 2
+      word_after_unsigned: 1
+      word_after_u32_hex: '00000001'
+      condition_true: true
+      condition_source_line: 172
+      buf_index_before: 1
+      pointer_argument_evaluated: true
+      macro_kind: POINTER_ARGUMENT_TO_SWAB32S
+      macro_name: __cpu_to_le32s
+      rhs_element_read: true
+      element_assignment: true
+      element_index_if_read_or_written: 1
+      store:
+        old_hex: '01020304'
+        new_hex: '04030201'
+        index: 1
+        array_id: I2.B.buf
+        source_header: mykernel/include/uapi/linux/swab.h
+        source_line: 262
+      start_array_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '04030201'
+      - '80000001'
+      - aabbccdd
+      buf_index_after: 2
+      buf_increment_performed: true
+    - test_ordinal: 2
+      word_before_unsigned: 1
+      word_after_unsigned: 0
+      word_after_u32_hex: '00000000'
+      condition_true: true
+      condition_source_line: 172
+      buf_index_before: 2
+      pointer_argument_evaluated: true
+      macro_kind: POINTER_ARGUMENT_TO_SWAB32S
+      macro_name: __cpu_to_le32s
+      rhs_element_read: true
+      element_assignment: true
+      element_index_if_read_or_written: 2
+      store:
+        old_hex: '80000001'
+        new_hex: 01000080
+        index: 2
+        array_id: I2.B.buf
+        source_header: mykernel/include/uapi/linux/swab.h
+        source_line: 262
+      start_array_hex:
+      - '11223344'
+      - '04030201'
+      - '80000001'
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '04030201'
+      - 01000080
+      - aabbccdd
+      buf_index_after: 3
+      buf_increment_performed: true
+    - test_ordinal: 3
+      word_before_unsigned: 0
+      word_after_unsigned: 4294967295
+      word_after_u32_hex: ffffffff
+      condition_true: false
+      condition_source_line: 172
+      buf_index_before: 3
+      pointer_argument_evaluated: false
+      macro_kind: null
+      macro_name: null
+      rhs_element_read: false
+      element_assignment: false
+      element_index_if_read_or_written: null
+      store: null
+      start_array_hex:
+      - '11223344'
+      - '04030201'
+      - 01000080
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '04030201'
+      - 01000080
+      - aabbccdd
+      buf_index_after: 3
+      buf_increment_performed: false
+    condition_count: 3
+    body_count: 2
+    local_buf_index_at_return: 3
+    local_words_at_return_hex: ffffffff
+    caller_index_after_call: 1
+    caller_initial_count_after_call: 2
+    pointer_expression_evaluations: 2
+    value_reads_in_C_model: 2
+    stores_in_C_model: 2
+    array_after_hex:
+    - '11223344'
+    - '04030201'
+    - 01000080
+    - aabbccdd
+  - direction: DECODE
+    interface: le32_to_cpu_array
+    macro_source:
+      source_header: mykernel/include/uapi/linux/byteorder/big_endian.h
+      definition_line: 96
+      macro: __le32_to_cpus
+      recipe: __swab32s((x))
+      selected_swab_s: __swab32s
+      selected_swab_p: __swab32p
+      pointer_expression_evaluated_if_body_entered: true
+      pointed_element_value_read_if_entered: true
+      actual_assignment_if_entered: true
+      assignment_source_line_in_UAPI_swab: 262
+      value_read_source_line_in_UAPI_swab: 194
+    array_before_hex:
+    - '11223344'
+    - '04030201'
+    - 01000080
+    - aabbccdd
+    old_words_initial: 2
+    old_start_index: 1
+    steps:
+    - test_ordinal: 1
+      word_before_unsigned: 2
+      word_after_unsigned: 1
+      word_after_u32_hex: '00000001'
+      condition_true: true
+      condition_source_line: 164
+      buf_index_before: 1
+      pointer_argument_evaluated: true
+      macro_kind: POINTER_ARGUMENT_TO_SWAB32S
+      macro_name: __le32_to_cpus
+      rhs_element_read: true
+      element_assignment: true
+      element_index_if_read_or_written: 1
+      store:
+        old_hex: '04030201'
+        new_hex: '01020304'
+        index: 1
+        array_id: I2.B.buf
+        source_header: mykernel/include/uapi/linux/swab.h
+        source_line: 262
+      start_array_hex:
+      - '11223344'
+      - '04030201'
+      - 01000080
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '01020304'
+      - 01000080
+      - aabbccdd
+      buf_index_after: 2
+      buf_increment_performed: true
+    - test_ordinal: 2
+      word_before_unsigned: 1
+      word_after_unsigned: 0
+      word_after_u32_hex: '00000000'
+      condition_true: true
+      condition_source_line: 164
+      buf_index_before: 2
+      pointer_argument_evaluated: true
+      macro_kind: POINTER_ARGUMENT_TO_SWAB32S
+      macro_name: __le32_to_cpus
+      rhs_element_read: true
+      element_assignment: true
+      element_index_if_read_or_written: 2
+      store:
+        old_hex: 01000080
+        new_hex: '80000001'
+        index: 2
+        array_id: I2.B.buf
+        source_header: mykernel/include/uapi/linux/swab.h
+        source_line: 262
+      start_array_hex:
+      - '11223344'
+      - '01020304'
+      - 01000080
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      buf_index_after: 3
+      buf_increment_performed: true
+    - test_ordinal: 3
+      word_before_unsigned: 0
+      word_after_unsigned: 4294967295
+      word_after_u32_hex: ffffffff
+      condition_true: false
+      condition_source_line: 164
+      buf_index_before: 3
+      pointer_argument_evaluated: false
+      macro_kind: null
+      macro_name: null
+      rhs_element_read: false
+      element_assignment: false
+      element_index_if_read_or_written: null
+      store: null
+      start_array_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      array_after_hex:
+      - '11223344'
+      - '01020304'
+      - '80000001'
+      - aabbccdd
+      buf_index_after: 3
+      buf_increment_performed: false
+    condition_count: 3
+    body_count: 2
+    local_buf_index_at_return: 3
+    local_words_at_return_hex: ffffffff
+    caller_index_after_call: 1
+    caller_initial_count_after_call: 2
+    pointer_expression_evaluations: 2
+    value_reads_in_C_model: 2
+    stores_in_C_model: 2
+    array_after_hex:
+    - '11223344'
+    - '01020304'
+    - '80000001'
+    - aabbccdd
+  final_array_hex:
+  - '11223344'
+  - '01020304'
+  - '80000001'
+  - aabbccdd
+- id: C0.L
+  input_group: C0
+  kind: COPY
+  model: L
+  objects:
+    cpu_src:
+      array_id: C0.L.cpu_src
+      type: u32[4]
+    be_dst:
+      array_id: C0.L.be_dst
+      type: __be32[4]
+    cpu_out:
+      array_id: C0.L.cpu_out
+      type: u32[4]
+  len_initial: 0
+  all_arrays_initial:
+    cpu_src:
+    - '01234567'
+    - '80000001'
+    - 00ff1122
+    - '55555555'
+    be_dst:
+    - a5a5a5a5
+    - a5a5a5a5
+    - a5a5a5a5
+    - a5a5a5a5
+    cpu_out:
+    - cccccccc
+    - cccccccc
+    - cccccccc
+    - cccccccc
+  passes:
+  - direction: ENCODE
+    interface: cpu_to_be32_array
+    parameters:
+      dst: __be32 *
+      src: const u32 *
+      len: size_t
+    dst_array_id: C0.L.be_dst
+    src_array_id: C0.L.cpu_src
+    length: 0
+    start_index: 0
+    loop_index_type: size_t
+    scalar_public_alias: cpu_to_be32
+    scalar_macro: __cpu_to_be32
+    scalar_value_path: GENERIC_WORD_REVERSE
+    all_arrays_before:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      cpu_out:
+      - cccccccc
+      - cccccccc
+      - cccccccc
+      - cccccccc
+    steps:
+    - local_i: 0
+      condition_i_lt_len: false
+      condition_source_line: 197
+      source_element_read: null
+      result_hex: null
+      destination_store: null
+      local_i_after_body_if_taken: null
+    condition_count: 1
+    body_count: 0
+    local_i_at_exit: 0
+    source_pointer_index_on_completion: 0
+    destination_pointer_index_on_completion: 0
+    last_written_element_index: null
+    value_reads_in_C_model: 0
+    stores_in_C_model: 0
+    all_arrays_after:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      cpu_out:
+      - cccccccc
+      - cccccccc
+      - cccccccc
+      - cccccccc
+  - direction: DECODE
+    interface: be32_to_cpu_array
+    parameters:
+      dst: u32 *
+      src: const __be32 *
+      len: size_t
+    dst_array_id: C0.L.cpu_out
+    src_array_id: C0.L.be_dst
+    length: 0
+    start_index: 0
+    loop_index_type: size_t
+    scalar_public_alias: be32_to_cpu
+    scalar_macro: __be32_to_cpu
+    scalar_value_path: GENERIC_WORD_REVERSE
+    all_arrays_before:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      cpu_out:
+      - cccccccc
+      - cccccccc
+      - cccccccc
+      - cccccccc
+    steps:
+    - local_i: 0
+      condition_i_lt_len: false
+      condition_source_line: 205
+      source_element_read: null
+      result_hex: null
+      destination_store: null
+      local_i_after_body_if_taken: null
+    condition_count: 1
+    body_count: 0
+    local_i_at_exit: 0
+    source_pointer_index_on_completion: 0
+    destination_pointer_index_on_completion: 0
+    last_written_element_index: null
+    value_reads_in_C_model: 0
+    stores_in_C_model: 0
+    all_arrays_after:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      cpu_out:
+      - cccccccc
+      - cccccccc
+      - cccccccc
+      - cccccccc
+  all_arrays_final:
+    cpu_src:
+    - '01234567'
+    - '80000001'
+    - 00ff1122
+    - '55555555'
+    be_dst:
+    - a5a5a5a5
+    - a5a5a5a5
+    - a5a5a5a5
+    - a5a5a5a5
+    cpu_out:
+    - cccccccc
+    - cccccccc
+    - cccccccc
+    - cccccccc
+- id: C0.B
+  input_group: C0
+  kind: COPY
+  model: B
+  objects:
+    cpu_src:
+      array_id: C0.B.cpu_src
+      type: u32[4]
+    be_dst:
+      array_id: C0.B.be_dst
+      type: __be32[4]
+    cpu_out:
+      array_id: C0.B.cpu_out
+      type: u32[4]
+  len_initial: 0
+  all_arrays_initial:
+    cpu_src:
+    - '01234567'
+    - '80000001'
+    - 00ff1122
+    - '55555555'
+    be_dst:
+    - a5a5a5a5
+    - a5a5a5a5
+    - a5a5a5a5
+    - a5a5a5a5
+    cpu_out:
+    - cccccccc
+    - cccccccc
+    - cccccccc
+    - cccccccc
+  passes:
+  - direction: ENCODE
+    interface: cpu_to_be32_array
+    parameters:
+      dst: __be32 *
+      src: const u32 *
+      len: size_t
+    dst_array_id: C0.B.be_dst
+    src_array_id: C0.B.cpu_src
+    length: 0
+    start_index: 0
+    loop_index_type: size_t
+    scalar_public_alias: cpu_to_be32
+    scalar_macro: __cpu_to_be32
+    scalar_value_path: CAST_IDENTITY
+    all_arrays_before:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      cpu_out:
+      - cccccccc
+      - cccccccc
+      - cccccccc
+      - cccccccc
+    steps:
+    - local_i: 0
+      condition_i_lt_len: false
+      condition_source_line: 197
+      source_element_read: null
+      result_hex: null
+      destination_store: null
+      local_i_after_body_if_taken: null
+    condition_count: 1
+    body_count: 0
+    local_i_at_exit: 0
+    source_pointer_index_on_completion: 0
+    destination_pointer_index_on_completion: 0
+    last_written_element_index: null
+    value_reads_in_C_model: 0
+    stores_in_C_model: 0
+    all_arrays_after:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      cpu_out:
+      - cccccccc
+      - cccccccc
+      - cccccccc
+      - cccccccc
+  - direction: DECODE
+    interface: be32_to_cpu_array
+    parameters:
+      dst: u32 *
+      src: const __be32 *
+      len: size_t
+    dst_array_id: C0.B.cpu_out
+    src_array_id: C0.B.be_dst
+    length: 0
+    start_index: 0
+    loop_index_type: size_t
+    scalar_public_alias: be32_to_cpu
+    scalar_macro: __be32_to_cpu
+    scalar_value_path: CAST_IDENTITY
+    all_arrays_before:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      cpu_out:
+      - cccccccc
+      - cccccccc
+      - cccccccc
+      - cccccccc
+    steps:
+    - local_i: 0
+      condition_i_lt_len: false
+      condition_source_line: 205
+      source_element_read: null
+      result_hex: null
+      destination_store: null
+      local_i_after_body_if_taken: null
+    condition_count: 1
+    body_count: 0
+    local_i_at_exit: 0
+    source_pointer_index_on_completion: 0
+    destination_pointer_index_on_completion: 0
+    last_written_element_index: null
+    value_reads_in_C_model: 0
+    stores_in_C_model: 0
+    all_arrays_after:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      cpu_out:
+      - cccccccc
+      - cccccccc
+      - cccccccc
+      - cccccccc
+  all_arrays_final:
+    cpu_src:
+    - '01234567'
+    - '80000001'
+    - 00ff1122
+    - '55555555'
+    be_dst:
+    - a5a5a5a5
+    - a5a5a5a5
+    - a5a5a5a5
+    - a5a5a5a5
+    cpu_out:
+    - cccccccc
+    - cccccccc
+    - cccccccc
+    - cccccccc
+- id: C3.L
+  input_group: C3
+  kind: COPY
+  model: L
+  objects:
+    cpu_src:
+      array_id: C3.L.cpu_src
+      type: u32[4]
+    be_dst:
+      array_id: C3.L.be_dst
+      type: __be32[4]
+    cpu_out:
+      array_id: C3.L.cpu_out
+      type: u32[4]
+  len_initial: 3
+  all_arrays_initial:
+    cpu_src:
+    - '01234567'
+    - '80000001'
+    - 00ff1122
+    - '55555555'
+    be_dst:
+    - a5a5a5a5
+    - a5a5a5a5
+    - a5a5a5a5
+    - a5a5a5a5
+    cpu_out:
+    - cccccccc
+    - cccccccc
+    - cccccccc
+    - cccccccc
+  passes:
+  - direction: ENCODE
+    interface: cpu_to_be32_array
+    parameters:
+      dst: __be32 *
+      src: const u32 *
+      len: size_t
+    dst_array_id: C3.L.be_dst
+    src_array_id: C3.L.cpu_src
+    length: 3
+    start_index: 0
+    loop_index_type: size_t
+    scalar_public_alias: cpu_to_be32
+    scalar_macro: __cpu_to_be32
+    scalar_value_path: GENERIC_WORD_REVERSE
+    all_arrays_before:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      cpu_out:
+      - cccccccc
+      - cccccccc
+      - cccccccc
+      - cccccccc
+    steps:
+    - local_i: 0
+      condition_i_lt_len: true
+      condition_source_line: 197
+      source_element_read:
+        array_id: C3.L.cpu_src
+        index: 0
+        value_hex: '01234567'
+      result_hex: '67452301'
+      destination_store:
+        array_id: C3.L.be_dst
+        index: 0
+        before_hex: a5a5a5a5
+        after_hex: '67452301'
+        source_header: mykernel/include/linux/kernel/byteorder/generic.h
+        source_line: 198
+      local_i_after_body_if_taken: 1
+    - local_i: 1
+      condition_i_lt_len: true
+      condition_source_line: 197
+      source_element_read:
+        array_id: C3.L.cpu_src
+        index: 1
+        value_hex: '80000001'
+      result_hex: 01000080
+      destination_store:
+        array_id: C3.L.be_dst
+        index: 1
+        before_hex: a5a5a5a5
+        after_hex: 01000080
+        source_header: mykernel/include/linux/kernel/byteorder/generic.h
+        source_line: 198
+      local_i_after_body_if_taken: 2
+    - local_i: 2
+      condition_i_lt_len: true
+      condition_source_line: 197
+      source_element_read:
+        array_id: C3.L.cpu_src
+        index: 2
+        value_hex: 00ff1122
+      result_hex: 2211ff00
+      destination_store:
+        array_id: C3.L.be_dst
+        index: 2
+        before_hex: a5a5a5a5
+        after_hex: 2211ff00
+        source_header: mykernel/include/linux/kernel/byteorder/generic.h
+        source_line: 198
+      local_i_after_body_if_taken: 3
+    - local_i: 3
+      condition_i_lt_len: false
+      condition_source_line: 197
+      source_element_read: null
+      result_hex: null
+      destination_store: null
+      local_i_after_body_if_taken: null
+    condition_count: 4
+    body_count: 3
+    local_i_at_exit: 3
+    source_pointer_index_on_completion: 0
+    destination_pointer_index_on_completion: 0
+    last_written_element_index: 2
+    value_reads_in_C_model: 3
+    stores_in_C_model: 3
+    all_arrays_after:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - '67452301'
+      - 01000080
+      - 2211ff00
+      - a5a5a5a5
+      cpu_out:
+      - cccccccc
+      - cccccccc
+      - cccccccc
+      - cccccccc
+  - direction: DECODE
+    interface: be32_to_cpu_array
+    parameters:
+      dst: u32 *
+      src: const __be32 *
+      len: size_t
+    dst_array_id: C3.L.cpu_out
+    src_array_id: C3.L.be_dst
+    length: 3
+    start_index: 0
+    loop_index_type: size_t
+    scalar_public_alias: be32_to_cpu
+    scalar_macro: __be32_to_cpu
+    scalar_value_path: GENERIC_WORD_REVERSE
+    all_arrays_before:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - '67452301'
+      - 01000080
+      - 2211ff00
+      - a5a5a5a5
+      cpu_out:
+      - cccccccc
+      - cccccccc
+      - cccccccc
+      - cccccccc
+    steps:
+    - local_i: 0
+      condition_i_lt_len: true
+      condition_source_line: 205
+      source_element_read:
+        array_id: C3.L.be_dst
+        index: 0
+        value_hex: '67452301'
+      result_hex: '01234567'
+      destination_store:
+        array_id: C3.L.cpu_out
+        index: 0
+        before_hex: cccccccc
+        after_hex: '01234567'
+        source_header: mykernel/include/linux/kernel/byteorder/generic.h
+        source_line: 206
+      local_i_after_body_if_taken: 1
+    - local_i: 1
+      condition_i_lt_len: true
+      condition_source_line: 205
+      source_element_read:
+        array_id: C3.L.be_dst
+        index: 1
+        value_hex: 01000080
+      result_hex: '80000001'
+      destination_store:
+        array_id: C3.L.cpu_out
+        index: 1
+        before_hex: cccccccc
+        after_hex: '80000001'
+        source_header: mykernel/include/linux/kernel/byteorder/generic.h
+        source_line: 206
+      local_i_after_body_if_taken: 2
+    - local_i: 2
+      condition_i_lt_len: true
+      condition_source_line: 205
+      source_element_read:
+        array_id: C3.L.be_dst
+        index: 2
+        value_hex: 2211ff00
+      result_hex: 00ff1122
+      destination_store:
+        array_id: C3.L.cpu_out
+        index: 2
+        before_hex: cccccccc
+        after_hex: 00ff1122
+        source_header: mykernel/include/linux/kernel/byteorder/generic.h
+        source_line: 206
+      local_i_after_body_if_taken: 3
+    - local_i: 3
+      condition_i_lt_len: false
+      condition_source_line: 205
+      source_element_read: null
+      result_hex: null
+      destination_store: null
+      local_i_after_body_if_taken: null
+    condition_count: 4
+    body_count: 3
+    local_i_at_exit: 3
+    source_pointer_index_on_completion: 0
+    destination_pointer_index_on_completion: 0
+    last_written_element_index: 2
+    value_reads_in_C_model: 3
+    stores_in_C_model: 3
+    all_arrays_after:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - '67452301'
+      - 01000080
+      - 2211ff00
+      - a5a5a5a5
+      cpu_out:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - cccccccc
+  all_arrays_final:
+    cpu_src:
+    - '01234567'
+    - '80000001'
+    - 00ff1122
+    - '55555555'
+    be_dst:
+    - '67452301'
+    - 01000080
+    - 2211ff00
+    - a5a5a5a5
+    cpu_out:
+    - '01234567'
+    - '80000001'
+    - 00ff1122
+    - cccccccc
+- id: C3.B
+  input_group: C3
+  kind: COPY
+  model: B
+  objects:
+    cpu_src:
+      array_id: C3.B.cpu_src
+      type: u32[4]
+    be_dst:
+      array_id: C3.B.be_dst
+      type: __be32[4]
+    cpu_out:
+      array_id: C3.B.cpu_out
+      type: u32[4]
+  len_initial: 3
+  all_arrays_initial:
+    cpu_src:
+    - '01234567'
+    - '80000001'
+    - 00ff1122
+    - '55555555'
+    be_dst:
+    - a5a5a5a5
+    - a5a5a5a5
+    - a5a5a5a5
+    - a5a5a5a5
+    cpu_out:
+    - cccccccc
+    - cccccccc
+    - cccccccc
+    - cccccccc
+  passes:
+  - direction: ENCODE
+    interface: cpu_to_be32_array
+    parameters:
+      dst: __be32 *
+      src: const u32 *
+      len: size_t
+    dst_array_id: C3.B.be_dst
+    src_array_id: C3.B.cpu_src
+    length: 3
+    start_index: 0
+    loop_index_type: size_t
+    scalar_public_alias: cpu_to_be32
+    scalar_macro: __cpu_to_be32
+    scalar_value_path: CAST_IDENTITY
+    all_arrays_before:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      - a5a5a5a5
+      cpu_out:
+      - cccccccc
+      - cccccccc
+      - cccccccc
+      - cccccccc
+    steps:
+    - local_i: 0
+      condition_i_lt_len: true
+      condition_source_line: 197
+      source_element_read:
+        array_id: C3.B.cpu_src
+        index: 0
+        value_hex: '01234567'
+      result_hex: '01234567'
+      destination_store:
+        array_id: C3.B.be_dst
+        index: 0
+        before_hex: a5a5a5a5
+        after_hex: '01234567'
+        source_header: mykernel/include/linux/kernel/byteorder/generic.h
+        source_line: 198
+      local_i_after_body_if_taken: 1
+    - local_i: 1
+      condition_i_lt_len: true
+      condition_source_line: 197
+      source_element_read:
+        array_id: C3.B.cpu_src
+        index: 1
+        value_hex: '80000001'
+      result_hex: '80000001'
+      destination_store:
+        array_id: C3.B.be_dst
+        index: 1
+        before_hex: a5a5a5a5
+        after_hex: '80000001'
+        source_header: mykernel/include/linux/kernel/byteorder/generic.h
+        source_line: 198
+      local_i_after_body_if_taken: 2
+    - local_i: 2
+      condition_i_lt_len: true
+      condition_source_line: 197
+      source_element_read:
+        array_id: C3.B.cpu_src
+        index: 2
+        value_hex: 00ff1122
+      result_hex: 00ff1122
+      destination_store:
+        array_id: C3.B.be_dst
+        index: 2
+        before_hex: a5a5a5a5
+        after_hex: 00ff1122
+        source_header: mykernel/include/linux/kernel/byteorder/generic.h
+        source_line: 198
+      local_i_after_body_if_taken: 3
+    - local_i: 3
+      condition_i_lt_len: false
+      condition_source_line: 197
+      source_element_read: null
+      result_hex: null
+      destination_store: null
+      local_i_after_body_if_taken: null
+    condition_count: 4
+    body_count: 3
+    local_i_at_exit: 3
+    source_pointer_index_on_completion: 0
+    destination_pointer_index_on_completion: 0
+    last_written_element_index: 2
+    value_reads_in_C_model: 3
+    stores_in_C_model: 3
+    all_arrays_after:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - a5a5a5a5
+      cpu_out:
+      - cccccccc
+      - cccccccc
+      - cccccccc
+      - cccccccc
+  - direction: DECODE
+    interface: be32_to_cpu_array
+    parameters:
+      dst: u32 *
+      src: const __be32 *
+      len: size_t
+    dst_array_id: C3.B.cpu_out
+    src_array_id: C3.B.be_dst
+    length: 3
+    start_index: 0
+    loop_index_type: size_t
+    scalar_public_alias: be32_to_cpu
+    scalar_macro: __be32_to_cpu
+    scalar_value_path: CAST_IDENTITY
+    all_arrays_before:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - a5a5a5a5
+      cpu_out:
+      - cccccccc
+      - cccccccc
+      - cccccccc
+      - cccccccc
+    steps:
+    - local_i: 0
+      condition_i_lt_len: true
+      condition_source_line: 205
+      source_element_read:
+        array_id: C3.B.be_dst
+        index: 0
+        value_hex: '01234567'
+      result_hex: '01234567'
+      destination_store:
+        array_id: C3.B.cpu_out
+        index: 0
+        before_hex: cccccccc
+        after_hex: '01234567'
+        source_header: mykernel/include/linux/kernel/byteorder/generic.h
+        source_line: 206
+      local_i_after_body_if_taken: 1
+    - local_i: 1
+      condition_i_lt_len: true
+      condition_source_line: 205
+      source_element_read:
+        array_id: C3.B.be_dst
+        index: 1
+        value_hex: '80000001'
+      result_hex: '80000001'
+      destination_store:
+        array_id: C3.B.cpu_out
+        index: 1
+        before_hex: cccccccc
+        after_hex: '80000001'
+        source_header: mykernel/include/linux/kernel/byteorder/generic.h
+        source_line: 206
+      local_i_after_body_if_taken: 2
+    - local_i: 2
+      condition_i_lt_len: true
+      condition_source_line: 205
+      source_element_read:
+        array_id: C3.B.be_dst
+        index: 2
+        value_hex: 00ff1122
+      result_hex: 00ff1122
+      destination_store:
+        array_id: C3.B.cpu_out
+        index: 2
+        before_hex: cccccccc
+        after_hex: 00ff1122
+        source_header: mykernel/include/linux/kernel/byteorder/generic.h
+        source_line: 206
+      local_i_after_body_if_taken: 3
+    - local_i: 3
+      condition_i_lt_len: false
+      condition_source_line: 205
+      source_element_read: null
+      result_hex: null
+      destination_store: null
+      local_i_after_body_if_taken: null
+    condition_count: 4
+    body_count: 3
+    local_i_at_exit: 3
+    source_pointer_index_on_completion: 0
+    destination_pointer_index_on_completion: 0
+    last_written_element_index: 2
+    value_reads_in_C_model: 3
+    stores_in_C_model: 3
+    all_arrays_after:
+      cpu_src:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - '55555555'
+      be_dst:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - a5a5a5a5
+      cpu_out:
+      - '01234567'
+      - '80000001'
+      - 00ff1122
+      - cccccccc
+  all_arrays_final:
+    cpu_src:
+    - '01234567'
+    - '80000001'
+    - 00ff1122
+    - '55555555'
+    be_dst:
+    - '01234567'
+    - '80000001'
+    - 00ff1122
+    - a5a5a5a5
+    cpu_out:
+    - '01234567'
+    - '80000001'
+    - 00ff1122
+    - cccccccc
+model_totals:
+  input_groups: 10
+  scenarios: 20
+  source_element_value_reads: 28
+  source_element_assignments: 28
+  add_scenarios: 12
+  in_place_scenarios: 4
+  in_place_passes: 8
+  in_place_condition_tests: 16
+  in_place_body_entries: 8
+  in_place_pointer_argument_evaluations: 8
+  copy_scenarios: 4
+  copy_passes: 8
+  copy_condition_tests: 20
+  copy_body_entries: 12
+graph:
+  nodes:
+  - id: generic.h
+    kind: SOURCE_SELECTION
+    label: generic.h textual include
+    locators:
+    - O01
+  - id: asm.x86.byteorder
+    kind: SOURCE_SELECTION
+    label: fixed asm x86_64 header
+    locators:
+    - O02
+  - id: kernel.le
+    kind: SOURCE_SELECTION
+    label: kernel little endian wrapper
+    locators:
+    - O03
+  - id: kernel.be
+    kind: SOURCE_SELECTION
+    label: kernel big endian wrapper
+    locators:
+    - O04
+  - id: L
+    kind: SOURCE_SELECTION
+    label: GIVEN L UAPI macro set
+    locators:
+    - O05
+    - O09
+    - O11
+  - id: B
+    kind: SOURCE_SELECTION
+    label: GIVEN B UAPI macro set
+    locators:
+    - O06
+    - O10
+    - O12
+  - id: __swab16
+    kind: SCALAR_SWAB_MACRO
+    label: __swab16
+    locators:
+    - O29
+  - id: __fswab16
+    kind: INLINE_VALUE_FUNCTION
+    label: __fswab16
+    locators:
+    - O26
+  - id: ___constant_swab16
+    kind: MASK_SHIFT_VALUE_MACRO
+    label: ___constant_swab16
+    locators:
+    - O23
+  - id: __swab32
+    kind: SCALAR_SWAB_MACRO
+    label: __swab32
+    locators:
+    - O30
+  - id: __fswab32
+    kind: INLINE_VALUE_FUNCTION
+    label: __fswab32
+    locators:
+    - O27
+  - id: ___constant_swab32
+    kind: MASK_SHIFT_VALUE_MACRO
+    label: ___constant_swab32
+    locators:
+    - O24
+  - id: __swab64
+    kind: SCALAR_SWAB_MACRO
+    label: __swab64
+    locators:
+    - O31
+  - id: __fswab64
+    kind: INLINE_VALUE_FUNCTION
+    label: __fswab64
+    locators:
+    - O28
+  - id: ___constant_swab64
+    kind: MASK_SHIFT_VALUE_MACRO
+    label: ___constant_swab64
+    locators:
+    - O25
+  - id: cpu_to_le64
+    kind: PUBLIC_SCALAR_ALIAS
+    label: cpu_to_le64
+    locators:
+    - O07
+  - id: __cpu_to_le64
+    kind: CONDITIONAL_MACRO_NAME
+    label: __cpu_to_le64
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: L.__cpu_to_le64
+    kind: UAPI_VALUE_MACRO
+    label: CAST_IDENTITY __cpu_to_le64
+    locators:
+    - O09
+  - id: B.__cpu_to_le64
+    kind: UAPI_VALUE_MACRO
+    label: GENERIC_WORD_REVERSE __cpu_to_le64
+    locators:
+    - O10
+  - id: le64_to_cpu
+    kind: PUBLIC_SCALAR_ALIAS
+    label: le64_to_cpu
+    locators:
+    - O07
+  - id: __le64_to_cpu
+    kind: CONDITIONAL_MACRO_NAME
+    label: __le64_to_cpu
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: L.__le64_to_cpu
+    kind: UAPI_VALUE_MACRO
+    label: CAST_IDENTITY __le64_to_cpu
+    locators:
+    - O09
+  - id: B.__le64_to_cpu
+    kind: UAPI_VALUE_MACRO
+    label: GENERIC_WORD_REVERSE __le64_to_cpu
+    locators:
+    - O10
+  - id: cpu_to_le32
+    kind: PUBLIC_SCALAR_ALIAS
+    label: cpu_to_le32
+    locators:
+    - O07
+  - id: __cpu_to_le32
+    kind: CONDITIONAL_MACRO_NAME
+    label: __cpu_to_le32
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: L.__cpu_to_le32
+    kind: UAPI_VALUE_MACRO
+    label: CAST_IDENTITY __cpu_to_le32
+    locators:
+    - O09
+  - id: B.__cpu_to_le32
+    kind: UAPI_VALUE_MACRO
+    label: GENERIC_WORD_REVERSE __cpu_to_le32
+    locators:
+    - O10
+  - id: le32_to_cpu
+    kind: PUBLIC_SCALAR_ALIAS
+    label: le32_to_cpu
+    locators:
+    - O07
+  - id: __le32_to_cpu
+    kind: CONDITIONAL_MACRO_NAME
+    label: __le32_to_cpu
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: L.__le32_to_cpu
+    kind: UAPI_VALUE_MACRO
+    label: CAST_IDENTITY __le32_to_cpu
+    locators:
+    - O09
+  - id: B.__le32_to_cpu
+    kind: UAPI_VALUE_MACRO
+    label: GENERIC_WORD_REVERSE __le32_to_cpu
+    locators:
+    - O10
+  - id: cpu_to_le16
+    kind: PUBLIC_SCALAR_ALIAS
+    label: cpu_to_le16
+    locators:
+    - O07
+  - id: __cpu_to_le16
+    kind: CONDITIONAL_MACRO_NAME
+    label: __cpu_to_le16
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: L.__cpu_to_le16
+    kind: UAPI_VALUE_MACRO
+    label: CAST_IDENTITY __cpu_to_le16
+    locators:
+    - O09
+  - id: B.__cpu_to_le16
+    kind: UAPI_VALUE_MACRO
+    label: GENERIC_WORD_REVERSE __cpu_to_le16
+    locators:
+    - O10
+  - id: le16_to_cpu
+    kind: PUBLIC_SCALAR_ALIAS
+    label: le16_to_cpu
+    locators:
+    - O07
+  - id: __le16_to_cpu
+    kind: CONDITIONAL_MACRO_NAME
+    label: __le16_to_cpu
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: L.__le16_to_cpu
+    kind: UAPI_VALUE_MACRO
+    label: CAST_IDENTITY __le16_to_cpu
+    locators:
+    - O09
+  - id: B.__le16_to_cpu
+    kind: UAPI_VALUE_MACRO
+    label: GENERIC_WORD_REVERSE __le16_to_cpu
+    locators:
+    - O10
+  - id: cpu_to_be64
+    kind: PUBLIC_SCALAR_ALIAS
+    label: cpu_to_be64
+    locators:
+    - O07
+  - id: __cpu_to_be64
+    kind: CONDITIONAL_MACRO_NAME
+    label: __cpu_to_be64
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: L.__cpu_to_be64
+    kind: UAPI_VALUE_MACRO
+    label: GENERIC_WORD_REVERSE __cpu_to_be64
+    locators:
+    - O09
+  - id: B.__cpu_to_be64
+    kind: UAPI_VALUE_MACRO
+    label: CAST_IDENTITY __cpu_to_be64
+    locators:
+    - O10
+  - id: be64_to_cpu
+    kind: PUBLIC_SCALAR_ALIAS
+    label: be64_to_cpu
+    locators:
+    - O07
+  - id: __be64_to_cpu
+    kind: CONDITIONAL_MACRO_NAME
+    label: __be64_to_cpu
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: L.__be64_to_cpu
+    kind: UAPI_VALUE_MACRO
+    label: GENERIC_WORD_REVERSE __be64_to_cpu
+    locators:
+    - O09
+  - id: B.__be64_to_cpu
+    kind: UAPI_VALUE_MACRO
+    label: CAST_IDENTITY __be64_to_cpu
+    locators:
+    - O10
+  - id: cpu_to_be32
+    kind: PUBLIC_SCALAR_ALIAS
+    label: cpu_to_be32
+    locators:
+    - O07
+  - id: __cpu_to_be32
+    kind: CONDITIONAL_MACRO_NAME
+    label: __cpu_to_be32
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: L.__cpu_to_be32
+    kind: UAPI_VALUE_MACRO
+    label: GENERIC_WORD_REVERSE __cpu_to_be32
+    locators:
+    - O09
+  - id: B.__cpu_to_be32
+    kind: UAPI_VALUE_MACRO
+    label: CAST_IDENTITY __cpu_to_be32
+    locators:
+    - O10
+  - id: be32_to_cpu
+    kind: PUBLIC_SCALAR_ALIAS
+    label: be32_to_cpu
+    locators:
+    - O07
+  - id: __be32_to_cpu
+    kind: CONDITIONAL_MACRO_NAME
+    label: __be32_to_cpu
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: L.__be32_to_cpu
+    kind: UAPI_VALUE_MACRO
+    label: GENERIC_WORD_REVERSE __be32_to_cpu
+    locators:
+    - O09
+  - id: B.__be32_to_cpu
+    kind: UAPI_VALUE_MACRO
+    label: CAST_IDENTITY __be32_to_cpu
+    locators:
+    - O10
+  - id: cpu_to_be16
+    kind: PUBLIC_SCALAR_ALIAS
+    label: cpu_to_be16
+    locators:
+    - O07
+  - id: __cpu_to_be16
+    kind: CONDITIONAL_MACRO_NAME
+    label: __cpu_to_be16
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: L.__cpu_to_be16
+    kind: UAPI_VALUE_MACRO
+    label: GENERIC_WORD_REVERSE __cpu_to_be16
+    locators:
+    - O09
+  - id: B.__cpu_to_be16
+    kind: UAPI_VALUE_MACRO
+    label: CAST_IDENTITY __cpu_to_be16
+    locators:
+    - O10
+  - id: be16_to_cpu
+    kind: PUBLIC_SCALAR_ALIAS
+    label: be16_to_cpu
+    locators:
+    - O07
+  - id: __be16_to_cpu
+    kind: CONDITIONAL_MACRO_NAME
+    label: __be16_to_cpu
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: L.__be16_to_cpu
+    kind: UAPI_VALUE_MACRO
+    label: GENERIC_WORD_REVERSE __be16_to_cpu
+    locators:
+    - O09
+  - id: B.__be16_to_cpu
+    kind: UAPI_VALUE_MACRO
+    label: CAST_IDENTITY __be16_to_cpu
+    locators:
+    - O10
+  - id: le16_add_cpu
+    kind: INLINE_VOID_FUNCTION
+    label: le16_add_cpu
+    locators:
+    - F01
+  - id: le16_add_cpu.object
+    kind: TYPED_ENCODED_OBJECT
+    label: encoded __le16 *var
+    locators:
+    - F01
+  - id: le16_add_cpu.read
+    kind: LVALUE_VALUE_READ
+    label: read *var
+    locators:
+    - F01
+  - id: le16_add_cpu.sum
+    kind: C_ARITHMETIC_EXPRESSION
+    label: decoded CPU value plus val
+    locators:
+    - F01
+  - id: le16_add_cpu.assignment
+    kind: ASSIGNMENT_EXPRESSION
+    label: assign encoded value through *var
+    locators:
+    - F01
+  - id: le32_add_cpu
+    kind: INLINE_VOID_FUNCTION
+    label: le32_add_cpu
+    locators:
+    - F02
+  - id: le32_add_cpu.object
+    kind: TYPED_ENCODED_OBJECT
+    label: encoded __le32 *var
+    locators:
+    - F02
+  - id: le32_add_cpu.read
+    kind: LVALUE_VALUE_READ
+    label: read *var
+    locators:
+    - F02
+  - id: le32_add_cpu.sum
+    kind: C_ARITHMETIC_EXPRESSION
+    label: decoded CPU value plus val
+    locators:
+    - F02
+  - id: le32_add_cpu.assignment
+    kind: ASSIGNMENT_EXPRESSION
+    label: assign encoded value through *var
+    locators:
+    - F02
+  - id: le64_add_cpu
+    kind: INLINE_VOID_FUNCTION
+    label: le64_add_cpu
+    locators:
+    - F03
+  - id: le64_add_cpu.object
+    kind: TYPED_ENCODED_OBJECT
+    label: encoded __le64 *var
+    locators:
+    - F03
+  - id: le64_add_cpu.read
+    kind: LVALUE_VALUE_READ
+    label: read *var
+    locators:
+    - F03
+  - id: le64_add_cpu.sum
+    kind: C_ARITHMETIC_EXPRESSION
+    label: decoded CPU value plus val
+    locators:
+    - F03
+  - id: le64_add_cpu.assignment
+    kind: ASSIGNMENT_EXPRESSION
+    label: assign encoded value through *var
+    locators:
+    - F03
+  - id: be16_add_cpu
+    kind: INLINE_VOID_FUNCTION
+    label: be16_add_cpu
+    locators:
+    - F04
+  - id: be16_add_cpu.object
+    kind: TYPED_ENCODED_OBJECT
+    label: encoded __be16 *var
+    locators:
+    - F04
+  - id: be16_add_cpu.read
+    kind: LVALUE_VALUE_READ
+    label: read *var
+    locators:
+    - F04
+  - id: be16_add_cpu.sum
+    kind: C_ARITHMETIC_EXPRESSION
+    label: decoded CPU value plus val
+    locators:
+    - F04
+  - id: be16_add_cpu.assignment
+    kind: ASSIGNMENT_EXPRESSION
+    label: assign encoded value through *var
+    locators:
+    - F04
+  - id: be32_add_cpu
+    kind: INLINE_VOID_FUNCTION
+    label: be32_add_cpu
+    locators:
+    - F05
+  - id: be32_add_cpu.object
+    kind: TYPED_ENCODED_OBJECT
+    label: encoded __be32 *var
+    locators:
+    - F05
+  - id: be32_add_cpu.read
+    kind: LVALUE_VALUE_READ
+    label: read *var
+    locators:
+    - F05
+  - id: be32_add_cpu.sum
+    kind: C_ARITHMETIC_EXPRESSION
+    label: decoded CPU value plus val
+    locators:
+    - F05
+  - id: be32_add_cpu.assignment
+    kind: ASSIGNMENT_EXPRESSION
+    label: assign encoded value through *var
+    locators:
+    - F05
+  - id: be64_add_cpu
+    kind: INLINE_VOID_FUNCTION
+    label: be64_add_cpu
+    locators:
+    - F06
+  - id: be64_add_cpu.object
+    kind: TYPED_ENCODED_OBJECT
+    label: encoded __be64 *var
+    locators:
+    - F06
+  - id: be64_add_cpu.read
+    kind: LVALUE_VALUE_READ
+    label: read *var
+    locators:
+    - F06
+  - id: be64_add_cpu.sum
+    kind: C_ARITHMETIC_EXPRESSION
+    label: decoded CPU value plus val
+    locators:
+    - F06
+  - id: be64_add_cpu.assignment
+    kind: ASSIGNMENT_EXPRESSION
+    label: assign encoded value through *var
+    locators:
+    - F06
+  - id: __swab32s
+    kind: INLINE_VOID_FUNCTION
+    label: __swab32s
+    locators:
+    - O33
+  - id: __swab32p
+    kind: INLINE_VALUE_FUNCTION
+    label: __swab32p
+    locators:
+    - O32
+  - id: inplace.read
+    kind: ELEMENT_READ
+    label: generic p value read
+    locators:
+    - O32
+  - id: inplace.s_assignment
+    kind: ASSIGNMENT_EXPRESSION
+    label: generic s *p assignment
+    locators:
+    - O33
+  - id: inplace.word
+    kind: INPLACE_ELEMENT
+    label: current u32 element
+    locators:
+    - O32
+    - O33
+  - id: le32_to_cpu_array
+    kind: INLINE_ARRAY_FUNCTION
+    label: le32_to_cpu_array
+    locators:
+    - F07
+  - id: le32_to_cpu_array.count
+    kind: LOCAL_COUNTER_EXPRESSION
+    label: unsigned int words--
+    locators:
+    - F07
+  - id: le32_to_cpu_array.oldwordtest
+    kind: OLD_VALUE_TEST
+    label: old words determines condition
+    locators:
+    - F07
+  - id: le32_to_cpu_array.body
+    kind: LOOP_BODY
+    label: in-place macro statement
+    locators:
+    - F07
+  - id: le32_to_cpu_array.buf++
+    kind: LOCAL_TYPED_POINTER_ADVANCE
+    label: buf++ advances one u32 element
+    locators:
+    - F07
+  - id: le32_to_cpu_array.exit
+    kind: VOID_RETURN
+    label: exit
+    locators:
+    - F07
+  - id: __le32_to_cpus
+    kind: RAW_INPLACE_MACRO
+    label: __le32_to_cpus
+    locators:
+    - O11
+    - O12
+  - id: L.__le32_to_cpus
+    kind: UAPI_INPLACE_MACRO
+    label: L.__le32_to_cpus
+    locators:
+    - O11
+  - id: L.__le32_to_cpus.void_value
+    kind: DISCARDED_POINTER_VALUE
+    label: evaluate (void)(buf) and discard the pointer
+    locators:
+    - O11
+  - id: B.__le32_to_cpus
+    kind: UAPI_INPLACE_MACRO
+    label: B.__le32_to_cpus
+    locators:
+    - O12
+  - id: B.__le32_to_cpus.typed_pointer_argument
+    kind: EVALUATED_POINTER_ARGUMENT
+    label: buf pointer value supplied to s
+    locators:
+    - O12
+  - id: cpu_to_le32_array
+    kind: INLINE_ARRAY_FUNCTION
+    label: cpu_to_le32_array
+    locators:
+    - F08
+  - id: cpu_to_le32_array.count
+    kind: LOCAL_COUNTER_EXPRESSION
+    label: unsigned int words--
+    locators:
+    - F08
+  - id: cpu_to_le32_array.oldwordtest
+    kind: OLD_VALUE_TEST
+    label: old words determines condition
+    locators:
+    - F08
+  - id: cpu_to_le32_array.body
+    kind: LOOP_BODY
+    label: in-place macro statement
+    locators:
+    - F08
+  - id: cpu_to_le32_array.buf++
+    kind: LOCAL_TYPED_POINTER_ADVANCE
+    label: buf++ advances one u32 element
+    locators:
+    - F08
+  - id: cpu_to_le32_array.exit
+    kind: VOID_RETURN
+    label: exit
+    locators:
+    - F08
+  - id: __cpu_to_le32s
+    kind: RAW_INPLACE_MACRO
+    label: __cpu_to_le32s
+    locators:
+    - O11
+    - O12
+  - id: L.__cpu_to_le32s
+    kind: UAPI_INPLACE_MACRO
+    label: L.__cpu_to_le32s
+    locators:
+    - O11
+  - id: L.__cpu_to_le32s.void_value
+    kind: DISCARDED_POINTER_VALUE
+    label: evaluate (void)(buf) and discard the pointer
+    locators:
+    - O11
+  - id: B.__cpu_to_le32s
+    kind: UAPI_INPLACE_MACRO
+    label: B.__cpu_to_le32s
+    locators:
+    - O12
+  - id: B.__cpu_to_le32s.typed_pointer_argument
+    kind: EVALUATED_POINTER_ARGUMENT
+    label: buf pointer value supplied to s
+    locators:
+    - O12
+  - id: cpu_to_be32_array
+    kind: INLINE_ARRAY_FUNCTION
+    label: cpu_to_be32_array
+    locators:
+    - F09
+  - id: cpu_to_be32_array.integer_i
+    kind: LOCAL_INDEX
+    label: size_t i
+    locators:
+    - F09
+  - id: cpu_to_be32_array.condition
+    kind: INDEX_BOUND_TEST
+    label: compare i < len
+    locators:
+    - F09
+  - id: cpu_to_be32_array.src_i
+    kind: SOURCE_ELEMENT_VALUE
+    label: const src[i] value
+    locators:
+    - F09
+  - id: cpu_to_be32_array.assignment
+    kind: ASSIGNMENT_EXPRESSION
+    label: dst[i] receives converted value
+    locators:
+    - F09
+  - id: cpu_to_be32_array.dst_i
+    kind: TYPED_DESTINATION_ELEMENT
+    label: dst[i]
+    locators:
+    - F09
+  - id: cpu_to_be32_array.exit
+    kind: VOID_RETURN
+    label: loop exit
+    locators:
+    - F09
+  - id: be32_to_cpu_array
+    kind: INLINE_ARRAY_FUNCTION
+    label: be32_to_cpu_array
+    locators:
+    - F10
+  - id: be32_to_cpu_array.integer_i
+    kind: LOCAL_INDEX
+    label: size_t i
+    locators:
+    - F10
+  - id: be32_to_cpu_array.condition
+    kind: INDEX_BOUND_TEST
+    label: compare i < len
+    locators:
+    - F10
+  - id: be32_to_cpu_array.src_i
+    kind: SOURCE_ELEMENT_VALUE
+    label: const src[i] value
+    locators:
+    - F10
+  - id: be32_to_cpu_array.assignment
+    kind: ASSIGNMENT_EXPRESSION
+    label: dst[i] receives converted value
+    locators:
+    - F10
+  - id: be32_to_cpu_array.dst_i
+    kind: TYPED_DESTINATION_ELEMENT
+    label: dst[i]
+    locators:
+    - F10
+  - id: be32_to_cpu_array.exit
+    kind: VOID_RETURN
+    label: loop exit
+    locators:
+    - F10
+  edges:
+  - id: H1
+    from: generic.h
+    to: asm.x86.byteorder
+    kind: TEXTUAL_INCLUDE
+    label: asm entry in the fixed tree
+    guard: ''
+    locators:
+    - O01
+    - O02
+  - id: H2
+    from: asm.x86.byteorder
+    to: kernel.le
+    kind: TEXTUAL_INCLUDE
+    label: x86 line 5 selects little endian wrapper
+    guard: ''
+    locators:
+    - O02
+    - O03
+  - id: H3
+    from: kernel.le
+    to: L
+    kind: TEXTUAL_INCLUDE
+    label: little UAPI include
+    guard: ''
+    locators:
+    - O03
+    - O05
+  - id: H4
+    from: kernel.be
+    to: B
+    kind: TEXTUAL_INCLUDE
+    label: big UAPI include under separate source condition
+    guard: GIVEN B
+    locators:
+    - O04
+    - O06
+  - id: S16.ordinary
+    from: __swab16
+    to: __fswab16
+    kind: DIRECT_CALL
+    label: selected scalar ordinary function argument
+    guard: '!defined(__HAVE_BUILTIN_BSWAP16__) && !__builtin_constant_p(x)'
+    locators:
+    - O29
+  - id: S16.generic
+    from: __fswab16
+    to: ___constant_swab16
+    kind: MACRO_EXPANSION
+    label: selected generic mask/shift expression
+    guard: '!defined(__arch_swab16)'
+    locators:
+    - O26
+    - O23
+  - id: S16.generic_result
+    from: ___constant_swab16
+    to: __fswab16
+    kind: MACRO_RESULT
+    label: generic reversed value
+    guard: '!defined(__arch_swab16)'
+    locators:
+    - O26
+    - O23
+  - id: S16.return
+    from: __fswab16
+    to: __swab16
+    kind: RETURN_DATA
+    label: inline function returns unsigned scalar
+    guard: '!defined(__HAVE_BUILTIN_BSWAP16__) && !__builtin_constant_p(x)'
+    locators:
+    - O26
+    - O29
+  - id: S32.ordinary
+    from: __swab32
+    to: __fswab32
+    kind: DIRECT_CALL
+    label: selected scalar ordinary function argument
+    guard: '!defined(__HAVE_BUILTIN_BSWAP32__) && !__builtin_constant_p(x)'
+    locators:
+    - O30
+  - id: S32.generic
+    from: __fswab32
+    to: ___constant_swab32
+    kind: MACRO_EXPANSION
+    label: selected generic mask/shift expression
+    guard: '!defined(__arch_swab32)'
+    locators:
+    - O27
+    - O24
+  - id: S32.generic_result
+    from: ___constant_swab32
+    to: __fswab32
+    kind: MACRO_RESULT
+    label: generic reversed value
+    guard: '!defined(__arch_swab32)'
+    locators:
+    - O27
+    - O24
+  - id: S32.return
+    from: __fswab32
+    to: __swab32
+    kind: RETURN_DATA
+    label: inline function returns unsigned scalar
+    guard: '!defined(__HAVE_BUILTIN_BSWAP32__) && !__builtin_constant_p(x)'
+    locators:
+    - O27
+    - O30
+  - id: S64.ordinary
+    from: __swab64
+    to: __fswab64
+    kind: DIRECT_CALL
+    label: selected scalar ordinary function argument
+    guard: '!defined(__HAVE_BUILTIN_BSWAP64__) && !__builtin_constant_p(x)'
+    locators:
+    - O31
+  - id: S64.generic
+    from: __fswab64
+    to: ___constant_swab64
+    kind: MACRO_EXPANSION
+    label: selected generic mask/shift expression
+    guard: '!defined(__arch_swab64) && !defined(__SWAB_64_THRU_32__)'
+    locators:
+    - O28
+    - O25
+  - id: S64.generic_result
+    from: ___constant_swab64
+    to: __fswab64
+    kind: MACRO_RESULT
+    label: generic reversed value
+    guard: '!defined(__arch_swab64) && !defined(__SWAB_64_THRU_32__)'
+    locators:
+    - O28
+    - O25
+  - id: S64.return
+    from: __fswab64
+    to: __swab64
+    kind: RETURN_DATA
+    label: inline function returns unsigned scalar
+    guard: '!defined(__HAVE_BUILTIN_BSWAP64__) && !__builtin_constant_p(x)'
+    locators:
+    - O28
+    - O31
+  - id: cpu_to_le64.alias
+    from: cpu_to_le64
+    to: __cpu_to_le64
+    kind: MACRO_ALIAS
+    label: public conversion name replacement
+    guard: ''
+    locators:
+    - O07
+  - id: L.__cpu_to_le64.select
+    from: __cpu_to_le64
+    to: L.__cpu_to_le64
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_le64.availability
+    from: L
+    to: L.__cpu_to_le64
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_le64.value
+    from: L.__cpu_to_le64
+    to: __cpu_to_le64
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: B.__cpu_to_le64.select
+    from: __cpu_to_le64
+    to: B.__cpu_to_le64
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_le64.availability
+    from: B
+    to: B.__cpu_to_le64
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_le64.swab
+    from: B.__cpu_to_le64
+    to: __swab64
+    kind: MACRO_EXPANSION
+    label: width-specific swab macro takes the value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_le64.reverse_value
+    from: __swab64
+    to: B.__cpu_to_le64
+    kind: MACRO_RESULT
+    label: use reversed word; return type follows conversion form
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_le64.value
+    from: B.__cpu_to_le64
+    to: __cpu_to_le64
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: cpu_to_le64.scalar_result
+    from: __cpu_to_le64
+    to: cpu_to_le64
+    kind: MACRO_RESULT
+    label: use selected definition result
+    guard: ''
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: le64_to_cpu.alias
+    from: le64_to_cpu
+    to: __le64_to_cpu
+    kind: MACRO_ALIAS
+    label: public conversion name replacement
+    guard: ''
+    locators:
+    - O07
+  - id: L.__le64_to_cpu.select
+    from: __le64_to_cpu
+    to: L.__le64_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__le64_to_cpu.availability
+    from: L
+    to: L.__le64_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__le64_to_cpu.value
+    from: L.__le64_to_cpu
+    to: __le64_to_cpu
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: B.__le64_to_cpu.select
+    from: __le64_to_cpu
+    to: B.__le64_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__le64_to_cpu.availability
+    from: B
+    to: B.__le64_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__le64_to_cpu.swab
+    from: B.__le64_to_cpu
+    to: __swab64
+    kind: MACRO_EXPANSION
+    label: width-specific swab macro takes the value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__le64_to_cpu.reverse_value
+    from: __swab64
+    to: B.__le64_to_cpu
+    kind: MACRO_RESULT
+    label: use reversed word; return type follows conversion form
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__le64_to_cpu.value
+    from: B.__le64_to_cpu
+    to: __le64_to_cpu
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: le64_to_cpu.scalar_result
+    from: __le64_to_cpu
+    to: le64_to_cpu
+    kind: MACRO_RESULT
+    label: use selected definition result
+    guard: ''
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: cpu_to_le32.alias
+    from: cpu_to_le32
+    to: __cpu_to_le32
+    kind: MACRO_ALIAS
+    label: public conversion name replacement
+    guard: ''
+    locators:
+    - O07
+  - id: L.__cpu_to_le32.select
+    from: __cpu_to_le32
+    to: L.__cpu_to_le32
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_le32.availability
+    from: L
+    to: L.__cpu_to_le32
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_le32.value
+    from: L.__cpu_to_le32
+    to: __cpu_to_le32
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: B.__cpu_to_le32.select
+    from: __cpu_to_le32
+    to: B.__cpu_to_le32
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_le32.availability
+    from: B
+    to: B.__cpu_to_le32
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_le32.swab
+    from: B.__cpu_to_le32
+    to: __swab32
+    kind: MACRO_EXPANSION
+    label: width-specific swab macro takes the value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_le32.reverse_value
+    from: __swab32
+    to: B.__cpu_to_le32
+    kind: MACRO_RESULT
+    label: use reversed word; return type follows conversion form
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_le32.value
+    from: B.__cpu_to_le32
+    to: __cpu_to_le32
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: cpu_to_le32.scalar_result
+    from: __cpu_to_le32
+    to: cpu_to_le32
+    kind: MACRO_RESULT
+    label: use selected definition result
+    guard: ''
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: le32_to_cpu.alias
+    from: le32_to_cpu
+    to: __le32_to_cpu
+    kind: MACRO_ALIAS
+    label: public conversion name replacement
+    guard: ''
+    locators:
+    - O07
+  - id: L.__le32_to_cpu.select
+    from: __le32_to_cpu
+    to: L.__le32_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__le32_to_cpu.availability
+    from: L
+    to: L.__le32_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__le32_to_cpu.value
+    from: L.__le32_to_cpu
+    to: __le32_to_cpu
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: B.__le32_to_cpu.select
+    from: __le32_to_cpu
+    to: B.__le32_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__le32_to_cpu.availability
+    from: B
+    to: B.__le32_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__le32_to_cpu.swab
+    from: B.__le32_to_cpu
+    to: __swab32
+    kind: MACRO_EXPANSION
+    label: width-specific swab macro takes the value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__le32_to_cpu.reverse_value
+    from: __swab32
+    to: B.__le32_to_cpu
+    kind: MACRO_RESULT
+    label: use reversed word; return type follows conversion form
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__le32_to_cpu.value
+    from: B.__le32_to_cpu
+    to: __le32_to_cpu
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: le32_to_cpu.scalar_result
+    from: __le32_to_cpu
+    to: le32_to_cpu
+    kind: MACRO_RESULT
+    label: use selected definition result
+    guard: ''
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: cpu_to_le16.alias
+    from: cpu_to_le16
+    to: __cpu_to_le16
+    kind: MACRO_ALIAS
+    label: public conversion name replacement
+    guard: ''
+    locators:
+    - O07
+  - id: L.__cpu_to_le16.select
+    from: __cpu_to_le16
+    to: L.__cpu_to_le16
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_le16.availability
+    from: L
+    to: L.__cpu_to_le16
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_le16.value
+    from: L.__cpu_to_le16
+    to: __cpu_to_le16
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: B.__cpu_to_le16.select
+    from: __cpu_to_le16
+    to: B.__cpu_to_le16
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_le16.availability
+    from: B
+    to: B.__cpu_to_le16
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_le16.swab
+    from: B.__cpu_to_le16
+    to: __swab16
+    kind: MACRO_EXPANSION
+    label: width-specific swab macro takes the value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_le16.reverse_value
+    from: __swab16
+    to: B.__cpu_to_le16
+    kind: MACRO_RESULT
+    label: use reversed word; return type follows conversion form
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_le16.value
+    from: B.__cpu_to_le16
+    to: __cpu_to_le16
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: cpu_to_le16.scalar_result
+    from: __cpu_to_le16
+    to: cpu_to_le16
+    kind: MACRO_RESULT
+    label: use selected definition result
+    guard: ''
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: le16_to_cpu.alias
+    from: le16_to_cpu
+    to: __le16_to_cpu
+    kind: MACRO_ALIAS
+    label: public conversion name replacement
+    guard: ''
+    locators:
+    - O07
+  - id: L.__le16_to_cpu.select
+    from: __le16_to_cpu
+    to: L.__le16_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__le16_to_cpu.availability
+    from: L
+    to: L.__le16_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__le16_to_cpu.value
+    from: L.__le16_to_cpu
+    to: __le16_to_cpu
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: B.__le16_to_cpu.select
+    from: __le16_to_cpu
+    to: B.__le16_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__le16_to_cpu.availability
+    from: B
+    to: B.__le16_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__le16_to_cpu.swab
+    from: B.__le16_to_cpu
+    to: __swab16
+    kind: MACRO_EXPANSION
+    label: width-specific swab macro takes the value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__le16_to_cpu.reverse_value
+    from: __swab16
+    to: B.__le16_to_cpu
+    kind: MACRO_RESULT
+    label: use reversed word; return type follows conversion form
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__le16_to_cpu.value
+    from: B.__le16_to_cpu
+    to: __le16_to_cpu
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: le16_to_cpu.scalar_result
+    from: __le16_to_cpu
+    to: le16_to_cpu
+    kind: MACRO_RESULT
+    label: use selected definition result
+    guard: ''
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: cpu_to_be64.alias
+    from: cpu_to_be64
+    to: __cpu_to_be64
+    kind: MACRO_ALIAS
+    label: public conversion name replacement
+    guard: ''
+    locators:
+    - O07
+  - id: L.__cpu_to_be64.select
+    from: __cpu_to_be64
+    to: L.__cpu_to_be64
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_be64.availability
+    from: L
+    to: L.__cpu_to_be64
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_be64.swab
+    from: L.__cpu_to_be64
+    to: __swab64
+    kind: MACRO_EXPANSION
+    label: width-specific swab macro takes the value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_be64.reverse_value
+    from: __swab64
+    to: L.__cpu_to_be64
+    kind: MACRO_RESULT
+    label: use reversed word; return type follows conversion form
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_be64.value
+    from: L.__cpu_to_be64
+    to: __cpu_to_be64
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: B.__cpu_to_be64.select
+    from: __cpu_to_be64
+    to: B.__cpu_to_be64
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_be64.availability
+    from: B
+    to: B.__cpu_to_be64
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_be64.value
+    from: B.__cpu_to_be64
+    to: __cpu_to_be64
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: cpu_to_be64.scalar_result
+    from: __cpu_to_be64
+    to: cpu_to_be64
+    kind: MACRO_RESULT
+    label: use selected definition result
+    guard: ''
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: be64_to_cpu.alias
+    from: be64_to_cpu
+    to: __be64_to_cpu
+    kind: MACRO_ALIAS
+    label: public conversion name replacement
+    guard: ''
+    locators:
+    - O07
+  - id: L.__be64_to_cpu.select
+    from: __be64_to_cpu
+    to: L.__be64_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__be64_to_cpu.availability
+    from: L
+    to: L.__be64_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__be64_to_cpu.swab
+    from: L.__be64_to_cpu
+    to: __swab64
+    kind: MACRO_EXPANSION
+    label: width-specific swab macro takes the value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__be64_to_cpu.reverse_value
+    from: __swab64
+    to: L.__be64_to_cpu
+    kind: MACRO_RESULT
+    label: use reversed word; return type follows conversion form
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__be64_to_cpu.value
+    from: L.__be64_to_cpu
+    to: __be64_to_cpu
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: B.__be64_to_cpu.select
+    from: __be64_to_cpu
+    to: B.__be64_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__be64_to_cpu.availability
+    from: B
+    to: B.__be64_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__be64_to_cpu.value
+    from: B.__be64_to_cpu
+    to: __be64_to_cpu
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: be64_to_cpu.scalar_result
+    from: __be64_to_cpu
+    to: be64_to_cpu
+    kind: MACRO_RESULT
+    label: use selected definition result
+    guard: ''
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: cpu_to_be32.alias
+    from: cpu_to_be32
+    to: __cpu_to_be32
+    kind: MACRO_ALIAS
+    label: public conversion name replacement
+    guard: ''
+    locators:
+    - O07
+  - id: L.__cpu_to_be32.select
+    from: __cpu_to_be32
+    to: L.__cpu_to_be32
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_be32.availability
+    from: L
+    to: L.__cpu_to_be32
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_be32.swab
+    from: L.__cpu_to_be32
+    to: __swab32
+    kind: MACRO_EXPANSION
+    label: width-specific swab macro takes the value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_be32.reverse_value
+    from: __swab32
+    to: L.__cpu_to_be32
+    kind: MACRO_RESULT
+    label: use reversed word; return type follows conversion form
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_be32.value
+    from: L.__cpu_to_be32
+    to: __cpu_to_be32
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: B.__cpu_to_be32.select
+    from: __cpu_to_be32
+    to: B.__cpu_to_be32
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_be32.availability
+    from: B
+    to: B.__cpu_to_be32
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_be32.value
+    from: B.__cpu_to_be32
+    to: __cpu_to_be32
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: cpu_to_be32.scalar_result
+    from: __cpu_to_be32
+    to: cpu_to_be32
+    kind: MACRO_RESULT
+    label: use selected definition result
+    guard: ''
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: be32_to_cpu.alias
+    from: be32_to_cpu
+    to: __be32_to_cpu
+    kind: MACRO_ALIAS
+    label: public conversion name replacement
+    guard: ''
+    locators:
+    - O07
+  - id: L.__be32_to_cpu.select
+    from: __be32_to_cpu
+    to: L.__be32_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__be32_to_cpu.availability
+    from: L
+    to: L.__be32_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__be32_to_cpu.swab
+    from: L.__be32_to_cpu
+    to: __swab32
+    kind: MACRO_EXPANSION
+    label: width-specific swab macro takes the value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__be32_to_cpu.reverse_value
+    from: __swab32
+    to: L.__be32_to_cpu
+    kind: MACRO_RESULT
+    label: use reversed word; return type follows conversion form
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__be32_to_cpu.value
+    from: L.__be32_to_cpu
+    to: __be32_to_cpu
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: B.__be32_to_cpu.select
+    from: __be32_to_cpu
+    to: B.__be32_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__be32_to_cpu.availability
+    from: B
+    to: B.__be32_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__be32_to_cpu.value
+    from: B.__be32_to_cpu
+    to: __be32_to_cpu
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: be32_to_cpu.scalar_result
+    from: __be32_to_cpu
+    to: be32_to_cpu
+    kind: MACRO_RESULT
+    label: use selected definition result
+    guard: ''
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: cpu_to_be16.alias
+    from: cpu_to_be16
+    to: __cpu_to_be16
+    kind: MACRO_ALIAS
+    label: public conversion name replacement
+    guard: ''
+    locators:
+    - O07
+  - id: L.__cpu_to_be16.select
+    from: __cpu_to_be16
+    to: L.__cpu_to_be16
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_be16.availability
+    from: L
+    to: L.__cpu_to_be16
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_be16.swab
+    from: L.__cpu_to_be16
+    to: __swab16
+    kind: MACRO_EXPANSION
+    label: width-specific swab macro takes the value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_be16.reverse_value
+    from: __swab16
+    to: L.__cpu_to_be16
+    kind: MACRO_RESULT
+    label: use reversed word; return type follows conversion form
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__cpu_to_be16.value
+    from: L.__cpu_to_be16
+    to: __cpu_to_be16
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: B.__cpu_to_be16.select
+    from: __cpu_to_be16
+    to: B.__cpu_to_be16
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_be16.availability
+    from: B
+    to: B.__cpu_to_be16
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__cpu_to_be16.value
+    from: B.__cpu_to_be16
+    to: __cpu_to_be16
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: cpu_to_be16.scalar_result
+    from: __cpu_to_be16
+    to: cpu_to_be16
+    kind: MACRO_RESULT
+    label: use selected definition result
+    guard: ''
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: be16_to_cpu.alias
+    from: be16_to_cpu
+    to: __be16_to_cpu
+    kind: MACRO_ALIAS
+    label: public conversion name replacement
+    guard: ''
+    locators:
+    - O07
+  - id: L.__be16_to_cpu.select
+    from: __be16_to_cpu
+    to: L.__be16_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__be16_to_cpu.availability
+    from: L
+    to: L.__be16_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__be16_to_cpu.swab
+    from: L.__be16_to_cpu
+    to: __swab16
+    kind: MACRO_EXPANSION
+    label: width-specific swab macro takes the value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__be16_to_cpu.reverse_value
+    from: __swab16
+    to: L.__be16_to_cpu
+    kind: MACRO_RESULT
+    label: use reversed word; return type follows conversion form
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: L.__be16_to_cpu.value
+    from: L.__be16_to_cpu
+    to: __be16_to_cpu
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN L
+    locators:
+    - O09
+  - id: B.__be16_to_cpu.select
+    from: __be16_to_cpu
+    to: B.__be16_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: UAPI definition from selected model
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__be16_to_cpu.availability
+    from: B
+    to: B.__be16_to_cpu
+    kind: CONDITIONAL_BINDING
+    label: definition is in this UAPI header
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: B.__be16_to_cpu.value
+    from: B.__be16_to_cpu
+    to: __be16_to_cpu
+    kind: MACRO_RESULT
+    label: conversion yields a typed value
+    guard: GIVEN B
+    locators:
+    - O10
+  - id: be16_to_cpu.scalar_result
+    from: __be16_to_cpu
+    to: be16_to_cpu
+    kind: MACRO_RESULT
+    label: use selected definition result
+    guard: ''
+    locators:
+    - O07
+    - O09
+    - O10
+  - id: le16_add_cpu.enter
+    from: le16_add_cpu
+    to: le16_add_cpu.read
+    kind: CONTROL
+    label: enter expression in inline definition
+    guard: ''
+    locators:
+    - F01
+  - id: le16_add_cpu.read
+    from: le16_add_cpu.object
+    to: le16_add_cpu.read
+    kind: ARRAY_OR_OBJECT_VALUE_READ
+    label: read designated typed encoded object
+    guard: ''
+    locators:
+    - F01
+  - id: le16_add_cpu.decode
+    from: le16_add_cpu.read
+    to: le16_to_cpu
+    kind: MACRO_EXPANSION
+    label: use decoder alias on object value
+    guard: ''
+    locators:
+    - F01
+    - O07
+  - id: le16_add_cpu.decoded
+    from: le16_to_cpu
+    to: le16_add_cpu.sum
+    kind: EXPRESSION_DATA
+    label: typed CPU value enters addition
+    guard: ''
+    locators:
+    - F01
+  - id: le16_add_cpu.encode
+    from: le16_add_cpu.sum
+    to: cpu_to_le16
+    kind: MACRO_EXPANSION
+    label: pass C addition result into encoder alias
+    guard: ''
+    locators:
+    - F01
+    - O07
+  - id: le16_add_cpu.encoded
+    from: cpu_to_le16
+    to: le16_add_cpu.assignment
+    kind: EXPRESSION_DATA
+    label: use encoded scalar as right-hand side
+    guard: ''
+    locators:
+    - F01
+  - id: le16_add_cpu.write
+    from: le16_add_cpu.assignment
+    to: le16_add_cpu.object
+    kind: DATA_WRITE
+    label: actual assignment of encoded value
+    guard: ''
+    locators:
+    - F01
+  - id: le32_add_cpu.enter
+    from: le32_add_cpu
+    to: le32_add_cpu.read
+    kind: CONTROL
+    label: enter expression in inline definition
+    guard: ''
+    locators:
+    - F02
+  - id: le32_add_cpu.read
+    from: le32_add_cpu.object
+    to: le32_add_cpu.read
+    kind: ARRAY_OR_OBJECT_VALUE_READ
+    label: read designated typed encoded object
+    guard: ''
+    locators:
+    - F02
+  - id: le32_add_cpu.decode
+    from: le32_add_cpu.read
+    to: le32_to_cpu
+    kind: MACRO_EXPANSION
+    label: use decoder alias on object value
+    guard: ''
+    locators:
+    - F02
+    - O07
+  - id: le32_add_cpu.decoded
+    from: le32_to_cpu
+    to: le32_add_cpu.sum
+    kind: EXPRESSION_DATA
+    label: typed CPU value enters addition
+    guard: ''
+    locators:
+    - F02
+  - id: le32_add_cpu.encode
+    from: le32_add_cpu.sum
+    to: cpu_to_le32
+    kind: MACRO_EXPANSION
+    label: pass C addition result into encoder alias
+    guard: ''
+    locators:
+    - F02
+    - O07
+  - id: le32_add_cpu.encoded
+    from: cpu_to_le32
+    to: le32_add_cpu.assignment
+    kind: EXPRESSION_DATA
+    label: use encoded scalar as right-hand side
+    guard: ''
+    locators:
+    - F02
+  - id: le32_add_cpu.write
+    from: le32_add_cpu.assignment
+    to: le32_add_cpu.object
+    kind: DATA_WRITE
+    label: actual assignment of encoded value
+    guard: ''
+    locators:
+    - F02
+  - id: le64_add_cpu.enter
+    from: le64_add_cpu
+    to: le64_add_cpu.read
+    kind: CONTROL
+    label: enter expression in inline definition
+    guard: ''
+    locators:
+    - F03
+  - id: le64_add_cpu.read
+    from: le64_add_cpu.object
+    to: le64_add_cpu.read
+    kind: ARRAY_OR_OBJECT_VALUE_READ
+    label: read designated typed encoded object
+    guard: ''
+    locators:
+    - F03
+  - id: le64_add_cpu.decode
+    from: le64_add_cpu.read
+    to: le64_to_cpu
+    kind: MACRO_EXPANSION
+    label: use decoder alias on object value
+    guard: ''
+    locators:
+    - F03
+    - O07
+  - id: le64_add_cpu.decoded
+    from: le64_to_cpu
+    to: le64_add_cpu.sum
+    kind: EXPRESSION_DATA
+    label: typed CPU value enters addition
+    guard: ''
+    locators:
+    - F03
+  - id: le64_add_cpu.encode
+    from: le64_add_cpu.sum
+    to: cpu_to_le64
+    kind: MACRO_EXPANSION
+    label: pass C addition result into encoder alias
+    guard: ''
+    locators:
+    - F03
+    - O07
+  - id: le64_add_cpu.encoded
+    from: cpu_to_le64
+    to: le64_add_cpu.assignment
+    kind: EXPRESSION_DATA
+    label: use encoded scalar as right-hand side
+    guard: ''
+    locators:
+    - F03
+  - id: le64_add_cpu.write
+    from: le64_add_cpu.assignment
+    to: le64_add_cpu.object
+    kind: DATA_WRITE
+    label: actual assignment of encoded value
+    guard: ''
+    locators:
+    - F03
+  - id: be16_add_cpu.enter
+    from: be16_add_cpu
+    to: be16_add_cpu.read
+    kind: CONTROL
+    label: enter expression in inline definition
+    guard: ''
+    locators:
+    - F04
+  - id: be16_add_cpu.read
+    from: be16_add_cpu.object
+    to: be16_add_cpu.read
+    kind: ARRAY_OR_OBJECT_VALUE_READ
+    label: read designated typed encoded object
+    guard: ''
+    locators:
+    - F04
+  - id: be16_add_cpu.decode
+    from: be16_add_cpu.read
+    to: be16_to_cpu
+    kind: MACRO_EXPANSION
+    label: use decoder alias on object value
+    guard: ''
+    locators:
+    - F04
+    - O07
+  - id: be16_add_cpu.decoded
+    from: be16_to_cpu
+    to: be16_add_cpu.sum
+    kind: EXPRESSION_DATA
+    label: typed CPU value enters addition
+    guard: ''
+    locators:
+    - F04
+  - id: be16_add_cpu.encode
+    from: be16_add_cpu.sum
+    to: cpu_to_be16
+    kind: MACRO_EXPANSION
+    label: pass C addition result into encoder alias
+    guard: ''
+    locators:
+    - F04
+    - O07
+  - id: be16_add_cpu.encoded
+    from: cpu_to_be16
+    to: be16_add_cpu.assignment
+    kind: EXPRESSION_DATA
+    label: use encoded scalar as right-hand side
+    guard: ''
+    locators:
+    - F04
+  - id: be16_add_cpu.write
+    from: be16_add_cpu.assignment
+    to: be16_add_cpu.object
+    kind: DATA_WRITE
+    label: actual assignment of encoded value
+    guard: ''
+    locators:
+    - F04
+  - id: be32_add_cpu.enter
+    from: be32_add_cpu
+    to: be32_add_cpu.read
+    kind: CONTROL
+    label: enter expression in inline definition
+    guard: ''
+    locators:
+    - F05
+  - id: be32_add_cpu.read
+    from: be32_add_cpu.object
+    to: be32_add_cpu.read
+    kind: ARRAY_OR_OBJECT_VALUE_READ
+    label: read designated typed encoded object
+    guard: ''
+    locators:
+    - F05
+  - id: be32_add_cpu.decode
+    from: be32_add_cpu.read
+    to: be32_to_cpu
+    kind: MACRO_EXPANSION
+    label: use decoder alias on object value
+    guard: ''
+    locators:
+    - F05
+    - O07
+  - id: be32_add_cpu.decoded
+    from: be32_to_cpu
+    to: be32_add_cpu.sum
+    kind: EXPRESSION_DATA
+    label: typed CPU value enters addition
+    guard: ''
+    locators:
+    - F05
+  - id: be32_add_cpu.encode
+    from: be32_add_cpu.sum
+    to: cpu_to_be32
+    kind: MACRO_EXPANSION
+    label: pass C addition result into encoder alias
+    guard: ''
+    locators:
+    - F05
+    - O07
+  - id: be32_add_cpu.encoded
+    from: cpu_to_be32
+    to: be32_add_cpu.assignment
+    kind: EXPRESSION_DATA
+    label: use encoded scalar as right-hand side
+    guard: ''
+    locators:
+    - F05
+  - id: be32_add_cpu.write
+    from: be32_add_cpu.assignment
+    to: be32_add_cpu.object
+    kind: DATA_WRITE
+    label: actual assignment of encoded value
+    guard: ''
+    locators:
+    - F05
+  - id: be64_add_cpu.enter
+    from: be64_add_cpu
+    to: be64_add_cpu.read
+    kind: CONTROL
+    label: enter expression in inline definition
+    guard: ''
+    locators:
+    - F06
+  - id: be64_add_cpu.read
+    from: be64_add_cpu.object
+    to: be64_add_cpu.read
+    kind: ARRAY_OR_OBJECT_VALUE_READ
+    label: read designated typed encoded object
+    guard: ''
+    locators:
+    - F06
+  - id: be64_add_cpu.decode
+    from: be64_add_cpu.read
+    to: be64_to_cpu
+    kind: MACRO_EXPANSION
+    label: use decoder alias on object value
+    guard: ''
+    locators:
+    - F06
+    - O07
+  - id: be64_add_cpu.decoded
+    from: be64_to_cpu
+    to: be64_add_cpu.sum
+    kind: EXPRESSION_DATA
+    label: typed CPU value enters addition
+    guard: ''
+    locators:
+    - F06
+  - id: be64_add_cpu.encode
+    from: be64_add_cpu.sum
+    to: cpu_to_be64
+    kind: MACRO_EXPANSION
+    label: pass C addition result into encoder alias
+    guard: ''
+    locators:
+    - F06
+    - O07
+  - id: be64_add_cpu.encoded
+    from: cpu_to_be64
+    to: be64_add_cpu.assignment
+    kind: EXPRESSION_DATA
+    label: use encoded scalar as right-hand side
+    guard: ''
+    locators:
+    - F06
+  - id: be64_add_cpu.write
+    from: be64_add_cpu.assignment
+    to: be64_add_cpu.object
+    kind: DATA_WRITE
+    label: actual assignment of encoded value
+    guard: ''
+    locators:
+    - F06
+  - id: s1
+    from: __swab32s
+    to: __swab32p
+    kind: DIRECT_CALL
+    label: generic s calls the p inline on same object
+    guard: '!defined(__arch_swab32s)'
+    locators:
+    - O33
+  - id: s2
+    from: inplace.word
+    to: inplace.read
+    kind: ARRAY_OR_OBJECT_VALUE_READ
+    label: read pointed value in p body
+    guard: '!defined(__arch_swab32p)'
+    locators:
+    - O32
+  - id: s3
+    from: inplace.read
+    to: __swab32
+    kind: MACRO_EXPANSION
+    label: generic p reads into value macro
+    guard: '!defined(__arch_swab32p)'
+    locators:
+    - O32
+    - O30
+  - id: s4
+    from: __swab32
+    to: __swab32p
+    kind: MACRO_RESULT
+    label: p inline returns swapped scalar
+    guard: ''
+    locators:
+    - O32
+  - id: s5
+    from: __swab32p
+    to: inplace.s_assignment
+    kind: RETURN_DATA
+    label: p return is assignment RHS
+    guard: ''
+    locators:
+    - O33
+  - id: s6
+    from: inplace.s_assignment
+    to: inplace.word
+    kind: DATA_WRITE
+    label: actual *p assignment in swab32s
+    guard: '!defined(__arch_swab32s)'
+    locators:
+    - O33
+  - id: le32_to_cpu_array.counter
+    from: le32_to_cpu_array
+    to: le32_to_cpu_array.count
+    kind: EXPRESSION_DATA
+    label: initialize local condition processing
+    guard: ''
+    locators:
+    - F07
+  - id: le32_to_cpu_array.condition
+    from: le32_to_cpu_array.count
+    to: le32_to_cpu_array.oldwordtest
+    kind: CONDITION
+    label: branch on old value, with decrement completed for next step
+    guard: ''
+    locators:
+    - F07
+  - id: le32_to_cpu_array.enter
+    from: le32_to_cpu_array.oldwordtest
+    to: le32_to_cpu_array.body
+    kind: CONTROL
+    label: execute body only for nonzero old words
+    guard: old words != 0
+    locators:
+    - F07
+  - id: le32_to_cpu_array.macro
+    from: le32_to_cpu_array.body
+    to: __le32_to_cpus
+    kind: MACRO_EXPANSION
+    label: array body uses the double underscore macro spelling
+    guard: ''
+    locators:
+    - F07
+  - id: L.__le32_to_cpus.bind
+    from: __le32_to_cpus
+    to: L.__le32_to_cpus
+    kind: CONDITIONAL_BINDING
+    label: model selects its definition
+    guard: GIVEN L
+    locators:
+    - O11
+  - id: L.__le32_to_cpus.void
+    from: L.__le32_to_cpus
+    to: L.__le32_to_cpus.void_value
+    kind: POINTER_EXPRESSION
+    label: evaluate argument value
+    guard: GIVEN L
+    locators:
+    - O11
+  - id: L.__le32_to_cpus.advance
+    from: L.__le32_to_cpus.void_value
+    to: le32_to_cpu_array.buf++
+    kind: CONTROL
+    label: advance after macro statement
+    guard: GIVEN L
+    locators:
+    - F07
+    - O11
+  - id: B.__le32_to_cpus.bind
+    from: __le32_to_cpus
+    to: B.__le32_to_cpus
+    kind: CONDITIONAL_BINDING
+    label: model selects its definition
+    guard: GIVEN B
+    locators:
+    - O12
+  - id: B.__le32_to_cpus.evaluate
+    from: B.__le32_to_cpus
+    to: B.__le32_to_cpus.typed_pointer_argument
+    kind: POINTER_EXPRESSION
+    label: evaluate buf as the argument
+    guard: GIVEN B
+    locators:
+    - O12
+  - id: B.__le32_to_cpus.argument
+    from: B.__le32_to_cpus.typed_pointer_argument
+    to: __swab32s
+    kind: EXPRESSION_DATA
+    label: s receives the pointer by value
+    guard: GIVEN B
+    locators:
+    - O12
+  - id: B.__le32_to_cpus.call
+    from: B.__le32_to_cpus
+    to: __swab32s
+    kind: DIRECT_CALL
+    label: macro expansion names s inline
+    guard: GIVEN B
+    locators:
+    - O12
+    - O33
+  - id: B.__le32_to_cpus.advance
+    from: __swab32s
+    to: le32_to_cpu_array.buf++
+    kind: RETURN_CONTROL
+    label: advance after void call returns
+    guard: GIVEN B
+    locators:
+    - F07
+    - O12
+  - id: le32_to_cpu_array.iterate
+    from: le32_to_cpu_array.buf++
+    to: le32_to_cpu_array.count
+    kind: POINTER_ADVANCE
+    label: advance then test next old count
+    guard: old words != 0
+    locators:
+    - F07
+  - id: le32_to_cpu_array.end
+    from: le32_to_cpu_array.oldwordtest
+    to: le32_to_cpu_array.exit
+    kind: CONTROL
+    label: false condition leaves after decrement
+    guard: old words == 0
+    locators:
+    - F07
+  - id: cpu_to_le32_array.counter
+    from: cpu_to_le32_array
+    to: cpu_to_le32_array.count
+    kind: EXPRESSION_DATA
+    label: initialize local condition processing
+    guard: ''
+    locators:
+    - F08
+  - id: cpu_to_le32_array.condition
+    from: cpu_to_le32_array.count
+    to: cpu_to_le32_array.oldwordtest
+    kind: CONDITION
+    label: branch on old value, with decrement completed for next step
+    guard: ''
+    locators:
+    - F08
+  - id: cpu_to_le32_array.enter
+    from: cpu_to_le32_array.oldwordtest
+    to: cpu_to_le32_array.body
+    kind: CONTROL
+    label: execute body only for nonzero old words
+    guard: old words != 0
+    locators:
+    - F08
+  - id: cpu_to_le32_array.macro
+    from: cpu_to_le32_array.body
+    to: __cpu_to_le32s
+    kind: MACRO_EXPANSION
+    label: array body uses the double underscore macro spelling
+    guard: ''
+    locators:
+    - F08
+  - id: L.__cpu_to_le32s.bind
+    from: __cpu_to_le32s
+    to: L.__cpu_to_le32s
+    kind: CONDITIONAL_BINDING
+    label: model selects its definition
+    guard: GIVEN L
+    locators:
+    - O11
+  - id: L.__cpu_to_le32s.void
+    from: L.__cpu_to_le32s
+    to: L.__cpu_to_le32s.void_value
+    kind: POINTER_EXPRESSION
+    label: evaluate argument value
+    guard: GIVEN L
+    locators:
+    - O11
+  - id: L.__cpu_to_le32s.advance
+    from: L.__cpu_to_le32s.void_value
+    to: cpu_to_le32_array.buf++
+    kind: CONTROL
+    label: advance after macro statement
+    guard: GIVEN L
+    locators:
+    - F08
+    - O11
+  - id: B.__cpu_to_le32s.bind
+    from: __cpu_to_le32s
+    to: B.__cpu_to_le32s
+    kind: CONDITIONAL_BINDING
+    label: model selects its definition
+    guard: GIVEN B
+    locators:
+    - O12
+  - id: B.__cpu_to_le32s.evaluate
+    from: B.__cpu_to_le32s
+    to: B.__cpu_to_le32s.typed_pointer_argument
+    kind: POINTER_EXPRESSION
+    label: evaluate buf as the argument
+    guard: GIVEN B
+    locators:
+    - O12
+  - id: B.__cpu_to_le32s.argument
+    from: B.__cpu_to_le32s.typed_pointer_argument
+    to: __swab32s
+    kind: EXPRESSION_DATA
+    label: s receives the pointer by value
+    guard: GIVEN B
+    locators:
+    - O12
+  - id: B.__cpu_to_le32s.call
+    from: B.__cpu_to_le32s
+    to: __swab32s
+    kind: DIRECT_CALL
+    label: macro expansion names s inline
+    guard: GIVEN B
+    locators:
+    - O12
+    - O33
+  - id: B.__cpu_to_le32s.advance
+    from: __swab32s
+    to: cpu_to_le32_array.buf++
+    kind: RETURN_CONTROL
+    label: advance after void call returns
+    guard: GIVEN B
+    locators:
+    - F08
+    - O12
+  - id: cpu_to_le32_array.iterate
+    from: cpu_to_le32_array.buf++
+    to: cpu_to_le32_array.count
+    kind: POINTER_ADVANCE
+    label: advance then test next old count
+    guard: old words != 0
+    locators:
+    - F08
+  - id: cpu_to_le32_array.end
+    from: cpu_to_le32_array.oldwordtest
+    to: cpu_to_le32_array.exit
+    kind: CONTROL
+    label: false condition leaves after decrement
+    guard: old words == 0
+    locators:
+    - F08
+  - id: cpu_to_be32_array.i
+    from: cpu_to_be32_array
+    to: cpu_to_be32_array.integer_i
+    kind: EXPRESSION_DATA
+    label: initialize i = 0
+    guard: ''
+    locators:
+    - F09
+  - id: cpu_to_be32_array.gate
+    from: cpu_to_be32_array.integer_i
+    to: cpu_to_be32_array.condition
+    kind: CONDITION
+    label: test current index
+    guard: ''
+    locators:
+    - F09
+  - id: cpu_to_be32_array.read
+    from: cpu_to_be32_array.condition
+    to: cpu_to_be32_array.src_i
+    kind: ARRAY_OR_OBJECT_VALUE_READ
+    label: read source at the same local i
+    guard: i < len
+    locators:
+    - F09
+  - id: cpu_to_be32_array.macro
+    from: cpu_to_be32_array.src_i
+    to: cpu_to_be32
+    kind: MACRO_EXPANSION
+    label: value conversion for the direction
+    guard: i < len
+    locators:
+    - F09
+    - O07
+  - id: cpu_to_be32_array.assignment
+    from: cpu_to_be32
+    to: cpu_to_be32_array.assignment
+    kind: EXPRESSION_DATA
+    label: converted RHS for dst[i]
+    guard: i < len
+    locators:
+    - F09
+  - id: cpu_to_be32_array.write
+    from: cpu_to_be32_array.assignment
+    to: cpu_to_be32_array.dst_i
+    kind: DATA_WRITE
+    label: assigned array element
+    guard: i < len
+    locators:
+    - F09
+  - id: cpu_to_be32_array.next
+    from: cpu_to_be32_array.assignment
+    to: cpu_to_be32_array.integer_i
+    kind: LOCAL_INDEX_ADVANCE
+    label: for-loop i++ follows body
+    guard: i < len
+    locators:
+    - F09
+  - id: cpu_to_be32_array.end
+    from: cpu_to_be32_array.condition
+    to: cpu_to_be32_array.exit
+    kind: CONTROL
+    label: zero length or completed prefix
+    guard: i >= len
+    locators:
+    - F09
+  - id: be32_to_cpu_array.i
+    from: be32_to_cpu_array
+    to: be32_to_cpu_array.integer_i
+    kind: EXPRESSION_DATA
+    label: initialize i = 0
+    guard: ''
+    locators:
+    - F10
+  - id: be32_to_cpu_array.gate
+    from: be32_to_cpu_array.integer_i
+    to: be32_to_cpu_array.condition
+    kind: CONDITION
+    label: test current index
+    guard: ''
+    locators:
+    - F10
+  - id: be32_to_cpu_array.read
+    from: be32_to_cpu_array.condition
+    to: be32_to_cpu_array.src_i
+    kind: ARRAY_OR_OBJECT_VALUE_READ
+    label: read source at the same local i
+    guard: i < len
+    locators:
+    - F10
+  - id: be32_to_cpu_array.macro
+    from: be32_to_cpu_array.src_i
+    to: be32_to_cpu
+    kind: MACRO_EXPANSION
+    label: value conversion for the direction
+    guard: i < len
+    locators:
+    - F10
+    - O07
+  - id: be32_to_cpu_array.assignment
+    from: be32_to_cpu
+    to: be32_to_cpu_array.assignment
+    kind: EXPRESSION_DATA
+    label: converted RHS for dst[i]
+    guard: i < len
+    locators:
+    - F10
+  - id: be32_to_cpu_array.write
+    from: be32_to_cpu_array.assignment
+    to: be32_to_cpu_array.dst_i
+    kind: DATA_WRITE
+    label: assigned array element
+    guard: i < len
+    locators:
+    - F10
+  - id: be32_to_cpu_array.next
+    from: be32_to_cpu_array.assignment
+    to: be32_to_cpu_array.integer_i
+    kind: LOCAL_INDEX_ADVANCE
+    label: for-loop i++ follows body
+    guard: i < len
+    locators:
+    - F10
+  - id: be32_to_cpu_array.end
+    from: be32_to_cpu_array.condition
+    to: be32_to_cpu_array.exit
+    kind: CONTROL
+    label: zero length or completed prefix
+    guard: i >= len
+    locators:
+    - F10
+  edge_scope: lexical source relations and selected or conditional value paths, counts from scenarios
+formal_windows:
+- id: F01
+  purpose: 一次解码、加法、重编码并赋回
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  blob_short12: 1053028a0d63
+  start_line: 148
+  end_line: 148
+  source_lines: 209
+  physical_lines: 1
+  byte_count: 47
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\t*var = cpu_to_le16(le16_to_cpu(*var) + val);\n"
+  symbol: le16_add_cpu
+  definition_start_line: 146
+  definition_end_line: 149
+- id: F02
+  purpose: 一次解码、加法、重编码并赋回
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  blob_short12: 1053028a0d63
+  start_line: 153
+  end_line: 153
+  source_lines: 209
+  physical_lines: 1
+  byte_count: 47
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\t*var = cpu_to_le32(le32_to_cpu(*var) + val);\n"
+  symbol: le32_add_cpu
+  definition_start_line: 151
+  definition_end_line: 154
+- id: F03
+  purpose: 一次解码、加法、重编码并赋回
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  blob_short12: 1053028a0d63
+  start_line: 158
+  end_line: 158
+  source_lines: 209
+  physical_lines: 1
+  byte_count: 47
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\t*var = cpu_to_le64(le64_to_cpu(*var) + val);\n"
+  symbol: le64_add_cpu
+  definition_start_line: 156
+  definition_end_line: 159
+- id: F04
+  purpose: 一次解码、加法、重编码并赋回
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  blob_short12: 1053028a0d63
+  start_line: 180
+  end_line: 180
+  source_lines: 209
+  physical_lines: 1
+  byte_count: 47
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\t*var = cpu_to_be16(be16_to_cpu(*var) + val);\n"
+  symbol: be16_add_cpu
+  definition_start_line: 178
+  definition_end_line: 181
+- id: F05
+  purpose: 一次解码、加法、重编码并赋回
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  blob_short12: 1053028a0d63
+  start_line: 185
+  end_line: 185
+  source_lines: 209
+  physical_lines: 1
+  byte_count: 47
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\t*var = cpu_to_be32(be32_to_cpu(*var) + val);\n"
+  symbol: be32_add_cpu
+  definition_start_line: 183
+  definition_end_line: 186
+- id: F06
+  purpose: 一次解码、加法、重编码并赋回
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  blob_short12: 1053028a0d63
+  start_line: 190
+  end_line: 190
+  source_lines: 209
+  physical_lines: 1
+  byte_count: 47
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\t*var = cpu_to_be64(be64_to_cpu(*var) + val);\n"
+  symbol: be64_add_cpu
+  definition_start_line: 188
+  definition_end_line: 191
+- id: F07
+  purpose: LE32 条件、自减、宏语句、局部指针递进
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  blob_short12: 1053028a0d63
+  start_line: 164
+  end_line: 166
+  source_lines: 209
+  physical_lines: 3
+  byte_count: 54
+  lf_count: 3
+  tab_count: 8
+  leading_tab_lines: 3
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\twhile (words--) {\n\t\t\t__le32_to_cpus(buf);\n\t\t\tbuf++;\n"
+  symbol: le32_to_cpu_array
+  definition_start_line: 162
+  definition_end_line: 168
+- id: F08
+  purpose: LE32 条件、自减、宏语句、局部指针递进
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  blob_short12: 1053028a0d63
+  start_line: 172
+  end_line: 174
+  source_lines: 209
+  physical_lines: 3
+  byte_count: 54
+  lf_count: 3
+  tab_count: 8
+  leading_tab_lines: 3
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\twhile (words--) {\n\t\t\t__cpu_to_le32s(buf);\n\t\t\tbuf++;\n"
+  symbol: cpu_to_le32_array
+  definition_start_line: 170
+  definition_end_line: 176
+- id: F09
+  purpose: BE32 遍历条件和指定元素转换赋值
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  blob_short12: 1053028a0d63
+  start_line: 197
+  end_line: 198
+  source_lines: 209
+  physical_lines: 2
+  byte_count: 61
+  lf_count: 2
+  tab_count: 5
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\tfor (i = 0; i < len; i++)\n\t\t\tdst[i] = cpu_to_be32(src[i]);\n"
+  symbol: cpu_to_be32_array
+  definition_start_line: 193
+  definition_end_line: 199
+- id: F10
+  purpose: BE32 遍历条件和指定元素转换赋值
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  blob_short12: 1053028a0d63
+  start_line: 205
+  end_line: 206
+  source_lines: 209
+  physical_lines: 2
+  byte_count: 61
+  lf_count: 2
+  tab_count: 5
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\tfor (i = 0; i < len; i++)\n\t\t\tdst[i] = be32_to_cpu(src[i]);\n"
+  symbol: be32_to_cpu_array
+  definition_start_line: 201
+  definition_end_line: 207
+ordinary_locators:
+- id: O01
+  purpose: 通用头的保护条件和 asm include
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  blob_short12: 1053028a0d63
+  start_line: 1
+  end_line: 5
+  source_lines: 209
+  physical_lines: 5
+  byte_count: 138
+  lf_count: 5
+  tab_count: 1
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "/* SPDX-License-Identifier: GPL-2.0 */\n#ifndef _LINUX_BYTEORDER_GENERIC_H\n#define _LINUX_BYTEORDER_GENERIC_H\n\n\t#include <asm/byteorder.h>\n"
+- id: O02
+  purpose: 固定 x86_64 入口选择 little_endian wrapper
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/arch/x86_64/include/asm/byteorder.h
+  blob_short12: 5b4b28d5abc9
+  start_line: 1
+  end_line: 7
+  source_lines: 7
+  physical_lines: 7
+  byte_count: 207
+  lf_count: 7
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: true
+  quote: "/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */\n#ifndef _ASM_X86_BYTEORDER_H\n#define _ASM_X86_BYTEORDER_H\n\n#include <linux/kernel/byteorder/little_endian.h>\n\
+    \n#endif /* _ASM_X86_BYTEORDER_H */\n"
+- id: O03
+  purpose: 小端 wrapper 的 UAPI、配置警告及通用头
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/little_endian.h
+  blob_short12: 9e39612cf7b7
+  start_line: 1
+  end_line: 12
+  source_lines: 12
+  physical_lines: 12
+  byte_count: 370
+  lf_count: 12
+  tab_count: 6
+  leading_tab_lines: 5
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: true
+  quote: "/* SPDX-License-Identifier: GPL-2.0 */\n#ifndef _LINUX_BYTEORDER_LITTLE_ENDIAN_H\n#define _LINUX_BYTEORDER_LITTLE_ENDIAN_H\n\n\t#include <uapi/linux/byteorder/little_endian.h>\n\
+    \n\t#ifdef CONFIG_CPU_BIG_ENDIAN\n\t#\twarning inconsistent configuration, CONFIG_CPU_BIG_ENDIAN is set\n\t#endif\n\n\t#include <linux/kernel/byteorder/generic.h>\n\
+    #endif /* _LINUX_BYTEORDER_LITTLE_ENDIAN_H */\n"
+- id: O04
+  purpose: 大端 wrapper 的条件对应文本
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/big_endian.h
+  blob_short12: 409bc5c1c3ac
+  start_line: 1
+  end_line: 12
+  source_lines: 12
+  physical_lines: 12
+  byte_count: 358
+  lf_count: 12
+  tab_count: 6
+  leading_tab_lines: 5
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: true
+  quote: "/* SPDX-License-Identifier: GPL-2.0 */\n#ifndef _LINUX_BYTEORDER_BIG_ENDIAN_H\n#define _LINUX_BYTEORDER_BIG_ENDIAN_H\n\n\t#include <uapi/linux/byteorder/big_endian.h>\n\
+    \n\t#ifndef CONFIG_CPU_BIG_ENDIAN\n\t#\twarning inconsistent configuration, needs CONFIG_CPU_BIG_ENDIAN\n\t#endif\n\n\t#include <linux/kernel/byteorder/generic.h>\n\
+    #endif /* _LINUX_BYTEORDER_BIG_ENDIAN_H */\n"
+- id: O05
+  purpose: 小端 UAPI 的宏文本与类型及 swab include
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/byteorder/little_endian.h
+  blob_short12: 22ef935d42e7
+  start_line: 5
+  end_line: 14
+  source_lines: 106
+  physical_lines: 10
+  byte_count: 241
+  lf_count: 10
+  tab_count: 12
+  leading_tab_lines: 9
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#ifndef __LITTLE_ENDIAN\n\t#\tdefine __LITTLE_ENDIAN\t1234\n\t#endif\n\t#ifndef __LITTLE_ENDIAN_BITFIELD\n\t#\tdefine __LITTLE_ENDIAN_BITFIELD\n\t#endif\n\n\
+    \t#include <linux/kernel/stddef.h>\n\t#include <linux/kernel/types.h>\n\t#include <linux/kernel/swab.h>\n"
+- id: O06
+  purpose: 大端 UAPI 的宏文本与类型及 swab include
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/byteorder/big_endian.h
+  blob_short12: c575127647d1
+  start_line: 5
+  end_line: 14
+  source_lines: 107
+  physical_lines: 10
+  byte_count: 229
+  lf_count: 10
+  tab_count: 11
+  leading_tab_lines: 9
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#ifndef __BIG_ENDIAN\n\t#\tdefine __BIG_ENDIAN 4321\n\t#endif\n\t#ifndef __BIG_ENDIAN_BITFIELD\n\t#\tdefine __BIG_ENDIAN_BITFIELD\n\t#endif\n\n\t#include <linux/kernel/stddef.h>\n\
+    \t#include <linux/kernel/types.h>\n\t#include <linux/kernel/swab.h>\n"
+- id: O07
+  purpose: 通用标量公开名字到双下划线宏
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  blob_short12: 1053028a0d63
+  start_line: 88
+  end_line: 99
+  source_lines: 209
+  physical_lines: 12
+  byte_count: 420
+  lf_count: 12
+  tab_count: 12
+  leading_tab_lines: 12
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#define cpu_to_le64 __cpu_to_le64\n\t#define le64_to_cpu __le64_to_cpu\n\t#define cpu_to_le32 __cpu_to_le32\n\t#define le32_to_cpu __le32_to_cpu\n\t#define\
+    \ cpu_to_le16 __cpu_to_le16\n\t#define le16_to_cpu __le16_to_cpu\n\t#define cpu_to_be64 __cpu_to_be64\n\t#define be64_to_cpu __be64_to_cpu\n\t#define cpu_to_be32 __cpu_to_be32\n\
+    \t#define be32_to_cpu __be32_to_cpu\n\t#define cpu_to_be16 __cpu_to_be16\n\t#define be16_to_cpu __be16_to_cpu\n"
+- id: O08
+  purpose: 公开 LE 原位转换别名；数组定义直接用双下划线名
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  blob_short12: 1053028a0d63
+  start_line: 112
+  end_line: 117
+  source_lines: 209
+  physical_lines: 6
+  byte_count: 222
+  lf_count: 6
+  tab_count: 6
+  leading_tab_lines: 6
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#define cpu_to_le64s __cpu_to_le64s\n\t#define le64_to_cpus __le64_to_cpus\n\t#define cpu_to_le32s __cpu_to_le32s\n\t#define le32_to_cpus __le32_to_cpus\n\t\
+    #define cpu_to_le16s __cpu_to_le16s\n\t#define le16_to_cpus __le16_to_cpus\n"
+- id: O09
+  purpose: L 所用的 LE 恒等与 BE 反序转换宏
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/byteorder/little_endian.h
+  blob_short12: 22ef935d42e7
+  start_line: 32
+  end_line: 43
+  source_lines: 106
+  physical_lines: 12
+  byte_count: 717
+  lf_count: 12
+  tab_count: 48
+  leading_tab_lines: 12
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#define __cpu_to_le64(x)\t\t\t((__force __le64)(__u64)(x))\n\t#define __le64_to_cpu(x)\t\t\t((__force __u64)(__le64)(x))\n\t#define __cpu_to_le32(x)\t\t\t\
+    ((__force __le32)(__u32)(x))\n\t#define __le32_to_cpu(x)\t\t\t((__force __u32)(__le32)(x))\n\t#define __cpu_to_le16(x)\t\t\t((__force __le16)(__u16)(x))\n\t#define\
+    \ __le16_to_cpu(x)\t\t\t((__force __u16)(__le16)(x))\n\t#define __cpu_to_be64(x)\t\t\t((__force __be64)__swab64((x)))\n\t#define __be64_to_cpu(x)\t\t\t__swab64((__force\
+    \ __u64)(__be64)(x))\n\t#define __cpu_to_be32(x)\t\t\t((__force __be32)__swab32((x)))\n\t#define __be32_to_cpu(x)\t\t\t__swab32((__force __u32)(__be32)(x))\n\t#define\
+    \ __cpu_to_be16(x)\t\t\t((__force __be16)__swab16((x)))\n\t#define __be16_to_cpu(x)\t\t\t__swab16((__force __u16)(__be16)(x))\n"
+- id: O10
+  purpose: B 所用的 LE 反序与 BE 恒等转换宏
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/byteorder/big_endian.h
+  blob_short12: c575127647d1
+  start_line: 32
+  end_line: 43
+  source_lines: 107
+  physical_lines: 12
+  byte_count: 717
+  lf_count: 12
+  tab_count: 48
+  leading_tab_lines: 12
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#define __cpu_to_le64(x)\t\t\t((__force __le64)__swab64((x)))\n\t#define __le64_to_cpu(x)\t\t\t__swab64((__force __u64)(__le64)(x))\n\t#define __cpu_to_le32(x)\t\
+    \t\t((__force __le32)__swab32((x)))\n\t#define __le32_to_cpu(x)\t\t\t__swab32((__force __u32)(__le32)(x))\n\t#define __cpu_to_le16(x)\t\t\t((__force __le16)__swab16((x)))\n\
+    \t#define __le16_to_cpu(x)\t\t\t__swab16((__force __u16)(__le16)(x))\n\t#define __cpu_to_be64(x)\t\t\t((__force __be64)(__u64)(x))\n\t#define __be64_to_cpu(x)\t\t\t\
+    ((__force __u64)(__be64)(x))\n\t#define __cpu_to_be32(x)\t\t\t((__force __be32)(__u32)(x))\n\t#define __be32_to_cpu(x)\t\t\t((__force __u32)(__be32)(x))\n\t#define\
+    \ __cpu_to_be16(x)\t\t\t((__force __be16)(__u16)(x))\n\t#define __be16_to_cpu(x)\t\t\t((__force __u16)(__be16)(x))\n"
+- id: O11
+  purpose: L 的 LE32 原位两个宏求值并丢弃指针
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/byteorder/little_endian.h
+  blob_short12: 22ef935d42e7
+  start_line: 93
+  end_line: 98
+  source_lines: 106
+  physical_lines: 6
+  byte_count: 330
+  lf_count: 6
+  tab_count: 12
+  leading_tab_lines: 6
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#define __cpu_to_le64s(x)\tdo { (void)(x); } while (0)\n\t#define __le64_to_cpus(x)\tdo { (void)(x); } while (0)\n\t#define __cpu_to_le32s(x)\tdo { (void)(x);\
+    \ } while (0)\n\t#define __le32_to_cpus(x)\tdo { (void)(x); } while (0)\n\t#define __cpu_to_le16s(x)\tdo { (void)(x); } while (0)\n\t#define __le16_to_cpus(x)\tdo\
+    \ { (void)(x); } while (0)\n"
+- id: O12
+  purpose: B 的 LE32 原位两个宏选择交换函数
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/byteorder/big_endian.h
+  blob_short12: c575127647d1
+  start_line: 93
+  end_line: 98
+  source_lines: 107
+  physical_lines: 6
+  byte_count: 252
+  lf_count: 6
+  tab_count: 12
+  leading_tab_lines: 6
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#define __cpu_to_le64s(x)\t__swab64s((x))\n\t#define __le64_to_cpus(x)\t__swab64s((x))\n\t#define __cpu_to_le32s(x)\t__swab32s((x))\n\t#define __le32_to_cpus(x)\t\
+    __swab32s((x))\n\t#define __cpu_to_le16s(x)\t__swab16s((x))\n\t#define __le16_to_cpus(x)\t__swab16s((x))\n"
+- id: O13
+  purpose: UAPI 类型候选 include
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/types.h
+  blob_short12: a4b78ee2a072
+  start_line: 1
+  end_line: 7
+  source_lines: 67
+  physical_lines: 7
+  byte_count: 178
+  lf_count: 7
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: false
+  reaches_source_eof: false
+  quote: "/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */\n#ifndef _UAPI_LINUX_TYPES_H\n#define _UAPI_LINUX_TYPES_H\n\n\t#include <asm-generic/int-ll64.h>\n\
+    \n\t#ifndef __ASSEMBLY__\n"
+- id: O14
+  purpose: __bitwise 条件和六个编码整数的底层类型
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/types.h
+  blob_short12: a4b78ee2a072
+  start_line: 25
+  end_line: 37
+  source_lines: 67
+  physical_lines: 13
+  byte_count: 346
+  lf_count: 13
+  tab_count: 32
+  leading_tab_lines: 12
+  quote_ends_lf: true
+  source_eof_lf: false
+  reaches_source_eof: false
+  quote: "\t#\tifdef __CHECKER__\n\t#\t\tdefine __bitwise__ __attribute__((bitwise))\n\t#\telse\n\t#\t\tdefine __bitwise__\n\t#\tendif\n\t#\tdefine __bitwise __bitwise__\n\
+    \n\t\ttypedef __u16\t__bitwise __le16;\n\t\ttypedef __u16\t__bitwise __be16;\n\t\ttypedef __u32\t__bitwise __le32;\n\t\ttypedef __u32\t__bitwise __be32;\n\t\ttypedef\
+    \ __u64\t__bitwise __le64;\n\t\ttypedef __u64\t__bitwise __be64;\n"
+- id: O15
+  purpose: __CHECKER__ 注解条件入口
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/compiler/compiler_types.h
+  blob_short12: 77c23bdeda76
+  start_line: 18
+  end_line: 19
+  source_lines: 427
+  physical_lines: 2
+  byte_count: 92
+  lf_count: 2
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "/* sparse defines __CHECKER__; see Documentation/dev-tools/sparse.rst */\n#ifdef __CHECKER__\n"
+- id: O16
+  purpose: 检查器分支的 __force 定义及 else 界
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/compiler/compiler_types.h
+  blob_short12: 77c23bdeda76
+  start_line: 35
+  end_line: 42
+  source_lines: 427
+  physical_lines: 8
+  byte_count: 347
+  lf_count: 8
+  tab_count: 6
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "# define __cond_lock(x,c)\t((c) ? ({ __acquire(x); 1; }) : 0)\n/* other */\n# define __force\t__attribute__((force))\n# define __nocast\t__attribute__((nocast))\n\
+    # define __safe\t\t__attribute__((safe))\n# define __private\t__attribute__((noderef))\n# define ACCESS_PRIVATE(p, member) (*((typeof((p)->member) __force *) &(p)->member))\n\
+    #else /* __CHECKER__ */\n"
+- id: O17
+  purpose: 常规分支的空 __force
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/compiler/compiler_types.h
+  blob_short12: 77c23bdeda76
+  start_line: 63
+  end_line: 71
+  source_lines: 427
+  physical_lines: 9
+  byte_count: 226
+  lf_count: 9
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "# define __cond_lock(x,c) (c)\n/* other */\n# define __force\n# define __nocast\n# define __safe\n# define __private\n# define ACCESS_PRIVATE(p, member) ((p)->member)\n\
+    # define __builtin_warning(x, y...) (1)\n#endif /* __CHECKER__ */\n"
+- id: O18
+  purpose: 内核类型到 UAPI
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/types.h
+  blob_short12: ef531baa8317
+  start_line: 1
+  end_line: 8
+  source_lines: 241
+  physical_lines: 8
+  byte_count: 170
+  lf_count: 8
+  tab_count: 3
+  leading_tab_lines: 3
+  quote_ends_lf: true
+  source_eof_lf: false
+  reaches_source_eof: false
+  quote: "/* SPDX-License-Identifier: GPL-2.0 */\n#ifndef _LINUX_TYPES_H\n#define _LINUX_TYPES_H\n\n\t#define __EXPORTED_HEADERS__\n\t#include <uapi/linux/types.h>\n\n\
+    \t#ifndef __ASSEMBLY__\n"
+- id: O19
+  purpose: size_t 条件 typedef
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/types.h
+  blob_short12: ef531baa8317
+  start_line: 69
+  end_line: 72
+  source_lines: 241
+  physical_lines: 4
+  byte_count: 82
+  lf_count: 4
+  tab_count: 12
+  leading_tab_lines: 4
+  quote_ends_lf: true
+  source_eof_lf: false
+  reaches_source_eof: false
+  quote: "\t#\tifndef _SIZE_T\n\t#\t\tdefine _SIZE_T\n\t\t\ttypedef __kernel_size_t\t\tsize_t;\n\t#\tendif\n"
+- id: O20
+  purpose: u16 u32 u64 别名候选及底层 include
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  blob_short12: 101d49bbd30f
+  start_line: 8
+  end_line: 21
+  source_lines: 42
+  physical_lines: 14
+  byte_count: 291
+  lf_count: 14
+  tab_count: 25
+  leading_tab_lines: 9
+  quote_ends_lf: true
+  source_eof_lf: false
+  reaches_source_eof: false
+  quote: "#ifndef _ASM_GENERIC_INT_LL64_H\n#define _ASM_GENERIC_INT_LL64_H\n\n#include <uapi/asm-generic/int-ll64.h>\n\n\t#ifndef __ASSEMBLY__\n\t\ttypedef __s8\ts8;\n\
+    \t\ttypedef __u8\tu8;\n\t\ttypedef __s16\ts16;\n\t\ttypedef __u16\tu16;\n\t\ttypedef __s32\ts32;\n\t\ttypedef __u32\tu32;\n\t\ttypedef __s64\ts64;\n\t\ttypedef __u64\t\
+    u64;\n"
+- id: O21
+  purpose: unsigned short、unsigned int、unsigned long long 候选
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/asm-generic/int-ll64.h
+  blob_short12: 14802a5ae5f4
+  start_line: 20
+  end_line: 35
+  source_lines: 39
+  physical_lines: 16
+  byte_count: 362
+  lf_count: 16
+  tab_count: 42
+  leading_tab_lines: 13
+  quote_ends_lf: true
+  source_eof_lf: false
+  reaches_source_eof: false
+  quote: "\t\ttypedef signed char\t\t__s8;\n\t\ttypedef unsigned char\t__u8;\n\n\t\ttypedef signed short\t__s16;\n\t\ttypedef unsigned short\t__u16;\n\n\t\ttypedef signed\
+    \ int\t\t__s32;\n\t\ttypedef unsigned int\t__u32;\n\n\t\t#ifdef __GNUC__\n\t\t\ttypedef signed long long\t__s64;\n\t\t\ttypedef unsigned long long\t__u64;\n\t\t#else\n\
+    \t\t\ttypedef signed long long\t__s64;\n\t\t\ttypedef unsigned long long\t__u64;\n\t\t#endif\n"
+- id: O22
+  purpose: UAPI swab include 和公开别名
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/swab.h
+  blob_short12: 68562875007f
+  start_line: 5
+  end_line: 22
+  source_lines: 48
+  physical_lines: 18
+  byte_count: 475
+  lf_count: 18
+  tab_count: 17
+  leading_tab_lines: 17
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#include <uapi/linux/swab.h>\n\n\t# define swab16 __swab16\n\t# define swab32 __swab32\n\t# define swab64 __swab64\n\t# define swab __swab\n\t# define swahw32\
+    \ __swahw32\n\t# define swahb32 __swahb32\n\t# define swab16p __swab16p\n\t# define swab32p __swab32p\n\t# define swab64p __swab64p\n\t# define swahw32p __swahw32p\n\
+    \t# define swahb32p __swahb32p\n\t# define swab16s __swab16s\n\t# define swab32s __swab32s\n\t# define swab64s __swab64s\n\t# define swahw32s __swahw32s\n\t# define\
+    \ swahb32s __swahb32s\n"
+- id: O23
+  purpose: 通用反序的 16 位值表达式
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/swab.h
+  blob_short12: cdb1158ef2ec
+  start_line: 14
+  end_line: 17
+  source_lines: 310
+  physical_lines: 4
+  byte_count: 140
+  lf_count: 4
+  tab_count: 18
+  leading_tab_lines: 4
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#define ___constant_swab16(x) ((__u16)(\t\t\t\t\\\n\t\t\t\t(((__u16)(x) & (__u16)0x00ffU) << 8) |\t\\\n\t\t\t\t(((__u16)(x) & (__u16)0xff00U) >> 8))\t\\\n\t\
+    \t\t)\n"
+- id: O24
+  purpose: 通用反序的 32 位值表达式
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/swab.h
+  blob_short12: cdb1158ef2ec
+  start_line: 19
+  end_line: 24
+  source_lines: 310
+  physical_lines: 6
+  byte_count: 257
+  lf_count: 6
+  tab_count: 31
+  leading_tab_lines: 6
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#define ___constant_swab32(x) ((__u32)(\t\t\t\t\t\t\\\n\t\t\t\t(((__u32)(x) & (__u32)0x000000ffUL) << 24) |\t\\\n\t\t\t\t(((__u32)(x) & (__u32)0x0000ff00UL)\
+    \ <<  8) |\t\\\n\t\t\t\t(((__u32)(x) & (__u32)0x00ff0000UL) >>  8) |\t\\\n\t\t\t\t(((__u32)(x) & (__u32)0xff000000UL) >> 24))\t\t\\\n\t\t\t)\n"
+- id: O25
+  purpose: 通用反序的 64 位值表达式
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/swab.h
+  blob_short12: cdb1158ef2ec
+  start_line: 26
+  end_line: 35
+  source_lines: 310
+  physical_lines: 10
+  byte_count: 534
+  lf_count: 10
+  tab_count: 52
+  leading_tab_lines: 10
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#define ___constant_swab64(x) ((__u64)(\t\t\t\t\t\t\t\t\\\n\t\t\t\t(((__u64)(x) & (__u64)0x00000000000000ffULL) << 56) |\t\\\n\t\t\t\t(((__u64)(x) & (__u64)0x000000000000ff00ULL)\
+    \ << 40) |\t\\\n\t\t\t\t(((__u64)(x) & (__u64)0x0000000000ff0000ULL) << 24) |\t\\\n\t\t\t\t(((__u64)(x) & (__u64)0x00000000ff000000ULL) <<  8) |\t\\\n\t\t\t\t(((__u64)(x)\
+    \ & (__u64)0x000000ff00000000ULL) >>  8) |\t\\\n\t\t\t\t(((__u64)(x) & (__u64)0x0000ff0000000000ULL) >> 24) |\t\\\n\t\t\t\t(((__u64)(x) & (__u64)0x00ff000000000000ULL)\
+    \ >> 40) |\t\\\n\t\t\t\t(((__u64)(x) & (__u64)0xff00000000000000ULL) >> 56))\t\\\n\t\t\t)\n"
+- id: O26
+  purpose: 16 位值函数的参数类型和通用分支
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/swab.h
+  blob_short12: cdb1158ef2ec
+  start_line: 53
+  end_line: 60
+  source_lines: 310
+  physical_lines: 8
+  byte_count: 175
+  lf_count: 8
+  tab_count: 10
+  leading_tab_lines: 8
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline __attribute_const__ __u16\n\t__fswab16(__u16 val) {\n\t#if defined (__arch_swab16)\n\t\treturn __arch_swab16(val);\n\t#else\n\t\treturn ___constant_swab16(val);\n\
+    \t#endif\n\t}\n"
+- id: O27
+  purpose: 32 位值函数的通用分支
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/swab.h
+  blob_short12: cdb1158ef2ec
+  start_line: 62
+  end_line: 69
+  source_lines: 310
+  physical_lines: 8
+  byte_count: 174
+  lf_count: 8
+  tab_count: 10
+  leading_tab_lines: 8
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline __attribute_const__ __u32\n\t__fswab32(__u32 val) {\n\t#if defined(__arch_swab32)\n\t\treturn __arch_swab32(val);\n\t#else\n\t\treturn ___constant_swab32(val);\n\
+    \t#endif\n\t}\n"
+- id: O28
+  purpose: 64 位值函数的通用整字和条件替代
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/swab.h
+  blob_short12: cdb1158ef2ec
+  start_line: 71
+  end_line: 82
+  source_lines: 310
+  physical_lines: 12
+  byte_count: 338
+  lf_count: 12
+  tab_count: 17
+  leading_tab_lines: 12
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline __attribute_const__ __u64\n\t__fswab64(__u64 val) {\n\t#if defined (__arch_swab64)\n\t\treturn __arch_swab64(val);\n\t#elif defined(__SWAB_64_THRU_32__)\n\
+    \t\t__u32 h = val >> 32;\n\t\t__u32 l = val & ((1ULL << 32) - 1);\n\t\treturn (((__u64)__fswab32(l)) << 32) | ((__u64)(__fswab32(h)));\n\t#else\n\t\treturn ___constant_swab64(val);\n\
+    \t#endif\n\t}\n"
+- id: O29
+  purpose: __swab16 的选路和外层转换
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/swab.h
+  blob_short12: cdb1158ef2ec
+  start_line: 106
+  end_line: 113
+  source_lines: 310
+  physical_lines: 8
+  byte_count: 234
+  lf_count: 8
+  tab_count: 37
+  leading_tab_lines: 8
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#ifdef __HAVE_BUILTIN_BSWAP16__\n\t#\tdefine __swab16(x)\t(__u16)__builtin_bswap16((__u16)(x))\n\t#else\n\t#\tdefine __swab16(x)\t(__u16)(\t\t\t\t\t\t\t\\\n\
+    \t\t\t\t\t__builtin_constant_p(x) ?\t\t\t\t\t\\\n\t\t\t\t\t\t___constant_swab16(x) : __fswab16(x)\t\\\n\t\t\t\t)\n\t#endif\n"
+- id: O30
+  purpose: __swab32 的选路和外层转换
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/swab.h
+  blob_short12: cdb1158ef2ec
+  start_line: 119
+  end_line: 126
+  source_lines: 310
+  physical_lines: 8
+  byte_count: 234
+  lf_count: 8
+  tab_count: 37
+  leading_tab_lines: 8
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#ifdef __HAVE_BUILTIN_BSWAP32__\n\t#\tdefine __swab32(x)\t(__u32)__builtin_bswap32((__u32)(x))\n\t#else\n\t#\tdefine __swab32(x)\t(__u32)(\t\t\t\t\t\t\t\\\n\
+    \t\t\t\t\t__builtin_constant_p(x) ?\t\t\t\t\t\\\n\t\t\t\t\t\t___constant_swab32(x) : __fswab32(x)\t\\\n\t\t\t\t)\n\t#endif\n"
+- id: O31
+  purpose: __swab64 的选路和外层转换
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/swab.h
+  blob_short12: cdb1158ef2ec
+  start_line: 132
+  end_line: 139
+  source_lines: 310
+  physical_lines: 8
+  byte_count: 234
+  lf_count: 8
+  tab_count: 36
+  leading_tab_lines: 8
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#ifdef __HAVE_BUILTIN_BSWAP64__\n\t#\tdefine __swab64(x) (__u64)__builtin_bswap64((__u64)(x))\n\t#else\n\t#\tdefine __swab64(x)\t(__u64)(\t\t\t\t\t\t\t\\\n\
+    \t\t\t\t\t__builtin_constant_p(x) ?\t\t\t\t\t\\\n\t\t\t\t\t\t___constant_swab64(x) : __fswab64(x)\t\\\n\t\t\t\t)\n\t#endif\n"
+- id: O32
+  purpose: __swab32p 的通用元素取值
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/swab.h
+  blob_short12: cdb1158ef2ec
+  start_line: 189
+  end_line: 196
+  source_lines: 310
+  physical_lines: 8
+  byte_count: 151
+  lf_count: 8
+  tab_count: 10
+  leading_tab_lines: 8
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic __always_inline __u32\n\t__swab32p(const __u32 *p) {\n\t#ifdef __arch_swab32p\n\t\treturn __arch_swab32p(p);\n\t#else\n\t\treturn __swab32(*p);\n\t\
+    #endif\n\t}\n"
+- id: O33
+  purpose: __swab32s 的通用实际赋值
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/swab.h
+  blob_short12: cdb1158ef2ec
+  start_line: 257
+  end_line: 264
+  source_lines: 310
+  physical_lines: 8
+  byte_count: 135
+  lf_count: 8
+  tab_count: 10
+  leading_tab_lines: 8
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic __always_inline void\n\t__swab32s(__u32 *p) {\n\t#ifdef __arch_swab32s\n\t\t__arch_swab32s(p);\n\t#else\n\t\t*p = __swab32p(p);\n\t#endif\n\t}\n"
+- id: O34
+  purpose: 直接 master 的启动自检句
+  source_kind: master
+  commit_short12: e8e60cd19540
+  path: agent-workspace/conventions.md
+  blob_short12: ca21465d1319
+  start_line: 6
+  end_line: 6
+  source_lines: 63
+  physical_lines: 1
+  byte_count: 196
+  lf_count: 1
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "2. **唯一可写区**：`agent-workspace/results/<你的任务号>/`。只许**新增**文件；不改内核源码、不改 tasks/ 任务书、不碰其他任务号的目录、不改本公约。\n"
+- id: O35
+  purpose: time 固定配置金丝雀
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/scripts/options_flags.cmake
+  blob_short12: 6019436417ad
+  start_line: 41
+  end_line: 41
+  source_lines: 85
+  physical_lines: 1
+  byte_count: 42
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: false
+  reaches_source_eof: false
+  quote: "\t-m64 -mcmodel=kernel -fno-pie -fno-pic \\\n"
+- id: O36
+  purpose: time 固定 panic 金丝雀
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/debug/panic.c
+  blob_short12: 2e9d5b195559
+  start_line: 79
+  end_line: 79
+  source_lines: 214
+  physical_lines: 1
+  byte_count: 32
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: false
+  reaches_source_eof: false
+  quote: "\tthis_cpu = smp_processor_id();\n"
+- id: O37
+  purpose: 配置文本的真实无终末 LF
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/scripts/options_flags.cmake
+  blob_short12: 6019436417ad
+  start_line: 81
+  end_line: 85
+  source_lines: 85
+  physical_lines: 5
+  byte_count: 174
+  lf_count: 4
+  tab_count: 4
+  leading_tab_lines: 4
+  quote_ends_lf: false
+  source_eof_lf: false
+  reaches_source_eof: true
+  quote: "\t${PROJECT_SOURCE_DIR}/include/linux/kernel\n\t${PROJECT_SOURCE_DIR}/arch/${ARCH}\n\t${PROJECT_SOURCE_DIR}/arch/${ARCH}/include\n\t${PROJECT_SOURCE_DIR}/arch/${ARCH}/include/uapi\n\
+    )"
+- id: O38
+  purpose: 通用头结尾、空行和真实 EOF
+  source_kind: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  blob_short12: 1053028a0d63
+  start_line: 207
+  end_line: 209
+  source_lines: 209
+  physical_lines: 3
+  byte_count: 44
+  lf_count: 3
+  tab_count: 1
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: true
+  quote: "\t}\n\n#endif /* _LINUX_BYTEORDER_GENERIC_H */\n"
+- id: O39
+  purpose: 逐件 YAML 元数据约定
+  source_kind: lead
+  commit_short12: e9f9ccd7c0fe
+  path: agent-workspace/lead/MYOS2-LEAD-002/00-work-order.md
+  blob_short12: fa214b2e4604
+  start_line: 143
+  end_line: 144
+  source_lines: 598
+  physical_lines: 2
+  byte_count: 270
+  lf_count: 2
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "## 8. 记录纪律\n- 每个文件 YAML 头：task_id / track_id / record_type / evidence_class / produced_by / model_per_owner / date / base_snapshot（写分支名；可加从连接器复制的 12 位短 SHA 并标\"\
+    短 SHA\"）/ inputs_read / status / open_questions。\n"
+- id: O40
+  purpose: 172 裁定和 R170-01 判闭范围
+  source_kind: lead
+  commit_short12: e9f9ccd7c0fe
+  path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-SWAB-TYPED-OBJECTS-172-review.md
+  blob_short12: 0690c4204a10
+  start_line: 42
+  end_line: 48
+  source_lines: 290
+  physical_lines: 7
+  byte_count: 1722
+  lf_count: 7
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "**172 正式裁定 PASS_PENDING_LOCAL，九行给定对象通过有界验收。R170-01 已判闭，本轮 D00 为空。** [冻结六件](https://github.com/08822407d/MyOS2/tree/d4a41069d1f8/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-swab-typed-objects-172)\
+    \ · [唯一作者回执](https://github.com/08822407d/MyOS2/pull/17#issuecomment-7306634999)\n\n在五行单对象模型和四行数组模型中，独审从固定源码重建了 21 次元素取值、16 次赋值、10 次数组条件判断和 6 次局部指针递增。主线另按字节位置计算九行的全数组，逐判断核对计数、元素下标和有效赋值，并与冻结\
+    \ facts 逐项比较。十三个正式窗及五十二个普通定位已逐字对照固定 Git。图的 92 个节点、133 条边及六件归属通过独审，实际目标的类型选择、访存和运行仍待相应阶段。\n\n170 主文的两个来源字段从 11 项补齐到 16 项，证据件的两个字段从 17 项补齐到 18 项。主线另从 171 的旧数组求集合差，得到原主审和四个类型头、原公约，结果与独审相同。170\
+    \ 证据的全部 66 个定位所涉 16 个直接来源均在修订清单内。至此，170 逐件元数据、消费目录与首次取证来源三部分全部可交接，正式关闭 CORE-KERNEL-BYTEORDER-24-48-170::R170-01。旧件保持原字节。\n\n172 初次本机包清单按上一批号推算了 171 闭案后缀；正式发令及检查账承接的是\
+    \ R170-01。两个后缀在本轮作者回执及更早的 PR17 历史中均为零。此次公开裁定采用正式发令指向的 D00_170_CLOSED。初始包保留原样；后继本机包从已发表的负标记取值，D00 为空时省去待判闭项。\n"
+runtime_evidence_gaps:
+- id: U173-01
+  topic: 活动类型注解和 include 选路
+  inputs:
+  - mykernel/arch/x86_64/include/asm/byteorder.h
+  - mykernel/include/linux/kernel/byteorder/little_endian.h
+  - mykernel/include/linux/kernel/byteorder/big_endian.h
+  - mykernel/include/uapi/linux/byteorder/little_endian.h
+  - mykernel/include/uapi/linux/byteorder/big_endian.h
+  - mykernel/include/linux/kernel/byteorder/generic.h
+  - mykernel/include/uapi/linux/types.h
+  - mykernel/include/linux/compiler/compiler_types.h
+  - mykernel/include/linux/kernel/types.h
+  - mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  - mykernel/include/uapi/asm-generic/int-ll64.h
+  locators:
+  - O01
+  - O02
+  - O03
+  - O04
+  - O13
+  - O14
+  - O15
+  - O16
+  - O17
+  - O19
+  - O20
+  - O21
+  established: 固定 x86_64 包含小端 wrapper；B 用另一套数值条件。模型保存标注写法并采用普通数值。
+  pending: 活动预处理配置、真实 include 解析、活动 typedef、size_t 位宽与检查器诊断。
+- id: U173-02
+  topic: 工具链选路、物理访存与目标机
+  inputs:
+  - mykernel/include/linux/kernel/byteorder/generic.h
+  - mykernel/include/uapi/linux/byteorder/little_endian.h
+  - mykernel/include/uapi/linux/byteorder/big_endian.h
+  - mykernel/include/linux/kernel/swab.h
+  - mykernel/include/uapi/linux/swab.h
+  locators:
+  - F07
+  - F08
+  - F09
+  - F10
+  - O22
+  - O26
+  - O27
+  - O28
+  - O32
+  - O33
+  established: 按给定通用算术、宏和正常对象，证明数值、局部循环状态及源模型赋值。
+  pending: 实际内建与架构实现、预处理编译链接后的结果、真实输入对象与内存布局、物理访问次数及设备运行。
+validation_exclusions:
+  full_local_P9: NOT_RUN
+  project_programs_or_scripts: NOT_RUN
+  preprocessing: NOT_RUN
+  compile_link: NOT_RUN
+  Graphviz: NOT_RUN
+  QEMU: NOT_RUN
+  hardware_devices_or_real_IO: NOT_RUN
