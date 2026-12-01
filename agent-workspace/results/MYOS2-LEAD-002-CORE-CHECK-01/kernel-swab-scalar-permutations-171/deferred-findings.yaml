@@ -1,0 +1,393 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+record_type: deferred_findings_171
+evidence_class: DOCUMENTATION_CORRECTION_AND_UNATTESTED_RUNTIME_BINDINGS
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-01'
+base_snapshot: time（分支名）
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/241-kernel-swab-scalar-permutations-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-BYTEORDER-24-48-170-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/00-work-order.md
+- agent-workspace/conventions.md
+- agent-workspace/lead/MYOS2-LEAD-002/240-kernel-byteorder-24-48-contract.md
+- mykernel/include/uapi/linux/swab.h
+- mykernel/include/linux/kernel/swab.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/uapi/linux/types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- mykernel/scripts/options_flags.cmake
+- mykernel/debug/panic.c
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/MANIFEST.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/kernel-byteorder-24-48.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/kernel-byteorder-24-48-paths.dot
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/deferred-findings.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/evidence.md
+- snapshots/round-170/mainline-notes/G00-provenance.json
+- snapshots/round-170/author-notes/G00-input-reader.py
+- snapshots/round-170/author-notes/X14a-g00.json
+- snapshots/round-169/after-lead/objects/verified.json
+- snapshots/round-169/after-lead/verified.json
+- snapshots/round-170/before-exec/verified.json
+status: final
+open_questions: []
+followup_id: CORE-KERNEL-SWAB-SCALAR-PERMUTATIONS-171
+source_pin_short12: a039d9803ade
+model_client_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-33
+author_display_name: MYOS2-A-X14a 代码分析执行
+published_by: MYOS2-A-X14
+date_timezone: Asia/Shanghai
+phase: 2
+D00:
+- R170-01
+new_D00: []
+corrections_170:
+  qualified_id: CORE-KERNEL-BYTEORDER-24-48-170::R170-01
+  old_commit_short12: 2779a273de6a
+  mainline_close: PENDING
+  primary_appendix: facts-and-boundaries.yaml#/corrections_170
+  author_status: APPENDIX_READY_FOR_INDEPENDENT_REVIEW
+  six_old_mappings:
+  - filename: MANIFEST.md
+    supersedes:
+      commit_short12: 2779a273de6a
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/MANIFEST.md
+      blob_short12: '294527553511'
+      evidence:
+      - P01
+      - P09
+      - P10
+      - P11
+      - P12
+      scope: STANDALONE_METADATA_AND_CONSUMPTION_INDEX
+    old_yaml_layout: FRAMED_MARKDOWN_YAML
+    missing_old_fields:
+    - evidence_class
+    new_fields:
+    - evidence_class
+    coverage: 作者接收、G00、角色、出版预期、规范账、P1/P6、验收待填。
+    consumption: 按作者读取与自检记录消费，历史 G00 时点取下方追加的来源索引；实际发表用唯一回执和后置 G04。
+  - filename: kernel-byteorder-24-48.md
+    supersedes:
+      commit_short12: 2779a273de6a
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/kernel-byteorder-24-48.md
+      blob_short12: 1af874337ff3
+      evidence:
+      - P02
+      - P09
+      - P10
+      - P11
+      - P12
+      scope: STANDALONE_METADATA_AND_CONSUMPTION_INDEX
+    old_yaml_layout: ABSENT
+    missing_old_fields:
+    - task_id
+    - track_id
+    - record_type
+    - evidence_class
+    - produced_by
+    - model_per_owner
+    - date
+    - base_snapshot
+    - inputs_read
+    - status
+    - open_questions
+    new_fields:
+    - task_id
+    - track_id
+    - record_type
+    - evidence_class
+    - produced_by
+    - model_per_owner
+    - date
+    - base_snapshot
+    - inputs_read
+    - status
+    - open_questions
+    coverage: BE24、LE24、BE48 三专题与十行、逐读逐写、R169-01 订正。
+    consumption: 按合同的有效 12 字节对象与位宽消费，逐元素和逐事件的精确数值走 facts。
+  - filename: facts-and-boundaries.yaml
+    supersedes:
+      commit_short12: 2779a273de6a
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/facts-and-boundaries.yaml
+      blob_short12: 00c6b9d720ff
+      evidence:
+      - P03
+      - P09
+      - P10
+      - P11
+      - P12
+      scope: CONSUMPTION_INDEX_ONLY
+    old_yaml_layout: YAML_ROOT_FIELDS
+    missing_old_fields: []
+    new_fields: []
+    coverage: 十行类型、取值、字节赋值、出参，图、引文和 R169-01 机器替代。
+    consumption: 由 cases、interfaces、corrections_169 消费；读回路径用 source_object 与 after_completed_put 辨认对应 OUT。
+  - filename: kernel-byteorder-24-48-paths.dot
+    supersedes:
+      commit_short12: 2779a273de6a
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/kernel-byteorder-24-48-paths.dot
+      blob_short12: b94b3920651e
+      evidence:
+      - P04
+      - P09
+      - P10
+      - P11
+      - P12
+      scope: STANDALONE_METADATA_AND_CONSUMPTION_INDEX
+    old_yaml_layout: ABSENT
+    missing_old_fields:
+    - task_id
+    - track_id
+    - record_type
+    - evidence_class
+    - produced_by
+    - model_per_owner
+    - date
+    - base_snapshot
+    - inputs_read
+    - status
+    - open_questions
+    new_fields:
+    - task_id
+    - track_id
+    - record_type
+    - evidence_class
+    - produced_by
+    - model_per_owner
+    - date
+    - base_snapshot
+    - inputs_read
+    - status
+    - open_questions
+    coverage: 外层委托、读值组合、赋值、指针推进、旧图替代共 45 节点和 69 边。
+    consumption: 沿 OBJECT_BINDING 由 given.out 至 given.readback 后取读边，或回到 facts 的案例对象绑定。边是关系而非事件计数。
+  - filename: deferred-findings.yaml
+    supersedes:
+      commit_short12: 2779a273de6a
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/deferred-findings.yaml
+      blob_short12: ae4a58dfd511
+      evidence:
+      - P05
+      - P09
+      - P10
+      - P11
+      - P12
+      scope: STANDALONE_METADATA_AND_CONSUMPTION_INDEX
+    old_yaml_layout: YAML_ROOT_FIELDS
+    missing_old_fields:
+    - evidence_class
+    new_fields:
+    - evidence_class
+    coverage: R169-01 作者所提交的补正和现实证据缺口。
+    consumption: 消费当时作者待判状态；R169-01 的正式关闭取 170 主审，实际 typedef、ABI 和运行仍待相应证据。
+  - filename: evidence.md
+    supersedes:
+      commit_short12: 2779a273de6a
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/evidence.md
+      blob_short12: 50cfa2b6bf1a
+      evidence:
+      - P06
+      - P09
+      - P10
+      - P11
+      - P12
+      scope: STANDALONE_METADATA_AND_CONSUMPTION_INDEX
+    old_yaml_layout: ABSENT
+    missing_old_fields:
+    - task_id
+    - track_id
+    - record_type
+    - evidence_class
+    - produced_by
+    - model_per_owner
+    - date
+    - base_snapshot
+    - inputs_read
+    - status
+    - open_questions
+    new_fields:
+    - task_id
+    - track_id
+    - record_type
+    - evidence_class
+    - produced_by
+    - model_per_owner
+    - date
+    - base_snapshot
+    - inputs_read
+    - status
+    - open_questions
+    coverage: 13 个正式窗、53 个普通定位的原始码点和 TAB/LF，覆盖源码与旧件。
+    consumption: 按固定 Blob 与行号做逐字引用，P6 计正式窗；普通窗口用于类型、历史与订正定位。
+  G00_provenance:
+    supersedes:
+      commit_short12: 2779a273de6a
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/MANIFEST.md
+      blob_short12: '294527553511'
+      field_ids:
+      - g00.fresh_parent_snapshot_time
+      - g00.fresh_parent_scope
+      - 作者 G00 段的来源归属
+      physical_lines:
+      - - 68
+        - 72
+      - - 624
+        - 628
+      evidence:
+      - P07
+      - P08
+    old_manifest_observed:
+      started: '2026-12-01T15:28:00+08:00'
+      finished: '2026-12-01T15:28:01+08:00'
+      fresh_parent_snapshot_time: '2026-12-01T15:22:21+08:00'
+      fresh_parent_scope: 父任务联网取得原始四 ref、PR 与评论；本席回读原始响应及固定 Git
+    sources_in_time_order:
+    - id: previous_objects
+      at: '2026-12-01T15:19:11+08:00'
+      phase: after-lead
+      path: snapshots/round-169/after-lead/objects/verified.json
+      evidence:
+      - L07
+      consumer_scope: 上一轮主线提交后的树和对象基准，有原始对象记录。
+    - id: previous_metadata
+      at: '2026-12-01T15:19:18+08:00'
+      phase: after-lead
+      path: snapshots/round-169/after-lead/verified.json
+      evidence:
+      - L08
+      - P10
+      consumer_scope: 上一轮主线发表后四 ref、两 PR、分页与标记的原始基准。
+      same_baseline_visible_at: snapshots/round-170/g00
+      symlink_target: ../round-169/after-lead
+    - id: first_parent_preflight_command
+      at: '2026-12-01T15:22:21+08:00'
+      phase: 170 首次 before-exec
+      path: snapshots/round-170/mainline-notes/G00-provenance.json
+      evidence:
+      - P09
+      - L01
+      - L02
+      - L06
+      raw_pages_archived_separately: false
+      consumer_scope: X14 以父任务成功命令输出核证首次采集，作者结果保存了相同的 at。
+    - id: author_input_and_readback
+      start_at: '2026-12-01T15:28:00+08:00'
+      end_at: '2026-12-01T15:28:01+08:00'
+      phase: 170 作者本机核对
+      path: snapshots/round-170/author-notes/X14a-g00.json
+      input_snapshot_path: snapshots/round-170/before-exec
+      saved_parent_at: '2026-12-01T15:22:21+08:00'
+      reader_sha256_short12: 7677e236b429
+      reader_path: snapshots/round-170/author-notes/G00-input-reader.py
+      reader_lines:
+      - 11
+      - 79
+      - 257
+      evidence:
+      - L03
+      - L04
+      - L05
+      - L06
+      - P07
+      consumer_scope: 本席自写读取器指向当时的 before-exec 并保存该对象 at；此时点是作者本机回读。
+    - id: prepublication_refresh
+      at: '2026-12-01T15:41:04+08:00'
+      phase: 170 写前复核
+      path: snapshots/round-170/before-exec/verified.json
+      evidence:
+      - P09
+      - L02
+      - L09
+      original_pages_present_at_this_timestamp: true
+      consumer_scope: 同名 before-exec 被再次取证更新；现存原页可重证的是本时间。
+    baseline_refresh_direct_comparison:
+      refs:
+      - lead
+      - exec
+      - time
+      - master
+      equivalent_PR_slices:
+        '16':
+          page_lengths:
+            issue-comments:
+            - 7
+            - 0
+            reviews:
+            - 1
+            - 0
+            inline-comments:
+            - 0
+          fourfield_fingerprint: cbaca24b8c699059
+        '17':
+          page_lengths:
+            issue-comments:
+            - 100
+            - 100
+            - 100
+            - 41
+            - 0
+            reviews:
+            - 30
+            - 0
+            inline-comments:
+            - 0
+          fourfield_fingerprint: fad29a7bf6fb15ec
+      positive_markers: 127
+      negative_markers: 66
+      compared_pair:
+      - previous_metadata
+      - prepublication_refresh
+      scope: 本席核现存两份，四 ref、PR 题头正文和状态、全部评论四字段、reviews、行评、标记。
+    established: 主线核证的 15:22:21 首次命令成功、作者读取器实际目录和 15:28 输出相互支持。15:19 与 15:41 两个时点的现存原页可另行重核。
+    missing_evidence: 15:22:21 首次全分页原字节没有独立封存，本席无法从现存原页重证该时间所有响应字节。
+    future_consumer_rule: 以各原件自带时点消费。链接创建时间、后续原页和 171 的 initial-g00 各有自己的时点。
+  predecessor_formal_acceptance: RETURN_DOCUMENTATION
+  R169-01: CLOSED_IN_170_MAINLINE
+runtime_evidence_gaps:
+- id: U171-01
+  topic: 实际预处理、条件 typedef 与编译器
+  locator_ids:
+  - O02
+  - O03
+  - O04
+  - O05
+  - O07
+  - O08
+  - O14
+  - O15
+  - O16
+  - O17
+  bounded_basis: 合同给定的无符号位宽及纯值，源文本中的显式转换和条件路线。
+  open: 实际 include、typedef、编译器是否走 builtin 或常量条件、架构／通用编译选择及生成代码。
+  technical_model_blocks: false
+- id: U171-02
+  topic: 架构函数实现与实机行为
+  locator_ids:
+  - O09
+  - O10
+  - O11
+  - O12
+  - O13
+  - F09
+  - F10
+  bounded_basis: 架构分支只记录委托。两种通用代码及通用内层给定条件下计算。
+  open: 实际架构函数或内建实现及硬件行为。
+  technical_model_blocks: false
+actual_G04: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+independent_review: PENDING
+validation_exclusions:
+  full_local_P9: NOT_RUN
+  project_programs_or_scripts: NOT_RUN
+  preprocessing: NOT_RUN
+  compiling_and_linking: NOT_RUN
+  Graphviz: NOT_RUN
+  QEMU: NOT_RUN
+  real_machine_devices_and_IO: NOT_RUN
