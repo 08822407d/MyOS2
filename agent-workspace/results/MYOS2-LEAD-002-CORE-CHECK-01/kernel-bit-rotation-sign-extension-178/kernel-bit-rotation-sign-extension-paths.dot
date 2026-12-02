@@ -1,0 +1,406 @@
+/*
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-BIT-ROTATION-SIGN-EXTENSION-178
+record_type: kernel_bit_rotation_sign_extension_path_graph
+evidence_class: 两种参照、样例关系及固定源码中的运算和类型流
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-02'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+direct_master_short12: e8e60cd19540
+lead_release_short12: 6022f68d8a25
+exec_parent_short12: b96fa017a84c
+phase: 2
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-38
+author_instance_id: 01a23639-a227-7320-9459-f05642214ed4
+author_agent_path: /root/author_178
+conversation_display_name: MYOS2-A-X14-author178 内核位旋转与字段符号扩展
+client_selected_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+backend_attestation: UNATTESTED
+publisher_designated: MYOS2-A-X14
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/248-kernel-bit-rotation-sign-extension-contract.md
+- mykernel/include/linux/kernel/bitops.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+input_identities:
+- key: contract178
+  path: agent-workspace/lead/MYOS2-LEAD-002/248-kernel-bit-rotation-sign-extension-contract.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 6022f68d8a25
+  blob_short12: afef52b50ef5
+  read_lines:
+  - - 1
+    - 244
+- key: bitops
+  path: mykernel/include/linux/kernel/bitops.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 4b867c99cee0
+  read_lines:
+  - - 5
+    - 6
+  - - 21
+    - 21
+  - - 53
+    - 71
+  - - 113
+    - 155
+- key: aliases
+  path: mykernel/include/uapi/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 14802a5ae5f4
+  read_lines:
+  - - 14
+    - 21
+  - - 26
+    - 35
+status: final
+open_questions:
+- U178-01 至 U178-03 涉及活动头、类型宽度、目标工具链及符号转换与负右移的实际规则。
+- U178-04 保留题外实参、真实调用与运行待证。
+locator_index:
+  MyOS2:178:E01:
+    kind: P2_SOURCE_WINDOW
+    symbol: rol8
+    definition:
+      object: bitops
+      physical_lines:
+      - - 118
+        - 121
+    source:
+      object: bitops
+      physical_lines:
+      - - 120
+        - 120
+    definition_sha256_short12: 1cb7998f496b
+    quote_sha256_short12: 5a2f910ff0d3
+  MyOS2:178:E02:
+    kind: P2_SOURCE_WINDOW
+    symbol: ror8
+    definition:
+      object: bitops
+      physical_lines:
+      - - 128
+        - 131
+    source:
+      object: bitops
+      physical_lines:
+      - - 130
+        - 130
+    definition_sha256_short12: 7e456d8ba37c
+    quote_sha256_short12: c2ca631b755c
+  MyOS2:178:E03:
+    kind: P2_SOURCE_WINDOW
+    symbol: rol64
+    definition:
+      object: bitops
+      physical_lines:
+      - - 58
+        - 61
+    source:
+      object: bitops
+      physical_lines:
+      - - 60
+        - 60
+    definition_sha256_short12: 027361616863
+    quote_sha256_short12: 21a6c4450fb0
+  MyOS2:178:E04:
+    kind: P2_SOURCE_WINDOW
+    symbol: ror64
+    definition:
+      object: bitops
+      physical_lines:
+      - - 68
+        - 71
+    source:
+      object: bitops
+      physical_lines:
+      - - 70
+        - 70
+    definition_sha256_short12: d8cc76ce1566
+    quote_sha256_short12: 00b2e75cb298
+  MyOS2:178:E05:
+    kind: P2_SOURCE_WINDOW
+    symbol: sign_extend32
+    definition:
+      object: bitops
+      physical_lines:
+      - - 140
+        - 144
+    source:
+      object: bitops
+      physical_lines:
+      - - 142
+        - 143
+    definition_sha256_short12: 0b37ed9900e3
+    quote_sha256_short12: 4b3a56c1d6c9
+  MyOS2:178:E06:
+    kind: P2_SOURCE_WINDOW
+    symbol: sign_extend64
+    definition:
+      object: bitops
+      physical_lines:
+      - - 151
+        - 155
+    source:
+      object: bitops
+      physical_lines:
+      - - 153
+        - 154
+    definition_sha256_short12: 006732679917
+    quote_sha256_short12: dc2530eb50c2
+  MyOS2:178:O02:
+    kind: SOURCE_LOCATION
+    description: 非汇编区的 __u8、__s32/__u32 与两支 __s64/__u64 typedef。
+    sources:
+    - object: aliases
+      physical_lines:
+      - - 14
+        - 21
+      - - 26
+        - 35
+  MyOS2:178:O04:
+    kind: SOURCE_LOCATION
+    description: 两个 sign_extend 入口的零基下标约束和完整函数定义。
+    sources:
+    - object: bitops
+      physical_lines:
+      - - 133
+        - 155
+  MyOS2:178:M01:
+    kind: GIVEN_MODEL
+    description: 8 位字节、32 位 int/unsigned int、64 位 signed/unsigned long long，稳定普通实参。
+    sources:
+    - object: contract178
+      physical_lines:
+      - - 170
+        - 174
+  MyOS2:178:M02:
+    kind: GIVEN_IMPLEMENTATION_CONDITION
+    description: 二补数位型。无符号左移位型若超出目标有符号范围，条件模型按同宽相同位型解释。
+    sources:
+    - object: contract178
+      physical_lines:
+      - - 189
+        - 196
+  MyOS2:178:M03:
+    kind: GIVEN_IMPLEMENTATION_CONDITION
+    description: 负有符号右移补符号位，数学模型为除以 2^shift 向下取整。非负值右移的数值为除以 2^shift 的整数商。
+    sources:
+    - object: contract178
+      physical_lines:
+      - - 189
+        - 196
+  MyOS2:178:M04:
+    kind: INDEPENDENT_REFERENCE
+    description: 从置位源位号 j 直接取 (j+shift) mod w 或 (j-shift) mod w 为目的位号，再重建整数。
+    sources:
+    - object: contract178
+      physical_lines:
+      - - 174
+        - 187
+  MyOS2:178:M05:
+    kind: INDEPENDENT_REFERENCE
+    description: m = value mod 2^(index+1)。m 的字段符号位为 1 时 m-2^(index+1)，否则 m。任意精度数学整数。
+    sources:
+    - object: contract178
+      physical_lines:
+      - - 189
+        - 198
+  MyOS2:178:M06:
+    kind: GIVEN_SAMPLE_RELATION
+    description: A01/02 与 B01/02 为逆向配对。A01 返回值与 C01 的输入低字节相等，B03 另用两半复合。
+    sources:
+    - object: contract178
+      physical_lines:
+      - - 178
+        - 198
+  MyOS2:178:A01:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 180
+        - 180
+  MyOS2:178:A02:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 181
+        - 181
+  MyOS2:178:A03:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 182
+        - 182
+  MyOS2:178:B01:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 183
+        - 183
+  MyOS2:178:B02:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 184
+        - 184
+  MyOS2:178:B03:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 185
+        - 185
+  MyOS2:178:C01:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 193
+        - 193
+  MyOS2:178:C02:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 194
+        - 194
+  MyOS2:178:C03:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 195
+        - 195
+  MyOS2:178:C04:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 196
+        - 196
+edge_key_format: source_anchors 为以竖线连接的稳定 ID。实线为源码路径，点线为实现条件，虚线为参照或样例关系。
+---
+*/
+digraph kernel_bit_rotation_sign_extension {
+  rankdir="LR";
+  graph [charset="UTF-8"];
+  "A.word" [label="word 参数", topic="A", role="INPUT", type="__u8", shape="oval"];
+  "A.shift" [label="shift 参数", topic="A", role="INPUT", type="unsigned int", shape="oval"];
+  "A.negative_shift" [label="无符号负计数", topic="A", role="VALUE", type="unsigned int", shape="ellipse"];
+  "A.p" [label="正计数掩码", topic="A", role="COUNT", type="unsigned int", shape="ellipse"];
+  "A.c" [label="负计数掩码", topic="A", role="COUNT", type="unsigned int", shape="ellipse"];
+  "A.word_for_shift" [label="移位的左操作数", topic="A", role="VALUE", type="int", shape="ellipse"];
+  "A.left" [label="左移项", topic="A", role="VALUE", type="int", shape="ellipse"];
+  "A.right" [label="右移项", topic="A", role="VALUE", type="int", shape="ellipse"];
+  "A.or" [label="按位或", topic="A", role="VALUE", type="int", shape="ellipse"];
+  "A.result" [label="源码表达式返回", topic="A", role="RETURN", type="__u8", shape="doublecircle"];
+  "A.reference" [label="位号重排重建", topic="A", role="REFERENCE", type="__u8", shape="box"];
+  "B.word" [label="word 参数", topic="B", role="INPUT", type="__u64", shape="oval"];
+  "B.shift" [label="shift 参数", topic="B", role="INPUT", type="unsigned int", shape="oval"];
+  "B.negative_shift" [label="无符号负计数", topic="B", role="VALUE", type="unsigned int", shape="ellipse"];
+  "B.p" [label="正计数掩码", topic="B", role="COUNT", type="unsigned int", shape="ellipse"];
+  "B.c" [label="负计数掩码", topic="B", role="COUNT", type="unsigned int", shape="ellipse"];
+  "B.word_for_shift" [label="移位的左操作数", topic="B", role="VALUE", type="__u64", shape="ellipse"];
+  "B.left" [label="左移项", topic="B", role="VALUE", type="__u64", shape="ellipse"];
+  "B.right" [label="右移项", topic="B", role="VALUE", type="__u64", shape="ellipse"];
+  "B.or" [label="按位或", topic="B", role="VALUE", type="__u64", shape="ellipse"];
+  "B.result" [label="源码表达式返回", topic="B", role="RETURN", type="__u64", shape="doublecircle"];
+  "B.reference" [label="位号重排重建", topic="B", role="REFERENCE", type="__u64", shape="box"];
+  "C.value" [label="value 参数", topic="C", role="INPUT", type="__u32 or __u64", shape="oval"];
+  "C.index" [label="index 参数", topic="C", role="INPUT", type="int", shape="oval"];
+  "C.width" [label="入口规定的 w 为 32 或 64", topic="C", role="INPUT", type="model width", shape="oval"];
+  "C.count_expression" [label="w-1-index", topic="C", role="VALUE", type="int", shape="ellipse"];
+  "C.shift_u8" [label="局部 shift", topic="C", role="VALUE", type="__u8", shape="ellipse"];
+  "C.shift_promoted" [label="用作两次移位的 shift", topic="C", role="COUNT", type="int", shape="ellipse"];
+  "C.left_unsigned" [label="整字无符号左移", topic="C", role="VALUE", type="__u32 or __u64", shape="ellipse"];
+  "C.signed_cast" [label="右移前有符号转换", topic="C", role="VALUE", type="__s32 or __s64", shape="ellipse"];
+  "C.right_signed" [label="有符号右移", topic="C", role="VALUE", type="__s32 or __s64", shape="ellipse"];
+  "C.result" [label="返回有符号值", topic="C", role="RETURN", type="__s32 or __s64", shape="doublecircle"];
+  "C.cast_model" [label="二补数位型与超范围转换条件", topic="C", role="MODEL_CONDITION", type="", shape="diamond"];
+  "C.shift_model" [label="负值右移补符号位条件", topic="C", role="MODEL_CONDITION", type="", shape="diamond"];
+  "C.field" [label="直接取低位字段 m", topic="C", role="REFERENCE", type="math integer", shape="box"];
+  "C.field_sign" [label="字段符号位", topic="C", role="REFERENCE", type="0 or 1", shape="box"];
+  "C.reference" [label="直接字段公式", topic="C", role="REFERENCE", type="math integer", shape="box"];
+  "C.reference_bits" [label="同宽二补数位型", topic="C", role="REFERENCE", type="w bits", shape="box"];
+  "A01.return" [label="A01 返回字节", topic="A", role="CASE_VALUE", type="", shape="note"];
+  "A02.input" [label="A02 输入字节", topic="A", role="CASE_VALUE", type="", shape="note"];
+  "B01.return" [label="B01 返回字", topic="B", role="CASE_VALUE", type="", shape="note"];
+  "B02.input" [label="B02 输入字", topic="B", role="CASE_VALUE", type="", shape="note"];
+  "B03.halves" [label="B03 输入的高低两半", topic="B", role="CASE_VALUE", type="", shape="note"];
+  "B03.reference" [label="B03 半宽复合参照", topic="B", role="CASE_VALUE", type="", shape="note"];
+  "C01.low_byte" [label="C01 输入低字节", topic="C", role="CASE_VALUE", type="", shape="note"];
+  "A.shift" -> "A.p" [id="A.positive_mask", kind="SOURCE_VALUE", value_expr="p = shift & 7", condition="rol8 or ror8", source_anchors="MyOS2:178:E01|MyOS2:178:E02", label="p = shift & 7", style="solid"];
+  "A.shift" -> "A.negative_shift" [id="A.negate", kind="SOURCE_VALUE", value_expr="negative_shift = (-shift) mod 2^32", condition="rol8 or ror8", source_anchors="MyOS2:178:E01|MyOS2:178:E02|MyOS2:178:M01", label="negative_shift = (-shift) mod 2^32", style="solid"];
+  "A.negative_shift" -> "A.c" [id="A.negative_mask", kind="SOURCE_VALUE", value_expr="c = negative_shift & 7", condition="rol8 or ror8", source_anchors="MyOS2:178:E01|MyOS2:178:E02", label="c = negative_shift & 7", style="solid"];
+  "A.word" -> "A.word_for_shift" [id="A.input_word", kind="INTEGER_PROMOTION", value_expr="unsigned char -> int", condition="rol8 or ror8", source_anchors="MyOS2:178:E01|MyOS2:178:E02|MyOS2:178:O02|MyOS2:178:M01", label="unsigned char -> int", style="solid"];
+  "A.word_for_shift" -> "A.left" [id="A.word_to_left", kind="SOURCE_VALUE", value_expr="word_for_shift << left_count", condition="rol8 or ror8", source_anchors="MyOS2:178:E01|MyOS2:178:E02|MyOS2:178:M01", label="word_for_shift << left_count", style="solid"];
+  "A.word_for_shift" -> "A.right" [id="A.word_to_right", kind="SOURCE_VALUE", value_expr="word_for_shift >> right_count (nonnegative int)", condition="rol8 or ror8", source_anchors="MyOS2:178:E01|MyOS2:178:E02|MyOS2:178:M01", label="word_for_shift >> right_count (nonnegative int)", style="solid"];
+  "A.p" -> "A.left" [id="A.rol_left_count", kind="SHIFT_COUNT", value_expr="left_count = p", condition="rol8", source_anchors="MyOS2:178:E01", label="left_count = p", style="solid"];
+  "A.c" -> "A.right" [id="A.rol_right_count", kind="SHIFT_COUNT", value_expr="right_count = c", condition="rol8", source_anchors="MyOS2:178:E01", label="right_count = c", style="solid"];
+  "A.p" -> "A.right" [id="A.ror_right_count", kind="SHIFT_COUNT", value_expr="right_count = p", condition="ror8", source_anchors="MyOS2:178:E02", label="right_count = p", style="solid"];
+  "A.c" -> "A.left" [id="A.ror_left_count", kind="SHIFT_COUNT", value_expr="left_count = c", condition="ror8", source_anchors="MyOS2:178:E02", label="left_count = c", style="solid"];
+  "A.left" -> "A.or" [id="A.left_to_or", kind="SOURCE_VALUE", value_expr="or = left | right", condition="rol8 or ror8", source_anchors="MyOS2:178:E01|MyOS2:178:E02", label="or = left | right", style="solid"];
+  "A.right" -> "A.or" [id="A.right_to_or", kind="SOURCE_VALUE", value_expr="or = left | right", condition="rol8 or ror8", source_anchors="MyOS2:178:E01|MyOS2:178:E02", label="or = left | right", style="solid"];
+  "A.or" -> "A.result" [id="A.return", kind="RETURN_CONVERSION", value_expr="return = or mod 2^8 (__u8)", condition="rol8 or ror8", source_anchors="MyOS2:178:E01|MyOS2:178:E02|MyOS2:178:O02|MyOS2:178:M01", label="return = or mod 2^8 (__u8)", style="solid"];
+  "A.word" -> "A.reference" [id="A.reference_word", kind="INDEPENDENT_REFERENCE", value_expr="for each j with bit_j(word) = 1, output bit at mapped index", condition="rol8 or ror8", source_anchors="MyOS2:178:M04", label="for each j with bit_j(word) = 1, output bit at mapped index", style="dashed"];
+  "A.shift" -> "A.reference" [id="A.reference_rol_shift", kind="INDEPENDENT_REFERENCE", value_expr="mapped index = (j + shift) mod 8", condition="rol8", source_anchors="MyOS2:178:M04", label="mapped index = (j + shift) mod 8", style="dashed"];
+  "A.shift" -> "A.reference" [id="A.reference_ror_shift", kind="INDEPENDENT_REFERENCE", value_expr="mapped index = (j - shift) mod 8", condition="ror8", source_anchors="MyOS2:178:M04", label="mapped index = (j - shift) mod 8", style="dashed"];
+  "B.shift" -> "B.p" [id="B.positive_mask", kind="SOURCE_VALUE", value_expr="p = shift & 63", condition="rol64 or ror64", source_anchors="MyOS2:178:E03|MyOS2:178:E04", label="p = shift & 63", style="solid"];
+  "B.shift" -> "B.negative_shift" [id="B.negate", kind="SOURCE_VALUE", value_expr="negative_shift = (-shift) mod 2^32", condition="rol64 or ror64", source_anchors="MyOS2:178:E03|MyOS2:178:E04|MyOS2:178:M01", label="negative_shift = (-shift) mod 2^32", style="solid"];
+  "B.negative_shift" -> "B.c" [id="B.negative_mask", kind="SOURCE_VALUE", value_expr="c = negative_shift & 63", condition="rol64 or ror64", source_anchors="MyOS2:178:E03|MyOS2:178:E04", label="c = negative_shift & 63", style="solid"];
+  "B.word" -> "B.word_for_shift" [id="B.input_word", kind="TYPE_PRESERVATION", value_expr="word_for_shift = word (__u64)", condition="rol64 or ror64", source_anchors="MyOS2:178:E03|MyOS2:178:E04|MyOS2:178:O02|MyOS2:178:M01", label="word_for_shift = word (__u64)", style="solid"];
+  "B.word_for_shift" -> "B.left" [id="B.word_to_left", kind="SOURCE_VALUE", value_expr="(word_for_shift << left_count) mod 2^64", condition="rol64 or ror64", source_anchors="MyOS2:178:E03|MyOS2:178:E04|MyOS2:178:M01", label="(word_for_shift << left_count) mod 2^64", style="solid"];
+  "B.word_for_shift" -> "B.right" [id="B.word_to_right", kind="SOURCE_VALUE", value_expr="word_for_shift >> right_count (zero fill)", condition="rol64 or ror64", source_anchors="MyOS2:178:E03|MyOS2:178:E04|MyOS2:178:M01", label="word_for_shift >> right_count (zero fill)", style="solid"];
+  "B.p" -> "B.left" [id="B.rol_left_count", kind="SHIFT_COUNT", value_expr="left_count = p", condition="rol64", source_anchors="MyOS2:178:E03", label="left_count = p", style="solid"];
+  "B.c" -> "B.right" [id="B.rol_right_count", kind="SHIFT_COUNT", value_expr="right_count = c", condition="rol64", source_anchors="MyOS2:178:E03", label="right_count = c", style="solid"];
+  "B.p" -> "B.right" [id="B.ror_right_count", kind="SHIFT_COUNT", value_expr="right_count = p", condition="ror64", source_anchors="MyOS2:178:E04", label="right_count = p", style="solid"];
+  "B.c" -> "B.left" [id="B.ror_left_count", kind="SHIFT_COUNT", value_expr="left_count = c", condition="ror64", source_anchors="MyOS2:178:E04", label="left_count = c", style="solid"];
+  "B.left" -> "B.or" [id="B.left_to_or", kind="SOURCE_VALUE", value_expr="or = left | right", condition="rol64 or ror64", source_anchors="MyOS2:178:E03|MyOS2:178:E04", label="or = left | right", style="solid"];
+  "B.right" -> "B.or" [id="B.right_to_or", kind="SOURCE_VALUE", value_expr="or = left | right", condition="rol64 or ror64", source_anchors="MyOS2:178:E03|MyOS2:178:E04", label="or = left | right", style="solid"];
+  "B.or" -> "B.result" [id="B.return", kind="TYPE_PRESERVATION", value_expr="return = or (__u64)", condition="rol64 or ror64", source_anchors="MyOS2:178:E03|MyOS2:178:E04|MyOS2:178:O02|MyOS2:178:M01", label="return = or (__u64)", style="solid"];
+  "B.word" -> "B.reference" [id="B.reference_word", kind="INDEPENDENT_REFERENCE", value_expr="for each j with bit_j(word) = 1, output bit at mapped index", condition="rol64 or ror64", source_anchors="MyOS2:178:M04", label="for each j with bit_j(word) = 1, output bit at mapped index", style="dashed"];
+  "B.shift" -> "B.reference" [id="B.reference_rol_shift", kind="INDEPENDENT_REFERENCE", value_expr="mapped index = (j + shift) mod 64", condition="rol64", source_anchors="MyOS2:178:M04", label="mapped index = (j + shift) mod 64", style="dashed"];
+  "B.shift" -> "B.reference" [id="B.reference_ror_shift", kind="INDEPENDENT_REFERENCE", value_expr="mapped index = (j - shift) mod 64", condition="ror64", source_anchors="MyOS2:178:M04", label="mapped index = (j - shift) mod 64", style="dashed"];
+  "C.index" -> "C.count_expression" [id="C.sub_index", kind="SOURCE_VALUE", value_expr="count = (w-1) - index", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:E05|MyOS2:178:E06", label="count = (w-1) - index", style="solid"];
+  "C.width" -> "C.count_expression" [id="C.sub_width", kind="SOURCE_VALUE", value_expr="w-1 = 31", condition="sign_extend32; 0 <= index < 32", source_anchors="MyOS2:178:E05", label="w-1 = 31", style="solid"];
+  "C.width" -> "C.count_expression" [id="C.sub_width64", kind="SOURCE_VALUE", value_expr="w-1 = 63", condition="sign_extend64; 0 <= index < 64", source_anchors="MyOS2:178:E06", label="w-1 = 63", style="solid"];
+  "C.count_expression" -> "C.shift_u8" [id="C.save_count", kind="SOURCE_VALUE", value_expr="shift = (__u8)count", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:E05|MyOS2:178:E06", label="shift = (__u8)count", style="solid"];
+  "C.shift_u8" -> "C.shift_promoted" [id="C.promote_count", kind="INTEGER_PROMOTION", value_expr="unsigned char -> int", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:E05|MyOS2:178:E06|MyOS2:178:O02|MyOS2:178:M01", label="unsigned char -> int", style="solid"];
+  "C.value" -> "C.left_unsigned" [id="C.left_value", kind="SOURCE_VALUE", value_expr="u = (value << shift) mod 2^w", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:E05|MyOS2:178:E06|MyOS2:178:M01", label="u = (value << shift) mod 2^w", style="solid"];
+  "C.shift_promoted" -> "C.left_unsigned" [id="C.left_count", kind="SHIFT_COUNT", value_expr="left count = promoted shift", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:E05|MyOS2:178:E06", label="left count = promoted shift", style="solid"];
+  "C.left_unsigned" -> "C.signed_cast" [id="C.cast32", kind="SOURCE_VALUE", value_expr="v = (__s32)u", condition="sign_extend32; 0 <= index < 32", source_anchors="MyOS2:178:E05", label="v = (__s32)u", style="solid"];
+  "C.left_unsigned" -> "C.signed_cast" [id="C.cast64", kind="SOURCE_VALUE", value_expr="v = (__s64)u", condition="sign_extend64; 0 <= index < 64", source_anchors="MyOS2:178:E06", label="v = (__s64)u", style="solid"];
+  "C.cast_model" -> "C.signed_cast" [id="C.cast_dependency", kind="MODEL_CONDITION", value_expr="v = u - 2^w if u exceeds the signed maximum", condition="sign_extend32 or sign_extend64; 0 <= index < w; u >= 2^(w-1)", source_anchors="MyOS2:178:M02", label="v = u - 2^w if u exceeds the signed maximum", style="dotted"];
+  "C.signed_cast" -> "C.right_signed" [id="C.right_value", kind="SOURCE_VALUE", value_expr="r = v >> shift", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:E05|MyOS2:178:E06", label="r = v >> shift", style="solid"];
+  "C.shift_promoted" -> "C.right_signed" [id="C.right_count", kind="SHIFT_COUNT", value_expr="right count = promoted shift", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:E05|MyOS2:178:E06", label="right count = promoted shift", style="solid"];
+  "C.shift_model" -> "C.right_signed" [id="C.right_dependency", kind="MODEL_CONDITION", value_expr="r = floor(v / 2^shift)", condition="sign_extend32 or sign_extend64; 0 <= index < w; v < 0", source_anchors="MyOS2:178:M03", label="r = floor(v / 2^shift)", style="dotted"];
+  "C.right_signed" -> "C.result" [id="C.return", kind="TYPE_PRESERVATION", value_expr="return = r at signed width w", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:E05|MyOS2:178:E06", label="return = r at signed width w", style="solid"];
+  "C.value" -> "C.field" [id="C.ref_value", kind="INDEPENDENT_REFERENCE", value_expr="m = value mod 2^(index+1)", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:M05", label="m = value mod 2^(index+1)", style="dashed"];
+  "C.index" -> "C.field" [id="C.ref_index", kind="INDEPENDENT_REFERENCE", value_expr="field width = index + 1", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:M05", label="field width = index + 1", style="dashed"];
+  "C.field" -> "C.field_sign" [id="C.ref_sign_field", kind="INDEPENDENT_REFERENCE", value_expr="s = floor(m / 2^index)", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:M05", label="s = floor(m / 2^index)", style="dashed"];
+  "C.index" -> "C.field_sign" [id="C.ref_sign_index", kind="INDEPENDENT_REFERENCE", value_expr="the sign bit is at index", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:M05", label="the sign bit is at index", style="dashed"];
+  "C.field" -> "C.reference" [id="C.ref_signed_positive", kind="INDEPENDENT_REFERENCE", value_expr="r_ref = m", condition="sign_extend32 or sign_extend64; 0 <= index < w; s = 0", source_anchors="MyOS2:178:M05", label="r_ref = m", style="dashed"];
+  "C.field" -> "C.reference" [id="C.ref_signed_negative", kind="INDEPENDENT_REFERENCE", value_expr="r_ref = m - 2^(index+1)", condition="sign_extend32 or sign_extend64; 0 <= index < w; s = 1", source_anchors="MyOS2:178:M05", label="r_ref = m - 2^(index+1)", style="dashed"];
+  "C.field_sign" -> "C.reference" [id="C.ref_sign_choice", kind="REFERENCE_CONDITION", value_expr="s chooses the field-value formula", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:M05", label="s chooses the field-value formula", style="dashed"];
+  "C.index" -> "C.reference" [id="C.ref_exponent", kind="INDEPENDENT_REFERENCE", value_expr="subtracted weight = 2^(index+1)", condition="sign_extend32 or sign_extend64; 0 <= index < w; s = 1", source_anchors="MyOS2:178:M05", label="subtracted weight = 2^(index+1)", style="dashed"];
+  "C.reference" -> "C.reference_bits" [id="C.ref_output_bits", kind="INDEPENDENT_REFERENCE", value_expr="r_ref mod 2^w", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:M02|MyOS2:178:M05", label="r_ref mod 2^w", style="dashed"];
+  "C.width" -> "C.reference_bits" [id="C.ref_output_width", kind="INDEPENDENT_REFERENCE", value_expr="bit encoding width = w", condition="sign_extend32 or sign_extend64; 0 <= index < w", source_anchors="MyOS2:178:M01|MyOS2:178:M02|MyOS2:178:M05", label="bit encoding width = w", style="dashed"];
+  "A01.return" -> "A02.input" [id="A.inverse_pair", kind="SAMPLE_RELATION", value_expr="A02.word = A01.return; +3-11 = 0 mod 8", condition="A01 then A02", source_anchors="MyOS2:178:A01|MyOS2:178:A02|MyOS2:178:M04|MyOS2:178:M06", label="A02.word = A01.return; +3-11 = 0 mod 8", style="dashed"];
+  "B01.return" -> "B02.input" [id="B.inverse_pair", kind="SAMPLE_RELATION", value_expr="B02.word = B01.return; +65-1 = 0 mod 64", condition="B01 then B02", source_anchors="MyOS2:178:B01|MyOS2:178:B02|MyOS2:178:M04|MyOS2:178:M06", label="B02.word = B01.return; +65-1 = 0 mod 64", style="dashed"];
+  "B03.halves" -> "B03.reference" [id="B.half_width_check", kind="INDEPENDENT_REFERENCE", value_expr="low32 * 2^32 + high32", condition="B03; shift = 32", source_anchors="MyOS2:178:B03|MyOS2:178:M04|MyOS2:178:M06", label="low32 * 2^32 + high32", style="dashed"];
+  "A01.return" -> "C01.low_byte" [id="A.C_shared_byte", kind="SAMPLE_RELATION", value_expr="A01.return = C01.value mod 2^8", condition="given A01 and C01 inputs", source_anchors="MyOS2:178:A01|MyOS2:178:C01|MyOS2:178:M06", label="A01.return = C01.value mod 2^8", style="dashed"];
+}
