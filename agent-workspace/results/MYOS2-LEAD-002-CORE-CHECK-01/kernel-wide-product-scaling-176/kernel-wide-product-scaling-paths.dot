@@ -1,0 +1,755 @@
+/*
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+record_type: wide_product_scaling_graph
+evidence_class: 固定源码位置、旧边定点修正与有界算术比较
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-02'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+phase: 2
+source_pin_short12: a039d9803ade
+lead_release_short12: a2dbc69c5058
+exec_parent_short12: 3221fd6694e9
+direct_master_short12: e8e60cd19540
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-36
+author_instance_id: 01a235e6-b118-7e41-bbda-3a254d9d0298
+author_agent_path: /root/author_176
+client_selected_effort: max
+publisher_designated: MYOS2-A-X14
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+backend_attestation: UNATTESTED
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/246-kernel-wide-product-scaling-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/kernel-rtc-calendar-fields-paths.dot
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/evidence.md
+- mykernel/drivers/rtc/lib.c
+- mykernel/include/linux/kernel/math64.h
+- mykernel/include/linux/kernel/math.h
+- mykernel/include/linux/kernel/asm-generic/div64.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+input_identities:
+- path: agent-workspace/lead/MYOS2-LEAD-002/246-kernel-wide-product-scaling-contract.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: a2dbc69c5058
+  blob_short12: b826b0f04ff8
+  read_lines:
+  - - 1
+    - 275
+- path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: a2dbc69c5058
+  blob_short12: a4b8ad10abdf
+  read_lines:
+  - - 74
+    - 94
+  - - 251
+    - 274
+  - - 280
+    - 306
+  - - 336
+    - 354
+- path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/facts-and-boundaries.yaml
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: 3221fd6694e9
+  blob_short12: fd7e9221dc2d
+  read_lines:
+  - - 493
+    - 514
+  - - 533
+    - 554
+  - - 613
+    - 634
+  - - 733
+    - 754
+  - - 774
+    - 799
+  - - 800
+    - 825
+  - - 852
+    - 877
+  - - 904
+    - 929
+  - - 1517
+    - 1532
+  - - 1567
+    - 1602
+  - - 1621
+    - 1629
+- path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/kernel-rtc-calendar-fields-paths.dot
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: 3221fd6694e9
+  blob_short12: 7cf9387634c3
+  read_lines:
+  - - 208
+    - 209
+  - - 214
+    - 217
+  - - 220
+    - 220
+- path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/evidence.md
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: 3221fd6694e9
+  blob_short12: 795418c125bc
+  read_lines:
+  - - 232
+    - 256
+  - - 323
+    - 397
+  - - 433
+    - 459
+- path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  read_lines:
+  - - 55
+    - 144
+- path: mykernel/include/linux/kernel/math64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 597ff38492e5
+  read_lines:
+  - - 5
+    - 7
+  - - 55
+    - 59
+  - - 128
+    - 136
+  - - 156
+    - 170
+  - - 188
+    - 277
+- path: mykernel/include/linux/kernel/math.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: a83a89133d87
+  read_lines:
+  - - 119
+    - 140
+- path: mykernel/include/linux/kernel/asm-generic/div64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 0bfc03b66e5f
+  read_lines:
+  - - 26
+    - 27
+  - - 44
+    - 50
+- path: mykernel/include/linux/kernel/types.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: ef531baa8317
+  read_lines:
+  - - 46
+    - 46
+  - - 122
+    - 125
+- path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 101d49bbd30f
+  read_lines:
+  - - 11
+    - 21
+- path: mykernel/include/uapi/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 14802a5ae5f4
+  read_lines:
+  - - 26
+    - 35
+status: final
+open_questions:
+- R175-01、R175-02 待本批独审。
+- 实际构建选路、联合体布局、工具链产物及题外输入待证。
+supersedes:
+  CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01:
+    scope: 局部 is_leap_year 的两个完整分支值
+    targets:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/facts-and-boundaries.yaml
+      branch: claude/dazzling-cori-q0dnyt
+      commit_short12: 3221fd6694e9
+      blob_short12: fd7e9221dc2d
+      read_lines:
+      - - 1517
+        - 1532
+      edge_ids:
+      - year.leap_yoc
+      - year.leap_century
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/kernel-rtc-calendar-fields-paths.dot
+      branch: claude/dazzling-cori-q0dnyt
+      commit_short12: 3221fd6694e9
+      blob_short12: 7cf9387634c3
+      read_lines:
+      - - 208
+        - 209
+      edge_ids:
+      - year.leap_yoc
+      - year.leap_century
+    fixed_source:
+      path: mykernel/drivers/rtc/lib.c
+      branch: time
+      commit_short12: a039d9803ade
+      blob_short12: 7403f071caae
+      read_lines:
+      - - 111
+        - 112
+      definition: rtc_time64_to_tm
+      definition_lines:
+      - 55
+      - 144
+      evidence:
+      - MyOS2:175:E08
+  CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02:
+    scope: 年份加布尔量的数值边及月份／年内日相邻守卫
+    targets:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/facts-and-boundaries.yaml
+      branch: claude/dazzling-cori-q0dnyt
+      commit_short12: 3221fd6694e9
+      blob_short12: fd7e9221dc2d
+      read_lines:
+      - - 1567
+        - 1602
+      - - 1621
+        - 1629
+      edge_ids:
+      - normalize.year_guard
+      - normalize.month_guard
+      - normalize.yday_guard
+      - normalize.year_jan_feb
+      - normalize.year_mar_dec
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/kernel-rtc-calendar-fields-paths.dot
+      branch: claude/dazzling-cori-q0dnyt
+      commit_short12: 3221fd6694e9
+      blob_short12: 7cf9387634c3
+      read_lines:
+      - - 214
+        - 217
+      - - 220
+        - 220
+      edge_ids:
+      - normalize.year_guard
+      - normalize.month_guard
+      - normalize.yday_guard
+      - normalize.year_jan_feb
+      - normalize.year_mar_dec
+    fixed_source:
+      path: mykernel/drivers/rtc/lib.c
+      branch: time
+      commit_short12: a039d9803ade
+      blob_short12: 7403f071caae
+      read_lines:
+      - - 122
+        - 122
+      - - 125
+        - 127
+      - - 129
+        - 130
+      - - 133
+        - 136
+      definition: rtc_time64_to_tm
+      definition_lines:
+      - 55
+      - 144
+      evidence:
+      - MyOS2:175:E10
+      - MyOS2:175:E11
+      - MyOS2:175:E12
+      - MyOS2:175:E13
+corrections_175:
+  applies_in: 175 指定 RTC 样例。always 在本段表示该计算每次求值。
+  rtc_recheck_inputs_seconds:
+    T04: 946684799
+    T05: 946684800
+    T07: 951868800
+    T10: 4107542400
+  leap_predicate: 'year_of_century != 0 ? year_of_century % 4 == 0 : century % 4 == 0'
+  legacy_edge_ids:
+  - year.leap_yoc
+  - year.leap_century
+  - normalize.year_guard
+  - normalize.month_guard
+  - normalize.yday_guard
+  retired_example_groups:
+  - normalize.year_jan_feb
+  - normalize.year_mar_dec
+  group_treatment: 旧加 0／加 1 两项是样例分组，新图以统一加法表示。
+  evidence_use: 旧证据记为 MyOS2:175，P6 另计。
+layouts:
+  applies_to:
+  - mul_u64_u64_shr 软件定义
+  - mul_u64_u32_div
+  endian_defined:
+    guard: defined(__BIG_ENDIAN)
+    declaration: u32 high, low
+  endian_undefined:
+    guard: '!defined(__BIG_ENDIAN)'
+    declaration: u32 low, high
+  numeric_model: 所选布局的 l.low、l.high 分别对应 ll 数值的低和高 32 位。
+  locations:
+  - MyOS2:176:O04
+  - MyOS2:176:O07
+edge_semantics:
+  CONFIG_SELECT: guard 是选择定义的预处理条件。
+  GUARD_CONTROL: guard 是源选择所用判断，或按先前返回收窄后的有效条件。
+  CONDITIONAL_VALUE: guard 指该次选值适用的条件。
+  VALUE_FLOW: 描述输入或算式；always 表示进入本处之后无额外条件。
+  FUNCTION_CALL: 发生于给定函数体的调用；目标可为此调用点的结果。
+  MACRO_EXPANSION: 指出展开入口；MACRO_RESULT 表示语句表达式的值。
+  WRITEBACK: 改变函数局部对象；FIELD_WRITE 指输出对象字段。
+  RETURN_VALUE: 指明函数返回式；DISCARDED_VALUE 标记被丢弃的宏余数。
+  MODEL_COMPARE: 只以 C04 的同一组值作数值对照，使用虚线。
+locators:
+  MyOS2:176:E01:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_u32_u32
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 132
+    - 134
+    physical_lines:
+    - 133
+    - 133
+    window_sha256_short12: 7001aa8c2cb7
+  MyOS2:176:E02:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_u64_u64_shr
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 165
+    - 168
+    physical_lines:
+    - 167
+    - 167
+    window_sha256_short12: a522ea919d32
+  MyOS2:176:E03:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_u64_u64_shr
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 189
+    - 229
+    physical_lines:
+    - 206
+    - 209
+    window_sha256_short12: ec3354935d3c
+  MyOS2:176:E04:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_u64_u64_shr
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 189
+    - 229
+    physical_lines:
+    - 216
+    - 218
+    window_sha256_short12: 1b666ef1b2f7
+  MyOS2:176:E05:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_u64_u64_shr
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 189
+    - 229
+    physical_lines:
+    - 224
+    - 228
+    window_sha256_short12: c1b718d55bc9
+  MyOS2:176:E06:
+    path: mykernel/include/linux/kernel/math.h
+    symbol: abs
+    git_blob_short12: a83a89133d87
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 119
+    - 134
+    physical_lines:
+    - 119
+    - 120
+    window_sha256_short12: 577cdae68769
+  MyOS2:176:E07:
+    path: mykernel/include/linux/kernel/math.h
+    symbol: __abs_choose_expr
+    git_blob_short12: a83a89133d87
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 136
+    - 140
+    physical_lines:
+    - 136
+    - 139
+    window_sha256_short12: 4b4f082bff6e
+  MyOS2:176:E08:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_s64_u64_shr
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 234
+    - 247
+    physical_lines:
+    - 241
+    - 241
+    window_sha256_short12: da0df98484ef
+  MyOS2:176:E09:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_s64_u64_shr
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 234
+    - 247
+    physical_lines:
+    - 243
+    - 246
+    window_sha256_short12: 1c3872444e4e
+  MyOS2:176:E10:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_u64_u32_div
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 251
+    - 276
+    physical_lines:
+    - 264
+    - 266
+    window_sha256_short12: 0a94245eb597
+  MyOS2:176:E11:
+    path: mykernel/include/linux/kernel/asm-generic/div64.h
+    symbol: do_div
+    git_blob_short12: 0bfc03b66e5f
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 44
+    - 50
+    physical_lines:
+    - 47
+    - 49
+    window_sha256_short12: e6799c3363d9
+  MyOS2:176:E12:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_u64_u32_div
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 251
+    - 276
+    physical_lines:
+    - 269
+    - 269
+    window_sha256_short12: bbc963e4fa6d
+  MyOS2:176:E13:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_u64_u32_div
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 251
+    - 276
+    physical_lines:
+    - 272
+    - 275
+    window_sha256_short12: 40ff6405a2b9
+  MyOS2:176:O03:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_u64_u64_shr
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    physical_lines:
+    - 156
+    - 170
+  MyOS2:176:O04:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_u64_u64_shr
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    physical_lines:
+    - 188
+    - 204
+  MyOS2:176:O05:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_u64_u64_shr
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    physical_lines:
+    - 230
+    - 231
+  MyOS2:176:O06:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_s64_u64_shr
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    physical_lines:
+    - 233
+    - 236
+  MyOS2:176:O07:
+    path: mykernel/include/linux/kernel/math64.h
+    symbol: mul_u64_u32_div
+    git_blob_short12: 597ff38492e5
+    commit_short12: a039d9803ade
+    physical_lines:
+    - 248
+    - 264
+  MyOS2:176:O09:
+    path: mykernel/include/linux/kernel/math.h
+    symbol: abs / __abs_choose_expr
+    git_blob_short12: a83a89133d87
+    commit_short12: a039d9803ade
+    physical_lines:
+    - 119
+    - 140
+  MyOS2:176:O11:
+    path: mykernel/include/linux/kernel/asm-generic/div64.h
+    symbol: do_div
+    git_blob_short12: 0bfc03b66e5f
+    commit_short12: a039d9803ade
+    physical_lines:
+    - 44
+    - 50
+  MyOS2:176:O13:
+    path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+    symbol: s32/u32/s64/u64
+    git_blob_short12: 101d49bbd30f
+    commit_short12: a039d9803ade
+    physical_lines:
+    - 11
+    - 21
+  MyOS2:176:O14:
+    path: mykernel/include/uapi/asm-generic/int-ll64.h
+    symbol: __s32/__u32/__s64/__u64
+    git_blob_short12: 14802a5ae5f4
+    commit_short12: a039d9803ade
+    physical_lines:
+    - 26
+    - 35
+  MyOS2:175:E08:
+    path: mykernel/drivers/rtc/lib.c
+    symbol: rtc_time64_to_tm
+    git_blob_short12: 7403f071caae
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 55
+    - 144
+    physical_lines:
+    - 110
+    - 112
+    window_sha256_short12: b7e1d253ccb8
+    published_carrier: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/evidence.md
+    published_commit_short12: 3221fd6694e9
+    published_blob_short12: 795418c125bc
+    carrier_lines:
+    - 323
+    - 334
+  MyOS2:175:E10:
+    path: mykernel/drivers/rtc/lib.c
+    symbol: rtc_time64_to_tm
+    git_blob_short12: 7403f071caae
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 55
+    - 144
+    physical_lines:
+    - 122
+    - 122
+    window_sha256_short12: 9ba624f9ed61
+    published_carrier: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/evidence.md
+    published_commit_short12: 3221fd6694e9
+    published_blob_short12: 795418c125bc
+    carrier_lines:
+    - 349
+    - 358
+  MyOS2:175:E11:
+    path: mykernel/drivers/rtc/lib.c
+    symbol: rtc_time64_to_tm
+    git_blob_short12: 7403f071caae
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 55
+    - 144
+    physical_lines:
+    - 125
+    - 127
+    window_sha256_short12: f31434339d45
+    published_carrier: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/evidence.md
+    published_commit_short12: 3221fd6694e9
+    published_blob_short12: 795418c125bc
+    carrier_lines:
+    - 360
+    - 371
+  MyOS2:175:E12:
+    path: mykernel/drivers/rtc/lib.c
+    symbol: rtc_time64_to_tm
+    git_blob_short12: 7403f071caae
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 55
+    - 144
+    physical_lines:
+    - 129
+    - 130
+    window_sha256_short12: 777df7a8cbe7
+    published_carrier: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/evidence.md
+    published_commit_short12: 3221fd6694e9
+    published_blob_short12: 795418c125bc
+    carrier_lines:
+    - 373
+    - 383
+  MyOS2:175:E13:
+    path: mykernel/drivers/rtc/lib.c
+    symbol: rtc_time64_to_tm
+    git_blob_short12: 7403f071caae
+    commit_short12: a039d9803ade
+    definition_lines:
+    - 55
+    - 144
+    physical_lines:
+    - 133
+    - 136
+    window_sha256_short12: 1fc4dc60a2b9
+    published_carrier: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/evidence.md
+    published_commit_short12: 3221fd6694e9
+    published_blob_short12: 795418c125bc
+    carrier_lines:
+    - 385
+    - 397
+*/
+digraph kernel_wide_product_scaling_176 {
+  graph [rankdir="LR", charset="UTF-8"];
+  "rtc.yoc" [id="rtc.yoc", label="世纪内年", kind="VALUE"];
+  "rtc.century" [id="rtc.century", label="世纪号", kind="VALUE"];
+  "rtc.is_leap_year_local" [id="rtc.is_leap_year_local", label="局部布尔 is_leap_year", kind="BOOL"];
+  "rtc.march_day0" [id="rtc.march_day0", label="三月起算 d", kind="VALUE"];
+  "rtc.jan_feb" [id="rtc.jan_feb", label="一二月布尔 is_Jan_or_Feb", kind="BOOL"];
+  "rtc.calc_year" [id="rtc.calc_year", label="计算年", kind="VALUE"];
+  "gregorian.year" [id="gregorian.year", label="同一次年份加法的结果", kind="VALUE"];
+  "gregorian.mon0" [id="gregorian.mon0", label="公历零起月", kind="VALUE"];
+  "gregorian.yday0" [id="gregorian.yday0", label="公历零起年内日", kind="VALUE"];
+  "rtc.tm_yday" [id="rtc.tm_yday", label="输出一基年内日", kind="OUTPUT_FIELD"];
+  "mul_u64_u64_shr" [id="mul_u64_u64_shr", label="A 通用入口", kind="FUNCTION"];
+  "a.int128" [id="a.int128", label="A 宽类型定义", kind="DEFINITION"];
+  "a.words" [id="a.words", label="A 软件分字定义", kind="DEFINITION"];
+  "a.product" [id="a.product", label="128 位乘积", kind="VALUE"];
+  "a.shift" [id="a.shift", label="unsigned int shift", kind="VALUE"];
+  "a.rl" [id="a.rl", label="低低部分积 rl.ll 原值", kind="CALL_RESULT"];
+  "a.rm" [id="a.rm", label="低高部分积 rm.ll", kind="CALL_RESULT"];
+  "a.rn" [id="a.rn", label="高低部分积 rn.ll", kind="CALL_RESULT"];
+  "a.rh" [id="a.rh", label="高高部分积 rh.ll 原值", kind="CALL_RESULT"];
+  "a.c1" [id="a.c1", label="第一次 u64 c", kind="VALUE"];
+  "a.carry1" [id="a.carry1", label="c1 的高 32 位", kind="VALUE"];
+  "a.c2" [id="a.c2", label="第二次 u64 c", kind="VALUE"];
+  "a.carry2" [id="a.carry2", label="c2 的高 32 位", kind="VALUE"];
+  "a.l" [id="a.l", label="重组后的 rl.ll 低半 L", kind="VALUE"];
+  "a.h" [id="a.h", label="重组后的 rh.ll 高半 H", kind="VALUE"];
+  "a.low" [id="a.low", label="零位移返回式", kind="VALUE"];
+  "a.join" [id="a.join", label="跨半部返回式", kind="VALUE"];
+  "a.high" [id="a.high", label="高半返回式", kind="VALUE"];
+  "a.return" [id="a.return", label="A 的 u64 返回", kind="RETURN"];
+  "mul_s64_u64_shr" [id="mul_s64_u64_shr", label="B 通用入口", kind="FUNCTION"];
+  "abs" [id="abs", label="abs(a) 外宏", kind="MACRO"];
+  "__abs_choose_expr" [id="__abs_choose_expr", label="内宏第一个 long long 候选", kind="MACRO"];
+  "b.abs" [id="b.abs", label="从 signed long long 临时值得到幅值", kind="VALUE"];
+  "b.ret" [id="b.ret", label="A 返回后的局部 u64 ret", kind="VALUE"];
+  "b.a" [id="b.a", label="原有符号实参 a", kind="VALUE"];
+  "b.negative" [id="b.negative", label="先转换再取负的 s64 值", kind="VALUE"];
+  "b.final" [id="b.final", label="末态 u64 ret", kind="VALUE"];
+  "b.return" [id="b.return", label="B 的 u64 返回", kind="RETURN"];
+  "mul_u64_u32_div" [id="mul_u64_u32_div", label="C 通用入口", kind="FUNCTION"];
+  "c.rl0" [id="c.rl0", label="低部分积 rl.ll 原值", kind="CALL_RESULT"];
+  "c.high_partial" [id="c.high_partial", label="高部分积", kind="CALL_RESULT"];
+  "c.n1" [id="c.n1", label="首个被除数 rh.ll", kind="VALUE"];
+  "c.div1" [id="c.div1", label="第一次 do_div 展开", kind="MACRO_EXPANSION_SITE"];
+  "c.qh" [id="c.qh", label="第一次写回的商 rh.ll", kind="VALUE"];
+  "c.r1" [id="c.r1", label="第一次表达式的余数", kind="VALUE"];
+  "c.n2" [id="c.n2", label="第二次展开前的 rl.ll", kind="VALUE"];
+  "c.div2" [id="c.div2", label="第二次 do_div 展开", kind="MACRO_EXPANSION_SITE"];
+  "c.ql" [id="c.ql", label="第二次写回的商 rl.ll", kind="VALUE"];
+  "c.r2" [id="c.r2", label="第二次表达式的余数", kind="VALUE"];
+  "c.discard" [id="c.discard", label="丢弃宏表达式结果", kind="DISCARD"];
+  "c.final" [id="c.final", label="高低商拼成的 rl.ll", kind="VALUE"];
+  "c.return" [id="c.return", label="C 的 u64 返回", kind="RETURN"];
+  "rtc.yoc" -> "rtc.is_leap_year_local" [id="year.leap_yoc", kind="CONDITIONAL_VALUE", expression="year_of_century % 4 == 0", guard="year_of_century != 0", operand="", locators="MyOS2:175:E08", style="solid", label="CONDITIONAL_VALUE · year.leap_yoc"];
+  "rtc.century" -> "rtc.is_leap_year_local" [id="year.leap_century", kind="CONDITIONAL_VALUE", expression="century % 4 == 0", guard="year_of_century == 0", operand="", locators="MyOS2:175:E08", style="solid", label="CONDITIONAL_VALUE · year.leap_century"];
+  "rtc.jan_feb" -> "gregorian.year" [id="normalize.year_guard", kind="VALUE_FLOW", expression="year + is_Jan_or_Feb", guard="always", operand="is_Jan_or_Feb", locators="MyOS2:175:E10 MyOS2:175:E11", style="solid", label="VALUE_FLOW · normalize.year_guard"];
+  "rtc.jan_feb" -> "gregorian.mon0" [id="normalize.month_guard", kind="GUARD_CONTROL", expression="is_Jan_or_Feb ? month - 12 : month", guard="is_Jan_or_Feb", operand="", locators="MyOS2:175:E10 MyOS2:175:E11", style="solid", label="GUARD_CONTROL · normalize.month_guard"];
+  "rtc.jan_feb" -> "gregorian.yday0" [id="normalize.yday_guard", kind="GUARD_CONTROL", expression="is_Jan_or_Feb ? day_of_year - 306 : day_of_year + 31 + 28 + is_leap_year", guard="is_Jan_or_Feb", operand="", locators="MyOS2:175:E10 MyOS2:175:E12", style="solid", label="GUARD_CONTROL · normalize.yday_guard"];
+  "rtc.march_day0" -> "rtc.jan_feb" [id="rtc.jan_feb.value_source", kind="VALUE_FLOW", expression="day_of_year >= 306", guard="always", operand="", locators="MyOS2:175:E10", style="solid", label="VALUE_FLOW · rtc.jan_feb.value_source"];
+  "rtc.calc_year" -> "gregorian.year" [id="rtc.year.computation_operand", kind="VALUE_FLOW", expression="year + is_Jan_or_Feb", guard="always", operand="year", locators="MyOS2:175:E11", style="solid", label="VALUE_FLOW · rtc.year.computation_operand"];
+  "gregorian.yday0" -> "rtc.tm_yday" [id="rtc.yday.output", kind="FIELD_WRITE", expression="(int) day_of_year + 1", guard="always", operand="", locators="MyOS2:175:E13", style="solid", label="FIELD_WRITE · rtc.yday.output"];
+  "mul_u64_u64_shr" -> "a.int128" [id="a.config.int128", kind="CONFIG_SELECT", expression="unsigned __int128 定义", guard="defined(CONFIG_ARCH_SUPPORTS_INT128) && defined(__SIZEOF_INT128__) && !defined(mul_u64_u64_shr)", operand="", locators="MyOS2:176:O03", style="solid", label="CONFIG_SELECT · a.config.int128"];
+  "mul_u64_u64_shr" -> "a.words" [id="a.config.words", kind="CONFIG_SELECT", expression="外层 #else 软件定义", guard="!(defined(CONFIG_ARCH_SUPPORTS_INT128) && defined(__SIZEOF_INT128__)) && !defined(mul_u64_u64_shr)", operand="", locators="MyOS2:176:O03 MyOS2:176:O04 MyOS2:176:O05", style="solid", label="CONFIG_SELECT · a.config.words"];
+  "a.int128" -> "a.product" [id="a.int128.product", kind="VALUE_FLOW", expression="(unsigned __int128)a * mul", guard="always", operand="", locators="MyOS2:176:E02", style="solid", label="VALUE_FLOW · a.int128.product"];
+  "a.shift" -> "a.return" [id="a.int128.shift_input", kind="VALUE_FLOW", expression="shift", guard="always", operand="", locators="MyOS2:176:E02 MyOS2:176:O03", style="solid", label="VALUE_FLOW · a.int128.shift_input"];
+  "a.product" -> "a.return" [id="a.int128.return", kind="RETURN_VALUE", expression="(u64)(((unsigned __int128)a * mul) >> shift)", guard="always", operand="", locators="MyOS2:176:E02", style="solid", label="RETURN_VALUE · a.int128.return"];
+  "a.words" -> "a.rl" [id="a.words.rl", kind="FUNCTION_CALL", expression="rl.ll = mul_u32_u32(a0.l.low, b0.l.low)", guard="always", operand="", locators="MyOS2:176:E01 MyOS2:176:E03 MyOS2:176:O04", style="solid", label="FUNCTION_CALL · a.words.rl"];
+  "a.words" -> "a.rm" [id="a.words.rm", kind="FUNCTION_CALL", expression="rm.ll = mul_u32_u32(a0.l.low, b0.l.high)", guard="always", operand="", locators="MyOS2:176:E01 MyOS2:176:E03 MyOS2:176:O04", style="solid", label="FUNCTION_CALL · a.words.rm"];
+  "a.words" -> "a.rn" [id="a.words.rn", kind="FUNCTION_CALL", expression="rn.ll = mul_u32_u32(a0.l.high, b0.l.low)", guard="always", operand="", locators="MyOS2:176:E01 MyOS2:176:E03 MyOS2:176:O04", style="solid", label="FUNCTION_CALL · a.words.rn"];
+  "a.words" -> "a.rh" [id="a.words.rh", kind="FUNCTION_CALL", expression="rh.ll = mul_u32_u32(a0.l.high, b0.l.high)", guard="always", operand="", locators="MyOS2:176:E01 MyOS2:176:E03 MyOS2:176:O04", style="solid", label="FUNCTION_CALL · a.words.rh"];
+  "a.rl" -> "a.c1" [id="a.c1.rl", kind="VALUE_FLOW", expression="(u64)rl.l.high + rm.l.low + rn.l.low", guard="always", operand="(u64)rl.l.high", locators="MyOS2:176:E04", style="solid", label="VALUE_FLOW · a.c1.rl"];
+  "a.rm" -> "a.c1" [id="a.c1.rm", kind="VALUE_FLOW", expression="rm.l.low", guard="always", operand="", locators="MyOS2:176:E04", style="solid", label="VALUE_FLOW · a.c1.rm"];
+  "a.rn" -> "a.c1" [id="a.c1.rn", kind="VALUE_FLOW", expression="rn.l.low", guard="always", operand="", locators="MyOS2:176:E04", style="solid", label="VALUE_FLOW · a.c1.rn"];
+  "a.c1" -> "a.l" [id="a.c1.low_write", kind="WRITEBACK", expression="rl.l.high = (u32)c", guard="always", operand="", locators="MyOS2:176:E04", style="solid", label="WRITEBACK · a.c1.low_write"];
+  "a.rl" -> "a.l" [id="a.l.original_low", kind="VALUE_FLOW", expression="rl.l.low", guard="always", operand="", locators="MyOS2:176:E03 MyOS2:176:E04", style="solid", label="VALUE_FLOW · a.l.original_low"];
+  "a.c1" -> "a.carry1" [id="a.c1.carry", kind="VALUE_FLOW", expression="c >> 32", guard="always", operand="", locators="MyOS2:176:E04", style="solid", label="VALUE_FLOW · a.c1.carry"];
+  "a.carry1" -> "a.c2" [id="a.c2.carry1", kind="VALUE_FLOW", expression="(c >> 32) + rm.l.high + rn.l.high + rh.l.low", guard="always", operand="c >> 32", locators="MyOS2:176:E04", style="solid", label="VALUE_FLOW · a.c2.carry1"];
+  "a.rm" -> "a.c2" [id="a.c2.rm", kind="VALUE_FLOW", expression="rm.l.high", guard="always", operand="", locators="MyOS2:176:E04", style="solid", label="VALUE_FLOW · a.c2.rm"];
+  "a.rn" -> "a.c2" [id="a.c2.rn", kind="VALUE_FLOW", expression="rn.l.high", guard="always", operand="", locators="MyOS2:176:E04", style="solid", label="VALUE_FLOW · a.c2.rn"];
+  "a.rh" -> "a.c2" [id="a.c2.rh", kind="VALUE_FLOW", expression="rh.l.low", guard="always", operand="", locators="MyOS2:176:E04", style="solid", label="VALUE_FLOW · a.c2.rh"];
+  "a.c2" -> "a.h" [id="a.c2.low_write", kind="WRITEBACK", expression="rh.l.low = (u32)c", guard="always", operand="", locators="MyOS2:176:E04", style="solid", label="WRITEBACK · a.c2.low_write"];
+  "a.c2" -> "a.carry2" [id="a.c2.carry", kind="VALUE_FLOW", expression="c >> 32", guard="always", operand="", locators="MyOS2:176:E04", style="solid", label="VALUE_FLOW · a.c2.carry"];
+  "a.rh" -> "a.h" [id="a.h.original_high", kind="VALUE_FLOW", expression="rh.l.high", guard="always", operand="", locators="MyOS2:176:E04", style="solid", label="VALUE_FLOW · a.h.original_high"];
+  "a.carry2" -> "a.h" [id="a.h.high_write", kind="WRITEBACK", expression="rh.l.high = (c >> 32) + rh.l.high", guard="always", operand="", locators="MyOS2:176:E04", style="solid", label="WRITEBACK · a.h.high_write"];
+  "a.shift" -> "a.low" [id="a.shift.zero_guard", kind="GUARD_CONTROL", expression="if (shift == 0)", guard="shift == 0", operand="", locators="MyOS2:176:E05", style="solid", label="GUARD_CONTROL · a.shift.zero_guard"];
+  "a.shift" -> "a.join" [id="a.shift.join_guard", kind="GUARD_CONTROL", expression="if (shift < 64)，在零位移提前返回之后", guard="0 < shift && shift < 64", operand="", locators="MyOS2:176:E05", style="solid", label="GUARD_CONTROL · a.shift.join_guard"];
+  "a.shift" -> "a.high" [id="a.shift.high_guard", kind="GUARD_CONTROL", expression="前两路均未返回时继续到最后一式", guard="64 <= shift && shift <= 127", operand="", locators="MyOS2:176:E05", style="solid", label="GUARD_CONTROL · a.shift.high_guard"];
+  "a.l" -> "a.low" [id="a.shift.low_value", kind="CONDITIONAL_VALUE", expression="rl.ll", guard="shift == 0", operand="", locators="MyOS2:176:E05", style="solid", label="CONDITIONAL_VALUE · a.shift.low_value"];
+  "a.l" -> "a.join" [id="a.shift.join_low", kind="CONDITIONAL_VALUE", expression="rl.ll >> shift", guard="0 < shift && shift < 64", operand="", locators="MyOS2:176:E05", style="solid", label="CONDITIONAL_VALUE · a.shift.join_low"];
+  "a.h" -> "a.join" [id="a.shift.join_high", kind="CONDITIONAL_VALUE", expression="rh.ll << (64 - shift)", guard="0 < shift && shift < 64", operand="", locators="MyOS2:176:E05", style="solid", label="CONDITIONAL_VALUE · a.shift.join_high"];
+  "a.h" -> "a.high" [id="a.shift.high_value", kind="CONDITIONAL_VALUE", expression="rh.ll >> (shift & 63)", guard="64 <= shift && shift <= 127", operand="", locators="MyOS2:176:E05", style="solid", label="CONDITIONAL_VALUE · a.shift.high_value"];
+  "a.low" -> "a.return" [id="a.return.low", kind="RETURN_VALUE", expression="rl.ll", guard="shift == 0", operand="", locators="MyOS2:176:E05", style="solid", label="RETURN_VALUE · a.return.low"];
+  "a.join" -> "a.return" [id="a.return.join", kind="RETURN_VALUE", expression="(rl.ll >> shift) | (rh.ll << (64 - shift))", guard="0 < shift && shift < 64", operand="", locators="MyOS2:176:E05", style="solid", label="RETURN_VALUE · a.return.join"];
+  "a.high" -> "a.return" [id="a.return.high", kind="RETURN_VALUE", expression="rh.ll >> (shift & 63)", guard="64 <= shift && shift <= 127", operand="", locators="MyOS2:176:E05", style="solid", label="RETURN_VALUE · a.return.high"];
+  "mul_s64_u64_shr" -> "abs" [id="b.abs.expand", kind="MACRO_EXPANSION", expression="abs(a)", guard="always", operand="", locators="MyOS2:176:E08 MyOS2:176:E06", style="solid", label="MACRO_EXPANSION · b.abs.expand"];
+  "abs" -> "__abs_choose_expr" [id="b.abs.candidate", kind="MACRO_EXPANSION", expression="__abs_choose_expr(a, long long, other)", guard="always", operand="", locators="MyOS2:176:E06 MyOS2:176:O09", style="solid", label="MACRO_EXPANSION · b.abs.candidate"];
+  "__abs_choose_expr" -> "b.abs" [id="b.abs.select", kind="CONDITIONAL_VALUE", expression="signed long long __x = a; __x < 0 ? -__x : __x", guard="typeof(a) 与 signed long long 相容", operand="", locators="MyOS2:176:E07 MyOS2:176:O06 MyOS2:176:O13 MyOS2:176:O14", style="solid", label="CONDITIONAL_VALUE · b.abs.select"];
+  "mul_s64_u64_shr" -> "mul_u64_u64_shr" [id="b.call.a", kind="FUNCTION_CALL", expression="mul_u64_u64_shr(abs(a), b, shift)", guard="always", operand="", locators="MyOS2:176:E08 MyOS2:176:O06", style="solid", label="FUNCTION_CALL · b.call.a"];
+  "b.abs" -> "mul_u64_u64_shr" [id="b.call.magnitude_input", kind="VALUE_FLOW", expression="A 的第一实参取 (u64)abs(a)", guard="always", operand="", locators="MyOS2:176:E08 MyOS2:176:O03 MyOS2:176:O04", style="solid", label="VALUE_FLOW · b.call.magnitude_input"];
+  "a.return" -> "b.ret" [id="b.call.write_ret", kind="WRITEBACK", expression="ret = mul_u64_u64_shr(abs(a), b, shift)", guard="always", operand="", locators="MyOS2:176:E08 MyOS2:176:O06", style="solid", label="WRITEBACK · b.call.write_ret"];
+  "b.a" -> "b.negative" [id="b.restore.guard", kind="GUARD_CONTROL", expression="if (a < 0)", guard="a < 0", operand="", locators="MyOS2:176:E09", style="solid", label="GUARD_CONTROL · b.restore.guard"];
+  "b.ret" -> "b.negative" [id="b.restore.negate", kind="CONDITIONAL_VALUE", expression="-((s64) ret)", guard="a < 0", operand="", locators="MyOS2:176:E09", style="solid", label="CONDITIONAL_VALUE · b.restore.negate"];
+  "b.negative" -> "b.final" [id="b.restore.negative_write", kind="WRITEBACK", expression="ret = (u64)(-((s64) ret))", guard="a < 0", operand="", locators="MyOS2:176:E09 MyOS2:176:O06", style="solid", label="WRITEBACK · b.restore.negative_write"];
+  "b.ret" -> "b.final" [id="b.restore.keep", kind="CONDITIONAL_VALUE", expression="ret", guard="a >= 0", operand="", locators="MyOS2:176:E09", style="solid", label="CONDITIONAL_VALUE · b.restore.keep"];
+  "b.final" -> "b.return" [id="b.return", kind="RETURN_VALUE", expression="ret", guard="always", operand="", locators="MyOS2:176:E09 MyOS2:176:O06", style="solid", label="RETURN_VALUE · b.return"];
+  "mul_u64_u32_div" -> "c.rl0" [id="c.mul.low", kind="FUNCTION_CALL", expression="rl.ll = mul_u32_u32(u.l.low, mul)", guard="always", operand="", locators="MyOS2:176:E10 MyOS2:176:E01", style="solid", label="FUNCTION_CALL · c.mul.low"];
+  "mul_u64_u32_div" -> "c.high_partial" [id="c.mul.high", kind="FUNCTION_CALL", expression="mul_u32_u32(u.l.high, mul)", guard="always", operand="", locators="MyOS2:176:E10 MyOS2:176:E01", style="solid", label="FUNCTION_CALL · c.mul.high"];
+  "c.rl0" -> "c.n1" [id="c.n1.carry_in", kind="VALUE_FLOW", expression="rl.l.high", guard="always", operand="", locators="MyOS2:176:E10", style="solid", label="VALUE_FLOW · c.n1.carry_in"];
+  "c.high_partial" -> "c.n1" [id="c.n1.write", kind="WRITEBACK", expression="rh.ll = mul_u32_u32(u.l.high, mul) + rl.l.high", guard="always", operand="", locators="MyOS2:176:E10", style="solid", label="WRITEBACK · c.n1.write"];
+  "mul_u64_u32_div" -> "c.div1" [id="c.div1.expand", kind="MACRO_EXPANSION", expression="do_div(rh.ll, divisor)", guard="always", operand="", locators="MyOS2:176:E11 MyOS2:176:E12 MyOS2:176:O11", style="solid", label="MACRO_EXPANSION · c.div1.expand"];
+  "c.n1" -> "c.div1" [id="c.div1.input", kind="VALUE_FLOW", expression="以 rh.ll 为可写 u64 左值", guard="always", operand="", locators="MyOS2:176:E12 MyOS2:176:E11", style="solid", label="VALUE_FLOW · c.div1.input"];
+  "c.div1" -> "c.qh" [id="c.div1.write_q", kind="WRITEBACK", expression="rh.ll = ((uint64_t)rh.ll) / __base", guard="always", operand="", locators="MyOS2:176:E11 MyOS2:176:E12", style="solid", label="WRITEBACK · c.div1.write_q"];
+  "c.div1" -> "c.r1" [id="c.div1.rem", kind="MACRO_RESULT", expression="__rem = ((uint64_t)rh.ll) % __base，取写商前的 rh.ll", guard="always", operand="", locators="MyOS2:176:E11 MyOS2:176:E12", style="solid", label="MACRO_RESULT · c.div1.rem"];
+  "c.r1" -> "c.n2" [id="c.div1.place_r", kind="WRITEBACK", expression="rl.l.high = R1", guard="always", operand="", locators="MyOS2:176:E12", style="solid", label="WRITEBACK · c.div1.place_r"];
+  "c.rl0" -> "c.n2" [id="c.n2.preserved_low", kind="VALUE_FLOW", expression="rl.l.low 保留初始低积的低 32 位", guard="always", operand="", locators="MyOS2:176:E10 MyOS2:176:E12 MyOS2:176:O07", style="solid", label="VALUE_FLOW · c.n2.preserved_low"];
+  "mul_u64_u32_div" -> "c.div2" [id="c.div2.expand", kind="MACRO_EXPANSION", expression="do_div(rl.ll, divisor)", guard="always", operand="", locators="MyOS2:176:E11 MyOS2:176:E13 MyOS2:176:O11", style="solid", label="MACRO_EXPANSION · c.div2.expand"];
+  "c.n2" -> "c.div2" [id="c.div2.input", kind="VALUE_FLOW", expression="以 rl.ll 为可写 u64 左值", guard="always", operand="", locators="MyOS2:176:E11 MyOS2:176:E13", style="solid", label="VALUE_FLOW · c.div2.input"];
+  "c.div2" -> "c.ql" [id="c.div2.write_q", kind="WRITEBACK", expression="rl.ll = ((uint64_t)rl.ll) / __base", guard="always", operand="", locators="MyOS2:176:E11 MyOS2:176:E13", style="solid", label="WRITEBACK · c.div2.write_q"];
+  "c.div2" -> "c.r2" [id="c.div2.rem", kind="MACRO_RESULT", expression="__rem = ((uint64_t)rl.ll) % __base，取写商前的 rl.ll", guard="always", operand="", locators="MyOS2:176:E11 MyOS2:176:E13", style="solid", label="MACRO_RESULT · c.div2.rem"];
+  "c.r2" -> "c.discard" [id="c.div2.discard_r", kind="DISCARDED_VALUE", expression="丢弃本次宏表达式的余数", guard="always", operand="", locators="MyOS2:176:E13 MyOS2:176:E11", style="solid", label="DISCARDED_VALUE · c.div2.discard_r"];
+  "c.qh" -> "c.final" [id="c.join.high_write", kind="WRITEBACK", expression="rl.l.high = rh.l.low", guard="always", operand="", locators="MyOS2:176:E13", style="solid", label="WRITEBACK · c.join.high_write"];
+  "c.ql" -> "c.final" [id="c.join.low_preserved", kind="VALUE_FLOW", expression="rl.l.low", guard="always", operand="", locators="MyOS2:176:E13", style="solid", label="VALUE_FLOW · c.join.low_preserved"];
+  "c.final" -> "c.return" [id="c.return", kind="RETURN_VALUE", expression="rl.ll", guard="always", operand="", locators="MyOS2:176:E13 MyOS2:176:O07", style="solid", label="RETURN_VALUE · c.return"];
+  "c.return" -> "a.return" [id="compare.c04", kind="MODEL_COMPARE", expression="C(a, 3, 4) 与 A(a, 3, 2) 得到同一 u64；比较使用 C04 原 a", guard="C04", operand="", locators="MyOS2:176:E02 MyOS2:176:E05 MyOS2:176:E13", style="dashed", label="MODEL_COMPARE · compare.c04"];
+}
