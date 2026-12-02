@@ -1,0 +1,2891 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175
+record_type: rtc_calendar_fields_facts
+evidence_class: 十例数值、源码定位和依赖图的结构数据
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-02'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+phase: 2
+source_pin_short12: a039d9803ade
+lead_release_short12: 1f892c961e2c
+exec_parent_short12: b1399c949365
+direct_master_short12: e8e60cd19540
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-35
+author_instance_id: 01a235ba-0fb1-7d93-a5eb-d3a5dfae9a76
+author_agent_path: /root/author_175
+publisher_designated: MYOS2-A-X14
+client_selected_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+backend_attestation: UNATTESTED
+read_channel: 隔离副本的固定本地 Git 对象。本人采集的 Git/GitHub CLI 只读 API 原页及 174 留存 API 原件
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/245-kernel-rtc-calendar-fields-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/148-user-rtc-wall-clock-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-SHELL-DATETIME-FORMAT-129-review.md
+- mykernel/debug/panic.c
+- mykernel/drivers/rtc/lib.c
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/linux/kernel/kernel.h
+- mykernel/include/linux/kernel/math64.h
+- mykernel/include/linux/kernel/rtc.h
+- mykernel/include/linux/kernel/time_type_declaration.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- mykernel/include/uapi/linux/rtc.h
+- mykernel/scripts/options_flags.cmake
+- mykernel/time/time_type_declaration.h
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+- agent-workspace/conventions.md
+input_identities:
+- path: agent-workspace/lead/MYOS2-LEAD-002/245-kernel-rtc-calendar-fields-contract.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 1f892c961e2c
+  blob_short12: 84a88ebb67ff
+  source_eof_lines: 255
+- path: agent-workspace/lead/MYOS2-LEAD-002/148-user-rtc-wall-clock-contract.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 1f892c961e2c
+  blob_short12: 6c46cca7c91f
+  source_eof_lines: 150
+- path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-SHELL-DATETIME-FORMAT-129-review.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 1f892c961e2c
+  blob_short12: 0efb1b0ae64b
+  source_eof_lines: 74
+- path: mykernel/debug/panic.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 2e9d5b195559
+  source_eof_lines: 214
+- path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+- path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 101d49bbd30f
+  source_eof_lines: 42
+- path: mykernel/include/linux/kernel/kernel.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 427f61c87a95
+  source_eof_lines: 510
+- path: mykernel/include/linux/kernel/math64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 597ff38492e5
+  source_eof_lines: 319
+- path: mykernel/include/linux/kernel/rtc.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 3a509442e3e7
+  source_eof_lines: 264
+- path: mykernel/include/linux/kernel/time_type_declaration.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: d00774717c6c
+  source_eof_lines: 1
+- path: mykernel/include/linux/kernel/types.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: ef531baa8317
+  source_eof_lines: 241
+- path: mykernel/include/uapi/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 14802a5ae5f4
+  source_eof_lines: 39
+- path: mykernel/include/uapi/linux/rtc.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 193dee902701
+  source_eof_lines: 152
+- path: mykernel/scripts/options_flags.cmake
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 6019436417ad
+  source_eof_lines: 85
+- path: mykernel/time/time_type_declaration.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 6e3f96d148ec
+  source_eof_lines: 41
+- path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: cdd563294349
+  blob_short12: f50c9a10ec95
+  source_eof_lines: 155
+- path: agent-workspace/conventions.md
+  branch: master
+  commit_short12: e8e60cd19540
+  blob_short12: ca21465d1319
+  source_eof_lines: 63
+- path: mykernel/debug/panic.c
+  branch: master
+  commit_short12: e8e60cd19540
+  blob_short12: a66882bf491d
+  source_eof_lines: 214
+- path: mykernel/scripts/options_flags.cmake
+  branch: master
+  commit_short12: e8e60cd19540
+  blob_short12: 69f129d529fe
+  source_eof_lines: 79
+branch_canary_ref:
+  O15: MyOS2:175:O15
+  O16: MyOS2:175:O16
+  O17: MyOS2:175:O17
+  O18: MyOS2:175:O18
+status: final
+open_questions:
+- R174-01 补录由 175 独审判定、X14 采纳。
+- 实际 C 工具链对余数指针形参的诊断、接受状态和产物待证。
+- 真实 RTC、时区、负秒和全域年代映射在此包模型之外。
+full_local_P9: NOT_RUN
+runtime: NOT_RUN
+model:
+  input_assumptions:
+    evidence_kind: CONTRACT_MODEL
+    case_ids:
+    - T01
+    - T02
+    - T03
+    - T04
+    - T05
+    - T06
+    - T07
+    - T08
+    - T09
+    - T10
+    seconds_per_day: 86400
+    input_type: time64_t
+    gregorian: true
+    sunday_index: 0
+    epoch: '1970-01-01'
+    epoch_wday: 4
+    stable_argument: true
+    device_input: false
+    timezone_offset_seconds: 0
+    sizes_bits:
+      int: 32
+      unsigned int: 32
+      u16: 16
+      u32: 32
+      u64: 64
+      s32: 32
+      s64: 64
+    target_object: 普通 rtc_time_s 输出对象
+  interface:
+    return_type: void
+    signature: void rtc_time64_to_tm(time64_t time, rtc_time_s *tm)
+    caller_locals:
+      secs: unsigned int
+      days: int
+      u32tmp: u32
+      u64tmp: u64
+      is_leap_year: bool (_Bool)
+      is_Jan_or_Feb: bool (_Bool)
+    division:
+      callee: div_s64_rem
+      actual_arguments:
+      - time
+      - '86400'
+      - '&secs'
+      formals:
+      - s64 dividend
+      - s32 divisor
+      - s32 *remainder
+      return_type: s64
+      quotient_destination: int days
+      remainder_out: '*remainder'
+      caller_pointer_type: unsigned int *
+      formal_pointer_type: s32 * (signed int *)
+      use: 按给定非负数学余数追踪。实际工具链证据待证。
+      locators:
+      - MyOS2:175:O01
+      - MyOS2:175:O02
+      - MyOS2:175:O05
+      - MyOS2:175:O07
+      - MyOS2:175:O08
+      - MyOS2:175:O09
+      - MyOS2:175:O10
+      - MyOS2:175:E01
+      - MyOS2:175:E02
+    fields:
+      tm_sec: int
+      tm_min: int
+      tm_hour: int
+      tm_mday: int
+      tm_mon: int
+      tm_year: int
+      tm_wday: int
+      tm_yday: int
+      tm_isdst: int
+    locators:
+    - MyOS2:175:O01
+    - MyOS2:175:O05
+    - MyOS2:175:O06
+    - MyOS2:175:O08
+    - MyOS2:175:O09
+    - MyOS2:175:O10
+    - MyOS2:175:O11
+  arithmetic:
+    evidence_kind: SOURCE_EXPRESSION_MODEL_ON_TEN_CASES
+    divide: 有符号正数商与无符号商均向下取整，各余数非负。
+    day_and_week: days = t / 86400。initial_secs = t % 86400。tm_wday = (days + 4) % 7。
+    clock: secs / 3600。unsigned int secs 扣掉 int 小时乘 3600 后，除 60 得分，再扣完整分钟得秒。tm_isdst = 0。
+    hourly_product: tm_hour * 3600 与 tm_min * 60 在 int 内表示。从 unsigned int secs 相减时参与无符号运算。
+    u32tmp_steps:
+    - id: u32tmp_century
+      expression: 4*udays + 3
+      type_after: u32
+      use: 除 146097 求世纪，余数除四求世纪内日。
+      locators:
+      - MyOS2:175:E04
+    - id: u32tmp_year
+      expression: 4*day_of_century + 3
+      type_after: u32
+      use: 与 2939745ULL 相乘为 u64。高半供世纪内年，低半先除 2939745 再除 4。
+      locators:
+      - MyOS2:175:E05
+      - MyOS2:175:E06
+      - MyOS2:175:E07
+    - id: u32tmp_month
+      expression: 2141*day_of_year + 132377
+      type_after: u32
+      use: 右移 16 得计算月。转 u16 取低 16 位，提升为 int 后除 2141，再赋给 u32 day。
+      locators:
+      - MyOS2:175:E09
+      - MyOS2:175:O09
+      - MyOS2:175:O10
+    extraction:
+      upper_32: 对 u64 连移两次 16 位，后转 u32
+      lower_32: 与 0xffffffff 掩码后转 u32，依次除 2939745 和 4
+      lower_16: 转 u16 取低 16 位，提升到 int 后除 2141
+      month_high: u32 右移 16 位
+    guard: day_of_year >= 306
+    normalization:
+      jan_feb: 计算年加一，计算月减 12，年内日减 306
+      mar_dec: 计算年、月直接传入，年内日加 31 + 28 + 局部闰年值
+      all: 计算月内日加一，公历年减 1900，重标后年内日再加一
+    locally_named_leap:
+      local: rtc_time64_to_tm 中按计算年分解的 bool
+      separate_function: rtc_year_days 调用的是以完整公历年为实参的函数
+      locators:
+      - MyOS2:175:E08
+      - MyOS2:175:E12
+      - MyOS2:175:E15
+      - MyOS2:175:E16
+  auxiliary_year_days:
+    evidence_kind: SOURCE_TABLE_AND_BOUNDED_HELPER_MODEL
+    call_arguments:
+    - 一基月内日
+    - 零起月份
+    - 完整公历年
+    row_selection: is_leap_year(unsigned int year) 返回 bool，0 平年／1 闰年
+    column_selection: 本包取 0–11。表的第 12 列是全年累计
+    prefix_table:
+    - - 0
+      - 31
+      - 59
+      - 90
+      - 120
+      - 151
+      - 181
+      - 212
+      - 243
+      - 273
+      - 304
+      - 334
+      - 365
+    - - 0
+      - 31
+      - 60
+      - 91
+      - 121
+      - 152
+      - 182
+      - 213
+      - 244
+      - 274
+      - 305
+      - 335
+      - 366
+    result_rule: rtc_ydays[row][month] + day - 1
+    conversion: unsigned short 表元素提升为 int，再与 unsigned int day 作通常算术转换，结果可赋给 int。
+    locators:
+    - MyOS2:175:O03
+    - MyOS2:175:O04
+    - MyOS2:175:O05
+    - MyOS2:175:O11
+    - MyOS2:175:E15
+    - MyOS2:175:E16
+  calendrical_oracle:
+    evidence_kind: INDEPENDENT_BOUNDED_ARITHMETIC
+    month_lengths:
+    - 31
+    - 28
+    - 31
+    - 30
+    - 31
+    - 30
+    - 31
+    - 31
+    - 30
+    - 31
+    - 30
+    - 31
+    leap_rule: 年份可整除 4 且不可整除 100，或可整除 400
+    method: 1970 至当前公历年之前的逐年日长 + 当前年初至给定月首的逐月日长 + 月内日减一。
+    scope: 分别核整日、日期、前缀与零起日序。与 B 的分解式分别计算。
+  comparison:
+    evidence_kind: EXTERNAL_NUMERIC_COMPARISON
+    equality: tm_yday = rtc_year_days(day, month0, full_gregorian_year) + 1
+    relationship: 同一示例借助两套来源做数值比较。图中虚线表示本包的供参和比较。
+    locators:
+    - MyOS2:175:E10
+    - MyOS2:175:E11
+    - MyOS2:175:E12
+    - MyOS2:175:E13
+    - MyOS2:175:E15
+    - MyOS2:175:E16
+  scope:
+    historical_direction:
+    - MyOS2:175:O19
+    - MyOS2:175:O20
+    - MyOS2:175:O21
+    toolchain_diagnostics: NOT_RUN
+    actual_rtc: NOT_RUN
+    runtime: NOT_RUN
+    full_local_P9: NOT_RUN
+    excluded:
+    - 负秒
+    - 全域年代映射
+    - 时区
+    - 真实时钟采样
+    - 外部状态变更
+cases:
+  T01:
+    time64_seconds: 1
+    calendar:
+    - 1970
+    - 1
+    - 1
+    days: 0
+    initial_secs: 1
+    secs_after_hours: 1
+    recomposed_in_day_secs: 1
+    recomposed_time64_seconds: 1
+    wday_dividend: 4
+    fields:
+      tm_sec: 1
+      tm_min: 0
+      tm_hour: 0
+      tm_mday: 1
+      tm_mon: 0
+      tm_year: 70
+      tm_wday: 4
+      tm_yday: 1
+      tm_isdst: 0
+    rtc_year_days:
+      arguments:
+      - 1
+      - 0
+      - 1970
+      is_leap_year_result: false
+      row: 0
+      column: 0
+      prefix: 0
+      return_zero_based: 0
+      tm_yday_equals_return_plus_one: true
+    calendar_oracle:
+      complete_prior_years_days: 0
+      month_prefix: 0
+      february_length: 28
+      month_length: 31
+      epoch_days: 0
+      yday0: 0
+  T02:
+    time64_seconds: 259199
+    calendar:
+    - 1970
+    - 1
+    - 3
+    days: 2
+    initial_secs: 86399
+    secs_after_hours: 3599
+    recomposed_in_day_secs: 86399
+    recomposed_time64_seconds: 259199
+    wday_dividend: 6
+    fields:
+      tm_sec: 59
+      tm_min: 59
+      tm_hour: 23
+      tm_mday: 3
+      tm_mon: 0
+      tm_year: 70
+      tm_wday: 6
+      tm_yday: 3
+      tm_isdst: 0
+    rtc_year_days:
+      arguments:
+      - 3
+      - 0
+      - 1970
+      is_leap_year_result: false
+      row: 0
+      column: 0
+      prefix: 0
+      return_zero_based: 2
+      tm_yday_equals_return_plus_one: true
+    calendar_oracle:
+      complete_prior_years_days: 0
+      month_prefix: 0
+      february_length: 28
+      month_length: 31
+      epoch_days: 2
+      yday0: 2
+  T03:
+    time64_seconds: 259200
+    calendar:
+    - 1970
+    - 1
+    - 4
+    days: 3
+    initial_secs: 0
+    secs_after_hours: 0
+    recomposed_in_day_secs: 0
+    recomposed_time64_seconds: 259200
+    wday_dividend: 7
+    fields:
+      tm_sec: 0
+      tm_min: 0
+      tm_hour: 0
+      tm_mday: 4
+      tm_mon: 0
+      tm_year: 70
+      tm_wday: 0
+      tm_yday: 4
+      tm_isdst: 0
+    rtc_year_days:
+      arguments:
+      - 4
+      - 0
+      - 1970
+      is_leap_year_result: false
+      row: 0
+      column: 0
+      prefix: 0
+      return_zero_based: 3
+      tm_yday_equals_return_plus_one: true
+    calendar_oracle:
+      complete_prior_years_days: 0
+      month_prefix: 0
+      february_length: 28
+      month_length: 31
+      epoch_days: 3
+      yday0: 3
+  T04:
+    time64_seconds: 946684799
+    calendar:
+    - 1999
+    - 12
+    - 31
+    days: 10956
+    initial_secs: 86399
+    secs_after_hours: 3599
+    recomposed_in_day_secs: 86399
+    recomposed_time64_seconds: 946684799
+    wday_dividend: 10960
+    fields:
+      tm_sec: 59
+      tm_min: 59
+      tm_hour: 23
+      tm_mday: 31
+      tm_mon: 11
+      tm_year: 99
+      tm_wday: 5
+      tm_yday: 365
+      tm_isdst: 0
+    rtc_year_days:
+      arguments:
+      - 31
+      - 11
+      - 1999
+      is_leap_year_result: false
+      row: 0
+      column: 11
+      prefix: 334
+      return_zero_based: 364
+      tm_yday_equals_return_plus_one: true
+    calendar_oracle:
+      complete_prior_years_days: 10592
+      month_prefix: 334
+      february_length: 28
+      month_length: 31
+      epoch_days: 10956
+      yday0: 364
+  T05:
+    time64_seconds: 946684800
+    calendar:
+    - 2000
+    - 1
+    - 1
+    days: 10957
+    initial_secs: 0
+    secs_after_hours: 0
+    recomposed_in_day_secs: 0
+    recomposed_time64_seconds: 946684800
+    wday_dividend: 10961
+    fields:
+      tm_sec: 0
+      tm_min: 0
+      tm_hour: 0
+      tm_mday: 1
+      tm_mon: 0
+      tm_year: 100
+      tm_wday: 6
+      tm_yday: 1
+      tm_isdst: 0
+    rtc_year_days:
+      arguments:
+      - 1
+      - 0
+      - 2000
+      is_leap_year_result: true
+      row: 1
+      column: 0
+      prefix: 0
+      return_zero_based: 0
+      tm_yday_equals_return_plus_one: true
+    calendar_oracle:
+      complete_prior_years_days: 10957
+      month_prefix: 0
+      february_length: 29
+      month_length: 31
+      epoch_days: 10957
+      yday0: 0
+  T06:
+    time64_seconds: 951868799
+    calendar:
+    - 2000
+    - 2
+    - 29
+    days: 11016
+    initial_secs: 86399
+    secs_after_hours: 3599
+    recomposed_in_day_secs: 86399
+    recomposed_time64_seconds: 951868799
+    wday_dividend: 11020
+    fields:
+      tm_sec: 59
+      tm_min: 59
+      tm_hour: 23
+      tm_mday: 29
+      tm_mon: 1
+      tm_year: 100
+      tm_wday: 2
+      tm_yday: 60
+      tm_isdst: 0
+    rtc_year_days:
+      arguments:
+      - 29
+      - 1
+      - 2000
+      is_leap_year_result: true
+      row: 1
+      column: 1
+      prefix: 31
+      return_zero_based: 59
+      tm_yday_equals_return_plus_one: true
+    calendar_oracle:
+      complete_prior_years_days: 10957
+      month_prefix: 31
+      february_length: 29
+      month_length: 29
+      epoch_days: 11016
+      yday0: 59
+  T07:
+    time64_seconds: 951868800
+    calendar:
+    - 2000
+    - 3
+    - 1
+    days: 11017
+    initial_secs: 0
+    secs_after_hours: 0
+    recomposed_in_day_secs: 0
+    recomposed_time64_seconds: 951868800
+    wday_dividend: 11021
+    fields:
+      tm_sec: 0
+      tm_min: 0
+      tm_hour: 0
+      tm_mday: 1
+      tm_mon: 2
+      tm_year: 100
+      tm_wday: 3
+      tm_yday: 61
+      tm_isdst: 0
+    rtc_year_days:
+      arguments:
+      - 1
+      - 2
+      - 2000
+      is_leap_year_result: true
+      row: 1
+      column: 2
+      prefix: 60
+      return_zero_based: 60
+      tm_yday_equals_return_plus_one: true
+    calendar_oracle:
+      complete_prior_years_days: 10957
+      month_prefix: 60
+      february_length: 29
+      month_length: 31
+      epoch_days: 11017
+      yday0: 60
+  T08:
+    time64_seconds: 962454896
+    calendar:
+    - 2000
+    - 7
+    - 1
+    days: 11139
+    initial_secs: 45296
+    secs_after_hours: 2096
+    recomposed_in_day_secs: 45296
+    recomposed_time64_seconds: 962454896
+    wday_dividend: 11143
+    fields:
+      tm_sec: 56
+      tm_min: 34
+      tm_hour: 12
+      tm_mday: 1
+      tm_mon: 6
+      tm_year: 100
+      tm_wday: 6
+      tm_yday: 183
+      tm_isdst: 0
+    rtc_year_days:
+      arguments:
+      - 1
+      - 6
+      - 2000
+      is_leap_year_result: true
+      row: 1
+      column: 6
+      prefix: 182
+      return_zero_based: 182
+      tm_yday_equals_return_plus_one: true
+    calendar_oracle:
+      complete_prior_years_days: 10957
+      month_prefix: 182
+      february_length: 29
+      month_length: 31
+      epoch_days: 11139
+      yday0: 182
+  T09:
+    time64_seconds: 4107542399
+    calendar:
+    - 2100
+    - 2
+    - 28
+    days: 47540
+    initial_secs: 86399
+    secs_after_hours: 3599
+    recomposed_in_day_secs: 86399
+    recomposed_time64_seconds: 4107542399
+    wday_dividend: 47544
+    fields:
+      tm_sec: 59
+      tm_min: 59
+      tm_hour: 23
+      tm_mday: 28
+      tm_mon: 1
+      tm_year: 200
+      tm_wday: 0
+      tm_yday: 59
+      tm_isdst: 0
+    rtc_year_days:
+      arguments:
+      - 28
+      - 1
+      - 2100
+      is_leap_year_result: false
+      row: 0
+      column: 1
+      prefix: 31
+      return_zero_based: 58
+      tm_yday_equals_return_plus_one: true
+    calendar_oracle:
+      complete_prior_years_days: 47482
+      month_prefix: 31
+      february_length: 28
+      month_length: 28
+      epoch_days: 47540
+      yday0: 58
+  T10:
+    time64_seconds: 4107542400
+    calendar:
+    - 2100
+    - 3
+    - 1
+    days: 47541
+    initial_secs: 0
+    secs_after_hours: 0
+    recomposed_in_day_secs: 0
+    recomposed_time64_seconds: 4107542400
+    wday_dividend: 47545
+    fields:
+      tm_sec: 0
+      tm_min: 0
+      tm_hour: 0
+      tm_mday: 1
+      tm_mon: 2
+      tm_year: 200
+      tm_wday: 1
+      tm_yday: 60
+      tm_isdst: 0
+    rtc_year_days:
+      arguments:
+      - 1
+      - 2
+      - 2100
+      is_leap_year_result: false
+      row: 0
+      column: 2
+      prefix: 59
+      return_zero_based: 59
+      tm_yday_equals_return_plus_one: true
+    calendar_oracle:
+      complete_prior_years_days: 47482
+      month_prefix: 59
+      february_length: 28
+      month_length: 31
+      epoch_days: 47541
+      yday0: 59
+computational_calendar_details:
+  T04:
+    udays: 730424
+    u32tmp_century: 2921699
+    century: 19
+    century_remainder: 145856
+    day_of_century: 36464
+    u32tmp_year: 145859
+    u64tmp: 428788265955
+    upper_32: 99
+    lower_32: 3586503651
+    lower_32_div_2939745: 1220
+    year_of_century: 99
+    march_day0: 305
+    calc_year: 1999
+    local_leap_rule: year_of_century % 4 == 0
+    local_is_leap_year: false
+    u32tmp_month: 785382
+    month_shift_16: 11
+    month_low_16: 64486
+    calc_mon: 11
+    calc_mday0: 30
+    jan_feb: false
+    greg_year: 1999
+    greg_mon0: 11
+    greg_mday: 31
+    greg_yday0: 364
+  T05:
+    udays: 730425
+    u32tmp_century: 2921703
+    century: 19
+    century_remainder: 145860
+    day_of_century: 36465
+    u32tmp_year: 145863
+    u64tmp: 428800024935
+    upper_32: 99
+    lower_32: 3598262631
+    lower_32_div_2939745: 1224
+    year_of_century: 99
+    march_day0: 306
+    calc_year: 1999
+    local_leap_rule: year_of_century % 4 == 0
+    local_is_leap_year: false
+    u32tmp_month: 787523
+    month_shift_16: 12
+    month_low_16: 1091
+    calc_mon: 12
+    calc_mday0: 0
+    jan_feb: true
+    greg_year: 2000
+    greg_mon0: 0
+    greg_mday: 1
+    greg_yday0: 0
+  T06:
+    udays: 730484
+    u32tmp_century: 2921939
+    century: 19
+    century_remainder: 146096
+    day_of_century: 36524
+    u32tmp_year: 146099
+    u64tmp: 429493804755
+    upper_32: 99
+    lower_32: 4292042451
+    lower_32_div_2939745: 1460
+    year_of_century: 99
+    march_day0: 365
+    calc_year: 1999
+    local_leap_rule: year_of_century % 4 == 0
+    local_is_leap_year: false
+    u32tmp_month: 913842
+    month_shift_16: 13
+    month_low_16: 61874
+    calc_mon: 13
+    calc_mday0: 28
+    jan_feb: true
+    greg_year: 2000
+    greg_mon0: 1
+    greg_mday: 29
+    greg_yday0: 59
+  T07:
+    udays: 730485
+    u32tmp_century: 2921943
+    century: 20
+    century_remainder: 3
+    day_of_century: 0
+    u32tmp_year: 3
+    u64tmp: 8819235
+    upper_32: 0
+    lower_32: 8819235
+    lower_32_div_2939745: 3
+    year_of_century: 0
+    march_day0: 0
+    calc_year: 2000
+    local_leap_rule: century % 4 == 0
+    local_is_leap_year: true
+    u32tmp_month: 132377
+    month_shift_16: 2
+    month_low_16: 1305
+    calc_mon: 2
+    calc_mday0: 0
+    jan_feb: false
+    greg_year: 2000
+    greg_mon0: 2
+    greg_mday: 1
+    greg_yday0: 60
+  T09:
+    udays: 767008
+    u32tmp_century: 3068035
+    century: 20
+    century_remainder: 146095
+    day_of_century: 36523
+    u32tmp_year: 146095
+    u64tmp: 429482045775
+    upper_32: 99
+    lower_32: 4280283471
+    lower_32_div_2939745: 1456
+    year_of_century: 99
+    march_day0: 364
+    calc_year: 2099
+    local_leap_rule: year_of_century % 4 == 0
+    local_is_leap_year: false
+    u32tmp_month: 911701
+    month_shift_16: 13
+    month_low_16: 59733
+    calc_mon: 13
+    calc_mday0: 27
+    jan_feb: true
+    greg_year: 2100
+    greg_mon0: 1
+    greg_mday: 28
+    greg_yday0: 58
+  T10:
+    udays: 767009
+    u32tmp_century: 3068039
+    century: 21
+    century_remainder: 2
+    day_of_century: 0
+    u32tmp_year: 3
+    u64tmp: 8819235
+    upper_32: 0
+    lower_32: 8819235
+    lower_32_div_2939745: 3
+    year_of_century: 0
+    march_day0: 0
+    calc_year: 2100
+    local_leap_rule: century % 4 == 0
+    local_is_leap_year: false
+    u32tmp_month: 132377
+    month_shift_16: 2
+    month_low_16: 1305
+    calc_mon: 2
+    calc_mday0: 0
+    jan_feb: false
+    greg_year: 2100
+    greg_mon0: 2
+    greg_mday: 1
+    greg_yday0: 59
+edge_case_checks:
+  T02_to_T03:
+    days:
+    - 2
+    - 3
+    wday:
+    - 6
+    - 0
+    initial_secs:
+    - 86399
+    - 0
+  T04_to_T05:
+    march_day0:
+    - 305
+    - 306
+    jan_feb:
+    - false
+    - true
+    tm_yday:
+    - 365
+    - 1
+  T06_to_T07:
+    march_day0:
+    - 365
+    - 0
+    jan_feb:
+    - true
+    - false
+    tm_yday:
+    - 60
+    - 61
+  T09_to_T10:
+    march_day0:
+    - 364
+    - 0
+    jan_feb:
+    - true
+    - false
+    tm_yday:
+    - 59
+    - 60
+graph:
+  format: DOT and YAML
+  locators_schema: MyOS2:批号:ID
+  style_rule: 虚线标示本包的样例选择与数值比较。函数调用、实参值、返回值、指针输出、字段写入分别有不同的边种类。
+  nodes:
+  - id: input.time64
+    kind: MODEL_INPUT
+    label: time64_t 正秒
+    locators:
+    - MyOS2:175:O08
+  - id: rtc_time64_to_tm
+    kind: FUNCTION
+    label: rtc_time64_to_tm(time, tm) → void
+    locators:
+    - MyOS2:175:O01
+    - MyOS2:175:O05
+    - MyOS2:175:O06
+  - id: div_s64_rem
+    kind: FUNCTION
+    label: div_s64_rem(s64, s32, s32 *) → s64
+    locators:
+    - MyOS2:175:O02
+    - MyOS2:175:E01
+  - id: rtc.days
+    kind: LOCAL
+    label: int days（整日商）
+    locators:
+    - MyOS2:175:E02
+    - MyOS2:175:O01
+  - id: rtc.secs_initial
+    kind: LOCAL_STATE
+    label: unsigned int secs（初次日内余数）
+    locators:
+    - MyOS2:175:E02
+    - MyOS2:175:O01
+  - id: rtc.week_value
+    kind: EXPRESSION
+    label: (days + 4) % 7
+    locators:
+    - MyOS2:175:E02
+  - id: rtc.hour_value
+    kind: EXPRESSION
+    label: secs_initial / 3600
+    locators:
+    - MyOS2:175:E03
+  - id: rtc.secs_after_hours
+    kind: LOCAL_STATE
+    label: secs -= tm_hour * 3600
+    locators:
+    - MyOS2:175:E03
+  - id: rtc.minute_value
+    kind: EXPRESSION
+    label: secs_after_hours / 60
+    locators:
+    - MyOS2:175:E03
+  - id: rtc.second_value
+    kind: EXPRESSION
+    label: secs_after_hours - tm_min * 60
+    locators:
+    - MyOS2:175:E03
+  - id: rtc.zero
+    kind: LITERAL
+    label: 整数字面量 0
+    locators:
+    - MyOS2:175:E14
+  - id: rtc.udays
+    kind: LOCAL
+    label: (u32)days + 719468
+    locators:
+    - MyOS2:175:E04
+  - id: rtc.u32tmp_century
+    kind: LOCAL_STATE
+    label: u32tmp① = 4 * udays + 3
+    locators:
+    - MyOS2:175:E04
+  - id: rtc.century
+    kind: LOCAL
+    label: 世纪 u32tmp① / 146097
+    locators:
+    - MyOS2:175:E04
+  - id: rtc.day_of_century
+    kind: LOCAL
+    label: 世纪内日 (u32tmp① % 146097) / 4
+    locators:
+    - MyOS2:175:E04
+  - id: rtc.u32tmp_year
+    kind: LOCAL_STATE
+    label: u32tmp② = 4 * day_of_century + 3
+    locators:
+    - MyOS2:175:E05
+  - id: rtc.u64tmp
+    kind: LOCAL
+    label: u64tmp = 2939745ULL * u32tmp②
+    locators:
+    - MyOS2:175:E05
+  - id: upper_32_bits
+    kind: MACRO
+    label: upper_32_bits(n)
+    locators:
+    - MyOS2:175:E06
+  - id: lower_32_bits
+    kind: MACRO
+    label: lower_32_bits(n)
+    locators:
+    - MyOS2:175:E07
+  - id: rtc.yoc
+    kind: LOCAL
+    label: 世纪内年 year_of_century
+    locators:
+    - MyOS2:175:E05
+    - MyOS2:175:E06
+  - id: rtc.march_day0
+    kind: LOCAL_STATE
+    label: 三月起算日 d = low32 / 2939745 / 4
+    locators:
+    - MyOS2:175:E05
+    - MyOS2:175:E07
+  - id: rtc.calc_year
+    kind: LOCAL_STATE
+    label: 计算年 = 100 * century + year_of_century
+    locators:
+    - MyOS2:175:E08
+  - id: rtc.is_leap_year_local
+    kind: LOCAL
+    label: rtc_time64_to_tm 的 bool is_leap_year
+    locators:
+    - MyOS2:175:E08
+    - MyOS2:175:O11
+  - id: rtc.u32tmp_month
+    kind: LOCAL_STATE
+    label: u32tmp③ = 2141 * d + 132377
+    locators:
+    - MyOS2:175:E09
+  - id: rtc.calc_mon
+    kind: LOCAL_STATE
+    label: 计算月 = u32tmp③ >> 16
+    locators:
+    - MyOS2:175:E09
+  - id: rtc.calc_mday0
+    kind: LOCAL_STATE
+    label: 计算日 = ((u16)u32tmp③) / 2141
+    locators:
+    - MyOS2:175:E09
+  - id: rtc.jan_feb
+    kind: PREDICATE
+    label: is_Jan_or_Feb = d >= 306
+    locators:
+    - MyOS2:175:E10
+  - id: gregorian.year
+    kind: LOCAL_STATE
+    label: 重标后公历年
+    locators:
+    - MyOS2:175:E11
+  - id: gregorian.mon0
+    kind: LOCAL_STATE
+    label: 重标后公历零起月份
+    locators:
+    - MyOS2:175:E11
+  - id: gregorian.mday
+    kind: LOCAL_STATE
+    label: 重标后公历一基月内日
+    locators:
+    - MyOS2:175:E11
+  - id: gregorian.yday0
+    kind: LOCAL_STATE
+    label: 一月起算的零基年内日
+    locators:
+    - MyOS2:175:E12
+  - id: check.date_args
+    kind: MODEL_INPUT
+    label: 本包从同一例取 day、month0、year
+    locators:
+    - MyOS2:175:E11
+    - MyOS2:175:E13
+    - MyOS2:175:O05
+  - id: rtc_year_days
+    kind: FUNCTION
+    label: rtc_year_days(unsigned day, month, year) → int
+    locators:
+    - MyOS2:175:O05
+    - MyOS2:175:E15
+  - id: is_leap_year
+    kind: FUNCTION
+    label: 公历 is_leap_year(unsigned year) → bool
+    locators:
+    - MyOS2:175:E16
+    - MyOS2:175:O11
+  - id: rtc_ydays
+    kind: SOURCE_TABLE
+    label: 两行十三列月前缀（本包使用第 0–11 列）
+    locators:
+    - MyOS2:175:O04
+  - id: rtc_year_days.prefix
+    kind: EXPRESSION
+    label: rtc_ydays[is_leap_year(year)][month]
+    locators:
+    - MyOS2:175:E15
+  - id: rtc_year_days.result
+    kind: FUNCTION_RESULT
+    label: 返回 prefix + day - 1
+    locators:
+    - MyOS2:175:E15
+  - id: check.yday_relation
+    kind: NUMERIC_CHECK
+    label: 检验 tm_yday = rtc_year_days(...) + 1
+    locators:
+    - MyOS2:175:E13
+    - MyOS2:175:E15
+    - MyOS2:175:O04
+  - id: tm.wday
+    kind: FIELD
+    label: int tm_wday（星期，周日 0）
+    locators:
+    - MyOS2:175:E02
+    - MyOS2:175:O06
+  - id: tm.hour
+    kind: FIELD
+    label: int tm_hour（时）
+    locators:
+    - MyOS2:175:E03
+    - MyOS2:175:O06
+  - id: tm.min
+    kind: FIELD
+    label: int tm_min（分）
+    locators:
+    - MyOS2:175:E03
+    - MyOS2:175:O06
+  - id: tm.sec
+    kind: FIELD
+    label: int tm_sec（秒）
+    locators:
+    - MyOS2:175:E03
+    - MyOS2:175:O06
+  - id: tm.isdst
+    kind: FIELD
+    label: int tm_isdst（夏令时字段）
+    locators:
+    - MyOS2:175:E14
+    - MyOS2:175:O06
+  - id: tm.year
+    kind: FIELD
+    label: int tm_year（公历年减 1900）
+    locators:
+    - MyOS2:175:E13
+    - MyOS2:175:O06
+  - id: tm.mon
+    kind: FIELD
+    label: int tm_mon（零起月）
+    locators:
+    - MyOS2:175:E13
+    - MyOS2:175:O06
+  - id: tm.mday
+    kind: FIELD
+    label: int tm_mday（一基月内日）
+    locators:
+    - MyOS2:175:E13
+    - MyOS2:175:O06
+  - id: tm.yday
+    kind: FIELD
+    label: int tm_yday（一基年内日）
+    locators:
+    - MyOS2:175:E13
+    - MyOS2:175:O06
+  edges:
+  - id: entry.argument
+    source: input.time64
+    target: rtc_time64_to_tm
+    kind: ARGUMENT_VALUE_FLOW
+    label: time
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:O01
+    - MyOS2:175:O08
+    - MyOS2:175:O10
+  - id: split.call
+    source: rtc_time64_to_tm
+    target: div_s64_rem
+    kind: FUNCTION_CALL
+    label: div_s64_rem(time, 86400, &secs)
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E02
+    - MyOS2:175:O02
+  - id: split.dividend
+    source: input.time64
+    target: div_s64_rem
+    kind: ARGUMENT_VALUE_FLOW
+    label: time → s64 dividend
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E02
+    - MyOS2:175:O02
+    - MyOS2:175:O08
+  - id: split.quotient
+    source: div_s64_rem
+    target: rtc.days
+    kind: RETURN_DATA
+    label: s64 商赋给 int days
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E01
+    - MyOS2:175:E02
+    - MyOS2:175:O01
+    - MyOS2:175:O02
+  - id: split.remainder
+    source: div_s64_rem
+    target: rtc.secs_initial
+    kind: POINTER_OUTPUT
+    label: s32 *remainder 经 &secs 的数学余数
+    guard: 245 十个正秒样本的整数结果模型
+    locators:
+    - MyOS2:175:E01
+    - MyOS2:175:E02
+    - MyOS2:175:O01
+    - MyOS2:175:O02
+    - MyOS2:175:O09
+    - MyOS2:175:O10
+  - id: weekday.days
+    source: rtc.days
+    target: rtc.week_value
+    kind: VALUE_FLOW
+    label: 整日偏移
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E02
+  - id: weekday.store
+    source: rtc.week_value
+    target: tm.wday
+    kind: FIELD_ASSIGNMENT
+    label: tm_wday = (days + 4) % 7
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E02
+    - MyOS2:175:O06
+  - id: hour.divide
+    source: rtc.secs_initial
+    target: rtc.hour_value
+    kind: VALUE_FLOW
+    label: 日内秒 / 3600
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E03
+  - id: hour.store
+    source: rtc.hour_value
+    target: tm.hour
+    kind: FIELD_ASSIGNMENT
+    label: 赋 tm_hour
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E03
+    - MyOS2:175:O06
+  - id: subhour.initial
+    source: rtc.secs_initial
+    target: rtc.secs_after_hours
+    kind: VALUE_FLOW
+    label: 减法左操作数
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E03
+  - id: subhour.hour
+    source: tm.hour
+    target: rtc.secs_after_hours
+    kind: VALUE_FLOW
+    label: 减法右操作数 tm_hour * 3600
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E03
+  - id: min.divide
+    source: rtc.secs_after_hours
+    target: rtc.minute_value
+    kind: VALUE_FLOW
+    label: 去整小时余秒 / 60
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E03
+  - id: min.store
+    source: rtc.minute_value
+    target: tm.min
+    kind: FIELD_ASSIGNMENT
+    label: 赋 tm_min
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E03
+    - MyOS2:175:O06
+  - id: sec.left
+    source: rtc.secs_after_hours
+    target: rtc.second_value
+    kind: VALUE_FLOW
+    label: 减法左操作数
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E03
+  - id: sec.right
+    source: tm.min
+    target: rtc.second_value
+    kind: VALUE_FLOW
+    label: 减法右操作数 tm_min * 60
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E03
+  - id: sec.store
+    source: rtc.second_value
+    target: tm.sec
+    kind: FIELD_ASSIGNMENT
+    label: 赋 tm_sec
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E03
+    - MyOS2:175:O06
+  - id: isdst.store
+    source: rtc.zero
+    target: tm.isdst
+    kind: FIELD_ASSIGNMENT
+    label: 直接赋 0
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E14
+    - MyOS2:175:O06
+  - id: century.offset
+    source: rtc.days
+    target: rtc.udays
+    kind: VALUE_FLOW
+    label: 转换为 u32 后加偏移
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E04
+    - MyOS2:175:O09
+    - MyOS2:175:O10
+  - id: century.prepare
+    source: rtc.udays
+    target: rtc.u32tmp_century
+    kind: VALUE_FLOW
+    label: 乘四加三
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E04
+  - id: century.quotient
+    source: rtc.u32tmp_century
+    target: rtc.century
+    kind: VALUE_FLOW
+    label: 除 146097
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E04
+  - id: century.day
+    source: rtc.u32tmp_century
+    target: rtc.day_of_century
+    kind: VALUE_FLOW
+    label: 模 146097 再除四
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E04
+  - id: year.prepare
+    source: rtc.day_of_century
+    target: rtc.u32tmp_year
+    kind: VALUE_FLOW
+    label: 乘四加三
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E05
+  - id: year.product
+    source: rtc.u32tmp_year
+    target: rtc.u64tmp
+    kind: VALUE_FLOW
+    label: 乘 2939745ULL
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E05
+  - id: year.upper_lexical
+    source: rtc_time64_to_tm
+    target: upper_32_bits
+    kind: MACRO_EXPANSION
+    label: 词法出现 upper_32_bits(u64tmp)
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E05
+    - MyOS2:175:E06
+  - id: year.upper_value
+    source: rtc.u64tmp
+    target: upper_32_bits
+    kind: ARGUMENT_VALUE_FLOW
+    label: u64tmp 参与宏表达式
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E05
+    - MyOS2:175:E06
+  - id: year.upper_result
+    source: upper_32_bits
+    target: rtc.yoc
+    kind: MACRO_RESULT
+    label: 高半直接作世纪内年
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E05
+    - MyOS2:175:E06
+  - id: year.lower_lexical
+    source: rtc_time64_to_tm
+    target: lower_32_bits
+    kind: MACRO_EXPANSION
+    label: 词法出现 lower_32_bits(u64tmp)
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E05
+    - MyOS2:175:E07
+  - id: year.lower_value
+    source: rtc.u64tmp
+    target: lower_32_bits
+    kind: ARGUMENT_VALUE_FLOW
+    label: u64tmp 参与宏表达式
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E05
+    - MyOS2:175:E07
+  - id: year.lower_result
+    source: lower_32_bits
+    target: rtc.march_day0
+    kind: MACRO_RESULT
+    label: 低半先除 2939745 再除四
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E05
+    - MyOS2:175:E07
+  - id: year.century_part
+    source: rtc.century
+    target: rtc.calc_year
+    kind: VALUE_FLOW
+    label: 100 * century
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E08
+  - id: year.yoc_part
+    source: rtc.yoc
+    target: rtc.calc_year
+    kind: VALUE_FLOW
+    label: 加世纪内年
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E08
+  - id: year.leap_guard
+    source: rtc.yoc
+    target: rtc.is_leap_year_local
+    kind: GUARD_INPUT
+    label: 世纪内年是否为零
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E08
+  - id: year.leap_yoc
+    source: rtc.yoc
+    target: rtc.is_leap_year_local
+    kind: CONDITIONAL_VALUE
+    label: 世纪内年模四
+    guard: year_of_century != 0
+    locators:
+    - MyOS2:175:E08
+  - id: year.leap_century
+    source: rtc.century
+    target: rtc.is_leap_year_local
+    kind: CONDITIONAL_VALUE
+    label: 世纪号模四
+    guard: year_of_century == 0
+    locators:
+    - MyOS2:175:E08
+  - id: month.prepare
+    source: rtc.march_day0
+    target: rtc.u32tmp_month
+    kind: VALUE_FLOW
+    label: 2141*d + 132377
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E09
+  - id: month.high_bits
+    source: rtc.u32tmp_month
+    target: rtc.calc_mon
+    kind: VALUE_FLOW
+    label: 右移 16 取计算月
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E09
+  - id: month.low_bits
+    source: rtc.u32tmp_month
+    target: rtc.calc_mday0
+    kind: VALUE_FLOW
+    label: 先窄为 u16 再除 2141
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E09
+    - MyOS2:175:O09
+    - MyOS2:175:O10
+  - id: normalize.guard_input
+    source: rtc.march_day0
+    target: rtc.jan_feb
+    kind: GUARD_INPUT
+    label: 与 306 比较
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E10
+  - id: normalize.year_guard
+    source: rtc.jan_feb
+    target: gregorian.year
+    kind: GUARD_CONTROL
+    label: 按 is_Jan_or_Feb 选表达式
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E10
+    - MyOS2:175:E11
+  - id: normalize.month_guard
+    source: rtc.jan_feb
+    target: gregorian.mon0
+    kind: GUARD_CONTROL
+    label: 按 is_Jan_or_Feb 选表达式
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E10
+    - MyOS2:175:E11
+  - id: normalize.yday_guard
+    source: rtc.jan_feb
+    target: gregorian.yday0
+    kind: GUARD_CONTROL
+    label: 按 is_Jan_or_Feb 选表达式
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E10
+    - MyOS2:175:E12
+  - id: normalize.year_jan_feb
+    source: rtc.calc_year
+    target: gregorian.year
+    kind: CONDITIONAL_VALUE
+    label: 年 + 1
+    guard: day_of_year >= 306
+    locators:
+    - MyOS2:175:E10
+    - MyOS2:175:E11
+  - id: normalize.month_jan_feb
+    source: rtc.calc_mon
+    target: gregorian.mon0
+    kind: CONDITIONAL_VALUE
+    label: 月 - 12
+    guard: day_of_year >= 306
+    locators:
+    - MyOS2:175:E10
+    - MyOS2:175:E11
+  - id: normalize.yday_jan_feb
+    source: rtc.march_day0
+    target: gregorian.yday0
+    kind: CONDITIONAL_VALUE
+    label: 日序 - 306
+    guard: day_of_year >= 306
+    locators:
+    - MyOS2:175:E10
+    - MyOS2:175:E12
+  - id: normalize.year_mar_dec
+    source: rtc.calc_year
+    target: gregorian.year
+    kind: CONDITIONAL_VALUE
+    label: 年 + 0
+    guard: day_of_year < 306
+    locators:
+    - MyOS2:175:E10
+    - MyOS2:175:E11
+  - id: normalize.month_mar_dec
+    source: rtc.calc_mon
+    target: gregorian.mon0
+    kind: CONDITIONAL_VALUE
+    label: 月原值
+    guard: day_of_year < 306
+    locators:
+    - MyOS2:175:E10
+    - MyOS2:175:E11
+  - id: normalize.yday_mar_dec
+    source: rtc.march_day0
+    target: gregorian.yday0
+    kind: CONDITIONAL_VALUE
+    label: 日序 + 31 + 28 + 局部闰年值
+    guard: day_of_year < 306
+    locators:
+    - MyOS2:175:E10
+    - MyOS2:175:E12
+  - id: normalize.yday_leap
+    source: rtc.is_leap_year_local
+    target: gregorian.yday0
+    kind: CONDITIONAL_VALUE
+    label: 局部闰年量参与补月长
+    guard: day_of_year < 306
+    locators:
+    - MyOS2:175:E08
+    - MyOS2:175:E12
+  - id: normalize.mday
+    source: rtc.calc_mday0
+    target: gregorian.mday
+    kind: VALUE_FLOW
+    label: 月内日总加一
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E11
+  - id: write.year
+    source: gregorian.year
+    target: tm.year
+    kind: FIELD_ASSIGNMENT
+    label: 减 1900 后转 int
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E13
+    - MyOS2:175:O06
+  - id: write.mon
+    source: gregorian.mon0
+    target: tm.mon
+    kind: FIELD_ASSIGNMENT
+    label: 转 int
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E13
+    - MyOS2:175:O06
+  - id: write.mday
+    source: gregorian.mday
+    target: tm.mday
+    kind: FIELD_ASSIGNMENT
+    label: 转 int
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E13
+    - MyOS2:175:O06
+  - id: write.yday
+    source: gregorian.yday0
+    target: tm.yday
+    kind: FIELD_ASSIGNMENT
+    label: 转 int 后加一
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E13
+    - MyOS2:175:O06
+  - id: check.pick_day
+    source: gregorian.mday
+    target: check.date_args
+    kind: EXTERNAL_ARGUMENT_SELECTION
+    label: 一基日
+    guard: 本包供给同例公历值
+    locators:
+    - MyOS2:175:E11
+    - MyOS2:175:O05
+  - id: check.pick_month
+    source: gregorian.mon0
+    target: check.date_args
+    kind: EXTERNAL_ARGUMENT_SELECTION
+    label: 零起月份
+    guard: 本包供给同例公历值
+    locators:
+    - MyOS2:175:E11
+    - MyOS2:175:O05
+  - id: check.pick_year
+    source: gregorian.year
+    target: check.date_args
+    kind: EXTERNAL_ARGUMENT_SELECTION
+    label: 完整公历年
+    guard: 本包供给同例公历值
+    locators:
+    - MyOS2:175:E11
+    - MyOS2:175:O05
+  - id: check.supply_args
+    source: check.date_args
+    target: rtc_year_days
+    kind: EXTERNAL_ARGUMENT_SELECTION
+    label: 以 (day, month0, full_year) 作对照
+    guard: 本包供给同例公历值
+    locators:
+    - MyOS2:175:O05
+    - MyOS2:175:E15
+  - id: helper.call
+    source: rtc_year_days
+    target: is_leap_year
+    kind: FUNCTION_CALL
+    label: rtc_year_days 体内调用 is_leap_year(year)
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E15
+    - MyOS2:175:E16
+  - id: helper.year_arg
+    source: rtc_year_days
+    target: is_leap_year
+    kind: ARGUMENT_VALUE_FLOW
+    label: 传入完整公历年 year
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E15
+    - MyOS2:175:E16
+  - id: helper.row
+    source: is_leap_year
+    target: rtc_year_days.prefix
+    kind: RETURN_DATA
+    label: 平/闰年第 0/1 行
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E15
+    - MyOS2:175:E16
+    - MyOS2:175:O04
+  - id: helper.month_index
+    source: rtc_year_days
+    target: rtc_year_days.prefix
+    kind: INDEX_VALUE
+    label: 选择 month 列
+    guard: 0 <= month < 12
+    locators:
+    - MyOS2:175:E15
+    - MyOS2:175:O04
+  - id: helper.prefix_table
+    source: rtc_ydays
+    target: rtc_year_days.prefix
+    kind: TABLE_READ
+    label: 两下标选出前缀天数
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E15
+    - MyOS2:175:O04
+  - id: helper.prefix_result
+    source: rtc_year_days.prefix
+    target: rtc_year_days.result
+    kind: VALUE_FLOW
+    label: 前缀加 day 再减一
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E15
+  - id: helper.day_arg
+    source: rtc_year_days
+    target: rtc_year_days.result
+    kind: ARGUMENT_VALUE_FLOW
+    label: 一基月内日 day
+    guard: 245 样本内
+    locators:
+    - MyOS2:175:E15
+  - id: check.yday_field
+    source: tm.yday
+    target: check.yday_relation
+    kind: EXTERNAL_NUMERIC_COMPARISON
+    label: 左边是已赋字段值
+    guard: 本包供给同例公历值
+    locators:
+    - MyOS2:175:E13
+    - MyOS2:175:E15
+  - id: check.yday_helper
+    source: rtc_year_days.result
+    target: check.yday_relation
+    kind: EXTERNAL_NUMERIC_COMPARISON
+    label: 右边是独立返回值加一
+    guard: 本包供给同例公历值
+    locators:
+    - MyOS2:175:E13
+    - MyOS2:175:E15
+formal_evidence:
+- id: E01
+  qualified_id: MyOS2:175:E01
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/include/linux/kernel/math64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 597ff38492e5
+  source_eof_lines: 319
+  symbol: div_s64_rem
+  physical_lines:
+  - 57
+  - 58
+  bytes: 64
+  lf_count: 2
+  tab_count: 4
+  leading_tab_lines: 2
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 63c976b2892e
+  quote: "\t\t*remainder = dividend % divisor;\n\t\treturn dividend / divisor;\n"
+  supports: 通过指针存入有符号余数，再返回有符号整日商。
+  definition_lines:
+  - 55
+  - 59
+  definition_stats:
+    bytes: 144
+    lf_count: 5
+    tab_count: 7
+    leading_tab_lines: 5
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: ebbac2b5b39f
+- id: E02
+  qualified_id: MyOS2:175:E02
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_time64_to_tm
+  physical_lines:
+  - 66
+  - 69
+  bytes: 123
+  lf_count: 4
+  tab_count: 3
+  leading_tab_lines: 3
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 384d22c06aea
+  quote: "\tdays = div_s64_rem(time, 86400, &secs);\n\n\t/* day of the week, 1970-01-01 was a Thursday */\n\ttm->tm_wday = (days + 4) % 7;\n"
+  supports: 商进入 days，余数写入 secs 所在位置，星期用整日加四后模七。
+  definition_lines:
+  - 55
+  - 144
+  definition_stats:
+    bytes: 2691
+    lf_count: 90
+    tab_count: 141
+    leading_tab_lines: 72
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: cc6203e3613e
+- id: E03
+  qualified_id: MyOS2:175:E03
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_time64_to_tm
+  physical_lines:
+  - 138
+  - 141
+  bytes: 120
+  lf_count: 4
+  tab_count: 4
+  leading_tab_lines: 4
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 1874f1522aef
+  quote: "\ttm->tm_hour = secs / 3600;\n\tsecs -= tm->tm_hour * 3600;\n\ttm->tm_min = secs / 60;\n\ttm->tm_sec = secs - tm->tm_min * 60;\n"
+  supports: 初始日内秒供小时除法，扣除整小时后供分钟和秒。
+  definition_lines:
+  - 55
+  - 144
+  definition_stats:
+    bytes: 2691
+    lf_count: 90
+    tab_count: 141
+    leading_tab_lines: 72
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: cc6203e3613e
+- id: E04
+  qualified_id: MyOS2:175:E04
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_time64_to_tm
+  physical_lines:
+  - 99
+  - 103
+  bytes: 131
+  lf_count: 5
+  tab_count: 14
+  leading_tab_lines: 4
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: ab9b9a35877e
+  quote: "\tudays\t\t\t= ((u32) days) + 719468;\n\n\tu32tmp\t\t\t= 4 * udays + 3;\n\tcentury\t\t\t= u32tmp / 146097;\n\tday_of_century\t= u32tmp\
+    \ % 146097 / 4;\n"
+  supports: 历元整日加偏移，第一项 u32tmp 确定世纪、世纪内日。
+  definition_lines:
+  - 55
+  - 144
+  definition_stats:
+    bytes: 2691
+    lf_count: 90
+    tab_count: 141
+    leading_tab_lines: 72
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: cc6203e3613e
+- id: E05
+  qualified_id: MyOS2:175:E05
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_time64_to_tm
+  physical_lines:
+  - 105
+  - 108
+  bytes: 164
+  lf_count: 4
+  tab_count: 13
+  leading_tab_lines: 4
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: c8cec7d8387e
+  quote: "\tu32tmp\t\t\t= 4 * day_of_century + 3;\n\tu64tmp\t\t\t= 2939745ULL * u32tmp;\n\tyear_of_century\t= upper_32_bits(u64tmp);\n\tday_of_year\t\
+    \t= lower_32_bits(u64tmp) / 2939745 / 4;\n"
+  supports: 第二项 u32tmp 经宽乘积，高半取世纪内年，低半经两次整除取三月起算日。
+  definition_lines:
+  - 55
+  - 144
+  definition_stats:
+    bytes: 2691
+    lf_count: 90
+    tab_count: 141
+    leading_tab_lines: 72
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: cc6203e3613e
+- id: E06
+  qualified_id: MyOS2:175:E06
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/include/linux/kernel/kernel.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 427f61c87a95
+  source_eof_lines: 510
+  symbol: upper_32_bits
+  physical_lines:
+  - 77
+  - 77
+  bytes: 53
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 367f4b09945a
+  quote: "\t#define upper_32_bits(n) ((u32)(((n) >> 16) >> 16))\n"
+  supports: 对无符号宽值连续右移十六位两次，再收为 u32。
+  definition_lines:
+  - 77
+  - 77
+  definition_stats:
+    bytes: 53
+    lf_count: 1
+    tab_count: 1
+    leading_tab_lines: 1
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: 367f4b09945a
+- id: E07
+  qualified_id: MyOS2:175:E07
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/include/linux/kernel/kernel.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 427f61c87a95
+  source_eof_lines: 510
+  symbol: lower_32_bits
+  physical_lines:
+  - 83
+  - 83
+  bytes: 52
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: f3e08b8fbaef
+  quote: "\t#define lower_32_bits(n) ((u32)((n) & 0xffffffff))\n"
+  supports: 用低 32 位掩码取得供日序整除的余量，再收为 u32。
+  definition_lines:
+  - 83
+  - 83
+  definition_stats:
+    bytes: 52
+    lf_count: 1
+    tab_count: 1
+    leading_tab_lines: 1
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: f3e08b8fbaef
+- id: E08
+  qualified_id: MyOS2:175:E08
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_time64_to_tm
+  physical_lines:
+  - 110
+  - 112
+  bytes: 133
+  lf_count: 3
+  tab_count: 12
+  leading_tab_lines: 3
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: b7e1d253ccb8
+  quote: "\tyear\t\t\t= 100 * century + year_of_century;\n\tis_leap_year\t= year_of_century != 0 ?\n\t\t\t\t\t\tyear_of_century % 4 == 0 : century\
+    \ % 4 == 0;\n"
+  supports: 计算年由世纪与世纪内年合成。世纪内年非零时查该年四年周期，零时查世纪号四年周期。
+  definition_lines:
+  - 55
+  - 144
+  definition_stats:
+    bytes: 2691
+    lf_count: 90
+    tab_count: 141
+    leading_tab_lines: 72
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: cc6203e3613e
+- id: E09
+  qualified_id: MyOS2:175:E09
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_time64_to_tm
+  physical_lines:
+  - 114
+  - 116
+  bytes: 99
+  lf_count: 3
+  tab_count: 13
+  leading_tab_lines: 3
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 051ed78aa825
+  quote: "\tu32tmp\t\t\t= 2141 * day_of_year + 132377;\n\tmonth\t\t\t= u32tmp >> 16;\n\tday\t\t\t\t= ((u16) u32tmp) / 2141;\n"
+  supports: 第三项 u32tmp 的右移结果给计算月。低 16 位除以 2141 给零起月内日。
+  definition_lines:
+  - 55
+  - 144
+  definition_stats:
+    bytes: 2691
+    lf_count: 90
+    tab_count: 141
+    leading_tab_lines: 72
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: cc6203e3613e
+- id: E10
+  qualified_id: MyOS2:175:E10
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_time64_to_tm
+  physical_lines:
+  - 122
+  - 122
+  bytes: 37
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 9ba624f9ed61
+  quote: "\tis_Jan_or_Feb\t= day_of_year >= 306;\n"
+  supports: 三月起算日达到 306 才走一二月重标路径。
+  definition_lines:
+  - 55
+  - 144
+  definition_stats:
+    bytes: 2691
+    lf_count: 90
+    tab_count: 141
+    leading_tab_lines: 72
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: cc6203e3613e
+- id: E11
+  qualified_id: MyOS2:175:E11
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_time64_to_tm
+  physical_lines:
+  - 125
+  - 127
+  bytes: 98
+  lf_count: 3
+  tab_count: 13
+  leading_tab_lines: 3
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: f31434339d45
+  quote: "\tyear\t\t\t= year + is_Jan_or_Feb;\n\tmonth\t\t\t= is_Jan_or_Feb ? month - 12 : month;\n\tday\t\t\t\t= day + 1;\n"
+  supports: 守卫真时年份加一、月份减十二。月内日两支都加一。
+  definition_lines:
+  - 55
+  - 144
+  definition_stats:
+    bytes: 2691
+    lf_count: 90
+    tab_count: 141
+    leading_tab_lines: 72
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: cc6203e3613e
+- id: E12
+  qualified_id: MyOS2:175:E12
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_time64_to_tm
+  physical_lines:
+  - 129
+  - 130
+  bytes: 96
+  lf_count: 2
+  tab_count: 9
+  leading_tab_lines: 2
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 777df7a8cbe7
+  quote: "\tday_of_year\t\t= is_Jan_or_Feb ?\n\t\t\t\t\t\tday_of_year - 306 : day_of_year + 31 + 28 + is_leap_year;\n"
+  supports: 自然年零起日序在一二月减 306，三月至十二月加当年一、二月天数。
+  definition_lines:
+  - 55
+  - 144
+  definition_stats:
+    bytes: 2691
+    lf_count: 90
+    tab_count: 141
+    leading_tab_lines: 72
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: cc6203e3613e
+- id: E13
+  qualified_id: MyOS2:175:E13
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_time64_to_tm
+  physical_lines:
+  - 133
+  - 136
+  bytes: 127
+  lf_count: 4
+  tab_count: 8
+  leading_tab_lines: 4
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 1fc4dc60a2b9
+  quote: "\ttm->tm_year\t= (int) (year - 1900);\n\ttm->tm_mon\t= (int) month;\n\ttm->tm_mday\t= (int) day;\n\ttm->tm_yday\t= (int) day_of_year\
+    \ + 1;\n"
+  supports: 四次字段赋值采用年减 1900、零起月、一基月内日、一基年内日。
+  definition_lines:
+  - 55
+  - 144
+  definition_stats:
+    bytes: 2691
+    lf_count: 90
+    tab_count: 141
+    leading_tab_lines: 72
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: cc6203e3613e
+- id: E14
+  qualified_id: MyOS2:175:E14
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_time64_to_tm
+  physical_lines:
+  - 143
+  - 143
+  bytes: 19
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: e5af493b041e
+  quote: "\ttm->tm_isdst = 0;\n"
+  supports: tm_isdst 直接赋整数 0。
+  definition_lines:
+  - 55
+  - 144
+  definition_stats:
+    bytes: 2691
+    lf_count: 90
+    tab_count: 141
+    leading_tab_lines: 72
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: cc6203e3613e
+- id: E15
+  qualified_id: MyOS2:175:E15
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_year_days
+  physical_lines:
+  - 44
+  - 44
+  bytes: 56
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 152675f05076
+  quote: "\treturn rtc_ydays[is_leap_year(year)][month] + day - 1;\n"
+  supports: 用同名独立函数的闰年结果与零起月份选行、选列，加一基月内日减一。
+  definition_lines:
+  - 42
+  - 45
+  definition_stats:
+    bytes: 135
+    lf_count: 4
+    tab_count: 1
+    leading_tab_lines: 1
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: 4a4e862f809e
+- id: E16
+  qualified_id: MyOS2:175:E16
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: P2_DEFINITION_WINDOW
+  path: mykernel/include/linux/kernel/rtc.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 3a509442e3e7
+  source_eof_lines: 264
+  symbol: is_leap_year
+  physical_lines:
+  - 224
+  - 224
+  bytes: 57
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: f40e00b591cc
+  quote: "\t\treturn (!(year % 4) && (year % 100)) || !(year % 400);\n"
+  supports: 公历规则为四的倍数但排除普通世纪年，四百的倍数例外。
+  definition_lines:
+  - 223
+  - 225
+  definition_stats:
+    bytes: 114
+    lf_count: 3
+    tab_count: 4
+    leading_tab_lines: 3
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: 6c2423a7e614
+ordinary_evidence:
+- id: O01
+  qualified_id: MyOS2:175:O01
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_time64_to_tm
+  physical_lines:
+  - 55
+  - 63
+  bytes: 230
+  lf_count: 9
+  tab_count: 7
+  leading_tab_lines: 6
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: a86415fb2bac
+  quote: "void rtc_time64_to_tm(time64_t time, rtc_time_s *tm)\n{\n\tunsigned int secs;\n\tint days;\n\n\tu64 u64tmp;\n\tu32 u32tmp, udays, century,\
+    \ day_of_century, year_of_century, year,\n\t\tday_of_year, month, day;\n\tbool is_Jan_or_Feb, is_leap_year;\n"
+  supports: 签名与局部对象实际类型
+- id: O02
+  qualified_id: MyOS2:175:O02
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/include/linux/kernel/math64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 597ff38492e5
+  source_eof_lines: 319
+  symbol: div_s64_rem
+  physical_lines:
+  - 55
+  - 56
+  bytes: 77
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 74c63aab4133
+  quote: "\tstatic inline s64\n\tdiv_s64_rem(s64 dividend, s32 divisor, s32 *remainder) {\n"
+  supports: 返回与余数指针签名
+- id: O03
+  qualified_id: MyOS2:175:O03
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_days_in_month
+  physical_lines:
+  - 19
+  - 21
+  bytes: 102
+  lf_count: 3
+  tab_count: 1
+  leading_tab_lines: 1
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: ce5242cf5d75
+  quote: "static const unsigned char rtc_days_in_month[] = {\n\t31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31\n};\n"
+  supports: 月长初值
+- id: O04
+  qualified_id: MyOS2:175:O04
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_ydays
+  physical_lines:
+  - 23
+  - 28
+  bytes: 219
+  lf_count: 6
+  tab_count: 4
+  leading_tab_lines: 4
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 2e428574b2b3
+  quote: "static const unsigned short rtc_ydays[2][13] = {\n\t/* Normal years */\n\t{ 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365\
+    \ },\n\t/* Leap years */\n\t{ 0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366 }\n};\n"
+  supports: 正常年与闰年两套月前缀
+- id: O05
+  qualified_id: MyOS2:175:O05
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/include/linux/kernel/rtc.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 3a509442e3e7
+  source_eof_lines: 264
+  symbol: rtc_year_days / rtc_time64_to_tm
+  physical_lines:
+  - 16
+  - 26
+  bytes: 482
+  lf_count: 11
+  tab_count: 10
+  leading_tab_lines: 10
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 6c4eba6c0b6f
+  quote: "\t#include <linux/kernel/types.h>\n\t#include <linux/kernel/kernel.h>\n\t#include <linux/lib/errno.h>\n\t#include <linux/kernel/time_type_declaration.h>\n\
+    \t#include <uapi/linux/rtc.h>\n\n\textern int rtc_month_days(unsigned int month, unsigned int year);\n\textern int rtc_year_days(unsigned\
+    \ int day, unsigned int month, unsigned int year);\n\textern int rtc_valid_tm(rtc_time_s *tm);\n\textern time64_t rtc_tm_to_time64(rtc_time_s\
+    \ *tm);\n\textern void rtc_time64_to_tm(time64_t time, rtc_time_s *tm);\n"
+  supports: 入口声明及头文件连接
+- id: O06
+  qualified_id: MyOS2:175:O06
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/include/uapi/linux/rtc.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 193dee902701
+  source_eof_lines: 152
+  symbol: rtc_time_s
+  physical_lines:
+  - 25
+  - 35
+  bytes: 184
+  lf_count: 11
+  tab_count: 38
+  leading_tab_lines: 11
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 7dc2655ab69e
+  quote: "\ttypedef struct rtc_time {\n\t\tint\t\ttm_sec;\n\t\tint\t\ttm_min;\n\t\tint\t\ttm_hour;\n\t\tint\t\ttm_mday;\n\t\tint\t\ttm_mon;\n\t\
+    \tint\t\ttm_year;\n\t\tint\t\ttm_wday;\n\t\tint\t\ttm_yday;\n\t\tint\t\ttm_isdst;\n\t} rtc_time_s;\n"
+  supports: 九个 int 字段与别名
+- id: O07
+  qualified_id: MyOS2:175:O07
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/include/linux/kernel/time_type_declaration.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: d00774717c6c
+  source_eof_lines: 1
+  symbol: time_type_declaration.h
+  physical_lines:
+  - 1
+  - 1
+  bytes: 39
+  lf_count: 0
+  tab_count: 0
+  leading_tab_lines: 0
+  starts_with_lf: false
+  ends_with_lf: false
+  sha256_short12: bb65eb78d852
+  quote: '#include <time/time_type_declaration.h>'
+  supports: 声明头转引
+- id: O08
+  qualified_id: MyOS2:175:O08
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/time/time_type_declaration.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 6e3f96d148ec
+  source_eof_lines: 41
+  symbol: time64_t
+  physical_lines:
+  - 4
+  - 11
+  bytes: 171
+  lf_count: 8
+  tab_count: 7
+  leading_tab_lines: 6
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: ca1141e73fde
+  quote: "\t#include <linux/kernel/types.h>\n\t#include <linux/kernel/cache.h>\n\t#include <uapi/linux/time.h>\n\n\n\ttypedef s64\tktime_t;\n\t\
+    typedef __s64 time64_t;\n\ttypedef __u64 timeu64_t;\n"
+  supports: time64_t 的实际别名
+- id: O09
+  qualified_id: MyOS2:175:O09
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 101d49bbd30f
+  source_eof_lines: 42
+  symbol: u16/u32/u64/s32/s64
+  physical_lines:
+  - 11
+  - 21
+  bytes: 226
+  lf_count: 11
+  tab_count: 25
+  leading_tab_lines: 9
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 6d7d0a737dd1
+  quote: "#include <uapi/asm-generic/int-ll64.h>\n\n\t#ifndef __ASSEMBLY__\n\t\ttypedef __s8\ts8;\n\t\ttypedef __u8\tu8;\n\t\ttypedef __s16\t\
+    s16;\n\t\ttypedef __u16\tu16;\n\t\ttypedef __s32\ts32;\n\t\ttypedef __u32\tu32;\n\t\ttypedef __s64\ts64;\n\t\ttypedef __u64\tu64;\n"
+  supports: 内核与 UAPI 的别名对应
+- id: O10
+  qualified_id: MyOS2:175:O10
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/include/uapi/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 14802a5ae5f4
+  source_eof_lines: 39
+  symbol: __u16/__u32/__u64/__s32/__s64
+  physical_lines:
+  - 14
+  - 35
+  bytes: 508
+  lf_count: 22
+  tab_count: 51
+  leading_tab_lines: 18
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 8fedc3cbd469
+  quote: "\t#ifndef __ASSEMBLY__\n\t\t/*\n\t\t* __xx is ok: it doesn't pollute the POSIX namespace. Use these in the\n\t\t* header files exported\
+    \ to user space\n\t\t*/\n\n\t\ttypedef signed char\t\t__s8;\n\t\ttypedef unsigned char\t__u8;\n\n\t\ttypedef signed short\t__s16;\n\t\ttypedef\
+    \ unsigned short\t__u16;\n\n\t\ttypedef signed int\t\t__s32;\n\t\ttypedef unsigned int\t__u32;\n\n\t\t#ifdef __GNUC__\n\t\t\ttypedef signed\
+    \ long long\t__s64;\n\t\t\ttypedef unsigned long long\t__u64;\n\t\t#else\n\t\t\ttypedef signed long long\t__s64;\n\t\t\ttypedef unsigned long\
+    \ long\t__u64;\n\t\t#endif\n"
+  supports: 定宽类型所用的基础整数类型
+- id: O11
+  qualified_id: MyOS2:175:O11
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/include/linux/kernel/types.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: ef531baa8317
+  source_eof_lines: 241
+  symbol: bool
+  physical_lines:
+  - 46
+  - 46
+  bytes: 25
+  lf_count: 1
+  tab_count: 6
+  leading_tab_lines: 1
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 476d2340cfe1
+  quote: "\t\ttypedef _Bool\t\t\t\tbool;\n"
+  supports: 局部与函数返回所用布尔类型
+- id: O12
+  qualified_id: MyOS2:175:O12
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_month_days
+  physical_lines:
+  - 33
+  - 36
+  bytes: 133
+  lf_count: 4
+  tab_count: 1
+  leading_tab_lines: 1
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 033476a34e72
+  quote: "int rtc_month_days(unsigned int month, unsigned int year)\n{\n\treturn rtc_days_in_month[month] + (is_leap_year(year) && month == 1);\n\
+    }\n"
+  supports: 既有月长助手按二月和闰年决定是否加一
+- id: O13
+  qualified_id: MyOS2:175:O13
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+  symbol: rtc_time64_to_tm
+  physical_lines:
+  - 48
+  - 54
+  bytes: 181
+  lf_count: 7
+  tab_count: 5
+  leading_tab_lines: 0
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: e73faa9f3838
+  quote: "/**\n * rtc_time64_to_tm - converts time64_t to rtc_time.\n *\n * @time:\tThe number of seconds since 01-01-1970 00:00:00.\n *\t\t(Must\
+    \ be positive.)\n * @tm:\t\tPointer to the rtc_time.\n */\n"
+  supports: 源码接口的正秒输入与输出对象描述
+- id: O14
+  qualified_id: MyOS2:175:O14
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: agent-workspace/conventions.md
+  branch: master
+  commit_short12: e8e60cd19540
+  blob_short12: ca21465d1319
+  source_eof_lines: 63
+  symbol: 写入公约 §1 第 2 条
+  physical_lines:
+  - 6
+  - 6
+  bytes: 196
+  lf_count: 1
+  tab_count: 0
+  leading_tab_lines: 0
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 35a326e1d050
+  quote: '2. **唯一可写区**：`agent-workspace/results/<你的任务号>/`。只许**新增**文件；不改内核源码、不改 tasks/ 任务书、不碰其他任务号的目录、不改本公约。
+
+    '
+  supports: 启动原句
+- id: O15
+  qualified_id: MyOS2:175:O15
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/scripts/options_flags.cmake
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 6019436417ad
+  source_eof_lines: 85
+  symbol: CMAKE_C_FLAGS
+  physical_lines:
+  - 41
+  - 41
+  bytes: 42
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: cbbe2a0a6613
+  quote: "\t-m64 -mcmodel=kernel -fno-pie -fno-pic \\\n"
+  supports: time 选项指纹
+- id: O16
+  qualified_id: MyOS2:175:O16
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/scripts/options_flags.cmake
+  branch: master
+  commit_short12: e8e60cd19540
+  blob_short12: 69f129d529fe
+  source_eof_lines: 79
+  symbol: CMAKE_C_FLAGS
+  physical_lines:
+  - 40
+  - 40
+  bytes: 29
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: c507a180ec1d
+  quote: "\t-m64 -mcmodel=large -fPIE \\\n"
+  supports: master 选项指纹
+- id: O17
+  qualified_id: MyOS2:175:O17
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/debug/panic.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 2e9d5b195559
+  source_eof_lines: 214
+  symbol: panic
+  physical_lines:
+  - 79
+  - 79
+  bytes: 32
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: fbc05cdd7f27
+  quote: "\tthis_cpu = smp_processor_id();\n"
+  supports: time panic 指纹
+- id: O18
+  qualified_id: MyOS2:175:O18
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: mykernel/debug/panic.c
+  branch: master
+  commit_short12: e8e60cd19540
+  blob_short12: a66882bf491d
+  source_eof_lines: 214
+  symbol: panic
+  physical_lines:
+  - 79
+  - 79
+  bytes: 36
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 274d8814828a
+  quote: "\tthis_cpu = raw_smp_processor_id();\n"
+  supports: master panic 指纹
+- id: O19
+  qualified_id: MyOS2:175:O19
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: agent-workspace/lead/MYOS2-LEAD-002/148-user-rtc-wall-clock-contract.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 1f892c961e2c
+  blob_short12: 6c46cca7c91f
+  source_eof_lines: 150
+  symbol: RTC 方向与有界历法
+  physical_lines:
+  - 119
+  - 119
+  bytes: 354
+  lf_count: 1
+  tab_count: 0
+  leading_tab_lines: 0
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 44efd7884290
+  quote: '2. 采用有界例（例如1970-01-01、2000-02-29与一个三月边界）给预期的历法关系；列每个例需要的表示及正常返回前提。独立比较值时只用显式日历/普通整数关系，不翻译或执行仓库实现或作者模型。rtc_time64_to_tm 是反向接口，不是本路径调用；没有需求不证明全域往返。
+
+    '
+  supports: 历史正向链与反向接口的界限
+- id: O20
+  qualified_id: MyOS2:175:O20
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: cdd563294349
+  blob_short12: f50c9a10ec95
+  source_eof_lines: 155
+  symbol: 可以消费的源码结论
+  physical_lines:
+  - 55
+  - 61
+  bytes: 1605
+  lf_count: 7
+  tab_count: 0
+  leading_tab_lines: 0
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 44a5c82b141c
+  quote: '## 可以消费的源码结论
+
+
+    - 固定源码依次请求秒、分、时、日、月、年，六字段分别写入rtc_time。每次索引选择与返回字节独立。采样函数所读范围里，锁调用、控制字节/世纪读取、更新期重试处于注释。字段时间一致性及设备当前模式仍待证。未填的星期、年内日、夏令时字段没有进入这里的六参数转换。
+
+    - 常量BCD宏与运行helper的公式对一个8位输入一致。0x59得59，0xFA按算式得160，其半字节不满足十进制数码条件。实际由哪条编译路径完成须有构建证据。解码年69/70经转换分别映射到2069/1970；月份先减1，调用历法转换时加1。
+
+    - rtc_valid_tm另有年月日、月份天数和时分秒检查。所读持久墙钟直达路径未调用它。Feb 29对2000、2001的校验区别取决于该校验器真的收到相应的完整字段。
+
+    - mktime64的一月路径先以uint作mon-=2，再把结果转int用于比较。给定所需表示和午夜输入，1970-01-01对应0秒，2000-02-29与03-01分别是11016和11017天，即951782400和951868800秒。实际读到的日期、日内时刻及RTC精度仍开放。历法式中括号内无符号日项先算再转time64_t，year*365自身仍以无符号类型求积，再与左项相加。
+
+    - read_persistent_clock64写出历法秒及零纳秒，timekeeping_init用wall_time计算偏移并调用tk_set_xtime。偏移本地变量的值、传给tk_set_wall_to_mono及该函数内真正写回字段分别立证。TK103-U02中persistent来源得到了界定，另一输入local_clock留给105。
+
+    '
+  supports: 设备字段到秒数的历史裁定
+- id: O21
+  qualified_id: MyOS2:175:O21
+  source_domain: MyOS2
+  batch: 175
+  evidence_kind: ORDINARY_LOCATION
+  path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-SHELL-DATETIME-FORMAT-129-review.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 1f892c961e2c
+  blob_short12: 0efb1b0ae64b
+  source_eof_lines: 74
+  symbol: 日期文本与微秒
+  physical_lines:
+  - 49
+  - 53
+  bytes: 1916
+  lf_count: 5
+  tab_count: 0
+  leading_tab_lines: 0
+  starts_with_lf: false
+  ends_with_lf: true
+  sha256_short12: 5b6d3b85f894
+  quote: 'main第68行调用时间测试并忽略其返回。gettimeofday返回−1时请求perror，随即返回1。正常样本给定有效localtime指针与strftime生成的19字节日期文本。tv_sec进入日期转换，微秒字段tv_usec供第二个变参。printf的两个转换项各自初始化flags、rank、width、prec。23个非NUL格式字节在循环体中处理27次，s回读两次、6和l各一次；最后的格式NUL由循环条件读到。%s复制19字节；%06ld按signed
+    long取参，flags=65，宽度6，十进制。输入0/7/12345/999999的初始位数0/1/5/6，零值调整后1/1/5/6，前导填充5/5/1/0。[main](https://github.com/08822407d/MyOS2/blob/a039d9803ade/myinitramfs/myshell/myshell.c#L66-L72)
+    · [时间测试](https://github.com/08822407d/MyOS2/blob/a039d9803ade/myinitramfs/myshell/tests.c#L104-L127) · [数字生成](https://github.com/08822407d/MyOS2/blob/a039d9803ade/myinitramfs/mylib/myglibc/stdio/vsnprintf.c#L153-L201)
+
+
+    四行文本及十六进制均已独立复算。前缀[0,14)、日期[14,33)、点[33,34)、微秒[34,40)、LF[40,41)。输出依次含000000、000007、012345、999999。终止NUL位于41；printf使用stdout文件号请求41字节。给定write返回41或12时printf都返回41，时间测试返回0，main忽略其值。真实二进制链接、时区、文件号和屏显未知。错误簇DOT中main→test及忽略test返回两边把出处泛标成tests.c:110–113，主调、弃用返回的实际出处为myshell.c:68；这是本回执的行址勘误。[write和返回](https://github.com/08822407d/MyOS2/blob/a039d9803ade/myinitramfs/mylib/myglibc/stdio/printf.c#L17-L25)
+    · [shell-datetime-format-paths.dot](https://github.com/08822407d/MyOS2/blob/824ce6b5607a/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-shell-datetime-format-129/shell-datetime-format-paths.dot#L746-L753)
+
+
+    ## R129-01 · 可按案例重放的实参与写入次序
+
+    '
+  supports: 用户层日期打印的既有范围

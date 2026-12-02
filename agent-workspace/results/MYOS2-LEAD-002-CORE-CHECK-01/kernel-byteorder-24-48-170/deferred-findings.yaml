@@ -1,0 +1,377 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-BYTEORDER-24-48-170
+conversation_display_name: MYOS2-A-X14a 代码分析执行
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-33
+published_by: MYOS2-A-X14
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+client_selected_model: gpt-6.2-sol
+client_selected_reasoning_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+date: '2026-12-01'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+status: final
+record_type: deferred_findings_170
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/00-work-order.md
+- agent-workspace/lead/MYOS2-LEAD-002/240-kernel-byteorder-24-48-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-HEX-GROUPED-FORMAT-169-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/237a-168-evidence-window-clarification.md
+- agent-workspace/lead/MYOS2-LEAD-002/239-codex-local-migration/02-model-collaboration.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/MANIFEST.md
+- mykernel/include/linux/kernel/asm-generic/unaligned.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/uapi/linux/types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- agent-workspace/conventions.md
+- mykernel/scripts/options_flags.cmake
+- mykernel/debug/panic.c
+- mykernel/lib/digit/hexdump.c
+- mykernel/lib/printf/vsprintf.c
+- mykernel/include/linux/kernel/hex.h
+- mykernel/include/linux/kernel/ctype.h
+- mykernel/lib/ctype.c
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+open_questions: []
+D00:
+- R169-01
+new_D00: []
+corrections_169:
+  qualified_id: CORE-KERNEL-HEX-GROUPED-FORMAT-169::R169-01
+  old_commit_short12: aaf492aaacbd
+  kind: LOCAL_DOCUMENTATION_RETURN
+  predecessor_formal_acceptance: RETURN_DOCUMENTATION
+  predecessor_disposition: OPEN
+  author_correction_material: COMPLETE_FOR_MAINLINE_REVIEW
+  mainline_close: PENDING
+  source_evidence_category: ORDINARY_ONLY
+  D169_02:
+    old_report_column_pair:
+    - 18
+    - 18
+    new_report_column_pair:
+    - 18
+    - 17
+    consumption_values:
+      B: 18
+      formatter_call_count: 0
+      max_integer_cursor: 18
+      max_actually_formed_out_pointer_offset: 17
+      highest_out_physical_store_offset: 17
+    formatter_end_pointer_formed: false
+    supersedes:
+      old_report:
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format.md
+        blob_short12: 4464711bcdd8
+        lines:
+        - 75
+        - 77
+        evidence_locator: P01
+        field_or_graph_id: 汇总列定义
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format.md
+        blob_short12: 4464711bcdd8
+        lines:
+        - 90
+        - 90
+        evidence_locator: P02
+        field_or_graph_id: D169_02 的最大游标／形成位置列
+      facts_fields:
+      - old:
+          commit_short12: aaf492aaacbd
+          path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+          blob_short12: 667109dead37
+          lines:
+          - 2597
+          - 2597
+          evidence_locator: P03
+          field_or_graph_id: cases[id=D169_02].B
+        old_value: 18
+        new_field: B
+        consumption_value: 18
+      - old:
+          commit_short12: aaf492aaacbd
+          path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+          blob_short12: 667109dead37
+          lines:
+          - 2602
+          - 2602
+          evidence_locator: P03
+          field_or_graph_id: cases[id=D169_02].grouped_call_count
+        old_value: 0
+        new_field: formatter_call_count
+        consumption_value: 0
+      - old:
+          commit_short12: aaf492aaacbd
+          path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+          blob_short12: 667109dead37
+          lines:
+          - 2635
+          - 2635
+          evidence_locator: P04
+          field_or_graph_id: cases[id=D169_02].max_out_logical_cursor_offset
+        old_value: 18
+        new_field: max_integer_cursor
+        consumption_value: 18
+      - old:
+          commit_short12: aaf492aaacbd
+          path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+          blob_short12: 667109dead37
+          lines:
+          - 2636
+          - 2636
+          evidence_locator: P04
+          field_or_graph_id: cases[id=D169_02].max_out_pointer_offset_including_end
+        old_value: 18
+        new_field: max_actually_formed_out_pointer_offset
+        consumption_value: 17
+      - old:
+          commit_short12: aaf492aaacbd
+          path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+          blob_short12: 667109dead37
+          lines:
+          - 2637
+          - 2637
+          evidence_locator: P04
+          field_or_graph_id: cases[id=D169_02].highest_out_physical_store_offset
+        old_value: 17
+        new_field: highest_out_physical_store_offset
+        consumption_value: 17
+      scope: D169_02 这一列对及其查询字段
+    source_locators:
+    - R01
+    - R02
+    - R03
+    - R04
+    - R05
+    - R06
+    old_case_locators:
+    - P01
+    - P02
+    - P03
+    - P04
+  graph_replacements:
+  - id: GSCALAR
+    old_edge:
+      from: lib.digit.scalar_digits
+      to: lib.digit.out
+      kind: DATA_WRITE
+      label: high and low digits
+    old_node_ids:
+    - lib.digit.scalar_digits
+    - lib.digit.out
+    supersedes:
+    - commit_short12: aaf492aaacbd
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+      blob_short12: 6fb38eec4c5f
+      lines:
+      - 118
+      - 118
+      evidence_locator: P07
+      field_or_graph_id: lib.digit.scalar_digits -> lib.digit.out
+    - commit_short12: aaf492aaacbd
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+      blob_short12: 667109dead37
+      lines:
+      - 2994
+      - 2997
+      evidence_locator: P11
+      field_or_graph_id: graph.edges[from=lib.digit.scalar_digits,to=lib.digit.out]
+    new_node_ids:
+    - lib.digit.scalar_hi_assignment
+    - lib.digit.scalar_lo_assignment
+    new_edge_ids:
+    - R-G01
+    - R-G02
+    - R-G03
+    - R-G04
+    source_locators:
+    - R04
+    - R07
+    - R08
+  - id: GASCII
+    old_edge:
+      from: lib.digit.ismask
+      to: lib.digit.out
+      kind: DATA_WRITE
+      label: given character printable by table/mask
+    old_node_ids:
+    - lib.digit.ismask
+    - lib.digit.out
+    - lib.digit.ascii_value
+    - lib.digit.isascii
+    - lib.digit.isprint
+    supersedes:
+    - commit_short12: aaf492aaacbd
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+      blob_short12: 6fb38eec4c5f
+      lines:
+      - 131
+      - 131
+      evidence_locator: P08
+      field_or_graph_id: lib.digit.ismask -> lib.digit.out
+    - commit_short12: aaf492aaacbd
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+      blob_short12: 667109dead37
+      lines:
+      - 3046
+      - 3049
+      evidence_locator: P12
+      field_or_graph_id: graph.edges[from=lib.digit.ismask,to=lib.digit.out]
+    new_node_ids:
+    - lib.digit.ascii_printable_condition
+    - lib.digit.ascii_selected_value
+    - lib.digit.ascii_assignment
+    new_edge_ids:
+    - R-G05
+    - R-G06
+    - R-G07
+    - R-G08
+    - R-G09
+    - R-G10
+    - R-G11
+    - R-G12
+    - R-G13
+    - R-G14
+    source_locators:
+    - R09
+    - R10
+    - R11
+    - R12
+  decoder_qualifiers:
+  - id: g2
+    old_yaml_type: str
+    old_value: '0'
+    new_serialized_type: int
+    program_variable_type: char
+    consumption_value: 0
+    program_assignment: qualifier = 0
+    format_type: FORMAT_TYPE_UINT
+    disposition: SUPERSEDE_OLD_FIELD_VALUE
+    supersedes:
+    - commit_short12: aaf492aaacbd
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+      blob_short12: 667109dead37
+      lines:
+      - 167
+      - 167
+      evidence_locator: P13
+      field_or_graph_id: format_profiles.g2.numeric_token.decoder_qualifier
+    reference_locator:
+      commit_short12: aaf492aaacbd
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+      blob_short12: 667109dead37
+      lines:
+      - 167
+      - 167
+      evidence_locator: P13
+      field_or_graph_id: format_profiles.g2.numeric_token.decoder_qualifier
+    source_locators:
+    - R13
+    - R14
+    - R16
+  - id: g4
+    old_yaml_type: str
+    old_value: '0'
+    new_serialized_type: int
+    program_variable_type: char
+    consumption_value: 0
+    program_assignment: qualifier = 0
+    format_type: FORMAT_TYPE_UINT
+    disposition: SUPERSEDE_OLD_FIELD_VALUE
+    supersedes:
+    - commit_short12: aaf492aaacbd
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+      blob_short12: 667109dead37
+      lines:
+      - 202
+      - 202
+      evidence_locator: P14
+      field_or_graph_id: format_profiles.g4.numeric_token.decoder_qualifier
+    reference_locator:
+      commit_short12: aaf492aaacbd
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+      blob_short12: 667109dead37
+      lines:
+      - 202
+      - 202
+      evidence_locator: P14
+      field_or_graph_id: format_profiles.g4.numeric_token.decoder_qualifier
+    source_locators:
+    - R13
+    - R14
+    - R16
+  - id: g8
+    old_yaml_type: str
+    old_value: L
+    new_serialized_type: str
+    program_variable_type: char
+    consumption_value: L
+    program_assignment: qualifier = 'L'
+    format_type: FORMAT_TYPE_LONG_LONG
+    disposition: SEPARATE_UNCHANGED_REFERENCE
+    supersedes: []
+    reference_locator:
+      commit_short12: aaf492aaacbd
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+      blob_short12: 667109dead37
+      lines:
+      - 237
+      - 237
+      evidence_locator: P15
+      field_or_graph_id: format_profiles.g8.numeric_token.decoder_qualifier
+    source_locators:
+    - R13
+    - R14
+    - R15
+  machine_replacement_path: facts-and-boundaries.yaml#/corrections_169
+  replacement_graph_path: kernel-byteorder-24-48-paths.dot
+  human_evidence_path: evidence.md#corrections_169
+historical:
+  round_169: PASS_BOUNDED_SOURCE_MODEL / RETURN_DOCUMENTATION
+  round_169_actual_exec_G04: PASS
+  round_169_predecessor_commit_short12: aaf492aaacbd
+  R168-01: CLOSED_IN_169_MAINLINE
+  frozen_rounds:
+  - 167
+  - 168
+  - 169
+  round_168_evidence_eof_notice: 历史独立非阻断提示，未列入 R168-01；168 旧 evidence 无终末 LF。
+evidence_gaps:
+- id: U170-01
+  title: 类型头实际绑定
+  earliest_locator: O15–O18
+  given: u8/u32/u64 的位宽和无符号基础类型由合同给定。
+  requires_for_runtime_consumption: 实际 include 搜索、条件宏和活动 typedef，预处理、编译及链接证据。
+  disposition: CONDITIONAL_ONLY
+  affects_this_model: false
+  qualified_id: CORE-KERNEL-BYTEORDER-24-48-170::U170-01
+- id: U170-02
+  title: 对象、ABI 与机器访问
+  earliest_locator: O02–O13、F01–F13
+  given: 12 个活的 u8 元素，从下标 2 开始，访问足量，给定数组互不别名。
+  requires_for_runtime_consumption: 真实调用方给出的对象生命期、可访问跨度、运行时对齐、目标 ABI、指令和物理访问行为。
+  disposition: CONDITIONAL_ONLY
+  affects_this_model: false
+  qualified_id: CORE-KERNEL-BYTEORDER-24-48-170::U170-02
+validation_exclusions:
+  full_local_P9: NOT_RUN
+  project_program_or_script: NOT_RUN
+  preprocessing: NOT_RUN
+  compilation: NOT_RUN
+  linking: NOT_RUN
+  graphviz: NOT_RUN
+  qemu: NOT_RUN
+  actual_hardware_and_device_io: NOT_RUN
+actual_G04: PENDING_POST_PUBLICATION
+independent_review: PENDING
+mainline_acceptance: PENDING
