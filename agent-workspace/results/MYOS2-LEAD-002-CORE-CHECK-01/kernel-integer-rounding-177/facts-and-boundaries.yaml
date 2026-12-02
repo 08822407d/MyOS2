@@ -1,0 +1,1136 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-INTEGER-ROUNDING-177
+record_type: kernel_integer_rounding_facts_and_boundaries
+evidence_class: 固定源码、有界整数推导及具名控制和数据边
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-02'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+direct_master_short12: e8e60cd19540
+lead_release_short12: 1e1ef89a2ac8
+exec_parent_short12: bebc77514916
+phase: 2
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-37
+author_instance_id: 01a23612-48c1-77f3-b65f-7003f448af23
+author_agent_path: /root/author_177
+client_selected_effort: max
+publisher_designated: MYOS2-A-X14
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+backend_attestation: UNATTESTED
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/247-kernel-integer-rounding-contract.md
+- mykernel/include/linux/kernel/math.h
+- mykernel/include/linux/kernel/asm-generic/div64.h
+- mykernel/include/linux/kernel/math64.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+input_identities:
+- key: contract177
+  path: agent-workspace/lead/MYOS2-LEAD-002/247-kernel-integer-rounding-contract.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 1e1ef89a2ac8
+  blob_short12: b8299bdda6bf
+  read_lines:
+  - - 1
+    - 282
+- key: math_h
+  path: mykernel/include/linux/kernel/math.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: a83a89133d87
+  read_lines:
+  - - 5
+    - 6
+  - - 16
+    - 34
+  - - 48
+    - 97
+- key: div64_h
+  path: mykernel/include/linux/kernel/asm-generic/div64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 0bfc03b66e5f
+  read_lines:
+  - - 26
+    - 27
+  - - 30
+    - 50
+- key: math64_h
+  path: mykernel/include/linux/kernel/math64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 597ff38492e5
+  read_lines:
+  - - 5
+    - 7
+- key: types_h
+  path: mykernel/include/linux/kernel/types.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: ef531baa8317
+  read_lines:
+  - - 122
+    - 125
+- key: int_ll64_h
+  path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 101d49bbd30f
+  read_lines:
+  - - 11
+    - 11
+  - - 18
+    - 21
+- key: uapi_int_ll64_h
+  path: mykernel/include/uapi/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 14802a5ae5f4
+  read_lines:
+  - - 26
+    - 35
+status: final
+open_questions:
+- 活动头、实际预处理选路、编译器诊断、ABI 和生成产物待证。
+- 范围为合同十个普通输入。题外实参和真实运行效果待证。
+model_premises:
+  scope: 合同第三节十个给定输入。实参稳定，无副作用，中间算术可表示。
+  integer_types:
+    int: 有符号32位
+    unsigned int: 无符号32位
+    unsigned long long: 无符号64位
+  dialect: 按所示 GNU typeof、语句表达式和通常算术转换
+  signed_division: 带符号整数除法向零截断
+  C_division_definition: 固定通用 do_div 的 L44–50
+  limits:
+  - 实际活动定义、编译器诊断、ABI 和运行待证
+  - 题外实参另需依据
+locators:
+  MyOS2:177:E01:
+    source:
+      object: math_h
+      physical_lines:
+      - 56
+      - 59
+    symbol: roundup
+    kind: P2
+  MyOS2:177:E02:
+    source:
+      object: math_h
+      physical_lines:
+      - 68
+      - 71
+    symbol: rounddown
+    kind: P2
+  MyOS2:177:E03:
+    source:
+      object: math_h
+      physical_lines:
+      - 79
+      - 83
+    symbol: DIV_ROUND_CLOSEST
+    kind: P2
+  MyOS2:177:E04:
+    source:
+      object: math_h
+      physical_lines:
+      - 84
+      - 86
+    symbol: DIV_ROUND_CLOSEST
+    kind: P2
+  MyOS2:177:E05:
+    source:
+      object: math_h
+      physical_lines:
+      - 92
+      - 96
+    symbol: DIV_ROUND_CLOSEST_ULL
+    kind: P2
+  MyOS2:177:E06:
+    source:
+      object: div64_h
+      physical_lines:
+      - 45
+      - 49
+    symbol: do_div
+    kind: P2
+  MyOS2:177:O01:
+    source:
+      object: math_h
+      physical_lines:
+      - 48
+      - 77
+    kind: ordinary
+    description: 任意倍数接口用途和最近商的混合符号限制。正步长取自合同第三节。
+  MyOS2:177:O02:
+    source:
+      object: math64_h
+      physical_lines:
+      - 5
+      - 7
+    kind: ordinary
+    description: 同处直接包含 types.h、math.h、asm-generic/div64.h。
+  MyOS2:177:O03:
+    source:
+      object: types_h
+      physical_lines:
+      - 122
+      - 125
+    kind: ordinary
+    description: uint32_t 指 u32，__GNUC__ 支路的 uint64_t 指 u64。L123 为空行。
+  MyOS2:177:O04:
+    source:
+      object: int_ll64_h
+      physical_lines:
+      - 18
+      - 21
+    kind: ordinary
+    description: s32/u32/s64/u64 各取对应 __s32/__u32/__s64/__u64。
+  MyOS2:177:O05:
+    source:
+      object: uapi_int_ll64_h
+      physical_lines:
+      - 26
+      - 35
+    kind: ordinary
+    description: __s32 和 __u32 经 signed/unsigned int 声明。两支的 __s64 和 __u64 是 long long 基础类型。
+  MyOS2:177:O06:
+    source:
+      object: div64_h
+      physical_lines:
+      - 30
+      - 50
+    kind: ordinary
+    description: 文档列双输出与 n 多次出现的实参约束，所选定义在 L44–50。
+  MyOS2:177:O07:
+    source:
+      object: math_h
+      physical_lines:
+      - 88
+      - 91
+    kind: ordinary
+    description: u64 分子入口的说明与 32 位除数限制。
+  MyOS2:177:O08:
+    source:
+      object: math_h
+      physical_lines:
+      - 5
+      - 6
+    kind: ordinary
+    description: math.h 引入 types.h 与同名内核 UAPI 路径。
+  MyOS2:177:O09:
+    source:
+      object: div64_h
+      physical_lines:
+      - 26
+      - 27
+    kind: ordinary
+    description: 通用头引入 types.h 和 compiler.h。
+  MyOS2:177:O10:
+    source:
+      object: int_ll64_h
+      physical_lines:
+      - 11
+      - 11
+    kind: ordinary
+    description: 内核定宽类型头转引 UAPI 定义。
+case_schema:
+  A:
+    entries:
+    - roundup(x, y)
+    - rounddown(x, y)
+    domain: 仅两个非负 int 原值、正 int 步长和可表示中间式。
+    value_type: int
+    units:
+      x_y_saved_locals_step_minus_one_adjusted_x_original_remainder_and_both_outputs: 与 x 相同的数值单位
+      adjusted_quotient: 倍数系数，无量纲
+    locators:
+    - MyOS2:177:E01
+    - MyOS2:177:E02
+  B:
+    entry: DIV_ROUND_CLOSEST(x, divisor)
+    domain: 四例有符号恰半，两例混合且有符号实参非负。除数非零。
+    types:
+      local___x_and___d: 各与其相应入口实参同型
+      negative_one_type_tests: 先按 typeof 转型，与 int 0 比较时用通常算术转换
+      predicate_expression_type: int（0 或 1。表用 true/false 表示，NE 为短路未求值）
+      half_divisor: __d / 2 的两操作数转换后得到该行给出的 int 或 unsigned int
+      add_subtract_and_division: 数值按通常算术转换，结果类型见每行。选枝只计算所选的半步、调整分子和整除。
+      quotient: 条件表达式两支类型一致，外围 GNU 语句表达式保留该类型
+    units:
+      x_divisor_cached_locals_half_divisor_adjusted_numerator: 同一数值单位
+      type_and_sign_predicates: 真假判断，无量纲
+      nearest_quotient: 商，无量纲
+    predicates_in_source_order:
+    - ((typeof(x))-1) > 0
+    - ((typeof(divisor))-1) > 0
+    - (__x > 0) == (__d > 0)
+    locators:
+    - MyOS2:177:E03
+    - MyOS2:177:E04
+  C:
+    entry: DIV_ROUND_CLOSEST_ULL(x, divisor)
+    domain: 正 unsigned int 除数，两例用同一个通用 do_div 文本，调整后的分子在 64 位可表示。
+    types:
+      x_local_tmp_before_and_after_and_outer_result: unsigned long long
+      divisor_and___d: unsigned int
+      half_divisor: unsigned int
+      addition: unsigned int 半步转为 unsigned long long，之后与 x 相加。
+      do_div_numerator_conversion: uint64_t（本模型别名 unsigned long long）
+      do_div_base_and___rem: uint32_t（本模型别名 unsigned int）
+      do_div_usual_arithmetic_conversion: 取余和除法均将 __base 转为 uint64_t，运算值为 uint64_t。
+      do_div_remainder_assignment: 余数在 0..4，可表示为 uint32_t，宏表达式值同型。
+      do_div_writeback: 64 位整商赋给外围本地 _tmp，外围最后取该 _tmp。
+      raw_q_r_and_twice_raw_remainder: 纯数学整数，仅作为参照取值。
+    units:
+      inputs_and_adjusted_numerator_and_remainders: 同一数值单位
+      quotients: 商，无量纲
+    locators:
+    - MyOS2:177:E05
+    - MyOS2:177:E06
+    - MyOS2:177:O02
+    - MyOS2:177:O03
+    - MyOS2:177:O04
+    - MyOS2:177:O05
+    - MyOS2:177:O06
+cases:
+  A:
+  - id: MyOS2:177:A01
+    x: 14
+    y: 5
+    saved_step_in_roundup: 5
+    saved_x_in_rounddown: 14
+    step_minus_one: 4
+    adjusted_x: 18
+    adjusted_quotient: 3
+    upper_multiple: 15
+    original_remainder: 4
+    lower_multiple: 10
+  - id: MyOS2:177:A02
+    x: 15
+    y: 5
+    saved_step_in_roundup: 5
+    saved_x_in_rounddown: 15
+    step_minus_one: 4
+    adjusted_x: 19
+    adjusted_quotient: 3
+    upper_multiple: 15
+    original_remainder: 0
+    lower_multiple: 15
+  B:
+  - id: MyOS2:177:B01
+    x: 7
+    x_type: int
+    divisor: 2
+    divisor_type: int
+    saved_locals:
+      __x: 7
+      __d: 2
+    cast_negative_one:
+      typeof_x: -1
+      typeof_divisor: -1
+    predicate_evaluations:
+      P_x: false
+      P_d: false
+      P_sign: true
+    positive_operands_x_then_d:
+    - true
+    - true
+    branch: ADD_HALF
+    half_divisor: 1
+    half_divisor_type: int
+    adjusted_numerator: 8
+    adjusted_numerator_type: int
+    nearest_quotient: 4
+    quotient_type: int
+  - id: MyOS2:177:B02
+    x: -7
+    x_type: int
+    divisor: 2
+    divisor_type: int
+    saved_locals:
+      __x: -7
+      __d: 2
+    cast_negative_one:
+      typeof_x: -1
+      typeof_divisor: -1
+    predicate_evaluations:
+      P_x: false
+      P_d: false
+      P_sign: false
+    positive_operands_x_then_d:
+    - false
+    - true
+    branch: SUBTRACT_HALF
+    half_divisor: 1
+    half_divisor_type: int
+    adjusted_numerator: -8
+    adjusted_numerator_type: int
+    nearest_quotient: -4
+    quotient_type: int
+  - id: MyOS2:177:B03
+    x: 7
+    x_type: int
+    divisor: -2
+    divisor_type: int
+    saved_locals:
+      __x: 7
+      __d: -2
+    cast_negative_one:
+      typeof_x: -1
+      typeof_divisor: -1
+    predicate_evaluations:
+      P_x: false
+      P_d: false
+      P_sign: false
+    positive_operands_x_then_d:
+    - true
+    - false
+    branch: SUBTRACT_HALF
+    half_divisor: -1
+    half_divisor_type: int
+    adjusted_numerator: 8
+    adjusted_numerator_type: int
+    nearest_quotient: -4
+    quotient_type: int
+  - id: MyOS2:177:B04
+    x: -7
+    x_type: int
+    divisor: -2
+    divisor_type: int
+    saved_locals:
+      __x: -7
+      __d: -2
+    cast_negative_one:
+      typeof_x: -1
+      typeof_divisor: -1
+    predicate_evaluations:
+      P_x: false
+      P_d: false
+      P_sign: true
+    positive_operands_x_then_d:
+    - false
+    - false
+    branch: ADD_HALF
+    half_divisor: -1
+    half_divisor_type: int
+    adjusted_numerator: -8
+    adjusted_numerator_type: int
+    nearest_quotient: 4
+    quotient_type: int
+  - id: MyOS2:177:B05
+    x: 0
+    x_type: unsigned int
+    divisor: 5
+    divisor_type: int
+    saved_locals:
+      __x: 0
+      __d: 5
+    cast_negative_one:
+      typeof_x: 4294967295
+      typeof_divisor: NE
+    predicate_evaluations:
+      P_x: true
+      P_d: NE
+      P_sign: NE
+    positive_operands_x_then_d:
+    - NE
+    - NE
+    branch: ADD_HALF
+    half_divisor: 2
+    half_divisor_type: int
+    adjusted_numerator: 2
+    adjusted_numerator_type: unsigned int
+    nearest_quotient: 0
+    quotient_type: unsigned int
+  - id: MyOS2:177:B06
+    x: 0
+    x_type: int
+    divisor: 5
+    divisor_type: unsigned int
+    saved_locals:
+      __x: 0
+      __d: 5
+    cast_negative_one:
+      typeof_x: -1
+      typeof_divisor: 4294967295
+    predicate_evaluations:
+      P_x: false
+      P_d: true
+      P_sign: NE
+    positive_operands_x_then_d:
+    - NE
+    - NE
+    branch: ADD_HALF
+    half_divisor: 2
+    half_divisor_type: unsigned int
+    adjusted_numerator: 2
+    adjusted_numerator_type: unsigned int
+    nearest_quotient: 0
+    quotient_type: unsigned int
+  C:
+  - id: MyOS2:177:C01
+    x: 21474836482
+    divisor: 5
+    saved_divisor: 5
+    raw_quotient: 4294967296
+    raw_remainder: 2
+    twice_raw_remainder: 4
+    half_divisor: 2
+    local_tmp_before_do_div: 21474836484
+    do_div_uint32_base: 5
+    do_div_uint64_numerator: 21474836484
+    do_div_uint64_remainder_before_narrowing: 4
+    do_div_uint32_remainder: 4
+    local_tmp_after_do_div: 4294967296
+    do_div_expression_value_discarded: 4
+    outer_nearest_quotient: 4294967296
+    outer_quotient_type: unsigned long long
+  - id: MyOS2:177:C02
+    x: 21474836483
+    divisor: 5
+    saved_divisor: 5
+    raw_quotient: 4294967296
+    raw_remainder: 3
+    twice_raw_remainder: 6
+    half_divisor: 2
+    local_tmp_before_do_div: 21474836485
+    do_div_uint32_base: 5
+    do_div_uint64_numerator: 21474836485
+    do_div_uint64_remainder_before_narrowing: 0
+    do_div_uint32_remainder: 0
+    local_tmp_after_do_div: 4294967297
+    do_div_expression_value_discarded: 0
+    outer_nearest_quotient: 4294967297
+    outer_quotient_type: unsigned long long
+graph_semantics:
+  always: 该源关系在本入口的样例路径每次成立。
+  NE: 对应谓词受前项短路而未求值。
+  edge_order: 数据边表达依赖关系。仅 SEQUENCE 和控制边表达代码顺序或选枝。
+  model_compare: 独立数学验算关系，在 DOT 画虚线。
+graph:
+  nodes:
+  - id: lib.digit.roundup_x
+    label: roundup 的 x
+    kind: INPUT
+  - id: lib.digit.roundup_y
+    label: roundup 的 y
+    kind: INPUT
+  - id: lib.digit.roundup_step
+    label: typeof(y) __y
+    kind: LOCAL
+  - id: lib.digit.roundup_bias
+    label: x + (__y - 1)
+    kind: VALUE
+  - id: lib.digit.roundup_quotient
+    label: 偏置后整商
+    kind: VALUE
+  - id: lib.digit.roundup_result
+    label: 上界倍数
+    kind: RETURN
+  - id: lib.digit.rounddown_x
+    label: rounddown 的 x
+    kind: INPUT
+  - id: lib.digit.rounddown_y
+    label: rounddown 的 y
+    kind: INPUT
+  - id: lib.digit.rounddown_saved_x
+    label: typeof(x) __x
+    kind: LOCAL
+  - id: lib.digit.rounddown_remainder
+    label: __x % y
+    kind: VALUE
+  - id: lib.digit.rounddown_result
+    label: 下界倍数
+    kind: RETURN
+  - id: lib.digit.multiples_ref
+    label: 原 x 的商余恒等式
+    kind: MODEL_REFERENCE
+  - id: lib.digit.signed_x
+    label: DIV_ROUND_CLOSEST 的 x
+    kind: INPUT
+  - id: lib.digit.signed_d
+    label: DIV_ROUND_CLOSEST 的 divisor
+    kind: INPUT
+  - id: lib.digit.signed_local_x
+    label: typeof(x) __x
+    kind: LOCAL
+  - id: lib.digit.signed_local_d
+    label: typeof(divisor) __d
+    kind: LOCAL
+  - id: lib.digit.signed_px
+    label: 第一项 P_x
+    kind: PREDICATE
+  - id: lib.digit.signed_pd
+    label: 第二项 P_d
+    kind: PREDICATE
+  - id: lib.digit.signed_ps
+    label: 第三项 P_sign
+    kind: PREDICATE
+  - id: lib.digit.signed_choice
+    label: 逻辑或决定选枝
+    kind: BRANCH
+  - id: lib.digit.signed_half_add
+    label: 加枝内 __d / 2
+    kind: VALUE
+  - id: lib.digit.signed_half_subtract
+    label: 减枝内 __d / 2
+    kind: VALUE
+  - id: lib.digit.signed_sum
+    label: __x + (__d / 2)
+    kind: VALUE
+  - id: lib.digit.signed_difference
+    label: __x - (__d / 2)
+    kind: VALUE
+  - id: lib.digit.signed_add_quotient
+    label: 加枝向零整除
+    kind: VALUE
+  - id: lib.digit.signed_subtract_quotient
+    label: 减枝向零整除
+    kind: VALUE
+  - id: lib.digit.signed_result
+    label: 选中枝的商
+    kind: RETURN
+  - id: lib.digit.signed_ref
+    label: 幅值商余和符号
+    kind: MODEL_REFERENCE
+  - id: lib.digit.wide_x
+    label: DIV_ROUND_CLOSEST_ULL 的 x
+    kind: INPUT
+  - id: lib.digit.wide_d
+    label: DIV_ROUND_CLOSEST_ULL 的 divisor
+    kind: INPUT
+  - id: lib.digit.wide_saved_d
+    label: typeof(divisor) __d
+    kind: LOCAL
+  - id: lib.digit.wide_half
+    label: __d / 2
+    kind: VALUE
+  - id: lib.digit.wide_tmp_before
+    label: unsigned long long _tmp 的初值
+    kind: LOCAL
+  - id: lib.digit.wide_callsite
+    label: do_div(_tmp, __d)
+    kind: MACRO_SITE
+  - id: lib.digit.do_div_entry
+    label: 通用 do_div(n, base)
+    kind: MACRO_DEFINITION
+  - id: lib.digit.do_div_base
+    label: uint32_t __base
+    kind: LOCAL
+  - id: lib.digit.do_div_rem
+    label: uint32_t __rem
+    kind: LOCAL
+  - id: lib.digit.do_div_quotient
+    label: 64 位整商
+    kind: VALUE
+  - id: lib.digit.wide_tmp_after
+    label: _tmp 的写回值
+    kind: LOCAL
+  - id: lib.digit.do_div_expression
+    label: do_div 表达式余数
+    kind: EXPRESSION_RESULT
+  - id: lib.digit.wide_discard
+    label: 外围调用语句消耗该表达式
+    kind: DISCARD
+  - id: lib.digit.wide_result
+    label: 外围语句表达式的 64 位商
+    kind: RETURN
+  - id: lib.digit.wide_ref
+    label: 原商余阈值和调整后分子等式
+    kind: MODEL_REFERENCE
+  edges:
+  - id: MyOS2:177:A.up_step_save
+    source: lib.digit.roundup_y
+    target: lib.digit.roundup_step
+    kind: LOCAL_INIT
+    expression: typeof(y) __y = y
+    guard: always
+    locators:
+    - MyOS2:177:E01
+  - id: MyOS2:177:A.up_bias_input
+    source: lib.digit.roundup_x
+    target: lib.digit.roundup_bias
+    kind: VALUE_FLOW
+    expression: (x) + (__y - 1)
+    guard: always
+    locators:
+    - MyOS2:177:E01
+  - id: MyOS2:177:A.up_bias_step
+    source: lib.digit.roundup_step
+    target: lib.digit.roundup_bias
+    kind: VALUE_FLOW
+    expression: __y - 1
+    guard: always
+    locators:
+    - MyOS2:177:E01
+  - id: MyOS2:177:A.up_dividend
+    source: lib.digit.roundup_bias
+    target: lib.digit.roundup_quotient
+    kind: VALUE_FLOW
+    expression: ((x) + (__y - 1)) / __y
+    guard: always
+    locators:
+    - MyOS2:177:E01
+  - id: MyOS2:177:A.up_divisor
+    source: lib.digit.roundup_step
+    target: lib.digit.roundup_quotient
+    kind: VALUE_FLOW
+    expression: __y
+    guard: always
+    locators:
+    - MyOS2:177:E01
+  - id: MyOS2:177:A.up_product_q
+    source: lib.digit.roundup_quotient
+    target: lib.digit.roundup_result
+    kind: RETURN_VALUE
+    expression: (((x) + (__y - 1)) / __y) * __y
+    guard: always
+    locators:
+    - MyOS2:177:E01
+  - id: MyOS2:177:A.up_product_y
+    source: lib.digit.roundup_step
+    target: lib.digit.roundup_result
+    kind: VALUE_FLOW
+    expression: __y
+    guard: always
+    locators:
+    - MyOS2:177:E01
+  - id: MyOS2:177:A.down_save
+    source: lib.digit.rounddown_x
+    target: lib.digit.rounddown_saved_x
+    kind: LOCAL_INIT
+    expression: typeof(x) __x = (x)
+    guard: always
+    locators:
+    - MyOS2:177:E02
+  - id: MyOS2:177:A.down_mod_x
+    source: lib.digit.rounddown_saved_x
+    target: lib.digit.rounddown_remainder
+    kind: VALUE_FLOW
+    expression: __x % (y)
+    guard: always
+    locators:
+    - MyOS2:177:E02
+  - id: MyOS2:177:A.down_mod_y
+    source: lib.digit.rounddown_y
+    target: lib.digit.rounddown_remainder
+    kind: VALUE_FLOW
+    expression: (y)
+    guard: always
+    locators:
+    - MyOS2:177:E02
+  - id: MyOS2:177:A.down_rem_subtrahend
+    source: lib.digit.rounddown_remainder
+    target: lib.digit.rounddown_result
+    kind: RETURN_VALUE
+    expression: __x - (__x % (y))
+    guard: always
+    locators:
+    - MyOS2:177:E02
+  - id: MyOS2:177:A.down_x_minuend
+    source: lib.digit.rounddown_saved_x
+    target: lib.digit.rounddown_result
+    kind: VALUE_FLOW
+    expression: __x
+    guard: always
+    locators:
+    - MyOS2:177:E02
+  - id: MyOS2:177:A.ref_upper
+    source: lib.digit.roundup_result
+    target: lib.digit.multiples_ref
+    kind: MODEL_COMPARE
+    expression: (q + [r != 0]) * y
+    guard: always
+    locators:
+    - MyOS2:177:E01
+  - id: MyOS2:177:A.ref_lower
+    source: lib.digit.rounddown_result
+    target: lib.digit.multiples_ref
+    kind: MODEL_COMPARE
+    expression: q * y
+    guard: always
+    locators:
+    - MyOS2:177:E02
+  - id: MyOS2:177:B.save_x
+    source: lib.digit.signed_x
+    target: lib.digit.signed_local_x
+    kind: LOCAL_INIT
+    expression: typeof(x) __x = x
+    guard: always
+    locators:
+    - MyOS2:177:E03
+  - id: MyOS2:177:B.save_d
+    source: lib.digit.signed_d
+    target: lib.digit.signed_local_d
+    kind: LOCAL_INIT
+    expression: typeof(divisor) __d = divisor
+    guard: always
+    locators:
+    - MyOS2:177:E03
+  - id: MyOS2:177:B.x_type
+    source: lib.digit.signed_x
+    target: lib.digit.signed_px
+    kind: TYPE_FLOW
+    expression: ((typeof(x))-1) > 0
+    guard: always
+    locators:
+    - MyOS2:177:E03
+  - id: MyOS2:177:B.d_type
+    source: lib.digit.signed_d
+    target: lib.digit.signed_pd
+    kind: TYPE_FLOW
+    expression: ((typeof(divisor))-1) > 0
+    guard: '!P_x'
+    locators:
+    - MyOS2:177:E03
+  - id: MyOS2:177:B.x_true_shortcuts
+    source: lib.digit.signed_px
+    target: lib.digit.signed_choice
+    kind: SHORT_CIRCUIT_CONTROL
+    expression: 真，P_d 和 P_sign 为 NE
+    guard: P_x
+    locators:
+    - MyOS2:177:E03
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.x_false_tests_d
+    source: lib.digit.signed_px
+    target: lib.digit.signed_pd
+    kind: SHORT_CIRCUIT_CONTROL
+    expression: 求 P_d
+    guard: '!P_x'
+    locators:
+    - MyOS2:177:E03
+  - id: MyOS2:177:B.d_true_shortcuts
+    source: lib.digit.signed_pd
+    target: lib.digit.signed_choice
+    kind: SHORT_CIRCUIT_CONTROL
+    expression: 真，P_sign 为 NE
+    guard: '!P_x && P_d'
+    locators:
+    - MyOS2:177:E03
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.d_false_tests_sign
+    source: lib.digit.signed_pd
+    target: lib.digit.signed_ps
+    kind: SHORT_CIRCUIT_CONTROL
+    expression: 求 P_sign
+    guard: '!P_x && !P_d'
+    locators:
+    - MyOS2:177:E03
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.sign_x_input
+    source: lib.digit.signed_local_x
+    target: lib.digit.signed_ps
+    kind: VALUE_FLOW
+    expression: __x > 0
+    guard: '!P_x && !P_d'
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.sign_d_input
+    source: lib.digit.signed_local_d
+    target: lib.digit.signed_ps
+    kind: VALUE_FLOW
+    expression: __d > 0
+    guard: '!P_x && !P_d'
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.sign_final_decision
+    source: lib.digit.signed_ps
+    target: lib.digit.signed_choice
+    kind: GUARD_CONTROL
+    expression: (__x > 0) == (__d > 0)
+    guard: '!P_x && !P_d'
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.choose_add
+    source: lib.digit.signed_choice
+    target: lib.digit.signed_half_add
+    kind: GUARD_CONTROL
+    expression: 求加枝中的 __d / 2
+    guard: P_x || P_d || P_sign
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.choose_subtract
+    source: lib.digit.signed_choice
+    target: lib.digit.signed_half_subtract
+    kind: GUARD_CONTROL
+    expression: 求减枝中的 __d / 2
+    guard: '!P_x && !P_d && !P_sign'
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.add_half_input
+    source: lib.digit.signed_local_d
+    target: lib.digit.signed_half_add
+    kind: VALUE_FLOW
+    expression: __d / 2
+    guard: P_x || P_d || P_sign
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.sub_half_input
+    source: lib.digit.signed_local_d
+    target: lib.digit.signed_half_subtract
+    kind: VALUE_FLOW
+    expression: __d / 2
+    guard: '!P_x && !P_d && !P_sign'
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.add_half_value
+    source: lib.digit.signed_half_add
+    target: lib.digit.signed_sum
+    kind: CONDITIONAL_VALUE
+    expression: __x + (__d / 2)
+    guard: P_x || P_d || P_sign
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.sub_half_value
+    source: lib.digit.signed_half_subtract
+    target: lib.digit.signed_difference
+    kind: CONDITIONAL_VALUE
+    expression: __x - (__d / 2)
+    guard: '!P_x && !P_d && !P_sign'
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.add_x_value
+    source: lib.digit.signed_local_x
+    target: lib.digit.signed_sum
+    kind: VALUE_FLOW
+    expression: __x
+    guard: P_x || P_d || P_sign
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.sub_x_value
+    source: lib.digit.signed_local_x
+    target: lib.digit.signed_difference
+    kind: VALUE_FLOW
+    expression: __x
+    guard: '!P_x && !P_d && !P_sign'
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.add_dividend
+    source: lib.digit.signed_sum
+    target: lib.digit.signed_add_quotient
+    kind: VALUE_FLOW
+    expression: (__x + (__d / 2)) / __d
+    guard: P_x || P_d || P_sign
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.sub_dividend
+    source: lib.digit.signed_difference
+    target: lib.digit.signed_subtract_quotient
+    kind: VALUE_FLOW
+    expression: (__x - (__d / 2)) / __d
+    guard: '!P_x && !P_d && !P_sign'
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.add_divisor
+    source: lib.digit.signed_local_d
+    target: lib.digit.signed_add_quotient
+    kind: VALUE_FLOW
+    expression: __d
+    guard: P_x || P_d || P_sign
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.sub_divisor
+    source: lib.digit.signed_local_d
+    target: lib.digit.signed_subtract_quotient
+    kind: VALUE_FLOW
+    expression: __d
+    guard: '!P_x && !P_d && !P_sign'
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.return_add
+    source: lib.digit.signed_add_quotient
+    target: lib.digit.signed_result
+    kind: RETURN_VALUE
+    expression: 加枝商
+    guard: P_x || P_d || P_sign
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.return_subtract
+    source: lib.digit.signed_subtract_quotient
+    target: lib.digit.signed_result
+    kind: RETURN_VALUE
+    expression: 减枝商
+    guard: '!P_x && !P_d && !P_sign'
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:B.ref_nearest
+    source: lib.digit.signed_result
+    target: lib.digit.signed_ref
+    kind: MODEL_COMPARE
+    expression: 恢复幅值最近商的符号
+    guard: always
+    locators:
+    - MyOS2:177:E04
+  - id: MyOS2:177:C.save_divisor
+    source: lib.digit.wide_d
+    target: lib.digit.wide_saved_d
+    kind: LOCAL_INIT
+    expression: typeof(divisor) __d = divisor
+    guard: always
+    locators:
+    - MyOS2:177:E05
+  - id: MyOS2:177:C.divisor_half
+    source: lib.digit.wide_saved_d
+    target: lib.digit.wide_half
+    kind: VALUE_FLOW
+    expression: __d / 2
+    guard: always
+    locators:
+    - MyOS2:177:E05
+  - id: MyOS2:177:C.tmp_original
+    source: lib.digit.wide_x
+    target: lib.digit.wide_tmp_before
+    kind: LOCAL_INIT
+    expression: unsigned long long _tmp = (x) + (__d) / 2
+    guard: always
+    locators:
+    - MyOS2:177:E05
+  - id: MyOS2:177:C.tmp_bias
+    source: lib.digit.wide_half
+    target: lib.digit.wide_tmp_before
+    kind: VALUE_FLOW
+    expression: (__d) / 2
+    guard: always
+    locators:
+    - MyOS2:177:E05
+  - id: MyOS2:177:C.after_initialization
+    source: lib.digit.wide_tmp_before
+    target: lib.digit.wide_callsite
+    kind: SEQUENCE
+    expression: 先初始化 _tmp，再到展开点
+    guard: always
+    locators:
+    - MyOS2:177:E05
+  - id: MyOS2:177:C.expand
+    source: lib.digit.wide_callsite
+    target: lib.digit.do_div_entry
+    kind: MACRO_EXPANSION
+    expression: do_div(_tmp, __d)
+    guard: always
+    locators:
+    - MyOS2:177:E05
+    - MyOS2:177:O06
+  - id: MyOS2:177:C.enter_base_init
+    source: lib.digit.do_div_entry
+    target: lib.digit.do_div_base
+    kind: SEQUENCE
+    expression: 展开体先初始化 __base
+    guard: always
+    locators:
+    - MyOS2:177:E06
+  - id: MyOS2:177:C.convert_base
+    source: lib.digit.wide_saved_d
+    target: lib.digit.do_div_base
+    kind: LOCAL_INIT
+    expression: uint32_t __base = (base)
+    guard: always
+    locators:
+    - MyOS2:177:E05
+    - MyOS2:177:E06
+  - id: MyOS2:177:C.rem_adjusted
+    source: lib.digit.wide_tmp_before
+    target: lib.digit.do_div_rem
+    kind: VALUE_FLOW
+    expression: ((uint64_t)(n)) % __base
+    guard: always
+    locators:
+    - MyOS2:177:E06
+  - id: MyOS2:177:C.quot_adjusted
+    source: lib.digit.wide_tmp_before
+    target: lib.digit.do_div_quotient
+    kind: VALUE_FLOW
+    expression: ((uint64_t)(n)) / __base
+    guard: always
+    locators:
+    - MyOS2:177:E06
+  - id: MyOS2:177:C.rem_divisor
+    source: lib.digit.do_div_base
+    target: lib.digit.do_div_rem
+    kind: VALUE_FLOW
+    expression: __base
+    guard: always
+    locators:
+    - MyOS2:177:E06
+  - id: MyOS2:177:C.quot_divisor
+    source: lib.digit.do_div_base
+    target: lib.digit.do_div_quotient
+    kind: VALUE_FLOW
+    expression: __base
+    guard: always
+    locators:
+    - MyOS2:177:E06
+  - id: MyOS2:177:C.rem_before_divide
+    source: lib.digit.do_div_rem
+    target: lib.digit.do_div_quotient
+    kind: SEQUENCE
+    expression: 先保存余数，再求写回用的整商
+    guard: always
+    locators:
+    - MyOS2:177:E06
+  - id: MyOS2:177:C.quot_writeback
+    source: lib.digit.do_div_quotient
+    target: lib.digit.wide_tmp_after
+    kind: LOCAL_WRITEBACK
+    expression: (n) = ((uint64_t)(n)) / __base
+    guard: always
+    locators:
+    - MyOS2:177:E05
+    - MyOS2:177:E06
+  - id: MyOS2:177:C.rem_result
+    source: lib.digit.do_div_rem
+    target: lib.digit.do_div_expression
+    kind: EXPRESSION_RESULT
+    expression: __rem
+    guard: always
+    locators:
+    - MyOS2:177:E06
+  - id: MyOS2:177:C.write_before_rem_result
+    source: lib.digit.wide_tmp_after
+    target: lib.digit.do_div_expression
+    kind: SEQUENCE
+    expression: 写回已完成，宏末项取 __rem
+    guard: always
+    locators:
+    - MyOS2:177:E06
+  - id: MyOS2:177:C.rem_discard
+    source: lib.digit.do_div_expression
+    target: lib.digit.wide_discard
+    kind: DISCARD_VALUE
+    expression: do_div(_tmp, __d) 的语句丢弃宏值
+    guard: always
+    locators:
+    - MyOS2:177:E05
+    - MyOS2:177:E06
+  - id: MyOS2:177:C.after_division
+    source: lib.digit.wide_discard
+    target: lib.digit.wide_result
+    kind: SEQUENCE
+    expression: 调用成句后外围才取 _tmp
+    guard: always
+    locators:
+    - MyOS2:177:E05
+  - id: MyOS2:177:C.return_local
+    source: lib.digit.wide_tmp_after
+    target: lib.digit.wide_result
+    kind: RETURN_VALUE
+    expression: _tmp
+    guard: always
+    locators:
+    - MyOS2:177:E05
+  - id: MyOS2:177:C.ref_threshold
+    source: lib.digit.wide_result
+    target: lib.digit.wide_ref
+    kind: MODEL_COMPARE
+    expression: q + [2 * r >= d]；q、r 取自原 x
+    guard: always
+    locators:
+    - MyOS2:177:E05
+    - MyOS2:177:E06
+runtime: NOT_RUN
