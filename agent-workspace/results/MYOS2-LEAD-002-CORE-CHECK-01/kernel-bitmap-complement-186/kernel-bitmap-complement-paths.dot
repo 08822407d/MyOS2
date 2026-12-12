@@ -1,0 +1,385 @@
+/*
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-BITMAP-COMPLEMENT-186
+record_type: bounded_dot_graph
+evidence_class: 固定源码、已发表原件、题给普通值的双路演算及冻结成品复读
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-46
+author_task_id: 01a2699f-4b9a-7160-97bd-4e844db6f53a
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: 01a22f30-ddbe-7641-aeca-413102bb53f7
+publication_status_at_freeze: PENDING
+actual_G04: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+exec_parent_short12: 3e453ef865ee
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/256-kernel-bitmap-complement-contract.md
+- mykernel/include/linux/lib/bitmap.h
+- mykernel/lib/bitmap.c
+- mykernel/include/linux/kernel/asm-generic/bitsperlong.h
+- mykernel/include/linux/kernel/bitops.h
+- mykernel/include/uapi/linux/const.h
+- mykernel/include/linux/kernel/bits.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/lib/printf/vsprintf.c
+- mykernel/arch/x86_64/insns/bitops_arch.h
+- mykernel/include/linux/kernel/const.h
+- mykernel/include/uapi/linux/kernel.h
+- mykernel/scripts/options_flags.cmake
+input_identities:
+  I186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/256-kernel-bitmap-complement-contract.md
+    commit_short12: 8a9405be31cf
+    blob_short12: 790d14586500
+    sha256_short12: 26d0f35d4d14
+    bytes: 40909
+    physical_lines: 349
+    use_lines:
+    - - 4
+      - 4
+    - - 237
+      - 349
+    use: 实际发布合同的题给输入、原窗口和验收条款。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 4
+        value: CORE-KERNEL-BITMAP-COMPLEMENT-186
+      record_type:
+        line: 5
+        value: bounded_source_model_successor_contract
+      authored_by:
+        line: 8
+        value: MYOS2-LEAD-002-CODEX-DESIGN-186
+  H:
+    path: mykernel/include/linux/lib/bitmap.h
+    commit_short12: a039d9803ade
+    blob_short12: 1a6df8f6c9e4
+    sha256_short12: d4436783adab
+    bytes: 24516
+    physical_lines: 604
+    use_lines:
+    - - 5
+      - 12
+    - - 144
+      - 145
+    - - 237
+      - 239
+    - - 352
+      - 359
+    use: 核包装定义、两种整字赋值路径、注释中的末字掩码和声明。
+  B:
+    path: mykernel/lib/bitmap.c
+    commit_short12: a039d9803ade
+    blob_short12: c702f5858fa5
+    sha256_short12: f840a412b885
+    bytes: 51447
+    physical_lines: 1550
+    use_lines:
+    - - 7
+      - 22
+    - - 24
+      - 39
+    - - 83
+      - 89
+    use: 核辅助定义、升序读取与整字赋值、导出及注释范围。
+  K:
+    path: mykernel/include/linux/kernel/asm-generic/bitsperlong.h
+    commit_short12: a039d9803ade
+    blob_short12: 56f71a53ad49
+    sha256_short12: f52d1af17721
+    bytes: 1172
+    physical_lines: 33
+    use_lines:
+    - - 5
+      - 7
+    - - 21
+      - 31
+    - - 30
+      - 31
+    use: 核 64 位边界和常量性、上界、正数的短路。
+  O:
+    path: mykernel/include/linux/kernel/bitops.h
+    commit_short12: a039d9803ade
+    blob_short12: 4b867c99cee0
+    sha256_short12: 32c38d217ce8
+    bytes: 8259
+    physical_lines: 314
+    use_lines:
+    - - 5
+      - 6
+    - - 15
+      - 16
+    - - 21
+      - 21
+    use: 核 sizeof 乘积、按字上取整和 include 路径。
+  U:
+    path: mykernel/include/uapi/linux/const.h
+    commit_short12: a039d9803ade
+    blob_short12: d8bcaf7e3151
+    sha256_short12: 1865860ade90
+    bytes: 1091
+    physical_lines: 39
+    use_lines:
+    - - 30
+      - 33
+    use: 核向上取整展开中的加、减、除。
+  P:
+    path: mykernel/include/linux/kernel/bits.h
+    commit_short12: a039d9803ade
+    blob_short12: cd48aca4a178
+    sha256_short12: 789a0156b9f9
+    bytes: 1706
+    physical_lines: 53
+    use_lines:
+    - - 5
+      - 13
+    use: 核 8 位字节和位号所在字。
+  T:
+    path: mykernel/include/linux/kernel/types.h
+    commit_short12: a039d9803ade
+    blob_short12: ef531baa8317
+    sha256_short12: 455ddf978d1c
+    bytes: 6524
+    physical_lines: 241
+    use_lines:
+    - - 12
+      - 19
+    - - 26
+      - 27
+    use: 核声明宏使用 unsigned long 数组与长度。
+  C:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    sha256_short12: 606edffe22ef
+    bytes: 92585
+    physical_lines: 3612
+    use_lines:
+    - - 3322
+      - 3327
+    - - 3457
+      - 3469
+    - - 3471
+      - 3492
+    use: 核 vsscanf 集合准备、负集合支路与后续调用边界。
+  A:
+    path: mykernel/arch/x86_64/insns/bitops_arch.h
+    commit_short12: a039d9803ade
+    blob_short12: 87ae81db82d1
+    sha256_short12: 40b7d0f4a43e
+    bytes: 12416
+    physical_lines: 492
+    use_lines:
+    - - 14
+      - 26
+    - - 35
+      - 35
+    - - 53
+      - 65
+    - - 108
+      - 108
+    - - 110
+      - 110
+    - - 313
+      - 322
+    use: 核 DEBUG 分支、位操作别名、候选定义及机器层待证。
+  CH:
+    path: mykernel/include/linux/kernel/const.h
+    commit_short12: a039d9803ade
+    blob_short12: 814d13b85528
+    sha256_short12: 0c0dc303a105
+    bytes: 469
+    physical_lines: 17
+    use_lines:
+    - - 1
+      - 5
+    use: 核 linux/kernel/const.h 到 UAPI const.h 的路径。
+  UH:
+    path: mykernel/include/uapi/linux/kernel.h
+    commit_short12: a039d9803ade
+    blob_short12: 7f15a2e29baf
+    sha256_short12: 15c46b081067
+    bytes: 227
+    physical_lines: 8
+    use_lines:
+    - - 3
+      - 8
+    use: 核 uapi/linux/kernel.h 中通往 const.h 的 include。
+  F:
+    path: mykernel/scripts/options_flags.cmake
+    commit_short12: a039d9803ade
+    blob_short12: 6019436417ad
+    sha256_short12: 67d64e8ae02f
+    bytes: 2658
+    physical_lines: 85
+    use_lines:
+    - - 7
+      - 10
+    - - 16
+      - 23
+    - - 38
+      - 51
+    - - 57
+      - 75
+    use: 核固定配置文字与 time flags 金丝雀。
+status: final
+open_questions:
+- CORE-KERNEL-ERRNO-NAME-LOOKUP-185::R185-01 已补正三处，待独立判闭。
+- 真实活动翻译、常量传播、编译及链接、调用和位操作实现及运转结果待证。
+- 继承的 27 项技术待证沿用历史范围与重开条件。
+graph_evidence_keys:
+  E01:
+    path: mykernel/include/linux/kernel/asm-generic/bitsperlong.h
+    commit_short12: a039d9803ade
+    blob_short12: 56f71a53ad49
+    symbol: small_const_nbits
+    physical_lines:
+    - 30
+    - 31
+    sha256_short12: d77ad174e5d4
+  E02:
+    path: mykernel/include/linux/lib/bitmap.h
+    commit_short12: a039d9803ade
+    blob_short12: 1a6df8f6c9e4
+    symbol: bitmap_complement
+    physical_lines:
+    - 355
+    - 358
+    sha256_short12: 38bf18e0f94d
+  E03:
+    path: mykernel/include/linux/kernel/bitops.h
+    commit_short12: a039d9803ade
+    blob_short12: 4b867c99cee0
+    symbol: BITS_PER_TYPE
+    physical_lines:
+    - 15
+    - 15
+    sha256_short12: 2c55df368090
+  E04:
+    path: mykernel/include/linux/kernel/bitops.h
+    commit_short12: a039d9803ade
+    blob_short12: 4b867c99cee0
+    symbol: BITS_TO_LONGS
+    physical_lines:
+    - 16
+    - 16
+    sha256_short12: a4afd05ab5f7
+  E05:
+    path: mykernel/include/uapi/linux/const.h
+    commit_short12: a039d9803ade
+    blob_short12: d8bcaf7e3151
+    symbol: __KERNEL_DIV_ROUND_UP
+    physical_lines:
+    - 33
+    - 33
+    sha256_short12: de58e4de98ce
+  E06:
+    path: mykernel/lib/bitmap.c
+    commit_short12: a039d9803ade
+    blob_short12: c702f5858fa5
+    symbol: __bitmap_complement
+    physical_lines:
+    - 85
+    - 87
+    sha256_short12: d4d16edfb53c
+  E07:
+    path: mykernel/include/linux/kernel/types.h
+    commit_short12: a039d9803ade
+    blob_short12: ef531baa8317
+    symbol: DECLARE_BITMAP
+    physical_lines:
+    - 26
+    - 27
+    sha256_short12: 8c692fe9a887
+  E08:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    symbol: vsscanf
+    physical_lines:
+    - 3479
+    - 3482
+    sha256_short12: 58ed6e661476
+  I186.cases:
+    path: agent-workspace/lead/MYOS2-LEAD-002/256-kernel-bitmap-complement-contract.md
+    commit_short12: 8a9405be31cf
+    blob_short12: 790d14586500
+    physical_lines:
+    - 271
+    - 295
+    use: 八案合同与数组初值
+  I186.B08:
+    path: agent-workspace/lead/MYOS2-LEAD-002/256-kernel-bitmap-complement-contract.md
+    commit_short12: 8a9405be31cf
+    blob_short12: 790d14586500
+    physical_lines:
+    - 291
+    - 297
+    use: 合同给定的集合及清位普通值效果
+  C.consume:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    physical_lines:
+    - 3485
+    - 3492
+    use: 集合调用边界
+graphviz: NOT_RUN
+scope: 位图的门、整字读写、原地及三态。扩展属性以 JSON 值编码。
+---
+*/
+digraph bitmap_complement {
+    "bitmap.entry" [label="包装入口", kind="entry"];
+    "gate.constant" [label="K 常量性门", kind="condition"];
+    "gate.width" [label="nbits <= 64", kind="condition"];
+    "gate.positive" [label="nbits > 0", kind="condition"];
+    "bitmap.direct" [label="直接整字赋值", kind="operation"];
+    "bitmap.helper" [label="求辅助字数 lim", kind="operation"];
+    "helper.test" [label="k < lim", kind="condition"];
+    "helper.assign" [label="循环整字赋值", kind="operation"];
+    "bitmap.tail" [label="有效位与末字余位", kind="boundary"];
+    "bitmap.exit" [label="void 返回", kind="exit"];
+    "alias.write" [label="同址读原字并写回", kind="boundary"];
+    "charset.entry" [label="B08 否定集合入口", kind="case"];
+    "charset.complement" [label="B08 求补返回", kind="case"];
+    "charset.clear" [label="B08 调用者清零号位后", kind="case"];
+    "charset.consumer" [label="继续读取集合", kind="boundary"];
+    "bitmap.entry" -> "gate.constant" [id="bitmap.begin", kind="evaluate", condition="八案进入包装", value_expr="__builtin_constant_p(nbits)", evidence_keys="[\"E01\", \"E02\", \"I186.cases\"]"];
+    "gate.constant" -> "gate.width" [id="gate.k1", kind="evaluate", condition="K 非零", value_expr="nbits <= 64", evidence_keys="[\"E01\"]", cases="[\"B01\", \"B02\", \"B03\", \"B05\", \"B06\", \"B08\"]"];
+    "gate.constant" -> "bitmap.helper" [id="gate.k0", kind="short_circuit", condition="K 为零", value_expr="两个数值比较均未求值", evidence_keys="[\"E01\", \"E02\"]", cases="[\"B04\", \"B07\"]"];
+    "gate.width" -> "gate.positive" [id="gate.le", kind="evaluate", condition="上界为真", value_expr="nbits > 0", evidence_keys="[\"E01\"]", cases="[\"B01\", \"B02\", \"B03\", \"B05\"]"];
+    "gate.width" -> "bitmap.helper" [id="gate.gt", kind="short_circuit", condition="上界为假", value_expr="正数比较未求值", evidence_keys="[\"E01\", \"E02\"]", cases="[\"B06\", \"B08\"]"];
+    "gate.positive" -> "bitmap.direct" [id="gate.nonzero", kind="select", condition="正数门为真", value_expr="*dst = ~(*src)", evidence_keys="[\"E01\", \"E02\"]", cases="[\"B02\", \"B03\", \"B05\"]"];
+    "gate.positive" -> "bitmap.helper" [id="gate.zero", kind="select", condition="正数门为假", value_expr="nbits=0 转入辅助", evidence_keys="[\"E01\", \"E02\"]", cases="[\"B01\"]"];
+    "bitmap.helper" -> "helper.test" [id="helper.ceil", kind="evaluate", condition="已转入辅助", value_expr="lim = (bits + 64 - 1) / 64, k = 0", evidence_keys="[\"E03\", \"E04\", \"E05\", \"E06\"]", lim_by_case="{\"B01\": 0, \"B04\": 1, \"B06\": 2, \"B07\": 3, \"B08\": 4}"];
+    "helper.test" -> "bitmap.exit" [id="helper.zero", kind="loop_exit", condition="B01 首次比较为假", value_expr="lim=0，读字=0，写字=0", evidence_keys="[\"E06\", \"I186.cases\"]", case="B01", first_comparison="{\"k\": 0, \"less_than_lim\": false}"];
+    "helper.test" -> "helper.assign" [id="helper.tick", kind="loop_body", condition="k < lim", value_expr="读 src[k] 原字，计算 ~，给 dst[k] 赋值", evidence_keys="[\"E06\"]", cases="[\"B04\", \"B06\", \"B07\", \"B08\"]"];
+    "helper.assign" -> "helper.test" [id="helper.again", kind="loop_increment", condition="本次赋值结束", value_expr="++k", evidence_keys="[\"E06\"]"];
+    "helper.test" -> "bitmap.exit" [id="helper.done", kind="loop_exit", condition="k == lim 且 lim > 0", value_expr="辅助结束，包装返回 void", evidence_keys="[\"E02\", \"E06\"]"];
+    "bitmap.direct" -> "bitmap.exit" [id="direct.done", kind="return", condition="目标字 0 已赋值", value_expr="void 返回，lim 与 k 未求值", evidence_keys="[\"E02\"]"];
+    "bitmap.direct" -> "bitmap.tail" [id="direct.tail", kind="model", condition="B02/B03 的逻辑域不足一字", value_expr="一整字被赋值", evidence_keys="[\"E02\", \"I186.cases\"]", cases="[\"B02\", \"B03\"]"];
+    "bitmap.tail" -> "bitmap.exit" [id="b03.b04.equal", kind="model", condition="B03/B04 同一入口、K 不同", value_expr="各赋值一个字且四字末态相同，调用路径与门求值不同", evidence_keys="[\"E01\", \"E02\", \"E06\", \"I186.cases\"]", destination_after="[\"7ffffffffffffffe\", \"2222222222222222\", \"3333333333333333\", \"4444444444444444\"]"];
+    "helper.assign" -> "bitmap.tail" [id="b06.tail", kind="model", condition="B06 的第 1 字被整字赋值", value_expr="有效位 64，紧邻余位 65，余位至 127，字 2 首个未写", evidence_keys="[\"E06\", \"I186.cases\"]", witnesses="{\"64\": {\"word\": 1, \"bit_in_word\": 0, \"role\": \"logical\", \"source_at_entry\": 1, \"destination_at_entry\": 0, \"destination_after\": 0}, \"65\": {\"word\": 1, \"bit_in_word\": 1, \"role\": \"tail\", \"source_at_entry\": 1, \"destination_at_entry\": 1, \"destination_after\": 0}, \"127\": {\"word\": 1, \"bit_in_word\": 63, \"role\": \"tail\", \"source_at_entry\": 0, \"destination_at_entry\": 0, \"destination_after\": 1}, \"128\": {\"word\": 2, \"bit_in_word\": 0, \"role\": \"first_unwritten\", \"source_at_entry\": 0, \"destination_at_entry\": 1, \"destination_after\": 1}}", destination_after="[\"7ffffffffffffffe\", \"fedcba9876543210\", \"3333333333333333\", \"4444444444444444\"]", assignment="{\"k\": 1, \"source_index\": 1, \"source_old\": \"0123456789abcdef\", \"complement\": \"fedcba9876543210\", \"destination_index\": 1}"];
+    "helper.assign" -> "alias.write" [id="b07.alias", kind="model", condition="B07 的 src 与 dst 同一起点", value_expr="索引 0、1、2 各读原字再赋值，字 3 保持初值", evidence_keys="[\"E06\", \"I186.cases\"]", steps="[{\"k\": 0, \"source_index\": 0, \"source_old\": \"8000000000000001\", \"complement\": \"7ffffffffffffffe\", \"destination_index\": 0}, {\"k\": 1, \"source_index\": 1, \"source_old\": \"0123456789abcdef\", \"complement\": \"fedcba9876543210\", \"destination_index\": 1}, {\"k\": 2, \"source_index\": 2, \"source_old\": \"aaaaaaaaaaaaaaaa\", \"complement\": \"5555555555555555\", \"destination_index\": 2}]"];
+    "alias.write" -> "bitmap.tail" [id="b07.tail", kind="model", condition="B07 的第 2 字被整字赋值", value_expr="有效位 128，紧邻余位 129，余位至 191，字 3 首个未写", evidence_keys="[\"E06\", \"I186.cases\"]", witnesses="{\"128\": {\"word\": 2, \"bit_in_word\": 0, \"role\": \"logical\", \"source_at_entry\": 0, \"destination_at_entry\": 0, \"destination_after\": 1}, \"129\": {\"word\": 2, \"bit_in_word\": 1, \"role\": \"tail\", \"source_at_entry\": 1, \"destination_at_entry\": 1, \"destination_after\": 0}, \"191\": {\"word\": 2, \"bit_in_word\": 63, \"role\": \"tail\", \"source_at_entry\": 1, \"destination_at_entry\": 1, \"destination_after\": 0}, \"192\": {\"word\": 3, \"bit_in_word\": 0, \"role\": \"first_unwritten\", \"source_at_entry\": 0, \"destination_at_entry\": 0, \"destination_after\": 0}}", destination_after="[\"7ffffffffffffffe\", \"fedcba9876543210\", \"5555555555555555\", \"7ffffffffffffffe\"]"];
+    "charset.entry" -> "bitmap.entry" [id="b08.call", kind="call", condition="B08 已进入否定集合支路", value_expr="bitmap_complement(set, set, 256)", evidence_keys="[\"E07\", \"E08\", \"I186.cases\"]", entry="{\"words\": [\"0400000000000000\", \"8000000000000001\", \"0000000000000001\", \"8000000000000000\"], \"cardinality\": 5, \"membership\": {\"0\": false, \"57\": false, \"58\": true, \"64\": true, \"127\": true, \"128\": true, \"129\": false, \"254\": false, \"255\": true}}", capacity_words="4"];
+    "bitmap.exit" -> "charset.complement" [id="b08.complement", kind="model", condition="B08 先完成整字求补", value_expr="4 个字原地读取和赋值，位 0 此时为 1", evidence_keys="[\"E06\", \"E08\", \"I186.B08\"]", counters="{\"source_word_reads\": 4, \"destination_word_assignments\": 4, \"logical_bits\": 256, \"written_word_bits\": 256, \"written_tail_bits\": 0}", state="{\"words\": [\"fbffffffffffffff\", \"7ffffffffffffffe\", \"fffffffffffffffe\", \"7fffffffffffffff\"], \"cardinality\": 251, \"membership\": {\"0\": true, \"57\": true, \"58\": false, \"64\": false, \"127\": false, \"128\": false, \"129\": true, \"254\": true, \"255\": false}}"];
+    "charset.complement" -> "charset.clear" [id="b08.clear", kind="model", condition="B08 发出清零号位请求", value_expr="普通值按题设只清位 0，请求次数 1", evidence_keys="[\"E08\", \"I186.B08\"]", clear="{\"line\": 3482, \"request_count\": 1, \"modeled_bit\": 0, \"modeled_effect\": \"只清集合位 0\", \"bit_before\": 1, \"bit_after\": 0, \"counted_in_complement_aggregate\": false, \"machine_state\": \"NOT_RUN\"}", state="{\"words\": [\"fbfffffffffffffe\", \"7ffffffffffffffe\", \"fffffffffffffffe\", \"7fffffffffffffff\"], \"cardinality\": 250, \"membership\": {\"0\": false, \"57\": true, \"58\": false, \"64\": false, \"127\": false, \"128\": false, \"129\": true, \"254\": true, \"255\": false}}"];
+    "charset.clear" -> "charset.consumer" [id="b08.consume", kind="source_location", condition="调用位置越过否定分支", value_expr="按输入字节检测是否为空匹配，后遇 test_bit 与 field_width 门", evidence_keys="[\"C.consume\"]"];
+}
