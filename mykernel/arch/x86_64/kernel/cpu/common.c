@@ -22,6 +22,22 @@
 #include <obsolete/glo.h>
 
 
+
+void cr4_update_irqsoff(ulong set, ulong clear)
+{
+	// ulong newval, cr4 = this_cpu_read(cpu_tlbstate.cr4);
+
+	// lockdep_assert_irqs_disabled();
+
+	// newval = (cr4 & ~clear) | set;
+	// if (newval != cr4) {
+	// 	this_cpu_write(cpu_tlbstate.cr4, newval);
+	// 	__write_cr4(newval);
+	// }
+}
+EXPORT_SYMBOL(cr4_update_irqsoff);
+
+
 /* Load the original GDT from the per-cpu structure */
 void load_direct_gdt(int cpu)
 {
@@ -34,9 +50,10 @@ void load_direct_gdt(int cpu)
 	refresh_segment_registers();
 }
 
+
 static void get_model_name(cpuinfo_x86_s *c)
 {
-	unsigned int *v;
+	uint *v;
 	char *p, *q, *s;
 
 	if (c->extended_cpuid_level < 0x80000004)
@@ -65,22 +82,10 @@ static void get_model_name(cpuinfo_x86_s *c)
 	*(s + 1) = '\0';
 }
 
-void detect_num_cpu_cores(cpuinfo_x86_s *c)
-{
-	unsigned int eax, ebx, ecx, edx;
-
-	c->x86_max_cores = 1;
-	if (c->cpuid_level < 4)
-		return;
-
-	cpuid_count(4, 0, &eax, &ebx, &ecx, &edx);
-	if (eax & 0x1f)
-		c->x86_max_cores = (eax >> 26) + 1;
-}
 
 void cpu_detect_cache_sizes(cpuinfo_x86_s *c)
 {
-	unsigned int n, dummy, ebx, ecx, edx, l2size;
+	uint n, dummy, ebx, ecx, edx, l2size;
 
 	n = c->extended_cpuid_level;
 
@@ -101,8 +106,8 @@ void cpu_detect_cache_sizes(cpuinfo_x86_s *c)
 	c->x86_cache_size = l2size;
 }
 
-static void default_init(cpuinfo_x86_s *c)
-{
+static void
+default_init(cpuinfo_x86_s *c) {
 	cpu_detect_cache_sizes(c);
 }
 
@@ -120,19 +125,45 @@ __u32 cpu_caps_cleared[NCAPINTS + NBUGINTS] __aligned(sizeof(unsigned long));
 __u32 cpu_caps_set[NCAPINTS + NBUGINTS] __aligned(sizeof(unsigned long));
 
 
+// void get_cpu_vendor(cpuinfo_x86_s *c)
+// {
+// 	char *v = c->x86_vendor_id;
+// 	int i;
+
+// 	for (i = 0; i < X86_VENDOR_NUM; i++) {
+// 		if (!cpu_devs[i])
+// 			break;
+
+// 		if (!strcmp(v, cpu_devs[i]->c_ident[0]) ||
+// 		    (cpu_devs[i]->c_ident[1] &&
+// 		     !strcmp(v, cpu_devs[i]->c_ident[1]))) {
+
+// 			this_cpu = cpu_devs[i];
+// 			c->x86_vendor = this_cpu->c_x86_vendor;
+// 			return;
+// 		}
+// 	}
+
+// 	pr_err_once("CPU: vendor_id '%s' unknown, using generic init.\n" \
+// 				"CPU: Your system may be unstable.\n", v);
+
+// 	c->x86_vendor = X86_VENDOR_UNKNOWN;
+// 	this_cpu = &default_cpu;
+// }
+
 void cpu_detect(cpuinfo_x86_s *c)
 {
 	/* Get vendor name */
 	cpuid(0x00000000,
-			(unsigned int *)&c->cpuid_level,
-			(unsigned int *)&c->x86_vendor_id[0],
-			(unsigned int *)&c->x86_vendor_id[8],
-			(unsigned int *)&c->x86_vendor_id[4]);
+		(uint *)&c->cpuid_level,
+		(uint *)&c->x86_vendor_id[0],
+		(uint *)&c->x86_vendor_id[8],
+		(uint *)&c->x86_vendor_id[4]
+	);
 
 	c->x86_family = 4;
 	/* Intel-defined flags: level 0x00000001 */
-	if (c->cpuid_level >= 0x00000001)
-	{
+	if (c->cpuid_level >= 0x00000001) {
 		u32 junk, tfms, cap0, misc;
 
 		cpuid(0x00000001, &tfms, &misc, &junk, &cap0);
@@ -140,19 +171,16 @@ void cpu_detect(cpuinfo_x86_s *c)
 		c->x86_model	= x86_model(tfms);
 		c->x86_stepping	= x86_stepping(tfms);
 
-		if (cap0 & (1<<19))
-		{
+		if (cap0 & (1<<19)) {
 			c->x86_clflush_size		= ((misc >> 8) & 0xff) * 8;
 			c->x86_cache_alignment	= c->x86_clflush_size;
 		}
 	}
 }
 
-static void apply_forced_caps(cpuinfo_x86_s *c)
-{
-	int i;
-
-	for (i = 0; i < NCAPINTS + NBUGINTS; i++) {
+static void
+apply_forced_caps(cpuinfo_x86_s *c) {
+	for (int i = 0; i < NCAPINTS + NBUGINTS; i++) {
 		c->x86_capability[i] &= ~cpu_caps_cleared[i];
 		c->x86_capability[i] |= cpu_caps_set[i];
 	}
@@ -213,6 +241,7 @@ void get_cpu_cap(cpuinfo_x86_s *c)
 
 		c->x86_capability[CPUID_8000_0007_EBX] = ebx;
 		c->x86_power = edx;
+		c->x86_capability[CPUID_8000_0007_EDX] = edx;
 	}
 
 	if (c->extended_cpuid_level >= 0x80000008) {
@@ -489,12 +518,6 @@ void identify_secondary_cpu(cpuinfo_x86_s *c)
 }
 
 
-// EXPORT_PER_CPU_SYMBOL(pcpu_hot);
-
-// DEFINE_PER_CPU_FIRST(struct fixed_percpu_data,
-// 		     fixed_percpu_data) __aligned(PAGE_SIZE) __visible;
-// EXPORT_PER_CPU_SYMBOL_GPL(fixed_percpu_data);
-
 static void wrmsrl_cstar(unsigned long val) {
 	/*
 	 * Intel CPUs do not support 32-bit SYSCALL. Writing to MSR_CSTAR
@@ -545,7 +568,7 @@ void syscall_init(void)
 void cpu_init_exception_handling(void)
 {
 	// struct tss_struct *tss = this_cpu_ptr(&cpu_tss_rw);
-	int cpu = raw_smp_processor_id();
+	int cpu = smp_processor_id();
 
 	// /* paranoid_entry() gets the CPU number from the GDT */
 	// setup_getcpu(cpu);
@@ -574,7 +597,7 @@ void cpu_init_exception_handling(void)
 void cpu_init(void)
 {
 	task_s *curr = current;
-	int cpu = raw_smp_processor_id();
+	int cpu = smp_processor_id();
 
 	// ucode_cpu_init(cpu);
 

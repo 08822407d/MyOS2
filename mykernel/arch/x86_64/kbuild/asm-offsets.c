@@ -1,11 +1,11 @@
 #include <linux/kernel/kbuild.h>
-// #include <linux/kernel/ptrace.h>
-#include <sched/task/task_types.h>
-#include <asm/processor.h>
 #include <asm-generic/sections.h>
 
-# include "asm-offsets_64.c"
+#include <linux/kernel/sched_types.h>
+#include <asm/current.h>
 
+
+# include "asm-offsets_64.c"
 
 static void __used common(void)
 {
@@ -91,7 +91,6 @@ static void __used common(void)
 	OFFSET(TSS_sp1, tss_struct, x86_tss.sp1);
 	OFFSET(TSS_sp2, tss_struct, x86_tss.sp2);
 	OFFSET(X86_top_of_stack, pcpu_hot, top_of_stack);
-	OFFSET(X86_current_task, pcpu_hot, current_task);
 // #ifdef CONFIG_CALL_DEPTH_TRACKING
 // 	OFFSET(X86_call_depth, pcpu_hot, call_depth);
 // #endif

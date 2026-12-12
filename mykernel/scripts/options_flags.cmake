@@ -29,7 +29,8 @@ execute_process(COMMAND bash -c "gcc --print-file-name=include | tr -d '\n\r'"
 # kernel common ASM make flags
 set(CMAKE_ASM_FLAGS
 	"${CMAKE_ASM_FLAGS} ${RELEASE_FLAG} ${UNUSED_MACRO} \
-	-m64 -mcmodel=large -fverbose-asm \
+	-m64 -mcmodel=kernel -fverbose-asm \
+	-fno-pie -fno-pic \
 	-D__KERNEL__ \
 	-D__ASSEMBLY__ -DASM_FILE \
 ")
@@ -37,7 +38,7 @@ set(CMAKE_ASM_FLAGS
 # kernel common C make flags
 set(CMAKE_C_FLAGS
 	"${CMAKE_C_FLAGS} ${RELEASE_FLAG} \
-	-m64 -mcmodel=large -fPIE \
+	-m64 -mcmodel=kernel -fno-pie -fno-pic \
 	-ffreestanding -nostartfiles \
 	-nostdinc -nostdlib \
 	-fno-stack-protector \
@@ -64,7 +65,12 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${UNUSED_MACRO} \
 	-DCONFIG_ARCH_HAS_SYSCALL_WRAPPER \
 	-DCONFIG_BUG \
 	-DGRUB2_BOOTUP_SUPPORT \
+	-DCONFIG_HYPERVISOR_GUEST \
+	-DCONFIG_KVM_GUEST \
 ")
+# 	-DROOTBLK_NVME \
+# ")
+
 
 set(CMAKE_EXE_LINKER_FLAGS "-Wl,--build-id=none,--gc-sections")
 set(EXECUTABLE_OUTPUT_PATH ${CMAKE_BINARY_DIR}) # Force generate binaries to ${CMAKE_BINARY_DIR}

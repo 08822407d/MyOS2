@@ -29,7 +29,98 @@ void update_rq_clock(rq_s *rq)
 
 
 
-void set_task_cpu(task_s *p, unsigned int new_cpu)
+void enqueue_task(rq_s *rq, task_s *p, int flags)
+{
+	// if (!(flags & ENQUEUE_NOCLOCK))
+	// 	update_rq_clock(rq);
+
+	// p->sched_class->enqueue_task(rq, p, flags);
+	// /*
+	//  * Must be after ->enqueue_task() because ENQUEUE_DELAYED can clear
+	//  * ->sched_delayed.
+	//  */
+	// uclamp_rq_inc(rq, p);
+
+	// if (!(flags & ENQUEUE_RESTORE)) {
+	// 	sched_info_enqueue(rq, p);
+	// 	psi_enqueue(p, flags & ENQUEUE_MIGRATED);
+	// }
+
+	// if (sched_core_enabled(rq))
+	// 	sched_core_enqueue(rq, p);
+}
+
+/*
+ * Must only return false when DEQUEUE_SLEEP.
+ */
+inline bool
+dequeue_task(rq_s *rq, task_s *p, int flags) {
+	// if (sched_core_enabled(rq))
+	// 	sched_core_dequeue(rq, p, flags);
+
+	// if (!(flags & DEQUEUE_NOCLOCK))
+	// 	update_rq_clock(rq);
+
+	// if (!(flags & DEQUEUE_SAVE)) {
+	// 	sched_info_dequeue(rq, p);
+	// 	psi_dequeue(p, !(flags & DEQUEUE_SLEEP));
+	// }
+
+	// /*
+	//  * Must be before ->dequeue_task() because ->dequeue_task() can 'fail'
+	//  * and mark the task ->sched_delayed.
+	//  */
+	// uclamp_rq_dec(rq, p);
+	// return p->sched_class->dequeue_task(rq, p, flags);
+}
+
+void activate_task(rq_s *rq, task_s *p, int flags)
+{
+	// if (task_on_rq_migrating(p))
+	// 	flags |= ENQUEUE_MIGRATED;
+	// if (flags & ENQUEUE_MIGRATED)
+	// 	sched_mm_cid_migrate_to(rq, p);
+
+	enqueue_task(rq, p, flags);
+
+	// WRITE_ONCE(p->on_rq, TASK_ON_RQ_QUEUED);
+	// ASSERT_EXCLUSIVE_WRITER(p->on_rq);
+}
+
+void deactivate_task(rq_s *rq, task_s *p, int flags)
+{
+	// SCHED_WARN_ON(flags & DEQUEUE_SLEEP);
+
+	// WRITE_ONCE(p->on_rq, TASK_ON_RQ_MIGRATING);
+	// ASSERT_EXCLUSIVE_WRITER(p->on_rq);
+
+	// /*
+	//  * Code explicitly relies on TASK_ON_RQ_MIGRATING begin set *before*
+	//  * dequeue_task() and cleared *after* enqueue_task().
+	//  */
+	dequeue_task(rq, p, flags);
+}
+
+static void
+block_task(rq_s *rq, task_s *p, int flags) {
+	if (dequeue_task(rq, p, DEQUEUE_SLEEP | flags))
+		__block_task(rq, p);
+}
+
+/**
+ * task_curr - is this task currently executing on a CPU?
+ * @p: the task in question.
+ *
+ * Return: 1 if the task is currently executing. 0 otherwise.
+ */
+inline int
+task_curr(const task_s *p) {
+	return cpu_curr(task_cpu(p)) == p;
+}
+
+
+
+void set_task_cpu(task_s *p, uint new_cpu)
 {
 // #ifdef CONFIG_SCHED_DEBUG
 	// unsigned int state = READ_ONCE(p->__state);
@@ -112,33 +203,6 @@ void kick_process(task_s *p)
 	// 	smp_send_reschedule(cpu);
 }
 EXPORT_SYMBOL_GPL(kick_process);
-
-/*
- * The caller (fork, wakeup) owns p->pi_lock, ->cpus_ptr is stable.
- */
-static inline int select_task_rq(task_s *p, int cpu, int wake_flags) {
-	// lockdep_assert_held(&p->pi_lock);
-
-	// if (p->nr_cpus_allowed > 1 && !is_migration_disabled(p))
-	// 	cpu = p->sched_class->select_task_rq(p, cpu, wake_flags);
-	// else
-	// 	cpu = cpumask_any(p->cpus_ptr);
-
-	// /*
-	//  * In order not to call set_task_cpu() on a blocking task we need
-	//  * to rely on ttwu() to place the task on a valid ->cpus_ptr
-	//  * CPU.
-	//  *
-	//  * Since this is common to all placement strategies, this lives here.
-	//  *
-	//  * [ this allows ->select_task() to simply return task_cpu(p) and
-	//  *   not worry about this generic constraint ]
-	//  */
-	// if (unlikely(!is_cpu_allowed(p, cpu)))
-	// 	cpu = select_fallback_rq(task_cpu(p), p);
-
-	return cpu;
-}
 
 
 /*
@@ -261,10 +325,9 @@ static inline int select_task_rq(task_s *p, int cpu, int wake_flags) {
  * Return: %true if @p->state changes (an actual wakeup was done),
  *	   %false otherwise.
  */
-static int
-try_to_wake_up(task_s *p, unsigned int state, int wake_flags)
+int try_to_wake_up(task_s *p, uint state, int wake_flags)
 {
-	unsigned long flags;
+	ulong flags;
 	int cpu = 0, success = 0;
 
 	preempt_disable();
@@ -507,8 +570,8 @@ int wake_up_state(task_s *p, uint state)
  *
  * __sched_fork() is basic setup used by init_idle() too:
  */
-static void __sched_fork(unsigned long clone_flags, task_s *p)
-{
+static void
+__sched_fork(ulong clone_flags, task_s *p) {
 	// p->on_rq			= 0;
 
 	// p->se.on_rq			= 0;
@@ -553,7 +616,7 @@ static void __sched_fork(unsigned long clone_flags, task_s *p)
 /*
  * fork()/clone()-time setup:
  */
-int sched_fork(unsigned long clone_flags, task_s *p)
+int sched_fork(ulong clone_flags, task_s *p)
 {
 	__sched_fork(clone_flags, p);
 	/*
@@ -659,31 +722,48 @@ void wake_up_new_task(task_s *p)
 }
 
 
-
-/**
- * prepare_task_switch - prepare to switch tasks
- * @rq: the runqueue preparing to switch
- * @prev: the current task that is being switched out
- * @next: the task we are going to switch to.
+/*
+ * resched_curr - mark rq's current task 'to be rescheduled now'.
  *
- * This is called with the rq lock held and interrupts off. It must
- * be paired with a subsequent finish_task_switch after the context
- * switch.
- *
- * prepare_task_switch sets up locking and calls architecture specific
- * hooks.
+ * On UP this means the setting of the need_resched flag, on SMP it
+ * might also involve a cross-CPU call to trigger the scheduler on
+ * the target CPU.
  */
-static inline void
-prepare_task_switch(rq_s *rq, task_s *prev, task_s *next) {
-	// kcov_prepare_switch(prev);
-	// sched_info_switch(rq, prev, next);
-	// perf_event_task_sched_out(prev, next);
-	// rseq_preempt(prev);
-	// fire_sched_out_preempt_notifiers(prev, next);
-	// kmap_local_sched_out();
-	// prepare_task(next);
-	// prepare_arch_switch(next);
+void resched_curr(rq_s *rq)
+{
+	task_s *curr = rq->curr;
+	int cpu;
+
+	// lockdep_assert_rq_held(rq);
+
+	if (test_tsk_need_resched(curr))
+		return;
+
+	cpu = cpu_of(rq);
+
+	if (cpu == smp_processor_id()) {
+		set_tsk_need_resched(curr);
+		set_preempt_need_resched();
+		return;
+	}
+
+	// if (set_nr_and_not_polling(curr))
+	// 	smp_send_reschedule(cpu);
+	// else
+	// 	trace_sched_wake_idle_without_ipi(cpu);
 }
+
+void resched_cpu(int cpu)
+{
+	rq_s *rq = cpu_rq(cpu);
+	ulong flags;
+
+	// raw_spin_rq_lock_irqsave(rq, flags);
+	// if (cpu_online(cpu) || cpu == smp_processor_id())
+	// 	resched_curr(rq);
+	// raw_spin_rq_unlock_irqrestore(rq, flags);
+}
+
 
 /**
  * finish_task_switch - clean up after a task-switch
@@ -704,11 +784,10 @@ prepare_task_switch(rq_s *rq, task_s *prev, task_s *next) {
  * past. prev == current is still correct but we need to recalculate this_rq
  * because prev may have moved to another CPU.
  */
-static rq_s *
-finish_task_switch(task_s *prev) __releases(rq->lock) {
+rq_s *finish_task_switch(task_s *prev) __releases(rq->lock) {
 	rq_s *rq = this_rq();
 	mm_s *mm = rq->prev_mm;
-	unsigned int prev_state;
+	uint prev_state;
 
 	// /*
 	//  * The previous task will have left us with a preempt_count of 2
@@ -812,85 +891,12 @@ schedule_tail(task_s *prev) __releases(rq->lock)
 	// calculate_sigpending();
 }
 
-/*
- * context_switch - switch to the new MM and the new thread's register state.
- */
-static __always_inline rq_s *
-context_switch(rq_s *rq, task_s *prev,
-		task_s *next, struct rq_flags *rf) {
-	prepare_task_switch(rq, prev, next);
-
-	/*
-	 * For paravirt, this is coupled with an exit in switch_to to
-	 * combine the page table reload and the switch backend into
-	 * one hypercall.
-	 */
-	// arch_start_context_switch(prev);
-
-	/*
-	 * kernel -> kernel   lazy + transfer active
-	 *   user -> kernel   lazy + mmgrab_lazy_tlb() active
-	 *
-	 * kernel ->   user   switch + mmdrop_lazy_tlb() active
-	 *   user ->   user   switch
-	 *
-	 * switch_mm_cid() needs to be updated if the barriers provided
-	 * by context_switch() are modified.
-	 */
-	if (!next->mm) {								// to kernel
-		// enter_lazy_tlb(prev->active_mm, next);
-
-		next->active_mm = prev->active_mm;
-		if (prev->mm)								// from user
-			// mmgrab_lazy_tlb(prev->active_mm);
-			mmget(prev->active_mm);
-		else
-			prev->active_mm = NULL;
-	} else {										// to user
-		// membarrier_switch_mm(rq, prev->active_mm, next->mm);
-		/*
-		 * sys_membarrier() requires an smp_mb() between setting
-		 * rq->curr / membarrier_switch_mm() and returning to userspace.
-		 *
-		 * The below provides this either through switch_mm(), or in
-		 * case 'prev->active_mm == next->mm' through
-		 * finish_task_switch()'s mmdrop().
-		 */
-		switch_mm_irqs_off(prev->active_mm, next->mm, next);
-		// lru_gen_use_mm(next->mm);
-
-		if (!prev->mm) {							// from kernel
-			/* will mmdrop_lazy_tlb() in finish_task_switch(). */
-			rq->prev_mm = prev->active_mm;
-			prev->active_mm = NULL;
-		}
-	}
-#if defined(CONFIG_INTEL_X64_GDT_LAYOUT)
-	wrmsrl(MSR_IA32_SYSENTER_ESP, task_top_of_stack(next));
-#endif
-
-	// /* switch_mm_cid() requires the memory barriers above. */
-	// switch_mm_cid(rq, prev, next);
-
-	// rq->clock_update_flags &= ~(RQCF_ACT_SKIP|RQCF_REQ_SKIP);
-
-	// prepare_lock_switch(rq, next, rf);
-	rq->curr = next;
-
-	/* Here we just switch the register state and the stack. */
-	switch_to(prev, next, prev);
-	barrier();
-
-	return finish_task_switch(prev);
-}
-
-
 
 /*
  * Print scheduling while atomic bug:
  */
-static noinline void __schedule_bug(task_s *prev)
-{
+static noinline void
+__schedule_bug(task_s *prev) {
 	// /* Save this before calling printk(), since that will clobber it */
 	// unsigned long preempt_disable_ip = get_preempt_disable_ip(current);
 
@@ -918,8 +924,7 @@ static noinline void __schedule_bug(task_s *prev)
 /*
  * Various schedule()-time debugging checks and statistics:
  */
-inline void
-schedule_debug(task_s *prev, bool preempt) {
+inline void schedule_debug(task_s *prev, bool preempt) {
 // #ifdef CONFIG_SCHED_STACK_END_CHECK
 // 	if (task_stack_end_corrupted(prev))
 // 		panic("corrupted stack end detected inside scheduler\n");
@@ -949,9 +954,8 @@ schedule_debug(task_s *prev, bool preempt) {
 	// schedstat_inc(this_rq()->sched_count);
 }
 
-static void put_prev_task_balance(rq_s *rq,
-		task_s *prev, struct rq_flags *rf)
-{
+static void
+put_prev_task_balance(rq_s *rq, task_s *prev, struct rq_flags *rf) {
 	// const sched_class_s *class;
 	// /*
 	//  * We must do the balancing pass before put_prev_task(), such
@@ -969,69 +973,7 @@ static void put_prev_task_balance(rq_s *rq,
 	// put_prev_task(rq, prev);
 }
 
-/*
- * Pick up the highest-prio task:
- */
-static inline task_s *
-__pick_next_task(rq_s *rq, task_s *prev, struct rq_flags *rf)
-{
-	const sched_class_s *class;
-	task_s *p;
-
-	// /*
-	//  * Optimization: we know that if all tasks are in the fair class we can
-	//  * call that function directly, but only if the @prev task wasn't of a
-	//  * higher scheduling class, because otherwise those lose the
-	//  * opportunity to pull in more work from other CPUs.
-	//  */
-	// if (likely(!sched_class_above(prev->sched_class, &fair_sched_class) &&
-	// 	   rq->nr_running == rq->cfs.h_nr_running)) {
-
-	// 	p = pick_next_task_fair(rq, prev, rf);
-	// 	if (unlikely(p == RETRY_TASK))
-	// 		goto restart;
-
-	// 	/* Assume the next prioritized class is idle_sched_class */
-	// 	if (!p) {
-	// 		put_prev_task(rq, prev);
-	// 		p = pick_next_task_idle(rq);
-	// 	}
-
-	// 	return p;
-	// }
-
-restart:
-	// put_prev_task_balance(rq, prev, rf);
-
-	for_each_class(class) {
-		p = class->pick_next_task(rq);
-		if (p)
-			return p;
-	}
-
-	BUG(); /* The idle class should always have a runnable task. */
-}
-
-
 #define pick_next_task	__pick_next_task
-
-/*
- * Constants for the sched_mode argument of __schedule().
- *
- * The mode argument allows RT enabled kernels to differentiate a
- * preemption from blocking on an 'sleeping' spin/rwlock. Note that
- * SM_MASK_PREEMPT for !RT has all bits set, which allows the compiler to
- * optimize the AND operation out and just check for zero.
- */
-#define SM_NONE				0x0
-#define SM_PREEMPT			0x1
-#define SM_RTLOCK_WAIT		0x2
-
-#ifndef CONFIG_PREEMPT_RT
-#	define SM_MASK_PREEMPT	(~0U)
-#else
-#	define SM_MASK_PREEMPT	SM_PREEMPT
-#endif
 
 /*
  * __schedule() is the main scheduler function.
@@ -1072,11 +1014,17 @@ restart:
  *
  * WARNING: must be called with preemption disabled!
  */
-static void __sched notrace
-__schedule(unsigned int sched_mode) {
+void __sched notrace
+__schedule(int sched_mode) {
 	task_s *prev, *next;
-	unsigned long *switch_count;
-	unsigned long prev_state;
+	/*
+	 * On PREEMPT_RT kernel, SM_RTLOCK_WAIT is noted
+	 * as a preemption by schedule_debug() and RCU.
+	 */
+	bool preempt = sched_mode > SM_NONE;
+	bool block = false;
+	ulong *switch_count;
+	ulong prev_state;
 	struct rq_flags rf;
 	rq_s *rq;
 	int cpu;
@@ -1085,13 +1033,13 @@ __schedule(unsigned int sched_mode) {
 	rq = cpu_rq(cpu);
 	prev = rq->curr;
 
-	schedule_debug(prev, !!sched_mode);
+	schedule_debug(prev, sched_mode);
 
 	// if (sched_feat(HRTICK) || sched_feat(HRTICK_DL))
 	// 	hrtick_clear(rq);
 
 	local_irq_disable();
-	// rcu_note_context_switch(!!sched_mode);
+	// rcu_note_context_switch(sched_mode);
 
 	/*
 	 * Make sure that signal_pending_state()->signal_pending() below
@@ -1106,33 +1054,47 @@ __schedule(unsigned int sched_mode) {
 	 *     if (signal_pending_state())	    if (p->state & @state)
 	 *
 	 * Also, the membarrier system call requires a full memory barrier
-	 * after coming from user-space, before storing to rq->curr.
+	 * after coming from user-space, before storing to rq->curr; this
+	 * barrier matches a full barrier in the proximity of the membarrier
+	 * system call exit.
 	 */
 	// rq_lock(rq, &rf);
 	// smp_mb__after_spinlock();
 
-	// /* Promote REQ to ACT */
-	// rq->clock_update_flags <<= 1;
+	/* Promote REQ to ACT */
+	rq->clock_update_flags <<= 1;
 	update_rq_clock(rq);
+	rq->clock_update_flags = RQCF_UPDATED;
 
 	switch_count = &prev->nivcsw;
+
+	/* Task state changes only considers SM_PREEMPT as preemption */
+	preempt = sched_mode == SM_PREEMPT;
 
 	/*
 	 * We must load prev->state once (task_struct::state is volatile), such
 	 * that we form a control dependency vs deactivate_task() below.
 	 */
-	// prev_state = READ_ONCE(prev->__state);
-	// if (!(sched_mode & SM_MASK_PREEMPT) && prev_state) {
+	prev_state = READ_ONCE(prev->__state);
+	// if (sched_mode == SM_IDLE) {
+	// 	// /* SCX must consult the BPF scheduler to tell if rq is empty */
+	// 	// if (!rq->nr_running && !scx_enabled()) {
+	// 	// 	next = prev;
+	// 	// 	goto picked;
+	// 	// }
+	// } else if (!preempt && prev_state) {
 	// 	if (signal_pending_state(prev_state, prev)) {
 	// 		WRITE_ONCE(prev->__state, TASK_RUNNING);
 	// 	} else {
+	// 		int flags = DEQUEUE_NOCLOCK;
+
 	// 		prev->sched_contributes_to_load =
 	// 			(prev_state & TASK_UNINTERRUPTIBLE) &&
 	// 			!(prev_state & TASK_NOLOAD) &&
 	// 			!(prev_state & TASK_FROZEN);
 
-	// 		if (prev->sched_contributes_to_load)
-	// 			rq->nr_uninterruptible++;
+	// 		if (unlikely(is_special_task_state(prev_state)))
+	// 			flags |= DEQUEUE_SPECIAL;
 
 	// 		/*
 	// 		 * __schedule()			ttwu()
@@ -1145,19 +1107,19 @@ __schedule(unsigned int sched_mode) {
 	// 		 *
 	// 		 * After this, schedule() must not care about p->state any more.
 	// 		 */
-	// 		deactivate_task(rq, prev, DEQUEUE_SLEEP | DEQUEUE_NOCLOCK);
-
-	// 		if (prev->in_iowait) {
-	// 			atomic_inc(&rq->nr_iowait);
-	// 			delayacct_blkio_start();
-	// 		}
+	// 		block_task(rq, prev, flags);
+	// 		block = true;
 	// 	}
 	// 	switch_count = &prev->nvcsw;
 	// }
 
 	next = pick_next_task(rq, prev, &rf);
+picked:
 	clear_tsk_need_resched(prev);
 	clear_preempt_need_resched();
+// #ifdef CONFIG_SCHED_DEBUG
+// 	rq->last_seen_need_resched_ns = 0;
+// #endif
 
 	if (likely(prev != next)) {
 		rq->nr_switches++;
@@ -1165,7 +1127,7 @@ __schedule(unsigned int sched_mode) {
 		 * RCU users of rcu_dereference(rq->curr) may not see
 		 * changes to task_struct made by pick_next_task().
 		 */
-		// RCU_INIT_POINTER(rq->curr, next);
+		RCU_INIT_POINTER(rq->curr, next);
 		/*
 		 * The membarrier system call requires each architecture
 		 * to have a full memory barrier after updating
@@ -1173,25 +1135,32 @@ __schedule(unsigned int sched_mode) {
 		 *
 		 * Here are the schemes providing that barrier on the
 		 * various architectures:
-		 * - mm ? switch_mm() : mmdrop() for x86, s390, sparc, PowerPC.
-		 *   switch_mm() rely on membarrier_arch_switch_mm() on PowerPC.
+		 * - mm ? switch_mm() : mmdrop() for x86, s390, sparc, PowerPC,
+		 *   RISC-V.  switch_mm() relies on membarrier_arch_switch_mm()
+		 *   on PowerPC and on RISC-V.
 		 * - finish_lock_switch() for weakly-ordered
 		 *   architectures where spin_unlock is a full barrier,
 		 * - switch_to() for arm64 (weakly-ordered, spin_unlock
 		 *   is a RELEASE barrier),
+		 *
+		 * The barrier matches a full barrier in the proximity of
+		 * the membarrier system call entry.
+		 *
+		 * On RISC-V, this barrier pairing is also needed for the
+		 * SYNC_CORE command when switching between processes, cf.
+		 * the inline comments in membarrier_arch_switch_mm().
 		 */
 		++*switch_count;
 
 		// migrate_disable_switch(rq, prev);
-		// psi_sched_switch(prev, next, !task_on_rq_queued(prev));
+		// psi_account_irqtime(rq, prev, next);
+		// psi_sched_switch(prev, next, block);
 
-		// trace_sched_switch(sched_mode & SM_MASK_PREEMPT, prev, next, prev_state);
+		// trace_sched_switch(preempt, prev, next, prev_state);
 
 		/* Also unlocks the rq: */
 		rq = context_switch(rq, prev, next, &rf);
 	} else {
-		// rq->clock_update_flags &= ~(RQCF_ACT_SKIP|RQCF_REQ_SKIP);
-
 		// rq_unpin_lock(rq, &rf);
 		// __balance_callbacks(rq);
 		// raw_spin_rq_unlock_irq(rq);
@@ -1212,67 +1181,38 @@ void __noreturn do_task_dead(void)
 	BUG();
 
 	/* Avoid "noreturn function does return" - but don't continue if BUG() is a NOP: */
-	// for (;;)
-	// 	cpu_relax();
-	while (1);
+	for (;;)
+		cpu_relax();
 }
 
-static inline void sched_submit_work(task_s *tsk)
-{
-	// unsigned int task_flags;
-
-	// if (task_is_running(tsk))
-	// 	return;
-
-	// task_flags = tsk->flags;
-	// /*
-	//  * If a worker goes to sleep, notify and ask workqueue whether it
-	//  * wants to wake up a task to maintain concurrency.
-	//  */
-	// if (task_flags & (PF_WQ_WORKER | PF_IO_WORKER)) {
-	// 	if (task_flags & PF_WQ_WORKER)
-	// 		wq_worker_sleeping(tsk);
-	// 	else
-	// 		io_wq_worker_sleeping(tsk);
-	// }
-
-	// /*
-	//  * spinlock and rwlock must not flush block requests.  This will
-	//  * deadlock if the callback attempts to acquire a lock which is
-	//  * already acquired.
-	//  */
-	// SCHED_WARN_ON(current->__state & TASK_RTLOCK_WAIT);
-
-	// /*
-	//  * If we are going to sleep and we have plugged IO queued,
-	//  * make sure to submit it to avoid deadlocks.
-	//  */
-	// blk_flush_plug(tsk->plug, true);
-}
-
-static void sched_update_worker(task_s *tsk)
-{
-	// if (tsk->flags & (PF_WQ_WORKER | PF_IO_WORKER)) {
+static void
+sched_update_worker(task_s *tsk) {
+	// if (tsk->flags & (PF_WQ_WORKER | PF_IO_WORKER | PF_BLOCK_TS)) {
+	// 	if (tsk->flags & PF_BLOCK_TS)
+	// 		blk_plug_invalidate_ts(tsk);
 	// 	if (tsk->flags & PF_WQ_WORKER)
 	// 		wq_worker_running(tsk);
-	// 	else
+	// 	else if (tsk->flags & PF_IO_WORKER)
 	// 		io_wq_worker_running(tsk);
 	// }
 }
 
-asmlinkage __visible void __sched schedule(void)
+asmlinkage __visible void __sched
+schedule(void)
 {
 	task_s *tsk = current;
 
-	sched_submit_work(tsk);
-	do {
-		preempt_disable();
-		__schedule(SM_NONE);
-		sched_preempt_enable_no_resched();
-	} while (need_resched());
+// #ifdef CONFIG_RT_MUTEXES
+// 	lockdep_assert(!tsk->sched_rt_mutex);
+// #endif
+
+	if (!task_is_running(tsk))
+		sched_submit_work(tsk);
+	__schedule_loop(SM_NONE);
 	sched_update_worker(tsk);
 }
 EXPORT_SYMBOL(schedule);
+
 
 /*
  * synchronize_rcu_tasks() makes sure that no task is stuck in preempted
@@ -1334,10 +1274,10 @@ preempt_schedule_common(void)
 		// preempt_latency_stop(1);
 		preempt_enable_no_resched_notrace();
 
-		// /*
-		//  * Check again in case we missed a preemption opportunity
-		//  * between schedule and now.
-		//  */
+		/*
+		 * Check again in case we missed a preemption opportunity
+		 * between schedule and now.
+		 */
 	} while (need_resched());
 }
 
@@ -1358,6 +1298,86 @@ preempt_schedule(void)
 }
 // NOKPROBE_SYMBOL(preempt_schedule);
 EXPORT_SYMBOL(preempt_schedule);
+
+/**
+ * preempt_schedule_notrace - preempt_schedule called by tracing
+ *
+ * The tracing infrastructure uses preempt_enable_notrace to prevent
+ * recursion and tracing preempt enabling caused by the tracing
+ * infrastructure itself. But as tracing can happen in areas coming
+ * from userspace or just about to enter userspace, a preempt enable
+ * can occur before user_exit() is called. This will cause the scheduler
+ * to be called when the system is still in usermode.
+ *
+ * To prevent this, the preempt_enable_notrace will use this function
+ * instead of preempt_schedule() to exit user context if needed before
+ * calling the scheduler.
+ */
+asmlinkage __visible void __sched notrace
+preempt_schedule_notrace(void)
+{
+	// enum ctx_state prev_ctx;
+
+	if (likely(!preemptible()))
+		return;
+
+	do {
+		/*
+		 * Because the function tracer can trace preempt_count_sub()
+		 * and it also uses preempt_enable/disable_notrace(), if
+		 * NEED_RESCHED is set, the preempt_enable_notrace() called
+		 * by the function tracer will call this function again and
+		 * cause infinite recursion.
+		 *
+		 * Preemption must be disabled here before the function
+		 * tracer can trace. Break up preempt_disable() into two
+		 * calls. One to disable preemption without fear of being
+		 * traced. The other to still record the preemption latency,
+		 * which can also be traced by the function tracer.
+		 */
+		preempt_disable_notrace();
+		// preempt_latency_start(1);
+		/*
+		 * Needs preempt disabled in case user_exit() is traced
+		 * and the tracer calls preempt_enable_notrace() causing
+		 * an infinite recursion.
+		 */
+		// prev_ctx = exception_enter();
+		__schedule(SM_PREEMPT);
+		// exception_exit(prev_ctx);
+
+		// preempt_latency_stop(1);
+		preempt_enable_no_resched_notrace();
+	} while (need_resched());
+}
+EXPORT_SYMBOL_GPL(preempt_schedule_notrace);
+
+/*
+ * This is the entry point to schedule() from kernel preemption
+ * off of IRQ context.
+ * Note, that this is called and return with IRQs disabled. This will
+ * protect us against recursive calling from IRQ contexts.
+ */
+asmlinkage __visible void __sched
+preempt_schedule_irq(void)
+{
+	// enum ctx_state prev_state;
+
+	/* Catch callers which need to be fixed */
+	BUG_ON(preempt_count() || !irqs_disabled());
+
+	// prev_state = exception_enter();
+
+	do {
+		preempt_disable();
+		local_irq_enable();
+		__schedule(SM_PREEMPT);
+		local_irq_disable();
+		sched_preempt_enable_no_resched();
+	} while (need_resched());
+
+	// exception_exit(prev_state);
+}
 
 
 
@@ -1423,13 +1443,14 @@ void __init init_idle(task_s *idle, int cpu)
 	// /* Set the preempt count _outside_ the spinlocks! */
 	// init_idle_preempt_count(idle, cpu);
 
-	// /*
-	//  * The idle tasks have their own, simple scheduling class:
-	//  */
+	/*
+	 * The idle tasks have their own, simple scheduling class:
+	 */
 	// idle->sched_class = &idle_sched_class;
+	idle->sched_class = &myos_rt_sched_class;
 	// ftrace_graph_init_idle_task(idle, cpu);
 	// vtime_init_idle(idle, cpu);
-	// sprintf(idle->comm, "%s/%d", INIT_TASK_COMM, cpu);
+	sprintf(idle->comm, "%s/%d", INIT_TASK_COMM, cpu);
 
 
 	/* MyOS2 initiations */
@@ -1500,17 +1521,17 @@ void __init sched_init(void)
 // 	autogroup_init(&init_task);
 // #endif /* CONFIG_CGROUP_SCHED */
 
-// 	for_each_possible_cpu(i) {
-// 		struct rq *rq;
+	for_each_possible_cpu(i) {
+		rq_s *rq;
 
-// 		rq = cpu_rq(i);
-// 		raw_spin_lock_init(&rq->__lock);
-// 		rq->nr_running = 0;
-// 		rq->calc_load_active = 0;
-// 		rq->calc_load_update = jiffies + LOAD_FREQ;
-// 		init_cfs_rq(&rq->cfs);
-// 		init_rt_rq(&rq->rt);
-// 		init_dl_rq(&rq->dl);
+		rq = cpu_rq(i);
+		// raw_spin_lock_init(&rq->__lock);
+		// rq->nr_running = 0;
+		// rq->calc_load_active = 0;
+		// rq->calc_load_update = jiffies + LOAD_FREQ;
+		// init_cfs_rq(&rq->cfs);
+		// init_rt_rq(&rq->rt);
+		// init_dl_rq(&rq->dl);
 // #ifdef CONFIG_FAIR_GROUP_SCHED
 // 		INIT_LIST_HEAD(&rq->leaf_cfs_rq_list);
 // 		rq->tmp_alone_branch = &rq->leaf_cfs_rq_list;
@@ -1536,26 +1557,26 @@ void __init sched_init(void)
 // 		init_tg_cfs_entry(&root_task_group, &rq->cfs, NULL, i, NULL);
 // #endif /* CONFIG_FAIR_GROUP_SCHED */
 
-// 		rq->rt.rt_runtime = def_rt_bandwidth.rt_runtime;
+		// rq->rt.rt_runtime = def_rt_bandwidth.rt_runtime;
 // #ifdef CONFIG_RT_GROUP_SCHED
 // 		init_tg_rt_entry(&root_task_group, &rq->rt, NULL, i, NULL);
 // #endif
-// 		rq->sd = NULL;
-// 		rq->rd = NULL;
-// 		rq->cpu_capacity = SCHED_CAPACITY_SCALE;
-// 		rq->balance_callback = &balance_push_callback;
-// 		rq->active_balance = 0;
-// 		rq->next_balance = jiffies;
-// 		rq->push_cpu = 0;
-// 		rq->cpu = i;
-// 		rq->online = 0;
-// 		rq->idle_stamp = 0;
-// 		rq->avg_idle = 2*sysctl_sched_migration_cost;
-// 		rq->max_idle_balance_cost = sysctl_sched_migration_cost;
+		// rq->sd = NULL;
+		// rq->rd = NULL;
+		// rq->cpu_capacity = SCHED_CAPACITY_SCALE;
+		// rq->balance_callback = &balance_push_callback;
+		// rq->active_balance = 0;
+		// rq->next_balance = jiffies;
+		// rq->push_cpu = 0;
+		rq->cpu = i;
+		rq->online = 0;
+		// rq->idle_stamp = 0;
+		// rq->avg_idle = 2*sysctl_sched_migration_cost;
+		// rq->max_idle_balance_cost = sysctl_sched_migration_cost;
 
-// 		INIT_LIST_HEAD(&rq->cfs_tasks);
+		// INIT_LIST_HEAD(&rq->cfs_tasks);
 
-// 		rq_attach_root(rq, &def_root_domain);
+		// rq_attach_root(rq, &def_root_domain);
 // #ifdef CONFIG_NO_HZ_COMMON
 // 		rq->last_blocked_load_update_tick = jiffies;
 // 		atomic_set(&rq->nohz_flags, 0);
@@ -1565,8 +1586,8 @@ void __init sched_init(void)
 // #ifdef CONFIG_HOTPLUG_CPU
 // 		rcuwait_init(&rq->hotplug_wait);
 // #endif
-// 		hrtick_rq_init(rq);
-// 		atomic_set(&rq->nr_iowait, 0);
+		// hrtick_rq_init(rq);
+		// atomic_set(&rq->nr_iowait, 0);
 
 // #ifdef CONFIG_SCHED_CORE
 // 		rq->core = rq;
@@ -1579,8 +1600,8 @@ void __init sched_init(void)
 
 // 		rq->core_cookie = 0UL;
 // #endif
-// 		zalloc_cpumask_var_node(&rq->scratch_mask, GFP_KERNEL, cpu_to_node(i));
-// 	}
+		// zalloc_cpumask_var_node(&rq->scratch_mask, GFP_KERNEL, cpu_to_node(i));
+	}
 
 // 	set_load_weight(&init_task, false);
 

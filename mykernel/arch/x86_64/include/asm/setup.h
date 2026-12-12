@@ -24,8 +24,8 @@
 
 	#ifndef __ASSEMBLY__
 
-		// #include <asm/bootparam.h>
-		// #include <asm/x86_init.h>
+		#include <asm/bootparam.h>
+		#include <asm/x86_init.h>
 
 		// extern u64 relocated_ramdisk;
 
@@ -42,7 +42,8 @@
 
 		// extern void reserve_standard_io_resources(void);
 		// extern void i386_reserve_resources(void);
-		// extern unsigned long __startup_64(unsigned long physaddr, struct boot_params *bp);
+		extern ulong __startup_64(ulong physaddr, struct boot_params *bp);
+		extern void startup_64_setup_gdt_idt(void);
 		// extern unsigned long __startup_secondary_64(void);
 		// extern void startup_64_setup_env(unsigned long physbase);
 		// extern void early_setup_idt(void);
@@ -65,11 +66,15 @@
 			// #include <asm/espfix.h>
 			#include <linux/kernel/kernel.h>
 
-			// /*
-			// * This is set up by the setup-routine at boot-time
-			// */
-			// extern struct boot_params boot_params;
-			// extern char _text[];
+			/*
+			* This is set up by the setup-routine at boot-time
+			*/
+			extern struct boot_params boot_params;
+			extern char _text[];
+			// for the case boot from multiboot2 specified bootloader
+			extern char multiboot_MBI[32 * PAGE_SIZE];
+			extern u64 mbi_magic;
+			extern u64 mbi_base;
 
 			// static inline bool kaslr_enabled(void)
 			// {
@@ -101,28 +106,17 @@
 			// extern unsigned long _brk_end;
 			void *extend_brk(size_t size, size_t align);
 
-			// /*
-			// * Reserve space in the brk section.  The name must be unique within
-			// * the file, and somewhat descriptive.  The size is in bytes.  Must be
-			// * used at file scope.
-			// *
-			// * (This uses a temp function to wrap the asm so we can pass it the
-			// * size parameter; otherwise we wouldn't be able to.  We can't use a
-			// * "section" attribute on a normal variable because it always ends up
-			// * being @progbits, which ends up allocating space in the vmlinux
-			// * executable.)
-			// */
-			// #define RESERVE_BRK(name,sz)						\
-			// 	static void __section(".discard.text") __used notrace		\
-			// 	__brk_reservation_fn_##name##__(void) {				\
-			// 		asm volatile(						\
-			// 			".pushsection .brk_reservation,\"aw\",@nobits;" \
-			// 			".brk." #name ":"				\
-			// 			" 1:.skip %c0;"					\
-			// 			" .size .brk." #name ", . - 1b;"		\
-			// 			" .popsection"					\
-			// 			: : "i" (sz));					\
-			// 	}
+		/*
+		 * Reserve space in the .brk section, which is a block of memory from which the
+		 * caller is allowed to allocate very early (before even memblock is available)
+		 * by calling extend_brk().  All allocated memory will be eventually converted
+		 * to memblock.  Any leftover unallocated memory will be freed.
+		 *
+		 * The size is in bytes.
+		 */
+		#define RESERVE_BRK(name, size)							\
+					__section(".bss..brk") __aligned(1) __used	\
+						static char __brk_##name[size]
 
 			// extern void probe_roms(void);
 	// #		ifdef __i386__

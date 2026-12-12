@@ -21,8 +21,6 @@
 #include <linux/kernel/uaccess.h>
 
 
-#define INIT_TASK_COMM "swapper"
-
 extern nsproxy_s init_nsproxy;
 
 
@@ -75,10 +73,9 @@ unsigned long init_shadow_call_stack[SCS_SIZE / sizeof(long)] = {
 task_s init_task __aligned(L1_CACHE_BYTES) = {
 	.thread_info		= INIT_THREAD_INFO(init_task),
 	// .stack_refcount		= REFCOUNT_INIT(1),
-	// .__state			= 0,
 	.__state			= TASK_RUNNING,
 	.stack				= init_stack,
-	// .usage				= REFCOUNT_INIT(2),
+	.usage				= REFCOUNT_INIT(2),
 	.flags				= PF_KTHREAD,
 	.prio				= MAX_PRIO - 20,
 	.static_prio		= MAX_PRIO - 20,
@@ -95,13 +92,12 @@ task_s init_task __aligned(L1_CACHE_BYTES) = {
 	// .restart_block	= {
 	// 	.fn = do_no_restart_syscall,
 	// },
-	.se					= {
-		// .group_node 		= LIST_HEAD_INIT(init_task.se.group_node),
-	},
+	// .se					= {
+	// 	.group_node 		= LIST_HEAD_INIT(init_task.se.group_node),
+	// },
 	.rt		= {
 		.run_list			= LIST_HEAD_INIT(init_task.rt.run_list),
-		// .time_slice			= RR_TIMESLICE,
-		.time_slice			= 2,
+		.time_slice			= RR_TIMESLICE,
 	},
 	.tasks					= LIST_INIT(init_task.tasks),
 	// .pushable_tasks			= PLIST_NODE_INIT(init_task.pushable_tasks, MAX_PRIO),
@@ -118,7 +114,7 @@ task_s init_task __aligned(L1_CACHE_BYTES) = {
 	// RCU_POINTER_INITIALIZER(real_cred, &init_cred),
 	// RCU_POINTER_INITIALIZER(cred, &init_cred),
 	.comm				= INIT_TASK_COMM,
-	// .thread				= INIT_THREAD,
+	.thread				= INIT_THREAD,
 	.fs					= &init_fs,
 	.files				= &init_files,
 #ifdef CONFIG_IO_URING
@@ -131,7 +127,7 @@ task_s init_task __aligned(L1_CACHE_BYTES) = {
 		.list				= LIST_HEADER_INIT(init_task.pending.list),
 		.signal				= {{0}}
 	},
-	// .blocked			= {{0}},
+	.blocked			= {{0}},
 	.alloc_lock			= __SPIN_LOCK_UNLOCKED(init_task.alloc_lock),
 	// .journal_info		= NULL,
 	// INIT_CPU_TIMERS(init_task)

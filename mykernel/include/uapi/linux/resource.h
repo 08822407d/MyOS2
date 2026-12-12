@@ -2,7 +2,6 @@
 #ifndef _UAPI_LINUX_RESOURCE_H
 #define _UAPI_LINUX_RESOURCE_H
 
-	#include <linux/kernel/time.h>
 	#include <linux/kernel/types.h>
 
 	/*
@@ -40,10 +39,10 @@
 	// 	__kernel_long_t	ru_nivcsw;	/* involuntary " */
 	// };
 
-	typedef struct rlimit {
+	struct rlimit {
 		__kernel_ulong_t	rlim_cur;
 		__kernel_ulong_t	rlim_max;
-	} rlimit_s;
+	};
 
 	#define RLIM64_INFINITY		(~0ULL)
 

@@ -17,6 +17,7 @@
 #include <asm/bugs.h>
 #include <asm/cpu.h>
 #include <asm/io_apic.h>
+#include <asm/hypervisor.h>
 
 #include <asm/sections.h>
 #include <asm/tsc.h>
@@ -31,17 +32,18 @@
  * The direct mapping only covers E820_TYPE_RAM regions, so the ranges and gaps are
  * represented by pfn_mapped[].
  */
-unsigned long max_low_pfn_mapped;
-unsigned long max_pfn_mapped;
+ulong max_low_pfn_mapped;
+ulong max_pfn_mapped;
 
 // #ifdef CONFIG_DMI
 // RESERVE_BRK(dmi_alloc, 65536);
 // #endif
 
-unsigned long _brk_start = (unsigned long)__brk_base;
-unsigned long _brk_end   = (unsigned long)__brk_base;
+ulong _brk_start = (ulong)__brk_base;
+ulong _brk_end   = (ulong)__brk_base;
 
-// struct boot_params boot_params;
+struct boot_params boot_params __section(".data");
+char multiboot_MBI[32 * PAGE_SIZE] __section(".data") __aligned(PAGE_SIZE);
 
 // /*
 //  * These are the four main kernel memory regions, we put them into
@@ -81,8 +83,8 @@ unsigned long _brk_end   = (unsigned long)__brk_base;
 cpuinfo_x86_s boot_cpu_data __read_mostly;
 
 
-void * __init extend_brk(size_t size, size_t align)
-{
+void * __init
+extend_brk(size_t size, size_t align) {
 	size_t mask = align - 1;
 	void *ret;
 
@@ -91,7 +93,7 @@ void * __init extend_brk(size_t size, size_t align)
 	BUG_ON(align & mask);
 
 	_brk_end = (_brk_end + mask) & ~mask;
-	// BUG_ON((char *)(_brk_end + size) > __brk_limit);
+	BUG_ON((char *)(_brk_end + size) > __brk_limit);
 
 	ret = (void *)_brk_end;
 	_brk_end += size;
@@ -101,10 +103,10 @@ void * __init extend_brk(size_t size, size_t align)
 	return ret;
 }
 
-static void __init reserve_brk(void)
-{
+static void __init
+reserve_brk(void) {
 	if (_brk_end > _brk_start)
-		simple_mmblk_reserve(__pa(_brk_start),
+		simple_mmblk_reserve(__pa_symbol(_brk_start),
 				_brk_end - _brk_start);
 
 	/* Mark brk area as locked down and no longer taking any
@@ -113,57 +115,43 @@ static void __init reserve_brk(void)
 }
 
 
-void myos_init_early_memory_allocator()
-{
-	// 将一些保留内存段在memblock里标记为已使用,比如bios,kernel等已占用空间
-	// static void __init early_reserve_memory(void)
-	// {
-		/*
-		* Reserve the memory occupied by the kernel between _text and
-		* __end_of_kernel_reserve symbols. Any kernel sections after the
-		* __end_of_kernel_reserve symbol must be explicitly reserved with a
-		* separate simple_mmblk_reserve() or they will be discarded.
-		*/
-		// simple_mmblk_reserve(__pa_symbol(_text),
-		// 		 (unsigned long)__end_of_kernel_reserve - (unsigned long)_text);
-		simple_mmblk_reserve((phys_addr_t)&_k_phys_start,
-						(phys_addr_t)&_end - (phys_addr_t)&_k_virt_start);
 
-		/*
-		* The first 4Kb of memory is a BIOS owned area, but generally it is
-		* not listed as such in the E820 table.
-		*
-		* Reserve the first 64K of memory since some BIOSes are known to
-		* corrupt low memory. After the real mode trampoline is allocated the
-		* rest of the memory below 640k is reserved.
-		*
-		* In addition, make sure page 0 is always reserved because on
-		* systems with L1TF its contents can be leaked to user processes.
-		*/
-		simple_mmblk_reserve(0, SZ_64K);
-
-		// early_reserve_initrd();
-
-		// memblock_x86_reserve_range_setup_data();
-
-		// reserve_ibft_region();
-		// void __init reserve_bios_regions(void)
-		// {
-			phys_addr_t bios_start = 0x9F000;
-			simple_mmblk_reserve(bios_start, SZ_1M - bios_start);
-		// }
-		// trim_snb_memory();
-	// }
+// 将一些保留内存段在memblock里标记为已使用,比如bios,kernel等已占用空间
+static void __init
+early_reserve_memory(void) {
+	/*
+	 * Reserve the memory occupied by the kernel between _text and
+	 * __end_of_kernel_reserve symbols. Any kernel sections after the
+	 * __end_of_kernel_reserve symbol must be explicitly reserved with a
+	 * separate simple_mmblk_reserve() or they will be discarded.
+	 */
+	simple_mmblk_reserve(__pa_symbol(_text),
+		(ulong)__end_of_kernel_reserve - (ulong)_text);
 
 	/*
-	 * Need to conclude brk, before e820__memblock_setup()
-	 * it could use memblock_find_in_range, could overlap with
-	 * brk area.
+	 * The first 4Kb of memory is a BIOS owned area, but generally it is
+	 * not listed as such in the E820 table.
+	 *
+	 * Reserve the first 64K of memory since some BIOSes are known to
+	 * corrupt low memory. After the real mode trampoline is allocated the
+	 * rest of the memory below 640k is reserved.
+	 *
+	 * In addition, make sure page 0 is always reserved because on
+	 * systems with L1TF its contents can be leaked to user processes.
 	 */
-	reserve_brk();
+	simple_mmblk_reserve(0, SZ_64K);
 
-	// 用e820获取的内存分布初始化memblock分配器
-	e820__memblock_setup();
+	// early_reserve_initrd();
+
+	// memblock_x86_reserve_range_setup_data();
+
+	// reserve_ibft_region();
+	// void __init reserve_bios_regions(void)
+	// {
+		phys_addr_t bios_start = 0x9F000;
+		simple_mmblk_reserve(bios_start, SZ_1M - bios_start);
+	// }
+	// trim_snb_memory();
 }
 
 /*
@@ -198,6 +186,8 @@ void __init setup_arch(char **cmdline_p)
 	 * xen_memory_setup() on Xen dom0 which relies on the fact that those
 	 * early reservations have happened already.
 	 */
+	early_reserve_memory();
+
 	// 将固件生成的e820分布提取存储到内核结构中
 	e820__memory_setup();
 
@@ -212,6 +202,13 @@ void __init setup_arch(char **cmdline_p)
 	// bss_resource.start = __pa(__bss_start);
 	// bss_resource.end = __pa(__bss_stop)-1;
 
+	/*
+	 * VMware detection requires dmi to be available, so this
+	 * needs to be done after dmi_setup(), for the boot CPU.
+	 * For some guest types (Xen PV, SEV-SNP, TDX) it is required to be
+	 * called before cache_bp_init() for setting up MTRR state.
+	 */
+	init_hypervisor_platform();
 
 	tsc_early_init();
 
@@ -225,14 +222,27 @@ void __init setup_arch(char **cmdline_p)
 
 	myos_try_enable_x2apic();
 
-	// /* need this before calling reserve_initrd */
+	check_x2apic();
+	/* How many end-of-memory variables you have, grandma! */
+	/* need this before calling reserve_initrd */
 	max_low_pfn = max_pfn;
 	high_memory = (void *)__va(max_pfn * PAGE_SIZE - 1) + 1;
 
 	// 为内核页映射预留内存空间并构建映射树
 	early_alloc_pgt_buf();
 
-	myos_init_early_memory_allocator();
+	/*
+	 * Need to conclude brk, before e820__memblock_setup()
+	 * it could use memblock_find_in_range, could overlap with
+	 * brk area.
+	 */
+	reserve_brk();
+
+	// cleanup_highmap();
+	myos_early_map_pgt_buf_into_directmap();
+
+	// 用e820获取的内存分布初始化memblock分配器
+	e820__memblock_setup();
 	// 现在可以使用memblock分配内存了
 
 	// 初始化x86架构物理页映射

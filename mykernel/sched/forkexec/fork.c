@@ -20,6 +20,7 @@
 #include <linux/kernel/mm_api.h>
 #include <linux/kernel/ptrace.h>
 #include <linux/kernel/nsproxy.h>
+#include <linux/kernel/uaccess.h>
 
 
 #include <asm/signal.h>
@@ -329,7 +330,7 @@ static task_s *dup_task_struct(task_s *orig, int node)
 	 */
 	// refcount_set(&tsk->rcu_users, 2);
 	/* One for the rcu users */
-	atomic_set(&tsk->usage, 1);
+	refcount_set(&tsk->usage, 1);
 // #ifdef CONFIG_BLK_DEV_IO_TRACE
 	// tsk->btrace_seq = 0;
 // #endif
@@ -599,26 +600,26 @@ static void
 mm_release(task_s *tsk, mm_s *mm) {
 	// uprobe_free_utask(tsk);
 
-	// /* Get rid of any cached register state */
-	// deactivate_mm(tsk, mm);
+	/* Get rid of any cached register state */
+	deactivate_mm(tsk, mm);
 
-	// /*
-	//  * Signal userspace if we're not exiting with a core dump
-	//  * because we want to leave the value intact for debugging
-	//  * purposes.
-	//  */
-	// if (tsk->clear_child_tid) {
-	// 	if (atomic_read(&mm->mm_users) > 1) {
-	// 		/*
-	// 		 * We don't check the error code - if userspace has
-	// 		 * not set up a proper pointer then tough luck.
-	// 		 */
-	// 		put_user(0, tsk->clear_child_tid);
-	// 		do_futex(tsk->clear_child_tid, FUTEX_WAKE,
-	// 				1, NULL, NULL, 0, 0);
-	// 	}
-	// 	tsk->clear_child_tid = NULL;
-	// }
+	/*
+	 * Signal userspace if we're not exiting with a core dump
+	 * because we want to leave the value intact for debugging
+	 * purposes.
+	 */
+	if (tsk->clear_child_tid) {
+		if (atomic_read(&mm->mm_users) > 1) {
+			/*
+			 * We don't check the error code - if userspace has
+			 * not set up a proper pointer then tough luck.
+			 */
+			put_user(0, tsk->clear_child_tid);
+			// do_futex(tsk->clear_child_tid, FUTEX_WAKE,
+			// 		1, NULL, NULL, 0, 0);
+		}
+		tsk->clear_child_tid = NULL;
+	}
 
 	// /*
 	//  * All done, finally we can wake up parent and return this mm to him.
@@ -762,7 +763,7 @@ copy_sighand(ulong clone_flags, task_s *tsk) {
 	refcount_set(&sig->count, 1);
 	spin_lock_irq(&current->sighand->siglock);
 	memcpy(sig->action, current->sighand->action, sizeof(sig->action));
-	spin_unlock_irq_no_resched(&current->sighand->siglock);
+	spin_unlock_irq(&current->sighand->siglock);
 
 	// /* Reset all signal handler not set to SIG_IGN to SIG_DFL. */
 	// if (clone_flags & CLONE_CLEAR_SIGHAND)
@@ -1427,7 +1428,7 @@ bad_fork_free:
 fork_out:
 	spin_lock_irq(&current->sighand->siglock);
 	// hlist_del_init(&delayed.node);
-	spin_unlock_irq_no_resched(&current->sighand->siglock);
+	spin_unlock_irq(&current->sighand->siglock);
 	return ERR_PTR(retval);
 }
 

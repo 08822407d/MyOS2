@@ -1,28 +1,23 @@
 #ifndef _LOCK_IPC_TYPE_DECLARATIONS_H_
 #define _LOCK_IPC_TYPE_DECLARATIONS_H_
 
-	struct pid;
-	typedef struct pid pid_s;
-
-
-	#include <asm/lock_ipc_types.h>
 	#include <linux/kernel/types.h>
-	#include <linux/kernel/sched_type_declaration.h>
-	#include <linux/kernel/lib_types.h>
-
-	#include <linux/kernel/resource.h>
-	#include <linux/kernel/sched_const.h>
-
+	#include <uapi/asm-generic/resource.h>
+	#include <uapi/asm-generic/signal-defs.h>
+	#include <uapi/asm-generic/siginfo.h>
+	#include <uapi/linux/resource.h>
 	#include <uapi/linux/time.h>
 	#include <uapi/linux/futex.h>
 
-	#include <asm/signal.h>
+	#include <asm/lock_ipc_types.h>
 
 
 	/* atomic */
 	typedef atomic64_t atomic_long_t;
 
 	/* semaphore */
+	struct semaphore;
+	typedef struct semaphore sema_t;
 	struct rw_semaphore;
 	typedef struct rw_semaphore rwsem_t;
 
@@ -33,8 +28,6 @@
 	/* signal */
 	union sigval;
 	typedef union sigval sigval_t;
-	union __sifields;
-	typedef union __sifields __sifields_u;
 	struct kernel_siginfo;
 	typedef struct kernel_siginfo kernel_siginfo_t;
 	struct sigqueue;
@@ -55,5 +48,11 @@
 	/* refcoount.c */
 	struct refcount_struct;
 	typedef struct refcount_struct refcount_t;
+
+
+	#include <linux/kernel/sched_const.h>
+	#include <linux/kernel/sched_type_declaration.h>
+	#include <linux/kernel/time_type_declaration.h>
+	#include <linux/kernel/lib_type_declaration.h>
 
 #endif /* _LOCK_IPC_TYPE_DECLARATIONS_H_ */

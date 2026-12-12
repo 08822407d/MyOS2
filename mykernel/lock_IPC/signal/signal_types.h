@@ -3,8 +3,6 @@
 
 	#include "../lock_ipc_type_declaration.h"
 
-	#include "../atomic/refcount_types.h"
-
 
 	/*
 	 * The default "si_band" type is "long", as specified by POSIX.
@@ -25,10 +23,10 @@
 
 
 	struct kernel_siginfo {
-		int				si_signo;
-		int				si_errno;
-		int				si_code;
-		__sifields_u	_sifields;
+		int					si_signo;
+		int					si_errno;
+		int					si_code;
+		union __sifields	_sifields;
 	};
 
 	/*
@@ -239,7 +237,6 @@
 	/*
 	* Types defining task->signal and task->sighand and APIs using them:
 	*/
-
 	struct sighand_struct {
 		spinlock_t		siglock;
 		refcount_t		count;

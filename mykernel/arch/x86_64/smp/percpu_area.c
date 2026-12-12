@@ -4,11 +4,14 @@
 #include <linux/kernel/sched.h>
 #include <linux/kernel/kactive.h>
 #include <linux/kernel/lib.h>
+#include <linux/kernel/time.h>
 #include <asm/insns.h>
+#include <asm/timer.h>
 
 #include <obsolete/glo.h>
 
 
+DEFINE_PER_CPU_CACHE_HOT(task_s *, current_task) = &init_task;
 DEFINE_PER_CPU_CACHE_ALIGNED(pcpu_hot_s, pcpu_hot) = {
 	.current_task	= &init_task,
 	.preempt_count	= INIT_PREEMPT_COUNT,
@@ -16,6 +19,8 @@ DEFINE_PER_CPU_CACHE_ALIGNED(pcpu_hot_s, pcpu_hot) = {
 };
 
 DEFINE_PER_CPU(task_s *, idle_threads);
+
+DEFINE_PER_CPU(timer_base_s, timer_bases[NR_BASES]);
 
 DEFINE_PER_CPU_CACHE_ALIGNED(rq_s, runqueues);
 
@@ -75,3 +80,16 @@ DEFINE_PER_CPU_SHARED_ALIGNED(worker_pool_s
 /* the per-cpu worker pools */
 DEFINE_PER_CPU_SHARED_ALIGNED(worker_pool_s
 		[NR_STD_WORKER_POOLS], cpu_worker_pools);
+
+
+
+DEFINE_PER_CPU(task_s *, ksoftirqd);
+
+
+DEFINE_PER_CPU(cyc2ns_s, cyc2ns) = {
+	.data = {
+		.cyc2ns_mul		= 1431655765,
+		.cyc2ns_shift	= 32,
+		.cyc2ns_offset	= 0,
+	},
+};

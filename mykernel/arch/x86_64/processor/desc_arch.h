@@ -11,6 +11,7 @@
 	#include <asm/processor.h>
 	#include <asm/sched_api.h>
 
+	#include "processor_type_declaration_arch.h"
 	#include "desc_const_arch.h"
 	#include "desc_types_arch.h"
 
@@ -73,6 +74,8 @@
 		refresh_segment_registers();
 
 	#endif
+
+	#define native_load_gdt load_gdt
 
 	#if defined(ARCH_DESC_DEFINATION) || !(DEBUG)
 	
@@ -198,7 +201,7 @@
 		PREFIX_STATIC_INLINE
 		void
 		load_TR_desc(void) {
-			int cpu = raw_smp_processor_id();
+			int cpu = smp_processor_id();
 			load_direct_gdt(cpu);
 			asm volatile(	"ltr	%w0		\t\n"
 						:

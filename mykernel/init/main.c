@@ -46,22 +46,18 @@
 
 
 #include <linux/kernel/mm.h>
-#include <linux/kernel/completion.h>
-#include <linux/kernel/timekeeping.h>
 #include <obsolete/glo.h>
 #include <obsolete/proto.h>
 #include <obsolete/printk.h>
 #include <obsolete/device.h>
 
 
+Initiate_State_s init_state = {0};
+
 static int kernel_init(void *);
 
 extern void init_IRQ(void);
 
-
-extern void time_init(void);
-/* Default late time init is NULL. archs can override this later. */
-void (*__initdata late_time_init)(void);
 
 
 /*
@@ -138,6 +134,7 @@ asmlinkage void __init start_kernel(void)
 	char *command_line;
 	char *after_dashes;
 
+
 	setup_arch(NULL);
 
 	setup_per_cpu_areas();
@@ -146,6 +143,8 @@ asmlinkage void __init start_kernel(void)
 	trap_init();
 	mm_core_init();
 
+	// while (1) { arch_halt(); }
+
 	/*
 	 * Set up the scheduler prior starting any interrupts (such as the
 	 * timer interrupt). Full topology setup happens at smp_init()
@@ -153,22 +152,18 @@ asmlinkage void __init start_kernel(void)
 	 */
 	sched_init();
 
-	/*
-	 * Allow workqueue creation and work item queueing/cancelling
-	 * early.  Work item execution depends on kthreads and starts after
-	 * workqueue_init().
-	 */
-	workqueue_init_early();
+	// /*
+	//  * Allow workqueue creation and work item queueing/cancelling
+	//  * early.  Work item execution depends on kthreads and starts after
+	//  * workqueue_init().
+	//  */
+	// workqueue_init_early();
 
 
 	init_IRQ();
+	softirq_init();
 	timekeeping_init();
-	time_init();
-
-	// enable bsp's apic
-	myos_init_bsp_intr();
-
-	// myos_startup_smp();
+	// time_init(); /* cancel this meaningless function call, directly call late_time_init */
 
 
 	/*
@@ -178,7 +173,7 @@ asmlinkage void __init start_kernel(void)
 	 */
 	console_init();
 
-	if (late_time_init)
+	// if (late_time_init)
 		late_time_init();
 
 	arch_cpu_finalize_init();
@@ -196,8 +191,6 @@ asmlinkage void __init start_kernel(void)
 
 	myos_init_percpu_intr();
 
-	myos_unmap_kernel_lowhalf();
-
 	rest_init();
 
 	prevent_tail_call_optimization();
@@ -211,6 +204,7 @@ void myos_scan_pci_devices(void);
 void register_diskfs(void);
 void pid_namespaces_init(void);
 int tty_class_init(void);
+int clocksource_done_booting(void);
 int chr_dev_init(void);
 int init_elf_binfmt(void);
 int init_sigframe_size(void);
@@ -229,6 +223,7 @@ do_initcalls(void) {
 	tty_class_init();
 
 	/* fs_initcall (fn, 5) */
+	clocksource_done_booting();
 	chr_dev_init();
 
 	/* device_initcall (fn, 6) */
@@ -291,9 +286,11 @@ extern void do_name(void);
 	init_XHCIrqd();
 
 	scan_PCI_devices();
-	myos_ata_probe();
 	// scan_XHCI_devices();
 
+extern bool DEBUG_show_jiffies;
+	DEBUG_show_jiffies = true;
+	myos_ata_probe();
 	NVMe_IOqueue_init();
 	// USB_Keyborad_init();
 
@@ -301,8 +298,8 @@ extern void do_name(void);
 	myos_switch_to_root_disk();
 	// color_printk(GREEN, BLACK, "VFS initiated.\n");
 
-	void *large_test = kmalloc(0x4000, GFP_KERNEL);
-	kfree(large_test);
+	// void *large_test = kmalloc(0x4000, GFP_KERNEL);
+	// kfree(large_test);
 
 	kjmp_to_doexecve();
 
@@ -325,7 +322,7 @@ static noinline void __init kernel_init_freeable(void)
 
 	// smp_prepare_cpus(setup_max_cpus);
 
-	workqueue_init();
+	// workqueue_init();
 
 	// rcu_init_tasks_generic();
 	do_pre_smp_initcalls();

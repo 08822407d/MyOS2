@@ -4,6 +4,16 @@
 	#include "pgtable.h"
 	#include "pgalloc.h"
 
+
+	extern p4d_t level4_kernel_pgt[512];
+	extern p4d_t level4_ident_pgt[512];
+	extern pud_t level3_kernel_pgt[512];
+	extern pud_t level3_ident_pgt[512];
+	extern pmd_t level2_kernel_pgt[512];
+	extern pmd_t level2_fixmap_pgt[512];
+	extern pmd_t level2_ident_pgt[512];
+	// extern pte_t level1_fixmap_pgt[512 * FIXMAP_PMD_NUM];
+
 	extern pgd_t init_top_pgt[];
 	#define swapper_pg_dir init_top_pgt
 
@@ -37,6 +47,9 @@
 			pmd_t *pmdp, ulong addr, spinlock_t **ptlp);
 	extern pte_t *pte_offset_map_lock(mm_s *mm,
 			pmd_t *pmdp, ulong addr, spinlock_t **ptlp);
+
+
+	// extern void cleanup_highmap(void);
 
 
 #endif /* _MEM_FAULT_API_H_ */
