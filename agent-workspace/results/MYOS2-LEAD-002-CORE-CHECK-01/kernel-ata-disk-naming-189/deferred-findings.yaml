@@ -1,0 +1,2201 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-DISK-NAMING-189
+record_type: ata_disk_name_deferred_findings
+evidence_class: 已签历史状态、固定记录改正与本批技术待证
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-49
+author_task_id: 01a26a28-8e2e-7493-beb3-447286623c4c
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+release_lead_short12: 476080339aea
+exec_parent_short12: 40460128d004
+status: final
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/259-kernel-ata-disk-naming-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188-review.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-disk-naming-189/evidence.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-BITMAP-COMPLEMENT-186-review.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-bitmap-complement-186/deferred-findings.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/deferred-findings.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-TTY-POSITIONED-OUTPUT-184-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ERRNO-NAME-LOOKUP-185-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-FAT-ALIAS-CHECKSUM-187-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/18-deferred-findings-and-resume.md
+- mykernel/drivers/ata/myos_libata.c
+- mykernel/include/uapi/asm-generic/errno-base.h
+- mykernel/scripts/options_flags.cmake
+open_questions:
+- R188-01、R188-02、R188-03 OPEN，已补正，待独审。
+- 本批新增两条技术待证。
+input_identities:
+  I259:
+    path: agent-workspace/lead/MYOS2-LEAD-002/259-kernel-ata-disk-naming-contract.md
+    commit_short12: 476080339aea
+    blob_short12: 692433f67674
+    sha256_short12: 7e9898755257
+    bytes: 38779
+    identity:
+    - line: 4
+      text: 'followup_id: CORE-KERNEL-ATA-DISK-NAMING-189'
+    - line: 8
+      text: 'designer_task_id: 01a26a1a-e65a-74a2-be4a-25ca39588b55'
+    uses:
+      corrections:
+      - 169
+      - 192
+      input_cases:
+      - 194
+      - 211
+      continuations:
+      - 240
+      - 245
+  R188:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188-review.md
+    commit_short12: 476080339aea
+    blob_short12: a3f3d9e92faf
+    sha256_short12: 3aaa10cfa317
+    bytes: 29181
+    identity:
+    - line: 31
+      text: 'followup_id: CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188'
+    - line: 94
+      text: 'followup_id: CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188'
+    - line: 97
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-REVIEW-188'
+    - line: 98
+      text: 'reviewer_task_id: 01a26a0e-6e34-7b51-a745-1ab2ffef9412'
+    uses:
+      prior_acceptance:
+      - 61
+      - 73
+      r187_signed:
+      - 229
+      - 229
+      correction_criteria:
+      - 249
+      - 261
+  EV:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-disk-naming-189/evidence.md
+    version: 189 冻结原稿（发表提交由作者回执绑定）
+    blob_short12: f3c388a9df8e
+    sha256_short12: 5cf2ec538f90
+    bytes: 12937
+    identity:
+    - line: 4
+      text: 'followup_id: CORE-KERNEL-ATA-DISK-NAMING-189'
+    - line: 9
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-EXEC-49'
+    uses:
+      r188_01:
+      - 348
+      - 348
+  D187:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml
+    commit_short12: c7ec472fb901
+    blob_short12: 9e1ff679245e
+    sha256_short12: ccc0bdf06a36
+    bytes: 43125
+    identity:
+    - line: 3
+      text: 'followup_id: CORE-KERNEL-FAT-ALIAS-CHECKSUM-187'
+    - line: 8
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-EXEC-47'
+    uses:
+      version_rows:
+        A186:
+        - 137
+        - 149
+        Deferred186:
+        - 158
+        - 166
+      history_rows:
+        CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-01:
+        - 306
+        - 316
+        CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-02:
+        - 317
+        - 327
+        CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01:
+        - 328
+        - 337
+        CORE-KERNEL-PACKED-BCD-174::R174-01:
+        - 338
+        - 347
+        CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01:
+        - 348
+        - 357
+        CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02:
+        - 358
+        - 367
+        CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-01:
+        - 368
+        - 377
+        CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-02:
+        - 378
+        - 387
+        CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-01:
+        - 388
+        - 397
+        CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-02:
+        - 398
+        - 407
+        CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183::R183-01:
+        - 408
+        - 418
+        CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-01:
+        - 419
+        - 428
+        CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-02:
+        - 429
+        - 438
+        CORE-KERNEL-ERRNO-NAME-LOOKUP-185::R185-01:
+        - 439
+        - 452
+        CORE-KERNEL-PACKED-BCD-174::U174-01:
+        - 455
+        - 469
+        CORE-KERNEL-PACKED-BCD-174::U174-02:
+        - 470
+        - 484
+        CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01:
+        - 485
+        - 499
+        CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02:
+        - 500
+        - 514
+        CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-01:
+        - 515
+        - 529
+        CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-02:
+        - 530
+        - 544
+        CORE-KERNEL-INTEGER-ROUNDING-177::U177-01:
+        - 545
+        - 559
+        CORE-KERNEL-INTEGER-ROUNDING-177::U177-02:
+        - 560
+        - 574
+        MyOS2:178:U178-01:
+        - 575
+        - 589
+        MyOS2:178:U178-02:
+        - 590
+        - 604
+        MyOS2:178:U178-03:
+        - 605
+        - 619
+        MyOS2:178:U178-04:
+        - 620
+        - 634
+        MyOS2:179:U179-01:
+        - 635
+        - 649
+        MyOS2:179:U179-02:
+        - 650
+        - 664
+        MyOS2:180:U180-01:
+        - 665
+        - 679
+        MyOS2:180:U180-02:
+        - 680
+        - 694
+        MyOS2:181:U181-01:
+        - 695
+        - 709
+        MyOS2:181:U181-02:
+        - 710
+        - 724
+        MyOS2:182:U182-01:
+        - 725
+        - 739
+        MyOS2:182:U182-02:
+        - 740
+        - 754
+        MyOS2:183:U183-01:
+        - 755
+        - 769
+        MyOS2:183:U183-02:
+        - 770
+        - 784
+        MyOS2:184:U184-01:
+        - 785
+        - 799
+        MyOS2:184:U184-02:
+        - 800
+        - 814
+        MyOS2:184:U184-03:
+        - 815
+        - 829
+        MyOS2:185:U185-01:
+        - 830
+        - 844
+        MyOS2:185:U185-02:
+        - 845
+        - 859
+        MyOS2:186:U186-01:
+        - 860
+        - 874
+        MyOS2:186:U186-02:
+        - 875
+        - 889
+        MyOS2:186:U186-03:
+        - 890
+        - 904
+        MyOS2:187:U187-01:
+        - 908
+        - 923
+        MyOS2:187:U187-02:
+        - 924
+        - 939
+      old_reopen_text:
+      - 408
+      - 438
+  D188:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml
+    commit_short12: 40460128d004
+    blob_short12: a7234c53395b
+    sha256_short12: 40c213b784e2
+    bytes: 45338
+    identity:
+    - line: 3
+      text: 'followup_id: CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188'
+    - line: 8
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-EXEC-48'
+    uses:
+      reused_version_rows:
+        A186:
+        - 406
+        - 418
+        Deferred186:
+        - 397
+        - 405
+      prior_source_keys:
+        historical_closures:
+        - 239
+        - 375
+        inherited_technical:
+        - 433
+        - 899
+      history_rows:
+        CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-01:
+        - 231
+        - 241
+        CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-02:
+        - 242
+        - 252
+        CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01:
+        - 253
+        - 262
+        CORE-KERNEL-PACKED-BCD-174::R174-01:
+        - 263
+        - 272
+        CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01:
+        - 273
+        - 282
+        CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02:
+        - 283
+        - 292
+        CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-01:
+        - 293
+        - 302
+        CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-02:
+        - 303
+        - 312
+        CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-01:
+        - 313
+        - 322
+        CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-02:
+        - 323
+        - 332
+        CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183::R183-01:
+        - 333
+        - 343
+        CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-01:
+        - 344
+        - 353
+        CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-02:
+        - 354
+        - 363
+        CORE-KERNEL-ERRNO-NAME-LOOKUP-185::R185-01:
+        - 364
+        - 375
+        CORE-KERNEL-BITMAP-COMPLEMENT-186::R186-01:
+        - 376
+        - 384
+        CORE-KERNEL-BITMAP-COMPLEMENT-186::R186-02:
+        - 385
+        - 393
+        CORE-KERNEL-PACKED-BCD-174::U174-01:
+        - 420
+        - 435
+        CORE-KERNEL-PACKED-BCD-174::U174-02:
+        - 436
+        - 451
+        CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01:
+        - 452
+        - 467
+        CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02:
+        - 468
+        - 483
+        CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-01:
+        - 484
+        - 499
+        CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-02:
+        - 500
+        - 515
+        CORE-KERNEL-INTEGER-ROUNDING-177::U177-01:
+        - 516
+        - 531
+        CORE-KERNEL-INTEGER-ROUNDING-177::U177-02:
+        - 532
+        - 547
+        MyOS2:178:U178-01:
+        - 548
+        - 563
+        MyOS2:178:U178-02:
+        - 564
+        - 579
+        MyOS2:178:U178-03:
+        - 580
+        - 595
+        MyOS2:178:U178-04:
+        - 596
+        - 611
+        MyOS2:179:U179-01:
+        - 612
+        - 627
+        MyOS2:179:U179-02:
+        - 628
+        - 643
+        MyOS2:180:U180-01:
+        - 644
+        - 659
+        MyOS2:180:U180-02:
+        - 660
+        - 675
+        MyOS2:181:U181-01:
+        - 676
+        - 691
+        MyOS2:181:U181-02:
+        - 692
+        - 707
+        MyOS2:182:U182-01:
+        - 708
+        - 723
+        MyOS2:182:U182-02:
+        - 724
+        - 739
+        MyOS2:183:U183-01:
+        - 740
+        - 755
+        MyOS2:183:U183-02:
+        - 756
+        - 771
+        MyOS2:184:U184-01:
+        - 772
+        - 787
+        MyOS2:184:U184-02:
+        - 788
+        - 803
+        MyOS2:184:U184-03:
+        - 804
+        - 819
+        MyOS2:185:U185-01:
+        - 820
+        - 835
+        MyOS2:185:U185-02:
+        - 836
+        - 851
+        MyOS2:186:U186-01:
+        - 852
+        - 867
+        MyOS2:186:U186-02:
+        - 868
+        - 883
+        MyOS2:186:U186-03:
+        - 884
+        - 899
+        MyOS2:187:U187-01:
+        - 900
+        - 913
+        MyOS2:187:U187-02:
+        - 914
+        - 927
+        MyOS2:188:U188-01:
+        - 930
+        - 940
+        MyOS2:188:U188-02:
+        - 941
+        - 951
+      old_reopen_text:
+      - 333
+      - 363
+  A186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-BITMAP-COMPLEMENT-186-review.md
+    commit_short12: 0887d2907f15
+    blob_short12: 2da8cfcd5815
+    sha256_short12: 5d121d16803e
+    bytes: 36684
+    identity:
+    - line: 29
+      text: 'followup_id: CORE-KERNEL-BITMAP-COMPLEMENT-186'
+    - line: 91
+      text: 'followup_id: CORE-KERNEL-BITMAP-COMPLEMENT-186'
+    - line: 101
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-REVIEW-186'
+    uses:
+      version_identity:
+      - - 29
+        - 29
+      - - 91
+        - 91
+      - - 101
+        - 101
+  Deferred186:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-bitmap-complement-186/deferred-findings.yaml
+    commit_short12: a920ec4d1014
+    blob_short12: 56094b21993c
+    sha256_short12: f10fc78cfaee
+    bytes: 113657
+    identity:
+    - line: 3
+      text: 'followup_id: CORE-KERNEL-BITMAP-COMPLEMENT-186'
+    uses:
+      version_identity:
+      - 3
+      - 3
+  D184:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/deferred-findings.yaml
+    commit_short12: 2c5f2b3a0c4c
+    blob_short12: 54639bb4ce70
+    sha256_short12: ecb6348da76a
+    bytes: 47082
+    identity:
+    - line: 3
+      text: 'followup_id: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184'
+    - line: 8
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-EXEC-44'
+    uses:
+      original_check:
+      - 450
+      - 450
+  D185:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    sha256_short12: ac18921c7d91
+    bytes: 62106
+    identity:
+    - line: 3
+      text: 'followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185'
+    - line: 8
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-EXEC-45'
+    uses:
+      original_checks:
+      - - 661
+        - 661
+      - - 751
+        - 751
+  S183:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183-review.md
+    commit_short12: bb6bf400ba90
+    blob_short12: 592bce451de7
+    sha256_short12: 6ae14a8366e0
+    bytes: 32484
+    identity:
+    - line: 28
+      text: 'followup_id: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183'
+    - line: 88
+      text: 'followup_id: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183'
+    - line: 98
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-REVIEW-183'
+    uses:
+      original_designation:
+      - 195
+      - 199
+  S184:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-TTY-POSITIONED-OUTPUT-184-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 241be1c4ed04
+    sha256_short12: 53768d6af8fa
+    bytes: 36099
+    identity:
+    - line: 29
+      text: 'followup_id: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184'
+    - line: 91
+      text: 'followup_id: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184'
+    - line: 101
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-REVIEW-184'
+    - line: 102
+      text: 'reviewer_task_id: 01a26957-05e2-7752-aa6c-a0ec6fb35144'
+    uses:
+      signed:
+      - 244
+      - 244
+      signer:
+      - 101
+      - 102
+  S185:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ERRNO-NAME-LOOKUP-185-review.md
+    commit_short12: 8a9405be31cf
+    blob_short12: acac50c0ae36
+    sha256_short12: d9548bce1d82
+    bytes: 26236
+    identity:
+    - line: 28
+      text: 'followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185'
+    - line: 90
+      text: 'followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185'
+    - line: 100
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-REVIEW-185'
+    - line: 101
+      text: 'reviewer_task_id: 01a26983-53ab-7113-8fae-b3f743afd342'
+    uses:
+      signed:
+      - - 206
+        - 210
+      - - 224
+        - 226
+      signer:
+      - 100
+      - 101
+  R187:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-FAT-ALIAS-CHECKSUM-187-review.md
+    commit_short12: 831878d0be43
+    blob_short12: d8acff64ffe7
+    sha256_short12: f42f2a1dc6b8
+    bytes: 28932
+    identity:
+    - line: 29
+      text: 'followup_id: CORE-KERNEL-FAT-ALIAS-CHECKSUM-187'
+    - line: 91
+      text: 'followup_id: CORE-KERNEL-FAT-ALIAS-CHECKSUM-187'
+    - line: 94
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-REVIEW-187'
+    uses:
+      signatures:
+      - - 232
+        - 232
+      - - 234
+        - 234
+  G:
+    path: agent-workspace/lead/MYOS2-LEAD-002/18-deferred-findings-and-resume.md
+    commit_short12: 831878d0be43
+    blob_short12: 4d22d565ab9e
+    sha256_short12: 87611ad53e68
+    bytes: 9294
+    identity:
+    - line: 2
+      text: 'task_id: MYOS2-LEAD-002'
+    - line: 4
+      text: 'record_type: owner_supplement_deferred_findings_and_resume_entry'
+    uses:
+      reopen_policy:
+      - 49
+      - 56
+  D:
+    path: mykernel/drivers/ata/myos_libata.c
+    commit_short12: a039d9803ade
+    blob_short12: a0e718a2336a
+    sha256_short12: 6d45c66d746b
+    bytes: 11333
+    identity:
+    - line: 96
+      text: "ata_dev_s\tide_devs[MYOS_ATA_MAX_PORTS][ATA_MAX_DEVICES] = {"
+    - line: 355
+      text: static int myos_ata_format_disk_name(char *prefix,
+    - line: 380
+      text: int myos_ata_port_probe(ata_dev_s *disk)
+    - line: 435
+      text: void myos_ata_probe()
+    uses:
+      format:
+      - 355
+      - 378
+      table:
+      - 96
+      - 127
+      selecting_and_copy:
+      - - 394
+        - 397
+      - - 435
+        - 445
+  N:
+    path: mykernel/include/uapi/asm-generic/errno-base.h
+    commit_short12: a039d9803ade
+    blob_short12: 8705e60aee51
+    sha256_short12: 14ba3fde1b5a
+    bytes: 1665
+    identity:
+    - line: 28
+      text: "\t#define\tEINVAL\t\t22\t/* Invalid argument */"
+    uses:
+      errno:
+      - 28
+      - 28
+  F:
+    path: mykernel/scripts/options_flags.cmake
+    commit_short12: a039d9803ade
+    blob_short12: 6019436417ad
+    sha256_short12: 67d64e8ae02f
+    bytes: 2658
+    identity:
+    - line: 39
+      text: set(CMAKE_C_FLAGS
+    uses:
+      active_options_candidate:
+      - 39
+      - 42
+D00:
+- R188-01
+- R188-02
+- R188-03
+open_document_corrections:
+- qualified_id: CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188::R188-01
+  status: OPEN
+  author_disposition: 已补正，待独审
+  prior_finding:
+    source: R188
+    lines:
+    - 251
+    - 253
+    key: R188-01
+    url: https://github.com/08822407d/MyOS2/blob/476080339aea/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188-review.md#L251-L253
+  basis: 证据件与索引原先漏登键定义。
+  actual_consumers:
+    evidence:
+      source: EV
+      key: R188-01
+      lines:
+      - 348
+      - 348
+      url: evidence.md#L348
+    manifest: MANIFEST.md 的 R188-01 独立一行由最后成稿自带物理定位
+  independent_close_when: 分别从证据件与索引的各自一行取得 F188 的键表和边表。正常得 13/76/25/0。只删 E09 后原边表不变，唯一缺键 E09 且逐名核对六边。
+  reopen_when: 如后续独审判闭，须有与该项的固定原行、取数、身份或签署对象相冲突的可信新证据方可重开。
+- qualified_id: CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188::R188-02
+  status: OPEN
+  author_disposition: 已补正，待独审
+  prior_finding:
+    source: R188
+    lines:
+    - 255
+    - 257
+    key: R188-02
+    url: https://github.com/08822407d/MyOS2/blob/476080339aea/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188-review.md#L255-L257
+  basis: 延期件与索引原先漏登两笔版本复用记录本身。
+  actual_consumers:
+    this_file: r188_02_version_rows.A186 / Deferred186
+    manifest: MANIFEST.md 的两笔版本行并链接本件对应实际行。
+  independent_close_when: 从本件及索引各自两行回读两版记录、两份原对象和四条原身份行，逐笔比较六类字段与有序身份。两组版本 2/2，计数 1 和 43。只删 A186 末条时，须指认 L101 的原独审署名及保留其余身份。
+  reopen_when: 如后续独审判闭，须有与该项的固定原行、取数、身份或签署对象相冲突的可信新证据方可重开。
+- qualified_id: CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188::R188-03
+  status: OPEN
+  author_disposition: 已补正，待独审
+  prior_finding:
+    source: R188
+    lines:
+    - 259
+    - 261
+    key: R188-03
+    url: https://github.com/08822407d/MyOS2/blob/476080339aea/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188-review.md#L259-L261
+  basis: 三条历史重开栏曾沿用原判闭检查。
+  actual_consumers:
+    this_file: inherited_document_closures 下三个完整历史 ID 的 original_closure_check、signed_closure、reopen_basis、reopen_when。
+  independent_close_when: 从三条历史记录逐条取原字段和逐字检查、具名签署、实际 CLOSED 行、重开证据对象及 G 的规则原行。三条均齐时独立判闭本项。
+  reopen_when: 如后续独审判闭，须有与该项的固定原行、取数、身份或签署对象相冲突的可信新证据方可重开。
+r188_02_version_rows:
+  A186: {path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-BITMAP-COMPLEMENT-186-review.md, commit_short12: 0887d2907f15, blob_short12: 2da8cfcd5815, sha256_short12: 5d121d16803e, bytes: 36684, identity: [{line: 29, text: 'followup_id: CORE-KERNEL-BITMAP-COMPLEMENT-186'}, {line: 91, text: 'followup_id: CORE-KERNEL-BITMAP-COMPLEMENT-186'}, {line: 101, text: 'authored_by: MYOS2-LEAD-002-CODEX-REVIEW-186'}], original_record: {source: D187, lines: [137, 149], url: 'https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L137-L149'}, reused_record: {source: D188, lines: [406, 418], url: 'https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L406-L418'}, identity_source_urls: ['https://github.com/08822407d/MyOS2/blob/0887d2907f15/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-BITMAP-COMPLEMENT-186-review.md#L29', 'https://github.com/08822407d/MyOS2/blob/0887d2907f15/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-BITMAP-COMPLEMENT-186-review.md#L91', 'https://github.com/08822407d/MyOS2/blob/0887d2907f15/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-BITMAP-COMPLEMENT-186-review.md#L101'], prior_source_reuses: 1}
+  Deferred186: {path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-bitmap-complement-186/deferred-findings.yaml, commit_short12: a920ec4d1014, blob_short12: 56094b21993c, sha256_short12: f10fc78cfaee, bytes: 113657, identity: [{line: 3, text: 'followup_id: CORE-KERNEL-BITMAP-COMPLEMENT-186'}], original_record: {source: D187, lines: [158, 166], url: 'https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L158-L166'}, reused_record: {source: D188, lines: [397, 405], url: 'https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L397-L405'}, identity_source_urls: ['https://github.com/08822407d/MyOS2/blob/a920ec4d1014/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-bitmap-complement-186/deferred-findings.yaml#L3'], prior_source_reuses: 43}
+r188_02_prior_source_reuse:
+  basis:
+  - source: D188
+    lines:
+    - 239
+    - 375
+    key: prior_source.key
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L239-L375
+  - source: D188
+    lines:
+    - 433
+    - 899
+    key: prior_source.key
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L433-L899
+  history_rows: 14
+  technical_rows: 30
+  counts_by_key:
+    A186: 1
+    Deferred186: 43
+  drop_last_identity_in_memory:
+    altered_version: A186
+    remaining_identity:
+    - line: 29
+      text: 'followup_id: CORE-KERNEL-BITMAP-COMPLEMENT-186'
+    - line: 91
+      text: 'followup_id: CORE-KERNEL-BITMAP-COMPLEMENT-186'
+    missing_identity:
+    - line: 101
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-REVIEW-186'
+inherited_document_closures:
+- qualified_id: CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-01
+  kind: 文档补正
+  status: CLOSED
+  reopen_when: 有与这项文档补正的原出处、内容或覆盖范围冲突的可信新证据时另记。
+  origin:
+    source: D188
+    lines:
+    - 231
+    - 241
+    key: inherited_document_closures/CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L231-L241
+  adjudicated_by: MYOS2-LEAD-002-CODEX-REVIEW-182
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 1760
+    - 1850
+  previous_record:
+    source: D187
+    lines:
+    - 306
+    - 316
+    key: CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L306-L316
+- qualified_id: CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-02
+  kind: 文档补正
+  status: CLOSED
+  reopen_when: 有与这项文档补正的原出处、内容或覆盖范围冲突的可信新证据时另记。
+  origin:
+    source: D188
+    lines:
+    - 242
+    - 252
+    key: inherited_document_closures/CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L242-L252
+  adjudicated_by: MYOS2-LEAD-002-CODEX-REVIEW-182
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 1851
+    - 1941
+  previous_record:
+    source: D187
+    lines:
+    - 317
+    - 327
+    key: CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L317-L327
+- qualified_id: CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01
+  kind: 历史文档补正
+  status: INHERITED_CLOSED
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  origin:
+    source: D188
+    lines:
+    - 253
+    - 262
+    key: inherited_document_closures/CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L253-L262
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 1942
+    - 2039
+  previous_record:
+    source: D187
+    lines:
+    - 328
+    - 337
+    key: CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L328-L337
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::R174-01
+  kind: 历史文档补正
+  status: CLOSED_BY_ADOPTED_175_REVIEW
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  origin:
+    source: D188
+    lines:
+    - 263
+    - 272
+    key: inherited_document_closures/CORE-KERNEL-PACKED-BCD-174::R174-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L263-L272
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2040
+    - 2120
+  previous_record:
+    source: D187
+    lines:
+    - 338
+    - 347
+    key: CORE-KERNEL-PACKED-BCD-174::R174-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L338-L347
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01
+  kind: 历史文档补正
+  status: CLOSED_BY_ADOPTED_176_REVIEW
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  origin:
+    source: D188
+    lines:
+    - 273
+    - 282
+    key: inherited_document_closures/CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L273-L282
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2121
+    - 2207
+  previous_record:
+    source: D187
+    lines:
+    - 348
+    - 357
+    key: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L348-L357
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02
+  kind: 历史文档补正
+  status: CLOSED_BY_ADOPTED_176_REVIEW
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  origin:
+    source: D188
+    lines:
+    - 283
+    - 292
+    key: inherited_document_closures/CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L283-L292
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2208
+    - 2294
+  previous_record:
+    source: D187
+    lines:
+    - 358
+    - 367
+    key: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L358-L367
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-01
+  kind: 历史文档补正
+  status: CLOSED_BY_ADOPTED_177_REVIEW
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  origin:
+    source: D188
+    lines:
+    - 293
+    - 302
+    key: inherited_document_closures/CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L293-L302
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2295
+    - 2381
+  previous_record:
+    source: D187
+    lines:
+    - 368
+    - 377
+    key: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L368-L377
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-02
+  kind: 历史文档补正
+  status: CLOSED_BY_ADOPTED_177_REVIEW
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  origin:
+    source: D188
+    lines:
+    - 303
+    - 312
+    key: inherited_document_closures/CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L303-L312
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2382
+    - 2468
+  previous_record:
+    source: D187
+    lines:
+    - 378
+    - 387
+    key: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L378-L387
+- qualified_id: CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-01
+  kind: 历史文档补正
+  status: CLOSED_BY_ADOPTED_180_REVIEW
+  reopen_when: 有与对应文档补正的来源或范围冲突的可信新证据时重新登记。历史技术待证继续沿各自记录。
+  origin:
+    source: D188
+    lines:
+    - 313
+    - 322
+    key: inherited_document_closures/CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L313-L322
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2469
+    - 2558
+  previous_record:
+    source: D187
+    lines:
+    - 388
+    - 397
+    key: CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L388-L397
+- qualified_id: CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-02
+  kind: 历史文档补正
+  status: CLOSED_BY_ADOPTED_180_REVIEW
+  reopen_when: 有与对应文档补正的来源或范围冲突的可信新证据时重新登记。历史技术待证继续沿各自记录。
+  origin:
+    source: D188
+    lines:
+    - 323
+    - 332
+    key: inherited_document_closures/CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L323-L332
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2559
+    - 2648
+  previous_record:
+    source: D187
+    lines:
+    - 398
+    - 407
+    key: CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L398-L407
+- qualified_id: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183::R183-01
+  kind: 图字段语义及原定位补正
+  status: CLOSED
+  reopen_when: 出现可定位的新版本或原字节证据，与所签的三个原边、第六次见证或语义相矛盾。
+  origin:
+    source: D188
+    lines:
+    - 333
+    - 343
+    key: inherited_document_closures/CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183::R183-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L333-L343
+  adjudicated_by: MYOS2-LEAD-002-CODEX-REVIEW-184
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2649
+    - 2715
+  previous_record:
+    source: D187
+    lines:
+    - 408
+    - 418
+    key: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183::R183-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L408-L418
+  original_closure_check:
+    field: reopen_or_close_when
+    text: 独审按 253 固定题与 K/KH 重演两次见证，分别从两份新图定位三项原边和新增第六次，核有序键、两次暂存、原字节及字段语义。
+    physical_line_verbatim: '  reopen_or_close_when: 独审按 253 固定题与 K/KH 重演两次见证，分别从两份新图定位三项原边和新增第六次，核有序键、两次暂存、原字节及字段语义。'
+    source: D184
+    lines:
+    - 450
+    - 450
+    key: R183-01
+    url: https://github.com/08822407d/MyOS2/blob/2c5f2b3a0c4c/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/deferred-findings.yaml#L450
+  original_closure_interpretation:
+    source: S183
+    lines:
+    - 195
+    - 199
+    key: R183-01 判闭条件
+    url: https://github.com/08822407d/MyOS2/blob/bb6bf400ba90/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183-review.md#L195-L199
+  where_old_check_was_reused:
+    source: D187
+    lines:
+    - 408
+    - 418
+    key: R183-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L408-L418
+  signed_closure:
+    status: CLOSED
+    authored_by: MYOS2-LEAD-002-CODEX-REVIEW-184
+    reviewer_task_id: 01a26957-05e2-7752-aa6c-a0ec6fb35144
+    identity:
+      source: S184
+      lines:
+      - 101
+      - 102
+      key: MYOS2-LEAD-002-CODEX-REVIEW-184 及实例
+      url: https://github.com/08822407d/MyOS2/blob/ac29315d3aa9/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-TTY-POSITIONED-OUTPUT-184-review.md#L101-L102
+    source: S184
+    lines:
+    - 244
+    - 244
+    key: R183-01
+    url: https://github.com/08822407d/MyOS2/blob/ac29315d3aa9/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-TTY-POSITIONED-OUTPUT-184-review.md#L244
+  original_signed_reopen_trigger: 原签署未另列
+  reopen_basis:
+    applies_in_batch: 189
+    affected_object: 253 两图的三个原边、覆盖的第六次见证与字段语义
+    rule:
+      source: G
+      lines:
+      - 49
+      - 56
+      key: 延期记录与重新开启条件
+      url: https://github.com/08822407d/MyOS2/blob/831878d0be43/agent-workspace/lead/MYOS2-LEAD-002/18-deferred-findings-and-resume.md#L49-L56
+    current_application:
+      source: I259
+      lines:
+      - 184
+      - 192
+      key: R183-01
+      url: https://github.com/08822407d/MyOS2/blob/476080339aea/agent-workspace/lead/MYOS2-LEAD-002/259-kernel-ata-disk-naming-contract.md#L184-L192
+- qualified_id: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-01
+  kind: 历史文档补正
+  status: CLOSED
+  reopen_when: 有新固定明细、题设或末色计数使某个具名案例与签署的末色或计数关系冲突。
+  origin:
+    source: D188
+    lines:
+    - 344
+    - 353
+    key: inherited_document_closures/CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L344-L353
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2716
+    - 2766
+  previous_record:
+    source: D187
+    lines:
+    - 419
+    - 428
+    key: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L419-L428
+  original_closure_check:
+    field: independent_close_when
+    text: 分别从实际主表与事实件读取 T01–T07，按 I184/T/F 独立重建事件和最终数组，再按 Y184 的真实整数键取回七组明细。逐例给差异，三色和 6144，前景加背景等于不同写入数，T01 保留全初值，T07 累计值超过去重值。七例相合才独立判闭。
+    physical_line_verbatim: '  independent_close_when: 分别从实际主表与事实件读取 T01–T07，按 I184/T/F 独立重建事件和最终数组，再按 Y184 的真实整数键取回七组明细。逐例给差异，三色和 6144，前景加背景等于不同写入数，T01 保留全初值，T07 累计值超过去重值。七例相合才独立判闭。'
+    source: D185
+    lines:
+    - 661
+    - 661
+    key: R184-01
+    url: https://github.com/08822407d/MyOS2/blob/3e453ef865ee/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml#L661
+  where_old_check_was_reused:
+    source: D187
+    lines:
+    - 419
+    - 428
+    key: R184-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L419-L428
+  signed_closure:
+    status: CLOSED
+    authored_by: MYOS2-LEAD-002-CODEX-REVIEW-185
+    reviewer_task_id: 01a26983-53ab-7113-8fae-b3f743afd342
+    identity:
+      source: S185
+      lines:
+      - 100
+      - 101
+      key: MYOS2-LEAD-002-CODEX-REVIEW-185 及实例
+      url: https://github.com/08822407d/MyOS2/blob/8a9405be31cf/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ERRNO-NAME-LOOKUP-185-review.md#L100-L101
+    source: S185
+    lines:
+    - 206
+    - 210
+    key: R184-01
+    url: https://github.com/08822407d/MyOS2/blob/8a9405be31cf/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ERRNO-NAME-LOOKUP-185-review.md#L206-L210
+  original_signed_reopen_trigger: 原签署未另列
+  reopen_basis:
+    applies_in_batch: 189
+    affected_object: 254 的 T01–T07 三色最终计数和相应题设、整数键明细
+    rule:
+      source: G
+      lines:
+      - 49
+      - 56
+      key: 延期记录与重新开启条件
+      url: https://github.com/08822407d/MyOS2/blob/831878d0be43/agent-workspace/lead/MYOS2-LEAD-002/18-deferred-findings-and-resume.md#L49-L56
+    current_application:
+      source: I259
+      lines:
+      - 184
+      - 192
+      key: R184-01
+      url: https://github.com/08822407d/MyOS2/blob/476080339aea/agent-workspace/lead/MYOS2-LEAD-002/259-kernel-ata-disk-naming-contract.md#L184-L192
+- qualified_id: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-02
+  kind: 历史文档补正
+  status: CLOSED
+  reopen_when: 有新定点证据改变三笔任一次的次序、格位或两色赋值，足以改变已签的覆盖结论。
+  origin:
+    source: D188
+    lines:
+    - 354
+    - 363
+    key: inherited_document_closures/CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L354-L363
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2767
+    - 2817
+  previous_record:
+    source: D187
+    lines:
+    - 429
+    - 438
+    key: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L429-L438
+  original_closure_check:
+    field: independent_close_when
+    text: 按 I184、T L86–110、174–234 和 F L44、63、83 再重建三笔。逐字段读两图旧新 ID、端点、类别、条件、值和有序键，核主件三笔、384/128/3、3219 与 3220 时间顺序及证据摘录，全部一致时仅判闭本项。
+    physical_line_verbatim: '  independent_close_when: 按 I184、T L86–110、174–234 和 F L44、63、83 再重建三笔。逐字段读两图旧新 ID、端点、类别、条件、值和有序键，核主件三笔、384/128/3、3219 与 3220 时间顺序及证据摘录，全部一致时仅判闭本项。'
+    source: D185
+    lines:
+    - 751
+    - 751
+    key: R184-02
+    url: https://github.com/08822407d/MyOS2/blob/3e453ef865ee/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml#L751
+  where_old_check_was_reused:
+    source: D187
+    lines:
+    - 429
+    - 438
+    key: R184-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L429-L438
+  signed_closure:
+    status: CLOSED
+    authored_by: MYOS2-LEAD-002-CODEX-REVIEW-185
+    reviewer_task_id: 01a26983-53ab-7113-8fae-b3f743afd342
+    identity:
+      source: S185
+      lines:
+      - 100
+      - 101
+      key: MYOS2-LEAD-002-CODEX-REVIEW-185 及实例
+      url: https://github.com/08822407d/MyOS2/blob/8a9405be31cf/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ERRNO-NAME-LOOKUP-185-review.md#L100-L101
+    source: S185
+    lines:
+    - 224
+    - 226
+    key: R184-02
+    url: https://github.com/08822407d/MyOS2/blob/8a9405be31cf/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ERRNO-NAME-LOOKUP-185-review.md#L224-L226
+  original_signed_reopen_trigger: 原签署未另列
+  reopen_basis:
+    applies_in_batch: 189
+    affected_object: 254 T07 中 A、空格、1 的三次写入顺序、覆盖格位和前景／背景赋值
+    rule:
+      source: G
+      lines:
+      - 49
+      - 56
+      key: 延期记录与重新开启条件
+      url: https://github.com/08822407d/MyOS2/blob/831878d0be43/agent-workspace/lead/MYOS2-LEAD-002/18-deferred-findings-and-resume.md#L49-L56
+    current_application:
+      source: I259
+      lines:
+      - 184
+      - 192
+      key: R184-02
+      url: https://github.com/08822407d/MyOS2/blob/476080339aea/agent-workspace/lead/MYOS2-LEAD-002/259-kernel-ata-disk-naming-contract.md#L184-L192
+- qualified_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185::R185-01
+  kind: 文档补正
+  status: CLOSED
+  reopen_when: 与已签署的原处证据、适用范围或取数有冲突的新固定证据
+  origin:
+    source: D188
+    lines:
+    - 364
+    - 375
+    key: inherited_document_closures/CORE-KERNEL-ERRNO-NAME-LOOKUP-185::R185-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L364-L375
+  adjudicated_by: MYOS2-LEAD-002-CODEX-REVIEW-186
+  prior_source:
+    key: A186
+    use_lines:
+    - 209
+    - 251
+  previous_record:
+    source: D187
+    lines:
+    - 439
+    - 452
+    key: CORE-KERNEL-ERRNO-NAME-LOOKUP-185::R185-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L439-L452
+- qualified_id: CORE-KERNEL-BITMAP-COMPLEMENT-186::R186-01
+  kind: 文档补正
+  status: CLOSED
+  reopen_when: 出现与对应具名签署中所定原对象、行段或消费约束冲突的可信固定证据。
+  origin:
+    source: D188
+    lines:
+    - 376
+    - 384
+    key: inherited_document_closures/CORE-KERNEL-BITMAP-COMPLEMENT-186::R186-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L376-L384
+  adjudicated_by: MYOS2-LEAD-002-CODEX-REVIEW-187
+  signed_origin:
+    source: R187
+    lines:
+    - 232
+    - 232
+    key: CORE-KERNEL-BITMAP-COMPLEMENT-186::R186-01
+    url: https://github.com/08822407d/MyOS2/blob/831878d0be43/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-FAT-ALIAS-CHECKSUM-187-review.md#L232
+- qualified_id: CORE-KERNEL-BITMAP-COMPLEMENT-186::R186-02
+  kind: 文档补正
+  status: CLOSED
+  reopen_when: 出现与对应具名签署中所定原对象、行段或消费约束冲突的可信固定证据。
+  origin:
+    source: D188
+    lines:
+    - 385
+    - 393
+    key: inherited_document_closures/CORE-KERNEL-BITMAP-COMPLEMENT-186::R186-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L385-L393
+  adjudicated_by: MYOS2-LEAD-002-CODEX-REVIEW-187
+  signed_origin:
+    source: R187
+    lines:
+    - 234
+    - 234
+    key: CORE-KERNEL-BITMAP-COMPLEMENT-186::R186-02
+    url: https://github.com/08822407d/MyOS2/blob/831878d0be43/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-FAT-ALIAS-CHECKSUM-187-review.md#L234
+- qualified_id: CORE-KERNEL-FAT-ALIAS-CHECKSUM-187::R187-01
+  kind: 文档补正
+  status: CLOSED
+  adjudicated_by: MYOS2-LEAD-002-CODEX-REVIEW-188
+  origin:
+    source: R188
+    lines:
+    - 229
+    - 229
+    key: R187-01 CLOSED（嵌入原稿 L139）
+    url: https://github.com/08822407d/MyOS2/blob/476080339aea/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188-review.md#L229
+  reviewer_identity:
+    source: R188
+    lines:
+    - 97
+    - 98
+    key: 独审署名与实例
+    url: https://github.com/08822407d/MyOS2/blob/476080339aea/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188-review.md#L97-L98
+  reopen_when: 出现与已签文档的来源、六件范围或具名案例核对对象冲突的新固定证据。
+  reopen_basis:
+    source: G
+    lines:
+    - 49
+    - 56
+    key: 重新开启条件
+    url: https://github.com/08822407d/MyOS2/blob/831878d0be43/agent-workspace/lead/MYOS2-LEAD-002/18-deferred-findings-and-resume.md#L49-L56
+inherited_document_closures_total: 17
+inherited_technical_items:
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-01
+  kind: 证据缺口
+  status: needs_evidence
+  reopen_when: 获得单独授权且有可信固定工具链与产物证据
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 420
+    - 435
+    key: inherited_technical_items/CORE-KERNEL-PACKED-BCD-174::U174-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L420-L435
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2820
+    - 2853
+  previous_record:
+    source: D187
+    lines:
+    - 455
+    - 469
+    key: CORE-KERNEL-PACKED-BCD-174::U174-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L455-L469
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-02
+  kind: 分析边界
+  status: needs_evidence
+  reopen_when: 另有授权与相应设备、调用场景或扩展域证据
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 436
+    - 451
+    key: inherited_technical_items/CORE-KERNEL-PACKED-BCD-174::U174-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L436-L451
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2854
+    - 2887
+  previous_record:
+    source: D187
+    lines:
+    - 470
+    - 484
+    key: CORE-KERNEL-PACKED-BCD-174::U174-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L470-L484
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01
+  kind: 证据缺口
+  status: needs_evidence
+  reopen_when: 另有授权且取得可核的固定编译器、选项、诊断和产物。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 452
+    - 467
+    key: inherited_technical_items/CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L452-L467
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2888
+    - 2921
+  previous_record:
+    source: D187
+    lines:
+    - 485
+    - 499
+    key: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L485-L499
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02
+  kind: 分析边界
+  status: needs_evidence
+  reopen_when: 另获相应范围授权，并给出所涉输入、时区／设备状态或独立证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 468
+    - 483
+    key: inherited_technical_items/CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L468-L483
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2922
+    - 2955
+  previous_record:
+    source: D187
+    lines:
+    - 500
+    - 514
+    key: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L500-L514
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-01
+  kind: 证据缺口
+  status: needs_evidence
+  reopen_when: 获得相应授权及固定工具链、实际构建输入、布局和产物证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 484
+    - 499
+    key: inherited_technical_items/CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L484-L499
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2956
+    - 2989
+  previous_record:
+    source: D187
+    lines:
+    - 515
+    - 529
+    key: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L515-L529
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-02
+  kind: 分析边界
+  status: needs_evidence
+  reopen_when: 另获题外输入或运行研究授权，并提供确切调用、输入范围及相应的工具链或设备证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 500
+    - 515
+    key: inherited_technical_items/CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L500-L515
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 2990
+    - 3023
+  previous_record:
+    source: D187
+    lines:
+    - 530
+    - 544
+    key: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L530-L544
+- qualified_id: CORE-KERNEL-INTEGER-ROUNDING-177::U177-01
+  kind: 证据缺口
+  status: needs_evidence
+  reopen_when: 另获相应授权，取得固定编译器、目标、活动选项和可核对的产物。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 516
+    - 531
+    key: inherited_technical_items/CORE-KERNEL-INTEGER-ROUNDING-177::U177-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L516-L531
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3024
+    - 3057
+  previous_record:
+    source: D187
+    lines:
+    - 545
+    - 559
+    key: CORE-KERNEL-INTEGER-ROUNDING-177::U177-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L545-L559
+- qualified_id: CORE-KERNEL-INTEGER-ROUNDING-177::U177-02
+  kind: 分析边界
+  status: needs_evidence
+  reopen_when: 另获明确题外范围或运行授权，并有精确输入、调用场景及相应工具链或设备证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 532
+    - 547
+    key: inherited_technical_items/CORE-KERNEL-INTEGER-ROUNDING-177::U177-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L532-L547
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3058
+    - 3091
+  previous_record:
+    source: D187
+    lines:
+    - 560
+    - 574
+    key: CORE-KERNEL-INTEGER-ROUNDING-177::U177-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L560-L574
+- qualified_id: MyOS2:178:U178-01
+  kind: 证据缺口
+  status: needs_evidence
+  reopen_when: 另获具备对应范围的授权，并取得固定编译器/目标/命令行、可追的活动头与宏、ABI 或代码产物记录。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 548
+    - 563
+    key: inherited_technical_items/MyOS2:178:U178-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L548-L563
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3092
+    - 3125
+  previous_record:
+    source: D187
+    lines:
+    - 575
+    - 589
+    key: MyOS2:178:U178-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L575-L589
+- qualified_id: MyOS2:178:U178-02
+  kind: 带符号转换的实现条件
+  status: needs_evidence
+  reopen_when: 另获相应核查授权，取得与 U178-01 对应的目标和语言模式，且有明确转换语义或可核的产物及观察记录。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 564
+    - 579
+    key: inherited_technical_items/MyOS2:178:U178-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L564-L579
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3126
+    - 3159
+  previous_record:
+    source: D187
+    lines:
+    - 590
+    - 604
+    key: MyOS2:178:U178-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L590-L604
+- qualified_id: MyOS2:178:U178-03
+  kind: 负有符号右移的实现条件
+  status: needs_evidence
+  reopen_when: 另获相应核查授权，并取得固定语言模式/工具链的右移语义或用精确输入得到的可核产物与观察。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 580
+    - 595
+    key: inherited_technical_items/MyOS2:178:U178-03
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L580-L595
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3160
+    - 3193
+  previous_record:
+    source: D187
+    lines:
+    - 605
+    - 619
+    key: MyOS2:178:U178-03
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L605-L619
+- qualified_id: MyOS2:178:U178-04
+  kind: 分析范围
+  status: needs_evidence
+  reopen_when: 另获扩大静态范围或运行的明确授权，并提供实际调用点、输入范围和相应工具链/产物或运行证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 596
+    - 611
+    key: inherited_technical_items/MyOS2:178:U178-04
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L596-L611
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3194
+    - 3227
+  previous_record:
+    source: D187
+    lines:
+    - 620
+    - 634
+    key: MyOS2:178:U178-04
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L620-L634
+- qualified_id: MyOS2:179:U179-01
+  kind: 工具链与 ABI 证据缺口
+  status: needs_evidence
+  reopen_when: 取得覆盖相应目标与构建的授权、固定翻译单元／配置／编译器和可核实的活动定义、诊断或产物布局记录。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 612
+    - 627
+    key: inherited_technical_items/MyOS2:179:U179-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L612-L627
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3228
+    - 3261
+  previous_record:
+    source: D187
+    lines:
+    - 635
+    - 649
+    key: MyOS2:179:U179-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L635-L649
+- qualified_id: MyOS2:179:U179-02
+  kind: 题外实参与实际调用边界
+  status: needs_evidence
+  reopen_when: 另获覆盖确切调用及输入域的分析许可，或另有运行授权和可核实的调用、镜像／设备及观察记录。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 628
+    - 643
+    key: inherited_technical_items/MyOS2:179:U179-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L628-L643
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3262
+    - 3295
+  previous_record:
+    source: D187
+    lines:
+    - 650
+    - 664
+    key: MyOS2:179:U179-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L650-L664
+- qualified_id: MyOS2:180:U180-01
+  kind: 编译环境与 ABI 证据缺口
+  status: needs_evidence
+  reopen_when: 对应授权到位并取得固定目标、活动输入及工具链参数、定义和诊断或产物记录。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 644
+    - 659
+    key: inherited_technical_items/MyOS2:180:U180-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L644-L659
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3296
+    - 3329
+  previous_record:
+    source: D187
+    lines:
+    - 665
+    - 679
+    key: MyOS2:180:U180-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L665-L679
+- qualified_id: MyOS2:180:U180-02
+  kind: 题外值与实际 ELF 处理
+  status: needs_evidence
+  reopen_when: 另有分析或运行授权，并取得确定的真实调用、输入对象与处理记录。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 660
+    - 675
+    key: inherited_technical_items/MyOS2:180:U180-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L660-L675
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3330
+    - 3363
+  previous_record:
+    source: D187
+    lines:
+    - 680
+    - 694
+    key: MyOS2:180:U180-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L680-L694
+- qualified_id: MyOS2:181:U181-01
+  kind: 实际翻译、活动头与工具链证据缺口
+  status: needs_evidence
+  reopen_when: 取得相应授权以及固定翻译单元、构建配置、编译器和目标标识、实际活动定义，并取得诊断或产物记录。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 676
+    - 691
+    key: inherited_technical_items/MyOS2:181:U181-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L676-L691
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3364
+    - 3397
+  previous_record:
+    source: D187
+    lines:
+    - 695
+    - 709
+    key: MyOS2:181:U181-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L695-L709
+- qualified_id: MyOS2:181:U181-02
+  kind: 真实设备活动与题外输入边界
+  status: needs_evidence
+  reopen_when: 另获相应分析或运行范围授权，并得到固定源码与配置、确切调用和实参、对象或设备标识及相应登记、I/O 或受控运行记录。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 692
+    - 707
+    key: inherited_technical_items/MyOS2:181:U181-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L692-L707
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3398
+    - 3431
+  previous_record:
+    source: D187
+    lines:
+    - 710
+    - 724
+    key: MyOS2:181:U181-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L710-L724
+- qualified_id: MyOS2:182:U182-01
+  kind: 实际翻译与 ABI 证据缺口
+  status: needs_evidence
+  reopen_when: 取得相应授权与固定翻译单元、实际工具链和选项、预处理活动定义、可核目标 ABI 或产物。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 708
+    - 723
+    key: inherited_technical_items/MyOS2:182:U182-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L708-L723
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3432
+    - 3465
+  previous_record:
+    source: D187
+    lines:
+    - 725
+    - 739
+    key: MyOS2:182:U182-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L725-L739
+- qualified_id: MyOS2:182:U182-02
+  kind: 真实配置读值与入口效果
+  status: needs_evidence
+  reopen_when: 另获相应分析或运行许可，并取得指向固定源码和配置的设备身份、各次读数、表状态与确切调用或设备观测。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 724
+    - 739
+    key: inherited_technical_items/MyOS2:182:U182-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L724-L739
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3466
+    - 3499
+  previous_record:
+    source: D187
+    lines:
+    - 740
+    - 754
+    key: MyOS2:182:U182-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L740-L754
+- qualified_id: MyOS2:183:U183-01
+  kind: 活动翻译与 ABI 的技术证据缺口
+  status: needs_evidence
+  reopen_when: 另有相应授权，且提供固定翻译单元、实际活动头、工具链与参数、目标字符集和 ABI 的证据或可核产物。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 740
+    - 755
+    key: inherited_technical_items/MyOS2:183:U183-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L740-L755
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3500
+    - 3538
+  previous_record:
+    source: D187
+    lines:
+    - 755
+    - 769
+    key: MyOS2:183:U183-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L755-L769
+- qualified_id: MyOS2:183:U183-02
+  kind: 取码可用性、并发、设备及实际复制效果
+  status: needs_evidence
+  reopen_when: 另获相应分析或运行授权，取得固定配置与设备身份、各次取码及可用性、并发时序、实际注册与用户端复制／可观察字节记录。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 756
+    - 771
+    key: inherited_technical_items/MyOS2:183:U183-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L756-L771
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3539
+    - 3574
+  previous_record:
+    source: D187
+    lines:
+    - 770
+    - 784
+    key: MyOS2:183:U183-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L770-L784
+- qualified_id: MyOS2:184:U184-01
+  kind: 活动翻译及 ABI 证据缺口
+  status: needs_evidence
+  reopen_when: 取得另行授权与固定本地编译配置、实际选用头、工具链和产物证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 772
+    - 787
+    key: inherited_technical_items/MyOS2:184:U184-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L772-L787
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3575
+    - 3605
+  previous_record:
+    source: D187
+    lines:
+    - 785
+    - 799
+    key: MyOS2:184:U184-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L785-L799
+- qualified_id: MyOS2:184:U184-02
+  kind: 实际诊断入口、输入与可见性证据缺口
+  status: needs_evidence
+  reopen_when: 另获权限并取得固定构建下的调用入口、分支条件和缓冲内容的可追溯记录。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 788
+    - 803
+    key: inherited_technical_items/MyOS2:184:U184-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L788-L803
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3606
+    - 3640
+  previous_record:
+    source: D187
+    lines:
+    - 800
+    - 814
+    key: MyOS2:184:U184-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L800-L814
+- qualified_id: MyOS2:184:U184-03
+  kind: 映射、显示及并发证据缺口
+  status: needs_evidence
+  reopen_when: 另获授权，取得固定对象和设备配置、显示布局、并发调用与观察证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 804
+    - 819
+    key: inherited_technical_items/MyOS2:184:U184-03
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L804-L819
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3641
+    - 3671
+  previous_record:
+    source: D187
+    lines:
+    - 815
+    - 829
+    key: MyOS2:184:U184-03
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L815-L829
+- qualified_id: MyOS2:185:U185-01
+  kind: 活动翻译、配置和 ABI
+  status: needs_evidence
+  reopen_when: 另获授权并取得固定构建配置、实际头和宏、编译及 ABI/链接证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 820
+    - 835
+    key: inherited_technical_items/MyOS2:185:U185-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L820-L835
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3672
+    - 3704
+  previous_record:
+    source: D187
+    lines:
+    - 830
+    - 844
+    key: MyOS2:185:U185-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L830-L844
+- qualified_id: MyOS2:185:U185-02
+  kind: 调用来源、格式化消费和实际输出
+  status: needs_evidence
+  reopen_when: 另获授权后，取得固定活动产物、可追溯调用实参、格式规格、输出边界和真实观察。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 836
+    - 851
+    key: inherited_technical_items/MyOS2:185:U185-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L836-L851
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3705
+    - 3729
+  previous_record:
+    source: D187
+    lines:
+    - 845
+    - 859
+    key: MyOS2:185:U185-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L845-L859
+- qualified_id: MyOS2:186:U186-01
+  kind: 活动翻译、配置和整数类型
+  status: needs_evidence
+  reopen_when: 另获授权并拿到已固定工具链、活动宏、预处理和链接证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 852
+    - 867
+    key: inherited_technical_items/MyOS2:186:U186-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L852-L867
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3733
+    - 3748
+  previous_record:
+    source: D187
+    lines:
+    - 860
+    - 874
+    key: MyOS2:186:U186-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L860-L874
+- qualified_id: MyOS2:186:U186-02
+  kind: 调用、常量传播和实际路径
+  status: needs_evidence
+  reopen_when: 另获授权并取得活动宏、编译器结果、调用条件及产物证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 868
+    - 883
+    key: inherited_technical_items/MyOS2:186:U186-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L868-L883
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3749
+    - 3764
+  previous_record:
+    source: D187
+    lines:
+    - 875
+    - 889
+    key: MyOS2:186:U186-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L875-L889
+- qualified_id: MyOS2:186:U186-03
+  kind: 位操作实现及集合运行结果
+  status: needs_evidence
+  reopen_when: 另获授权并取得活动位操作实现与可追溯输入、机器观察及输出。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 884
+    - 899
+    key: inherited_technical_items/MyOS2:186:U186-03
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L884-L899
+  prior_source:
+    key: Deferred186
+    use_lines:
+    - 3765
+    - 3781
+  previous_record:
+    source: D187
+    lines:
+    - 890
+    - 904
+    key: MyOS2:186:U186-03
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L890-L904
+- qualified_id: MyOS2:187:U187-01
+  kind: 活动翻译、位宽、配置和链接
+  status: needs_evidence
+  reopen_when: 另获授权并取得可固定的具体编译配置、预处理和编译链接证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 900
+    - 913
+    key: inherited_technical_items/MyOS2:187:U187-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L900-L913
+  previous_record:
+    source: D187
+    lines:
+    - 908
+    - 923
+    key: MyOS2:187:U187-01
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L908-L923
+- qualified_id: MyOS2:187:U187-02
+  kind: 实参别名、槽内存与盘面记录
+  status: needs_evidence
+  reopen_when: 另获授权、取得调用前 len 与实际别名，写后逐槽原始字节及可溯盘面观测。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 914
+    - 927
+    key: inherited_technical_items/MyOS2:187:U187-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L914-L927
+  previous_record:
+    source: D187
+    lines:
+    - 924
+    - 939
+    key: MyOS2:187:U187-02
+    url: https://github.com/08822407d/MyOS2/blob/c7ec472fb901/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fat-alias-checksum-187/deferred-findings.yaml#L924-L939
+- qualified_id: MyOS2:188:U188-01
+  kind: 活动翻译、整数环境和链接产物
+  status: needs_evidence
+  reopen_when: 另获授权后取得固定工具链和配置的翻译单元预处理、有效类型与宏、编译诊断、对象与链接符号的对应证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 930
+    - 940
+    key: new_technical_gaps/MyOS2:188:U188-01
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L930-L940
+- qualified_id: MyOS2:188:U188-02
+  kind: 实参识别字及设备容量字段观测
+  status: needs_evidence
+  reopen_when: 另获授权后用可追溯运行记录把实际解码的 256 字及对应设备与同一调用的写前、清零写后、回填写后字段值绑定。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  origin:
+    source: D188
+    lines:
+    - 941
+    - 951
+    key: new_technical_gaps/MyOS2:188:U188-02
+    url: https://github.com/08822407d/MyOS2/blob/40460128d004/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/deferred-findings.yaml#L941-L951
+inherited_technical_items_total: 34
+new_technical_gaps:
+- qualified_id: MyOS2:189:U189-01
+  kind: 活动配置、活动头、翻译及链接产物
+  status: needs_evidence
+  premises: 本批按题给 ASCII、普通整数与字节对象。
+  known: 固定定义、候选 EINVAL 和普通值轨迹可复核。
+  unknown: 实际启用配置、使用的头与声明、编译器选项与诊断、翻译、对象及链接产物。
+  impact: 静态表支持该题，不足以定位最终产物中是否存在或保留格式化函数。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  source_refs:
+  - source: I259
+    lines:
+    - 194
+    - 211
+    key: 普通输入
+    url: https://github.com/08822407d/MyOS2/blob/476080339aea/agent-workspace/lead/MYOS2-LEAD-002/259-kernel-ata-disk-naming-contract.md#L194-L211
+  - source: D
+    lines:
+    - 355
+    - 378
+    key: 格式化定义
+    url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/myos_libata.c#L355-L378
+  - source: N
+    lines:
+    - 28
+    - 28
+    key: 候选 EINVAL
+    url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/uapi/asm-generic/errno-base.h#L28
+  - source: F
+    lines:
+    - 39
+    - 42
+    key: 候选 flags
+    url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/scripts/options_flags.cmake#L39-L42
+  reopen_when: 另获授权且取得同一固定版本和工具链的有效配置、活动头与宏、翻译诊断、对象及链接符号对应证据。
+- qualified_id: MyOS2:189:U189-02
+  kind: 真实探测路径、源名与目标字节
+  status: needs_evidence
+  premises: 按固定初始化项和条件性静态路径分析。
+  known: 源表四个名称各三个字符，抵达复制语句时长度由源名 strlen 给出。
+  unknown: 实际探测所取设备与 j、当时源名、初始化及复制前后目的字段全部字节和用户可见名称。
+  impact: 静态三字符结论不覆盖设备检出和命名发布。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  source_refs:
+  - source: D
+    lines:
+    - 96
+    - 127
+    key: 源表
+    url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/myos_libata.c#L96-L127
+  - source: D
+    lines:
+    - 435
+    - 445
+    key: 选择
+    url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/myos_libata.c#L435-L445
+  - source: D
+    lines:
+    - 394
+    - 397
+    key: 目标与复制
+    url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/myos_libata.c#L394-L397
+  reopen_when: 另获授权且有可追溯的同次探测条件、实际 i/j 与被选对象、源名称及其长度、目的字段在初始化和复制前后的完整字节，必要时附可见名称。
+technical_gaps_total: 36
+stage2:
+  full_local_P9: NOT_RUN
+  preprocessor: NOT_RUN
+  compile_and_link: NOT_RUN
+  project_programs_and_scripts: NOT_RUN
+  graphviz: NOT_RUN
+  VM: NOT_RUN
+  physical_system: NOT_RUN
+  real_IO: NOT_RUN
+  security_tests: NOT_RUN
+  project_runtime: NOT_RUN
