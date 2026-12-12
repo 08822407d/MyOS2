@@ -1,0 +1,279 @@
+/*
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+record_type: bounded_source_model_dot
+evidence_class: 固定宏、字段流与数学值关系
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+inputs_read:
+- mykernel/include/linux/kernel/uuid.h
+- mykernel/include/uapi/linux/uuid.h
+- mykernel/include/linux/block/efi.h
+- mykernel/block/efi.h
+- mykernel/include/linux/fs/GPT.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- agent-workspace/lead/MYOS2-LEAD-002/249-kernel-uuid-guid-field-layout-contract.md
+status: final
+open_questions:
+- MyOS2:179:U179-01　实际活动头、GNU 形参与属性支持、工具链、ABI 和目标对象布局待证。
+- MyOS2:179:U179-02　题外实参、真实调用、磁盘、固件与启动行为待证。
+- 完整本地 P9 与实际项目运行为 NOT_RUN。
+followup_id: CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179
+role: 后台执行作者
+conversation_display_name: MYOS2-A-X14-author179 标识符字段布局分析
+author_task_id: 01a2685f-f88e-7f10-aaee-c57338b7867a
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-39
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+backend_attestation: UNATTESTED
+published_by: MYOS2-A-X14
+publication_status: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+read_channel: 固定 Git 提交和 Blob 原字节、作者本人发起的只读 GitHub API G00、已归档的回读原件及本机固定规范。
+input_identities:
+  K:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/include/linux/kernel/uuid.h
+    blob_short12: 6aec9e97cfe5
+    physical_lines:
+    - - 11
+      - 11
+    - - 15
+      - 34
+  U:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/include/uapi/linux/uuid.h
+    blob_short12: d309523e70d6
+    physical_lines:
+    - - 13
+      - 36
+  F:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/include/linux/block/efi.h
+    blob_short12: 9b04d6e4aa27
+    physical_lines:
+    - - 25
+      - 25
+    - - 61
+      - 73
+  P:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/block/efi.h
+    blob_short12: 1b37e8e462de
+    physical_lines:
+    - - 20
+      - 20
+    - - 34
+      - 36
+    - - 43
+      - 45
+  G:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/include/linux/fs/GPT.h
+    blob_short12: c06f8c9ab51a
+    physical_lines:
+    - - 16
+      - 17
+  T:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/include/uapi/asm-generic/int-ll64.h
+    blob_short12: 14802a5ae5f4
+    physical_lines:
+    - - 19
+      - 27
+  contract249:
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 35b0e04ffff8
+    path: agent-workspace/lead/MYOS2-LEAD-002/249-kernel-uuid-guid-field-layout-contract.md
+    blob_short12: 10e014e37363
+    physical_lines:
+    - - 1
+      - 265
+evidence_index:
+  formal:
+    E01:
+      object: K
+      symbol: UUID_INIT
+      definition_lines:
+      - 21
+      - 28
+      quote_lines:
+      - 22
+      - 26
+    E02:
+      object: U
+      symbol: GUID_INIT
+      definition_lines:
+      - 19
+      - 26
+      quote_lines:
+      - 21
+      - 25
+    E03:
+      object: U
+      symbol: UUID_LE
+      definition_lines:
+      - 30
+      - 31
+      quote_lines:
+      - 30
+      - 31
+    E04:
+      object: F
+      symbol: EFI_GUID
+      definition_lines:
+      - 67
+      - 73
+      quote_lines:
+      - 68
+      - 72
+    E05:
+      object: P
+      symbol: PARTITION_SYSTEM_GUID
+      definition_lines:
+      - 34
+      - 36
+      quote_lines:
+      - 35
+      - 36
+    E06:
+      object: P
+      symbol: PARTITION_BASIC_DATA_GUID
+      definition_lines:
+      - 43
+      - 45
+      quote_lines:
+      - 44
+      - 45
+  ordinary:
+    O01:
+      object: K
+      physical_lines:
+      - - 11
+        - 11
+      - - 15
+        - 19
+      claim: 包含拼写与 uuid_t.b[UUID_SIZE]，UUID_SIZE 为 16。
+    O02:
+      object: K
+      physical_lines:
+      - - 30
+        - 34
+      claim: 注释给出 8-4-4-4-12 展示形状，UUID_STRING_LEN 为 36，末尾 NUL 不计。
+    O03:
+      object: U
+      physical_lines:
+      - - 13
+        - 17
+      claim: 类型头拼写和 guid_t 的 __u8 b[16]。
+    O04:
+      object: U
+      physical_lines:
+      - - 28
+        - 36
+      claim: 兼容说明、uuid_le 别名与 NULL_UUID_LE 的全零元组。
+    O05:
+      object: F
+      physical_lines:
+      - - 25
+        - 25
+      - - 65
+        - 67
+      claim: K 的包含拼写、efi_guid_t 类型别名及对齐表达式、EFI_GUID 的 GNU 具名可变形参。
+    O06:
+      object: P
+      physical_lines:
+      - - 20
+        - 20
+      claim: F 的包含拼写。
+    O07:
+      object: G
+      physical_lines:
+      - - 16
+        - 17
+      claim: 分开的 EFIBOOT_PART_GUID_LOW 与 EFIBOOT_PART_GUID_HIGH 原字面定义。
+    O08:
+      object: T
+      physical_lines:
+      - - 19
+        - 27
+      claim: 候选 __u8、__u16、__u32 各自拼写。
+---
+*/
+digraph uuid_guid_field_layout_179 {
+  graph [rankdir="LR", labelloc="t", label="MyOS2 第179批：UUID、GUID 与 EFI 的数值位置"];
+  node [shape="box"];
+  "A.fields" [label="题给 A01/A02 的 a、b、c、d[8]", kind="given_tuple"];
+  "K.UUID_INIT" [label="UUID_INIT 的字段入口", kind="macro"];
+  "A.bytes" [label="uuid_t.b[0..15] 的值", kind="byte_array"];
+  "B.direct" [label="B01 的 A01 字段", kind="given_tuple"];
+  "B.legacy" [label="B02 的 A02 字段", kind="given_tuple"];
+  "U.NULL_UUID_LE" [label="NULL_UUID_LE 的十一个无后缀零实参", kind="source_macro"];
+  "U.UUID_LE" [label="UUID_LE 的具名参数", kind="macro"];
+  "U.GUID_INIT" [label="GUID_INIT 的字段入口", kind="macro"];
+  "B.bytes" [label="guid_t.b[0..15] 的值", kind="byte_array"];
+  "B.permuted_reference" [label="按 π 得到的 GUID 参照数组", kind="math_reference"];
+  "A.permuted_recovery" [label="再次按 π 还原的 UUID 数组", kind="math_reference"];
+  "P.PARTITION_SYSTEM_GUID" [label="PARTITION_SYSTEM_GUID 独立元组", kind="source_macro"];
+  "P.PARTITION_BASIC_DATA_GUID" [label="PARTITION_BASIC_DATA_GUID 独立元组", kind="source_macro"];
+  "F.EFI_GUID" [label="EFI_GUID 的 a、b、c 与具名可变参数 d", kind="macro"];
+  "C.bytes" [label="efi_guid_t 的成员 b[0..15] 值", kind="byte_array"];
+  "G.EFIBOOT_PART_GUID_LOW" [label="EFIBOOT_PART_GUID_LOW 0x11D2F81FC12A7328", kind="independent_literal"];
+  "G.EFIBOOT_PART_GUID_HIGH" [label="EFIBOOT_PART_GUID_HIGH 0x3BC93EC9A0004BBA", kind="independent_literal"];
+  "C01.low.decode" [label="C01 low 数学权重值 0x11d2f81fc12a7328", kind="math_integer"];
+  "C01.low.compare" [label="C01 low 与 GPT 固定字面比较为 true", kind="math_comparison"];
+  "C01.high.decode" [label="C01 high 数学权重值 0x3bc93ec9a0004bba", kind="math_integer"];
+  "C01.high.compare" [label="C01 high 与 GPT 固定字面比较为 true", kind="math_comparison"];
+  "C02.low.decode" [label="C02 low 数学权重值 0x4433b9e5ebd0a0a2", kind="math_integer"];
+  "C02.low.compare" [label="C02 low 与 GPT 固定字面比较为 false", kind="math_comparison"];
+  "C02.high.decode" [label="C02 high 数学权重值 0xc79926b7b668c087", kind="math_integer"];
+  "C02.high.compare" [label="C02 high 与 GPT 固定字面比较为 false", kind="math_comparison"];
+  "A.fields" -> "K.UUID_INIT" [id="A.input", kind="given_arguments", condition="A01 或 A02", value="(a,b,c,d0,d1,d2,d3,d4,d5,d6,d7)", evidence="E01"];
+  "B.direct" -> "U.GUID_INIT" [id="B.direct_input", kind="given_arguments", condition="B01", value="(a,b,c,d0,d1,d2,d3,d4,d5,d6,d7)", evidence="E02"];
+  "B.legacy" -> "U.UUID_LE" [id="B.legacy_input", kind="given_arguments", condition="B02", value="(a,b,c,d0,d1,d2,d3,d4,d5,d6,d7)", evidence="E03|O04"];
+  "U.NULL_UUID_LE" -> "U.UUID_LE" [id="B03.null_to_uuid_le", kind="macro_argument_forwarding", condition="B03", value="(0x00000000,0x0000,0x0000,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00)", evidence="O04"];
+  "U.UUID_LE" -> "U.GUID_INIT" [id="B.uuid_le_to_guid_init", kind="macro_argument_forwarding", condition="B02 或 B03", value="(a,b,c,d0,d1,d2,d3,d4,d5,d6,d7)", evidence="E03"];
+  "P.PARTITION_SYSTEM_GUID" -> "F.EFI_GUID" [id="C01.partition_to_efi", kind="macro_argument_forwarding", condition="C01", value="(0xC12A7328,0xF81F,0x11d2,0xBA,0x4B,0x00,0xA0,0xC9,0x3E,0xC9,0x3B)", evidence="E05"];
+  "P.PARTITION_BASIC_DATA_GUID" -> "F.EFI_GUID" [id="C02.partition_to_efi", kind="macro_argument_forwarding", condition="C02", value="(0xEBD0A0A2,0xB9E5,0x4433,0x87,0xC0,0x68,0xB6,0xB7,0x26,0x99,0xC7)", evidence="E06"];
+  "K.UUID_INIT" -> "A.bytes" [id="A.value.a", kind="field_value_to_byte_indexes", condition="A01 或 A02", value="b[0] = (a >> 24) & 0xff，b[1] = (a >> 16) & 0xff，b[2] = (a >> 8) & 0xff，b[3] = a & 0xff", evidence="E01|O01"];
+  "K.UUID_INIT" -> "A.bytes" [id="A.value.b", kind="field_value_to_byte_indexes", condition="A01 或 A02", value="b[4] = (b >> 8) & 0xff，b[5] = b & 0xff", evidence="E01|O01"];
+  "K.UUID_INIT" -> "A.bytes" [id="A.value.c", kind="field_value_to_byte_indexes", condition="A01 或 A02", value="b[6] = (c >> 8) & 0xff，b[7] = c & 0xff", evidence="E01|O01"];
+  "K.UUID_INIT" -> "A.bytes" [id="A.value.d", kind="field_value_to_byte_indexes", condition="A01 或 A02", value="b[8+i]=d[i]，0≤i<8", evidence="E01|O01"];
+  "U.GUID_INIT" -> "B.bytes" [id="B.value.a", kind="field_value_to_byte_indexes", condition="B01、B02 或 B03", value="b[0] = a & 0xff，b[1] = (a >> 8) & 0xff，b[2] = (a >> 16) & 0xff，b[3] = (a >> 24) & 0xff", evidence="E02|O03"];
+  "U.GUID_INIT" -> "B.bytes" [id="B.value.b", kind="field_value_to_byte_indexes", condition="B01、B02 或 B03", value="b[4] = b & 0xff，b[5] = (b >> 8) & 0xff", evidence="E02|O03"];
+  "U.GUID_INIT" -> "B.bytes" [id="B.value.c", kind="field_value_to_byte_indexes", condition="B01、B02 或 B03", value="b[6] = c & 0xff，b[7] = (c >> 8) & 0xff", evidence="E02|O03"];
+  "U.GUID_INIT" -> "B.bytes" [id="B.value.d", kind="field_value_to_byte_indexes", condition="B01、B02 或 B03", value="b[8+i]=d[i]，0≤i<8", evidence="E02|O03"];
+  "F.EFI_GUID" -> "C.bytes" [id="C.value.a", kind="field_value_to_byte_indexes", condition="C01 或 C02", value="b[0] = a & 0xff，b[1] = (a >> 8) & 0xff，b[2] = (a >> 16) & 0xff，b[3] = (a >> 24) & 0xff", evidence="E04|O05"];
+  "F.EFI_GUID" -> "C.bytes" [id="C.value.b", kind="field_value_to_byte_indexes", condition="C01 或 C02", value="b[4] = b & 0xff，b[5] = (b >> 8) & 0xff", evidence="E04|O05"];
+  "F.EFI_GUID" -> "C.bytes" [id="C.value.c", kind="field_value_to_byte_indexes", condition="C01 或 C02", value="b[6] = c & 0xff，b[7] = (c >> 8) & 0xff", evidence="E04|O05"];
+  "F.EFI_GUID" -> "C.bytes" [id="C.value.d", kind="field_value_to_byte_indexes", condition="C01 或 C02", value="b[8+i]=d[i]，0≤i<8", evidence="E04|O05"];
+  "A.bytes" -> "B.permuted_reference" [id="AB.forward_permutation", kind="independent_position_reference", condition="A01/B01 或 A02/B02", value="B_ref[i]=A[π(i)]，π=[3,2,1,0,5,4,7,6,8,9,10,11,12,13,14,15]", evidence="E01|E02"];
+  "B.bytes" -> "A.permuted_recovery" [id="AB.inverse_permutation", kind="independent_position_reference", condition="A01/B01 或 A02/B02", value="A_recovered[i]=B[π(i)]，π=[3,2,1,0,5,4,7,6,8,9,10,11,12,13,14,15]", evidence="E01|E02"];
+  "C.bytes" -> "C01.low.decode" [id="C01.low.from_bytes", kind="math_little_endian_weight", condition="C01", value="Σ(i=0..7, b[0+i]×256^i) = 0x11d2f81fc12a7328", evidence="E04"];
+  "C01.low.decode" -> "C01.low.compare" [id="C01.low.comparison", kind="math_value_comparison", condition="C01", value="(0x11d2f81fc12a7328 == 0x11D2F81FC12A7328) = true", evidence="E04|O07"];
+  "G.EFIBOOT_PART_GUID_LOW" -> "C01.low.compare" [id="C01.low.g_constant", kind="independent_literal_operand", condition="C01", value="0x11D2F81FC12A7328", evidence="O07"];
+  "C.bytes" -> "C01.high.decode" [id="C01.high.from_bytes", kind="math_little_endian_weight", condition="C01", value="Σ(i=0..7, b[8+i]×256^i) = 0x3bc93ec9a0004bba", evidence="E04"];
+  "C01.high.decode" -> "C01.high.compare" [id="C01.high.comparison", kind="math_value_comparison", condition="C01", value="(0x3bc93ec9a0004bba == 0x3BC93EC9A0004BBA) = true", evidence="E04|O07"];
+  "G.EFIBOOT_PART_GUID_HIGH" -> "C01.high.compare" [id="C01.high.g_constant", kind="independent_literal_operand", condition="C01", value="0x3BC93EC9A0004BBA", evidence="O07"];
+  "C.bytes" -> "C02.low.decode" [id="C02.low.from_bytes", kind="math_little_endian_weight", condition="C02", value="Σ(i=0..7, b[0+i]×256^i) = 0x4433b9e5ebd0a0a2", evidence="E04"];
+  "C02.low.decode" -> "C02.low.compare" [id="C02.low.comparison", kind="math_value_comparison", condition="C02", value="(0x4433b9e5ebd0a0a2 == 0x11D2F81FC12A7328) = false", evidence="E04|O07"];
+  "G.EFIBOOT_PART_GUID_LOW" -> "C02.low.compare" [id="C02.low.g_constant", kind="independent_literal_operand", condition="C02", value="0x11D2F81FC12A7328", evidence="O07"];
+  "C.bytes" -> "C02.high.decode" [id="C02.high.from_bytes", kind="math_little_endian_weight", condition="C02", value="Σ(i=0..7, b[8+i]×256^i) = 0xc79926b7b668c087", evidence="E04"];
+  "C02.high.decode" -> "C02.high.compare" [id="C02.high.comparison", kind="math_value_comparison", condition="C02", value="(0xc79926b7b668c087 == 0x3BC93EC9A0004BBA) = false", evidence="E04|O07"];
+  "G.EFIBOOT_PART_GUID_HIGH" -> "C02.high.compare" [id="C02.high.g_constant", kind="independent_literal_operand", condition="C02", value="0x3BC93EC9A0004BBA", evidence="O07"];
+}
+// 署名　MYOS2-LEAD-002-CODEX-EXEC-39　·　2026-12-12　上海时间
