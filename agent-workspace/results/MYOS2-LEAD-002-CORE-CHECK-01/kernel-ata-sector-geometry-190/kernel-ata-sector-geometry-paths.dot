@@ -1,0 +1,127 @@
+/*
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-SECTOR-GEOMETRY-190
+batch: 190
+record_type: ata_sector_geometry_paths
+evidence_class: 从已固定事实件物理行生成节点和边的文本图
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-50
+author_task_id: 01a26a51-9738-7491-aa06-ec0c749115fd
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+read_channel: mixed
+status: final
+actual_author_G04: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+full_local_P9: NOT_RUN
+project_runtime: NOT_RUN
+preprocessing: NOT_RUN
+compile_and_link: NOT_RUN
+project_programs_and_scripts: NOT_RUN
+graphviz: NOT_RUN
+VM: NOT_RUN
+real_io: NOT_RUN
+safety_tests: NOT_RUN
+inputs_read:
+- facts-and-boundaries.yaml
+open_questions:
+- MyOS2:190:U190-01 的活动配置、实际头文件、翻译和链接证据待取。
+- MyOS2:190:U190-02 的实际设备标识、调用、命令字段与观测时点待取。
+- 36 笔继承技术待证按原对象和重开条件接续。
+input_versions:
+  FY:
+    path: facts-and-boundaries.yaml
+    version_scope: SAME_BATCH_FROZEN_BYTES
+    blob_short12: e40ee1a7e2ab
+    sha256_short12: a9ff17784ffe
+    bytes: 45474
+    identity:
+    - line: 3
+      text: 'followup_id: CORE-KERNEL-ATA-SECTOR-GEOMETRY-190'
+    - line: 5
+      text: 'record_type: ata_sector_geometry_facts'
+    - line: 7
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-EXEC-50'
+    uses:
+    - data: graph.nodes
+      lines: [824, 852]
+    - data: graph.edges
+      lines: [853, 887]
+    - data: evidence_index
+      lines: [245, 263]
+graph_parser_scope: 仅以 DOT 文本解析，未调用 Graphviz
+*/
+digraph ata_sector_geometry {
+  rankdir=LR;
+  "drivers.ata.input" [id="drivers.ata.input", label="合同给出的 256 字数组", kind="scenario"];
+  "drivers.ata.size_gate" [id="drivers.ata.size_gate", label="W106 & 0xd000", kind="helper_gate"];
+  "drivers.ata.size_words" [id="drivers.ata.size_words", label="以 W118、W117 组成字数并折成字节", kind="helper_step"];
+  "drivers.ata.size_default" [id="drivers.ata.size_default", label="返回 ATA_SECT_SIZE", kind="helper_return"];
+  "drivers.ata.size_return" [id="drivers.ata.size_return", label="每逻辑扇区字节数", kind="helper_output"];
+  "drivers.ata.exp_gate" [id="drivers.ata.exp_gate", label="W106 & 0xe000", kind="helper_gate"];
+  "drivers.ata.exp_bits" [id="drivers.ata.exp_bits", label="返回 W106 的低四位", kind="helper_return"];
+  "drivers.ata.exp_zero" [id="drivers.ata.exp_zero", label="返回指数 0", kind="helper_return"];
+  "drivers.ata.exp_return" [id="drivers.ata.exp_return", label="比例指数 e", kind="helper_output"];
+  "drivers.ata.offset_read" [id="drivers.ata.offset_read", label="进入时先读 id[209]", kind="helper_step"];
+  "drivers.ata.offset_exp" [id="drivers.ata.offset_exp", label="e > 1", kind="helper_gate"];
+  "drivers.ata.offset_tag" [id="drivers.ata.offset_tag", label="W209 & 0xc000", kind="helper_gate"];
+  "drivers.ata.offset_first" [id="drivers.ata.offset_first", label="first = W209 & 0x3fff", kind="helper_gate"];
+  "drivers.ata.offset_sub" [id="drivers.ata.offset_sub", label="返回 (1 << e) - first", kind="helper_return"];
+  "drivers.ata.offset_zero" [id="drivers.ata.offset_zero", label="返回偏移 0", kind="helper_return"];
+  "drivers.ata.offset_return" [id="drivers.ata.offset_return", label="对齐偏移的逻辑扇区数", kind="helper_output"];
+  "drivers.ata.geometry" [id="drivers.ata.geometry", label="同一用例中计算比例、物理字节和偏移字节", kind="scenario_output"];
+  "drivers.ata.identify" [id="drivers.ata.identify", label="myos_ata_dev_read_id 的局部任务文件和输入缓冲", kind="function"];
+  "drivers.ata.identify_size" [id="drivers.ata.identify_size", label="SECTOR_SIZE 在两个默认宏成立时为 1 << 9", kind="macro"];
+  "drivers.ata.internal" [id="drivers.ata.internal", label="myos_ata_exec_internal(dev, &tf, (void *)id, SECTOR_SIZE)", kind="function"];
+  "drivers.ata.selected_qc" [id="drivers.ata.selected_qc", label="内部 tag 选 qc，设置端口及设备", kind="command"];
+  "drivers.ata.reinit" [id="drivers.ata.reinit", label="ata_qc_reinit(qc)", kind="function"];
+  "drivers.ata.reset_counts" [id="drivers.ata.reset_counts", label="重置 nbytes、extrabytes 和 curbytes", kind="command"];
+  "drivers.ata.ata_constant" [id="drivers.ata.ata_constant", label="ATA_SECT_SIZE 枚举值 512", kind="constant"];
+  "drivers.ata.reset_sector" [id="drivers.ata.reset_sector", label="所选 qc 的 sect_size", kind="command"];
+  "drivers.ata.write_fields" [id="drivers.ata.write_fields", label="重置返回后写 qc 的 tf、buf", kind="command"];
+  "drivers.ata.write_length" [id="drivers.ata.write_length", label="外部 len 写入 qc->nbytes", kind="command"];
+  "drivers.ata.issue" [id="drivers.ata.issue", label="源码中的 myos_ata_qc_issue(qc) 调用点", kind="function"];
+  "drivers.ata.input" -> "drivers.ata.size_gate" [id="case.size", source="drivers.ata.input", target="drivers.ata.size_gate", kind="scenario_input", condition="调用大小辅助函数的题设输入", value_expr="id[106]", case_ids="[\"G01\", \"G02\", \"G03\", \"G04\", \"G05\", \"G06\", \"G07\", \"G08\"]", evidence_keys="[\"CASE\", \"A_WORDS\", \"E01\"]"];
+  "drivers.ata.size_gate" -> "drivers.ata.size_words" [id="size.words", source="drivers.ata.size_gate", target="drivers.ata.size_words", kind="helper_branch", condition="(W106 & 0xd000) == 0x5000", value_expr="((W118 << 16) + W117) * sizeof(u16)", case_ids="[\"G02\", \"G04\", \"G06\", \"G07\"]", evidence_keys="[\"E01\", \"A_WORDS\"]"];
+  "drivers.ata.size_gate" -> "drivers.ata.size_default" [id="size.default", source="drivers.ata.size_gate", target="drivers.ata.size_default", kind="helper_branch", condition="(W106 & 0xd000) != 0x5000", value_expr="return ATA_SECT_SIZE", case_ids="[\"G01\", \"G03\", \"G05\", \"G08\"]", evidence_keys="[\"E01\", \"A_SIZE\"]"];
+  "drivers.ata.size_words" -> "drivers.ata.size_return" [id="size.result_words", source="drivers.ata.size_words", target="drivers.ata.size_return", kind="helper_value", condition="扩展字段已求值", value_expr="logical_bytes = returned bytes", case_ids="[\"G02\", \"G04\", \"G06\", \"G07\"]", evidence_keys="[\"E01\"]"];
+  "drivers.ata.size_default" -> "drivers.ata.size_return" [id="size.result_default", source="drivers.ata.size_default", target="drivers.ata.size_return", kind="helper_value", condition="默认返回", value_expr="logical_bytes = 512 B", case_ids="[\"G01\", \"G03\", \"G05\", \"G08\"]", evidence_keys="[\"E01\", \"A_SIZE\"]"];
+  "drivers.ata.input" -> "drivers.ata.exp_gate" [id="case.exp", source="drivers.ata.input", target="drivers.ata.exp_gate", kind="scenario_input", condition="调用比例辅助函数的题设输入", value_expr="id[106]", case_ids="[\"G01\", \"G02\", \"G03\", \"G04\", \"G05\", \"G06\", \"G07\", \"G08\"]", evidence_keys="[\"CASE\", \"A_WORDS\", \"E02\"]"];
+  "drivers.ata.exp_gate" -> "drivers.ata.exp_bits" [id="exp.bits", source="drivers.ata.exp_gate", target="drivers.ata.exp_bits", kind="helper_branch", condition="(W106 & 0xe000) == 0x6000", value_expr="return W106 & 0xf", case_ids="[\"G03\", \"G04\", \"G05\", \"G06\", \"G07\"]", evidence_keys="[\"E02\"]"];
+  "drivers.ata.exp_gate" -> "drivers.ata.exp_zero" [id="exp.zero", source="drivers.ata.exp_gate", target="drivers.ata.exp_zero", kind="helper_branch", condition="(W106 & 0xe000) != 0x6000", value_expr="return 0", case_ids="[\"G01\", \"G02\", \"G08\"]", evidence_keys="[\"E02\"]"];
+  "drivers.ata.exp_bits" -> "drivers.ata.exp_return" [id="exp.result_bits", source="drivers.ata.exp_bits", target="drivers.ata.exp_return", kind="helper_value", condition="比例门成立", value_expr="e = W106 & 0xf", case_ids="[\"G03\", \"G04\", \"G05\", \"G06\", \"G07\"]", evidence_keys="[\"E02\"]"];
+  "drivers.ata.exp_zero" -> "drivers.ata.exp_return" [id="exp.result_zero", source="drivers.ata.exp_zero", target="drivers.ata.exp_return", kind="helper_value", condition="比例门不成立", value_expr="e = 0", case_ids="[\"G01\", \"G02\", \"G08\"]", evidence_keys="[\"E02\"]"];
+  "drivers.ata.input" -> "drivers.ata.offset_read" [id="case.offset_words", source="drivers.ata.input", target="drivers.ata.offset_read", kind="scenario_input", condition="偏移辅助函数的题设数组", value_expr="same id", case_ids="[\"G01\", \"G02\", \"G03\", \"G04\", \"G05\", \"G06\", \"G07\", \"G08\"]", evidence_keys="[\"CASE\", \"E03\"]"];
+  "drivers.ata.exp_return" -> "drivers.ata.offset_read" [id="case.offset_exponent", source="drivers.ata.exp_return", target="drivers.ata.offset_read", kind="scenario_input", condition="偏移辅助函数的题设指数实参", value_expr="log2_per_phys = e", case_ids="[\"G01\", \"G02\", \"G03\", \"G04\", \"G05\", \"G06\", \"G07\", \"G08\"]", evidence_keys="[\"CASE\", \"E02\", \"E03\"]"];
+  "drivers.ata.offset_read" -> "drivers.ata.offset_exp" [id="offset.read_first", source="drivers.ata.offset_read", target="drivers.ata.offset_exp", kind="helper_value", condition="进入偏移辅助函数", value_expr="word_209 = id[209]", case_ids="[\"G01\", \"G02\", \"G03\", \"G04\", \"G05\", \"G06\", \"G07\", \"G08\"]", evidence_keys="[\"E03\"]"];
+  "drivers.ata.offset_exp" -> "drivers.ata.offset_tag" [id="offset.exp_pass", source="drivers.ata.offset_exp", target="drivers.ata.offset_tag", kind="helper_branch", condition="e > 1", value_expr="evaluate W209 & 0xc000", case_ids="[\"G03\", \"G04\", \"G06\", \"G07\"]", evidence_keys="[\"E03\"]"];
+  "drivers.ata.offset_exp" -> "drivers.ata.offset_zero" [id="offset.exp_fail", source="drivers.ata.offset_exp", target="drivers.ata.offset_zero", kind="helper_branch", condition="e <= 1", value_expr="skip validity and return 0", case_ids="[\"G01\", \"G02\", \"G05\", \"G08\"]", evidence_keys="[\"E03\", \"E04\"]"];
+  "drivers.ata.offset_tag" -> "drivers.ata.offset_first" [id="offset.tag_pass", source="drivers.ata.offset_tag", target="drivers.ata.offset_first", kind="helper_branch", condition="(W209 & 0xc000) == 0x4000", value_expr="first = W209 & 0x3fff", case_ids="[\"G03\", \"G04\", \"G07\"]", evidence_keys="[\"E03\"]"];
+  "drivers.ata.offset_tag" -> "drivers.ata.offset_zero" [id="offset.tag_fail", source="drivers.ata.offset_tag", target="drivers.ata.offset_zero", kind="helper_branch", condition="(W209 & 0xc000) != 0x4000", value_expr="skip first and return 0", case_ids="[\"G06\"]", evidence_keys="[\"E03\", \"E04\"]"];
+  "drivers.ata.offset_first" -> "drivers.ata.offset_sub" [id="offset.subtract", source="drivers.ata.offset_first", target="drivers.ata.offset_sub", kind="helper_branch", condition="first > 0", value_expr="return (1 << e) - first", case_ids="[\"G03\", \"G07\"]", evidence_keys="[\"E03\", \"E04\"]"];
+  "drivers.ata.offset_first" -> "drivers.ata.offset_zero" [id="offset.first_zero", source="drivers.ata.offset_first", target="drivers.ata.offset_zero", kind="helper_branch", condition="first == 0", value_expr="return 0", case_ids="[\"G04\"]", evidence_keys="[\"E03\", \"E04\"]"];
+  "drivers.ata.offset_sub" -> "drivers.ata.offset_return" [id="offset.result_sub", source="drivers.ata.offset_sub", target="drivers.ata.offset_return", kind="helper_value", condition="正值分支已执行减法", value_expr="offset_logical_sectors = (1 << e) - first", case_ids="[\"G03\", \"G07\"]", evidence_keys="[\"E04\"]"];
+  "drivers.ata.offset_zero" -> "drivers.ata.offset_return" [id="offset.result_zero", source="drivers.ata.offset_zero", target="drivers.ata.offset_return", kind="helper_value", condition="进入末尾零返回", value_expr="offset_logical_sectors = 0", case_ids="[\"G01\", \"G02\", \"G04\", \"G05\", \"G06\", \"G08\"]", evidence_keys="[\"E04\"]"];
+  "drivers.ata.size_return" -> "drivers.ata.geometry" [id="case.derive_size", source="drivers.ata.size_return", target="drivers.ata.geometry", kind="scenario_derivation", condition="从题给值派生", value_expr="logical_bytes × logical_per_physical = physical_bytes", case_ids="[\"G01\", \"G02\", \"G03\", \"G04\", \"G05\", \"G06\", \"G07\", \"G08\"]", evidence_keys="[\"CASE\", \"E01\", \"E02\"]"];
+  "drivers.ata.exp_return" -> "drivers.ata.geometry" [id="case.derive_ratio", source="drivers.ata.exp_return", target="drivers.ata.geometry", kind="scenario_derivation", condition="从题给值派生", value_expr="logical_per_physical = 2^e", case_ids="[\"G01\", \"G02\", \"G03\", \"G04\", \"G05\", \"G06\", \"G07\", \"G08\"]", evidence_keys="[\"CASE\", \"E02\"]"];
+  "drivers.ata.offset_return" -> "drivers.ata.geometry" [id="case.derive_offset", source="drivers.ata.offset_return", target="drivers.ata.geometry", kind="scenario_derivation", condition="从题给值派生", value_expr="logical_bytes × offset_logical_sectors = offset_bytes", case_ids="[\"G01\", \"G02\", \"G03\", \"G04\", \"G05\", \"G06\", \"G07\", \"G08\"]", evidence_keys="[\"CASE\", \"E01\", \"E04\"]"];
+  "drivers.ata.identify" -> "drivers.ata.internal" [id="cmd.call_identify", source="drivers.ata.identify", target="drivers.ata.internal", kind="static_call", condition="到达 myos_ata_dev_read_id 的调用语句", value_expr="dev, &tf, (void *)id, SECTOR_SIZE → myos_ata_exec_internal", case_ids="[]", evidence_keys="[\"C_ID\", \"E05\"]"];
+  "drivers.ata.identify_size" -> "drivers.ata.internal" [id="cmd.argument_default", source="drivers.ata.identify_size", target="drivers.ata.internal", kind="static_argument", condition="SECTOR_SHIFT 和 SECTOR_SIZE 两个默认宏均适用", value_expr="(1 << 9) → SECTOR_SIZE → len", case_ids="[]", evidence_keys="[\"B_SHIFT\", \"B_SIZE\", \"E05\", \"C_QC\"]"];
+  "drivers.ata.internal" -> "drivers.ata.selected_qc" [id="cmd.select", source="drivers.ata.internal", target="drivers.ata.selected_qc", kind="static_assignment", condition="进入 myos_ata_exec_internal", value_expr="dev->ap; qc = &(ap->qcmd[ATA_TAG_INTERNAL]); qc->ap = ap; qc->dev = dev", case_ids="[]", evidence_keys="[\"C_QC\", \"E06\"]"];
+  "drivers.ata.selected_qc" -> "drivers.ata.reinit" [id="cmd.call_reinit", source="drivers.ata.selected_qc", target="drivers.ata.reinit", kind="static_call", condition="设置 qc->ap 与 qc->dev 后", value_expr="ata_qc_reinit(qc)", case_ids="[]", evidence_keys="[\"E06\", \"L_RESET\"]"];
+  "drivers.ata.reinit" -> "drivers.ata.reset_counts" [id="cmd.reset_counts", source="drivers.ata.reinit", target="drivers.ata.reset_counts", kind="static_assignment", condition="到达重置的清零语句", value_expr="qc->nbytes = qc->extrabytes = qc->curbytes = 0", case_ids="[]", evidence_keys="[\"L_RESET\", \"L_STRUCT\"]"];
+  "drivers.ata.reset_counts" -> "drivers.ata.reset_sector" [id="cmd.reinit_size", source="drivers.ata.reset_counts", target="drivers.ata.reset_sector", kind="static_assignment", condition="重置已清零三个长度字段", value_expr="qc->sect_size = ATA_SECT_SIZE", case_ids="[]", evidence_keys="[\"L_RESET\", \"E07\", \"A_SIZE\", \"L_STRUCT\"]"];
+  "drivers.ata.ata_constant" -> "drivers.ata.reset_sector" [id="cmd.enum_size", source="drivers.ata.ata_constant", target="drivers.ata.reset_sector", kind="static_constant", condition="执行 sect_size 赋值", value_expr="ATA_SECT_SIZE = 512 B", case_ids="[]", evidence_keys="[\"A_SIZE\", \"E07\"]"];
+  "drivers.ata.reset_sector" -> "drivers.ata.write_fields" [id="cmd.resume_fields", source="drivers.ata.reset_sector", target="drivers.ata.write_fields", kind="static_assignment", condition="ata_qc_reinit(qc) 返回外层后", value_expr="qc->tf = *tf; qc->buf = buf", case_ids="[]", evidence_keys="[\"E06\", \"L_RESET\", \"E08\", \"C_ID\"]"];
+  "drivers.ata.write_fields" -> "drivers.ata.write_length" [id="cmd.write_nbytes", source="drivers.ata.write_fields", target="drivers.ata.write_length", kind="static_assignment", condition="外层完成 tf 和 buf 赋值", value_expr="qc->nbytes = len; IDENTIFY 的 len 来自 SECTOR_SIZE", case_ids="[]", evidence_keys="[\"E08\", \"C_QC\", \"E05\", \"L_STRUCT\", \"B_SHIFT\", \"B_SIZE\"]"];
+  "drivers.ata.write_length" -> "drivers.ata.issue" [id="cmd.issue", source="drivers.ata.write_length", target="drivers.ata.issue", kind="static_call", condition="外层写 nbytes 后到达下一调用点", value_expr="myos_ata_qc_issue(qc)", case_ids="[]", evidence_keys="[\"C_ISSUE\"]"];
+}
