@@ -1,0 +1,598 @@
+/*
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+record_type: bounded_positioned_tty_graph
+evidence_class: 静态控制边、字符格模型、183 补正子图及运行边界
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-44
+author_task_id: 01a26942-658b-7201-9e9b-aa559a90beac
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+publication_status_at_freeze: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+phase: 2
+status: final
+open_questions: [R183-01 在站为 OPEN / 待独立审查。, 实际活动头、工具链和目标 ABI 待证。, 真实诊断调用、帧缓冲步长和格式、并发及实际显示待证。]
+inputs_read:
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/evidence.md
+- mykernel/arch/x86_64/myos/keyboard.c
+- mykernel/drivers/char/myos_tty.c
+- agent-workspace/lead/MYOS2-LEAD-002/253-kernel-keyboard-scancode-consumption-contract.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/facts-and-boundaries.yaml
+- mykernel/arch/x86_64/include/obsolete/keyboard.h
+- mykernel/klib/font.c
+- mykernel/include/klib/font.h
+- mykernel/lib/printf/vsprintf.c
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-console-registration-output-95/console-registration-output.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-framebuffer-mapping-96/framebuffer-mapping.md
+- mykernel/arch/x86_64/kernel/hpet.c
+- agent-workspace/lead/MYOS2-LEAD-002/254-kernel-tty-positioned-output-contract.md
+- mykernel/init/main.c
+- mykernel/lib/string/string.c
+- mykernel/arch/x86_64/myos/LVT_timer.c
+- mykernel/include/obsolete/printk.h
+- mykernel/include/linux/device/tty.h
+- mykernel/drivers/char/tty_io.c
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183-review.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/kernel-keyboard-scancode-consumption-paths.dot
+input_identities:
+  E183:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/evidence.md
+    commit_short12: e6afac9fce0a
+    blob_short12: a73fcbd2e5a8
+    physical_lines:
+    - [4, 4]
+    - [177, 211]
+    - [237, 247]
+    - [325, 329]
+    use: 本图 183.* 的历史键和旧值
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 4
+  K:
+    path: mykernel/arch/x86_64/myos/keyboard.c
+    commit_short12: a039d9803ade
+    blob_short12: a40b5c7e56b3
+    physical_lines:
+    - [24, 28]
+    - [41, 44]
+    - [73, 86]
+    - [95, 140]
+    - [167, 191]
+    - [236, 260]
+    - [272, 293]
+    - [333, 347]
+    use: 两处键盘调用、左右 Shift 和固定表项
+  T:
+    path: mykernel/drivers/char/myos_tty.c
+    commit_short12: a039d9803ade
+    blob_short12: 439f0c43b10f
+    physical_lines:
+    - [6, 16]
+    - [66, 84]
+    - [86, 110]
+    - [112, 172]
+    - [174, 240]
+    use: 绘字、定点写者、普通路径和 R183-01 的暂存
+  I183:
+    path: agent-workspace/lead/MYOS2-LEAD-002/253-kernel-keyboard-scancode-consumption-contract.md
+    commit_short12: 3f423bc3a9b7
+    blob_short12: 33b3c5a2c719
+    physical_lines:
+    - [4, 6]
+    - [232, 269]
+    - [270, 303]
+    - [304, 335]
+    use: 253 旧题及图和判闭约定
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 4
+  Y183:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/facts-and-boundaries.yaml
+    commit_short12: e6afac9fce0a
+    blob_short12: 5a1a5e51327b
+    physical_lines:
+    - [3, 3]
+    - [75, 83]
+    - [123, 162]
+    - [501, 547]
+    - [596, 642]
+    - [1841, 1942]
+    - [2162, 2190]
+    - [2280, 2312]
+    use: 183 冻结证据，保留原批含义及实际行段
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 3
+  KH:
+    path: mykernel/arch/x86_64/include/obsolete/keyboard.h
+    commit_short12: a039d9803ade
+    blob_short12: 4cf407b6b28d
+    physical_lines:
+    - [23, 30]
+    - [48, 49]
+    use: 行列尺寸、释放掩码和数组声明
+  F:
+    path: mykernel/klib/font.c
+    commit_short12: a039d9803ade
+    blob_short12: e3953c261e16
+    physical_lines:
+    - [3, 7]
+    - [41, 45]
+    - [60, 64]
+    - [77, 84]
+    use: 按字节下标定位六个字体初始化行
+  FD:
+    path: mykernel/include/klib/font.h
+    commit_short12: a039d9803ade
+    blob_short12: d85349015a8c
+    physical_lines:
+    - [16, 22]
+    use: 字体声明和维度
+  FMT:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    physical_lines:
+    - [2775, 2791]
+    - [2823, 2847]
+    use: 候选格式化实现的终止、返回与 size
+  H95:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-console-registration-output-95/console-registration-output.md
+    commit_short12: e6afac9fce0a
+    blob_short12: 275df6f63533
+    physical_lines:
+    - [4, 4]
+    - [23, 27]
+    - [59, 75]
+    - [111, 123]
+    use: 普通写者、字体、对象和行跨度的既有证据边界
+    historical_identity:
+      followup_id:
+        value: CORE-USER-CONSOLE-REGISTRATION-OUTPUT-95
+        physical_line: 4
+  H96:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-framebuffer-mapping-96/framebuffer-mapping.md
+    commit_short12: e6afac9fce0a
+    blob_short12: 6f5b7651b9e3
+    physical_lines:
+    - [4, 4]
+    - [80, 86]
+    use: 行/像素跨度、映射与 95 的旧待证
+    historical_identity:
+      followup_id:
+        value: CORE-USER-FRAMEBUFFER-MAPPING-96
+        physical_line: 4
+  HP:
+    path: mykernel/arch/x86_64/kernel/hpet.c
+    commit_short12: a039d9803ade
+    blob_short12: ad0180bcd975
+    physical_lines:
+    - [523, 537]
+    - [539, 554]
+    use: 守卫、格式、定点参数和源码注册
+  I184:
+    path: agent-workspace/lead/MYOS2-LEAD-002/254-kernel-tty-positioned-output-contract.md
+    commit_short12: bb6bf400ba90
+    blob_short12: aa836c756007
+    physical_lines:
+    - [4, 4]
+    - [214, 224]
+    - [234, 250]
+    - [281, 286]
+    use: 接班补正的图条件和七案投影
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+        physical_line: 4
+  INIT:
+    path: mykernel/init/main.c
+    commit_short12: a039d9803ade
+    blob_short12: 06a900f8d509
+    physical_lines:
+    - [281, 295]
+    use: HPET 调试开关在启动路径中的置真赋值
+  LEN:
+    path: mykernel/lib/string/string.c
+    commit_short12: a039d9803ade
+    blob_short12: cbb2752bc8b2
+    physical_lines:
+    - [473, 486]
+    use: 候选 strlen 的首个 NUL 边界与编译守卫
+  LVT:
+    path: mykernel/arch/x86_64/myos/LVT_timer.c
+    commit_short12: a039d9803ade
+    blob_short12: ea7efddd45ea
+    physical_lines:
+    - [16, 19]
+    - [31, 41]
+    - [43, 53]
+    use: 条件、格式、定点参数和源码注册
+  P:
+    path: mykernel/include/obsolete/printk.h
+    commit_short12: a039d9803ade
+    blob_short12: 8106e4fcb018
+    physical_lines:
+    - [34, 41]
+    - [47, 62]
+    use: 颜色、几何、坐标和缓冲指针类型
+  TTY:
+    path: mykernel/include/linux/device/tty.h
+    commit_short12: a039d9803ade
+    blob_short12: 24b023cd1a80
+    physical_lines:
+    - [529, 534]
+    use: 三个相关接口原型
+  V:
+    path: mykernel/drivers/char/tty_io.c
+    commit_short12: a039d9803ade
+    blob_short12: 41084fc78b21
+    physical_lines:
+    - [183, 184]
+    - [193, 205]
+    use: 全局 Pos 的生产处
+  A183:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183-review.md
+    commit_short12: bb6bf400ba90
+    blob_short12: 592bce451de7
+    physical_lines:
+    - [28, 28]
+    - [75, 83]
+    - [88, 88]
+    - [195, 199]
+    use: 已采纳的 R183-01 原标识和具体图义差异
+    historical_identity:
+      adoption_followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 28
+      signed_followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 88
+  G183:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/kernel-keyboard-scancode-consumption-paths.dot
+    commit_short12: e6afac9fce0a
+    blob_short12: f034459e30d8
+    physical_lines:
+    - [4, 4]
+    - [95, 127]
+    - [129, 173]
+    use: 183 冻结证据，保留原批含义及实际行段
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 4
+graph_evidence_key_registry:
+  183.E06:
+    records:
+    - key: E183
+      physical_lines: [177, 186]
+    - key: K
+      physical_lines: [241, 243]
+  183.E07:
+    records:
+    - key: E183
+      physical_lines: [188, 198]
+    - key: K
+      physical_lines: [245, 248]
+  183.E11:
+    records:
+    - key: E183
+      physical_lines: [237, 247]
+    - key: T
+      physical_lines: [74, 78]
+  183.I183:
+    records:
+    - key: I183
+      physical_lines: [249, 268]
+  183.OH:
+    records:
+    - key: Y183
+      physical_lines: [123, 126]
+    - key: KH
+      physical_lines: [23, 30]
+  183.OK:
+    records:
+    - key: Y183
+      physical_lines: [151, 154]
+    - key: K
+      physical_lines: [236, 260]
+  183.OM:
+    records:
+    - key: Y183
+      physical_lines: [159, 162]
+    - key: K
+      physical_lines: [285, 291]
+  184.E01:
+    records:
+    - key: T
+      physical_lines: [181, 185]
+    evidence_window: E01
+  184.E02:
+    records:
+    - key: T
+      physical_lines: [184, 187]
+    evidence_window: E02
+  184.E03:
+    records:
+    - key: T
+      physical_lines: [189, 193]
+    evidence_window: E03
+  184.E04:
+    records:
+    - key: T
+      physical_lines: [194, 197]
+    evidence_window: E04
+  184.E05:
+    records:
+    - key: T
+      physical_lines: [204, 205]
+    evidence_window: E05
+  184.E06:
+    records:
+    - key: T
+      physical_lines: [207, 209]
+    evidence_window: E06
+  184.E07:
+    records:
+    - key: T
+      physical_lines: [211, 215]
+    evidence_window: E07
+  184.E08:
+    records:
+    - key: T
+      physical_lines: [219, 221]
+    evidence_window: E08
+  184.E09:
+    records:
+    - key: T
+      physical_lines: [224, 228]
+    evidence_window: E09
+  184.E10:
+    records:
+    - key: T
+      physical_lines: [229, 232]
+    evidence_window: E10
+  184.E11:
+    records:
+    - key: T
+      physical_lines: [95, 99]
+    evidence_window: E11
+  184.E12:
+    records:
+    - key: T
+      physical_lines: [101, 105]
+    evidence_window: E12
+  184.F:
+    records:
+    - key: F
+      physical_lines: [3, 7]
+    - key: F
+      physical_lines: [41, 45]
+    - key: F
+      physical_lines: [60, 64]
+    - key: F
+      physical_lines: [77, 84]
+  184.FD:
+    records:
+    - key: FD
+      physical_lines: [16, 22]
+  184.FMT:
+    records:
+    - key: FMT
+      physical_lines: [2775, 2791]
+    - key: FMT
+      physical_lines: [2823, 2847]
+  184.H95:
+    records:
+    - key: H95
+      physical_lines: [4, 4]
+    - key: H95
+      physical_lines: [23, 27]
+    - key: H95
+      physical_lines: [59, 75]
+    - key: H95
+      physical_lines: [111, 123]
+  184.H96:
+    records:
+    - key: H96
+      physical_lines: [4, 4]
+    - key: H96
+      physical_lines: [80, 86]
+  184.HP:
+    records:
+    - key: HP
+      physical_lines: [523, 537]
+    - key: HP
+      physical_lines: [539, 554]
+  184.I184:
+    records:
+    - key: I184
+      physical_lines: [1, 319]
+  184.INIT:
+    records:
+    - key: INIT
+      physical_lines: [281, 295]
+  184.K:
+    records:
+    - key: K
+      physical_lines: [24, 28]
+    - key: K
+      physical_lines: [41, 44]
+    - key: K
+      physical_lines: [73, 86]
+    - key: K
+      physical_lines: [95, 140]
+    - key: K
+      physical_lines: [167, 191]
+    - key: K
+      physical_lines: [236, 260]
+    - key: K
+      physical_lines: [272, 293]
+    - key: K
+      physical_lines: [333, 347]
+  184.KH:
+    records:
+    - key: KH
+      physical_lines: [23, 30]
+    - key: KH
+      physical_lines: [48, 49]
+  184.LEN:
+    records:
+    - key: LEN
+      physical_lines: [473, 486]
+  184.LVT:
+    records:
+    - key: LVT
+      physical_lines: [16, 19]
+    - key: LVT
+      physical_lines: [31, 41]
+    - key: LVT
+      physical_lines: [43, 53]
+  184.P:
+    records:
+    - key: P
+      physical_lines: [34, 41]
+    - key: P
+      physical_lines: [47, 62]
+  184.T:
+    records:
+    - key: T
+      physical_lines: [6, 16]
+    - key: T
+      physical_lines: [66, 84]
+    - key: T
+      physical_lines: [86, 110]
+    - key: T
+      physical_lines: [112, 172]
+    - key: T
+      physical_lines: [174, 240]
+  184.TTY:
+    records:
+    - key: TTY
+      physical_lines: [529, 534]
+  184.V:
+    records:
+    - key: V
+      physical_lines: [183, 184]
+    - key: V
+      physical_lines: [193, 205]
+  184.Y183:
+    records:
+    - key: Y183
+      physical_lines: [3, 3]
+    - key: Y183
+      physical_lines: [75, 83]
+    - key: Y183
+      physical_lines: [123, 162]
+    - key: Y183
+      physical_lines: [501, 547]
+    - key: Y183
+      physical_lines: [596, 642]
+    - key: Y183
+      physical_lines: [1841, 1942]
+    - key: Y183
+      physical_lines: [2162, 2190]
+    - key: Y183
+      physical_lines: [2280, 2312]
+r183_01_author_status: OPEN / 待独审
+Graphviz: NOT_RUN
+*/
+digraph tty_positioned_output_184 {
+  subgraph cluster_r183_01 {
+    label="r183_01";
+    "kbd.key_guard" [label="if (key == 0)", kind="condition"];
+    "kbd.row" [label="ordinary row and preliminary make", kind="data"];
+    "kbd.column" [label="column determined by preceding left-or-right Shift", kind="data"];
+    "kbd.load" [label="read keyrow[column]", kind="data"];
+    "case.k02.left_release" [label="K02 call 3 consumed aa; shift_l=0, shift_r=1", kind="case"];
+    "case.k02.digit" [label="K02 call 4 reads 02 and uses column 1", kind="case"];
+    "case.k02.right_release" [label="K02 第五次 b6 释放右 Shift，进入第六次前左右均为零", kind="case"];
+    "case.k02.sixth_digit" [label="K02 第六次 02，零基行 2、列 0、平坦下标 4", kind="case"];
+    "kbd.key_guard" -> "kbd.row" [id="k.guard_zero", kind="control", condition="key == 0", value_expr="make=(x & FLAG_BREAK ? 0:1); row_number_zero_based=x & 0x7f; row_start=row_number_zero_based * MAP_COLS", evidence_keys="183.E06 183.OH 183.OK 184.K 184.KH", correction="{\"known\":{\"x\":\"先前取码所得 unsigned char\",\"MAP_COLS\":2},\"earlier_computation\":{\"key\":0},\"evaluated_now\":{\"make\":\"x & FLAG_BREAK ? 0 : 1\",\"row_start\":\"row_number_zero_based * MAP_COLS\",\"keyrow\":\"&keycode_map_normal[row_start]\"},\"equivalent_math\":{\"row_number_zero_based\":\"x & 0x7f\"},\"pending\":[\"column\",\"flat_index\"],\"row_start_unit\":\"表元素\"}"];
+    "kbd.row" -> "kbd.column" [id="k.row_column", kind="data", condition="ordinary block entered before modifier switch", value_expr="column 0 unless shift_l || shift_r -> 1", evidence_keys="183.E06 183.E07"];
+    "kbd.column" -> "kbd.load" [id="k.column_value", kind="data", condition="read keyrow[column]", value_expr="column=(shift_l || shift_r) ? 1 : 0; flat_index=row_start+column; key=keyrow[column]", evidence_keys="183.E06 183.E07 183.OM 184.K 184.KH", correction="{\"known\":{\"MAP_COLS\":2},\"earlier_computation\":{\"row_number_zero_based\":\"x & 0x7f\",\"row_start\":\"row_number_zero_based * MAP_COLS\",\"column\":\"按当前修饰键更新前的 Shift 左右态取或，真为 1，假为 0\",\"make\":\"x & FLAG_BREAK ? 0 : 1\"},\"evaluated_now\":{\"load\":\"keyrow[column]\"},\"equivalent_math\":{\"flat_index\":\"row_start + column\"},\"flat_index_unit\":\"表元素\"}"];
+    "case.k02.left_release" -> "case.k02.digit" [id="k02.next_column", kind="model", condition="K02 call 4; input position 4 = 02; shift=(0,1)", value_expr="row_number_zero_based=2; row_start=4; column=1; flat_index=5; make=1; key=0x21", evidence_keys="183.I183 183.E06 183.E07 183.OM 184.K 184.KH", correction="{\"given_input\":{\"x_hex\":\"02\",\"input_position_1_based\":4},\"earlier_computation\":{\"shift_l\":0,\"shift_r\":1,\"counter_before\":0},\"evaluated_now\":{\"make\":1,\"row_start\":4,\"column\":1,\"loaded_hex\":\"21\"},\"equivalent_math\":{\"row_number_zero_based\":2,\"flat_index\":5},\"following_write\":{\"tmpbuf_index\":0,\"tmpbuf_hex\":\"21\",\"counter_after\":1},\"units\":{\"row_number_zero_based\":\"表行\",\"row_start\":\"表元素\",\"column\":\"行内表元素\",\"flat_index\":\"从原表起点计的表元素\",\"tmpbuf_index\":\"字节\"}}"];
+    "case.k02.right_release" -> "case.k02.sixth_digit" [id="k02.sixth_column", kind="model", condition="K02 call 6; input position 6 = 02; shift=(0,0)", value_expr="row_number_zero_based=2; row_start=4; column=0; flat_index=4; make=1; key=0x31", evidence_keys="183.I183 183.E06 183.E07 183.OM 183.E11 184.K 184.KH 184.Y183 184.T", correction="{\"given_input\":{\"x_hex\":\"02\",\"input_position_1_based\":6},\"earlier_computation\":{\"shift_l\":0,\"shift_r\":0,\"counter_before\":1},\"evaluated_now\":{\"make\":1,\"row_start\":4,\"column\":0,\"loaded_hex\":\"31\"},\"equivalent_math\":{\"row_number_zero_based\":2,\"flat_index\":4},\"following_write\":{\"tmpbuf_index\":1,\"tmpbuf_hex\":\"31\",\"counter_after\":2},\"units\":{\"row_number_zero_based\":\"表行\",\"row_start\":\"表元素\",\"column\":\"行内表元素\",\"flat_index\":\"从原表起点计的表元素\",\"tmpbuf_index\":\"字节\"}}"];
+  }
+  subgraph cluster_positioned_tty_184 {
+    label="positioned_tty_184";
+    "tty184.kbd_debug" [label="键盘 IRQ 调试文本", kind="source_call"];
+    "tty184.kbd_parser" [label="键盘解析线程体", kind="source_call"];
+    "tty184.hpet" [label="HPET 条件输出", kind="source_call"];
+    "tty184.lvt" [label="LVT 周期输出", kind="source_call"];
+    "tty184.at" [label="myos_tty_write_color_at", kind="source_definition"];
+    "tty184.loop" [label="count < length || line", kind="source_guard"];
+    "tty184.read" [label="按 LF、BS、TAB 顺序；普通实参再取值", kind="source_data"];
+    "tty184.lf" [label="LF 更新 LX 和 LY", kind="source_state"];
+    "tty184.bs" [label="BS 递减 LX，绘字横源 SX，纵源 LY", kind="source_state"];
+    "tty184.tab" [label="按 8 列制表，或继续已在途的余量", kind="source_state"];
+    "tty184.byte" [label="普通字节按 LX 和 LY 绘字", kind="source_state"];
+    "tty184.glyph" [label="kputchar 的 x/y 实参", kind="source_call"];
+    "tty184.index" [label="字符格和元素下标的数学换算", kind="mathematical"];
+    "tty184.mask" [label="字体位决定前景或背景的写值", kind="source_data"];
+    "tty184.bound" [label="先核局部列，再核局部行", kind="source_guard"];
+    "tty184.wrap_x" [label="共享 SY 自增，局部 LX 清零", kind="source_state"];
+    "tty184.wrap_y" [label="局部 LY 清零", kind="source_state"];
+    "tty184.tail" [label="统一循环尾增", kind="source_control"];
+    "tty184.return" [label="到函数末尾，void", kind="source_return"];
+    "tty184.real" [label="实际配置、并发、映射、显示待证", kind="unknown"];
+    "case.t01.done" [label="T01 首门失败，零写入", kind="case"];
+    "case.t02.nul" [label="T02 第三字节 00 取字模 00", kind="case"];
+    "case.t03.bs" [label="T03 第一轮退格写空格", kind="case"];
+    "case.t04.wrap" [label="T04 第一轮末列后共享 SY 赋值", kind="case"];
+    "case.t05.first" [label="T05 第一轮，唯一读入出队为 TAB", kind="case"];
+    "case.t05.cont" [label="T05 第二至六轮，五个续画事件", kind="case"];
+    "case.t05.done" [label="T05 在 count=1、line=0 退出", kind="case"];
+    "case.t06.lf" [label="T06 LF 后局部 LY 归零", kind="case"];
+    "case.t07.same_cell" [label="T07 同一格按 A、空格、1 覆写", kind="case"];
+    "case.t07.last" [label="T07 仅末次字体掩码决定该格最终色值", kind="case"];
+    "tty184.kbd_debug" -> "tty184.at" [id="src.kbd.debug", kind="source_call", condition="keycode_debug reaches L112", value_expr="length=strlen(buf); cell=(xpos,0); BLACK/GREEN", evidence_keys="184.K 184.LEN 184.FMT 184.P"];
+    "tty184.kbd_parser" -> "tty184.at" [id="src.kbd.parser", kind="source_call", condition="keycode_parser loop, parsing returns", value_expr="length=1; cell=(0,32); BLACK/GREEN", evidence_keys="184.K 184.P"];
+    "tty184.hpet" -> "tty184.at" [id="src.hpet.at", kind="source_call", condition="DEBUG_show_jiffies after do_timer(1)", value_expr="length=sizeof(buf)=20; cell=(36,0); BLACK/GREEN", evidence_keys="184.HP 184.INIT 184.FMT 184.P"];
+    "tty184.lvt" -> "tty184.at" [id="src.lvt.at", kind="source_call", condition="after lvt_count++; lvt_count % SCALE == 0", value_expr="length=sizeof(buf)=30; cell=(60,0); BLACK/GREEN", evidence_keys="184.LVT 184.FMT 184.P"];
+    "tty184.at" -> "tty184.loop" [id="src.entry", kind="control", condition="function entry", value_expr="local count=line=0; LX,LY passed by value; SX,SY in Pos", evidence_keys="184.T 184.TTY 184.P"];
+    "tty184.loop" -> "tty184.read" [id="src.seek_byte", kind="read", condition="loop entered && line > 0 is false", value_expr="reads go to condition operands or byte argument", evidence_keys="184.E01 184.E03 184.E04 184.E06 184.E08"];
+    "tty184.loop" -> "tty184.tab" [id="src.continue_tab", kind="control", condition="loop entered && line > 0", value_expr="count--; goto Label_tab; zero new input reads", evidence_keys="184.E01 184.E02 184.E07"];
+    "tty184.read" -> "tty184.lf" [id="src.select_lf", kind="control", condition="byte == LF", value_expr="LY++; LX=0", evidence_keys="184.E03"];
+    "tty184.read" -> "tty184.bs" [id="src.select_bs", kind="control", condition="LF false; byte == BS", value_expr="LX--; unsigned LX < 0 false; nested LY < 0 unevaluated", evidence_keys="184.E04 184.T"];
+    "tty184.read" -> "tty184.tab" [id="src.select_tab", kind="control", condition="LF and BS false; byte == TAB", value_expr="line = ((LX + 8) & ~7) - LX", evidence_keys="184.E06"];
+    "tty184.read" -> "tty184.byte" [id="src.select_byte", kind="control", condition="all three comparisons false", value_expr="one more buf[count] evaluation, interpreted as unsigned char", evidence_keys="184.E08"];
+    "tty184.bs" -> "tty184.glyph" [id="src.bs_draw", kind="source_call", condition="after unsigned BS decrement", value_expr="glyph=20; pixel x=SX*XCharSize; pixel y=LY*YCharSize; SY not used", evidence_keys="184.E04 184.E05"];
+    "tty184.tab" -> "tty184.glyph" [id="src.tab_draw", kind="source_call", condition="Label_tab reached", value_expr="line--; glyph=20 x=LX*XCharSize y=LY*YCharSize; then LX++", evidence_keys="184.E07"];
+    "tty184.byte" -> "tty184.glyph" [id="src.byte_draw", kind="source_call", condition="ordinary byte arm reached", value_expr="glyph=(unsigned char)buf[count]; pixel x/y from LX/LY; then LX++", evidence_keys="184.E08"];
+    "tty184.glyph" -> "tty184.index" [id="math.index", kind="mathematical", condition="given tight row and valid unsigned int elements", value_expr="pixel_index=96*(16*cell_y+i)+8*cell_x+j; i in 0..15; j in 0..7", evidence_keys="184.I184 184.E11 184.E12"];
+    "tty184.glyph" -> "tty184.mask" [id="src.mask", kind="data", condition="font picked by unsigned char", value_expr="reset 0x100 per row; test 0x80..0x01; write FRcolor or BKcolor", evidence_keys="184.T 184.FD 184.F 184.E11 184.E12"];
+    "tty184.mask" -> "tty184.bound" [id="src.drawn", kind="control", condition="kputchar returns; branch-local LX++ where present", value_expr="postdraw adjustment", evidence_keys="184.E05 184.E07 184.E08 184.E09 184.E10"];
+    "tty184.lf" -> "tty184.bound" [id="src.nodraw_lf", kind="control", condition="newline branch finishes", value_expr="post-LF LX/LY to boundary checks", evidence_keys="184.E03 184.E09 184.E10"];
+    "tty184.bound" -> "tty184.wrap_x" [id="src.wrap_x", kind="state", condition="LX >= columns", value_expr="SY++; LX=0; LY and SX untouched", evidence_keys="184.E09"];
+    "tty184.wrap_x" -> "tty184.wrap_y" [id="src.wrap_y_after_x", kind="state", condition="LY >= rows after horizontal branch", value_expr="LY=0; SY is not the tested value", evidence_keys="184.E09 184.E10"];
+    "tty184.bound" -> "tty184.wrap_y" [id="src.wrap_y_only", kind="state", condition="LX < columns && LY >= rows", value_expr="LY=0", evidence_keys="184.E09 184.E10"];
+    "tty184.bound" -> "tty184.tail" [id="src.no_wrap", kind="control", condition="LX < columns && LY < rows", value_expr="no normalization writes", evidence_keys="184.E09 184.E10"];
+    "tty184.wrap_x" -> "tty184.tail" [id="src.after_x", kind="control", condition="LY < rows", value_expr="no LY reset", evidence_keys="184.E09 184.E10"];
+    "tty184.wrap_y" -> "tty184.tail" [id="src.after_y", kind="control", condition="LY reset completed", value_expr="continue to tail", evidence_keys="184.T 184.E10"];
+    "tty184.tail" -> "tty184.loop" [id="src.tail", kind="control", condition="iteration completed", value_expr="count++", evidence_keys="184.E01"];
+    "tty184.loop" -> "tty184.return" [id="src.exit", kind="control", condition="count < length false and line zero", value_expr="fall through; no value", evidence_keys="184.E01 184.T"];
+    "tty184.mask" -> "tty184.real" [id="boundary.real", kind="unknown", condition="actual invocation and geometry not provided", value_expr="runtime, mapping, pitch, and actual visibility need independent evidence", evidence_keys="184.V 184.H95 184.H96"];
+    "tty184.loop" -> "case.t01.done" [id="t01.empty", kind="model", condition="T01: count=0; length=0; line=0", value_expr="zero reads, zero font calls, zero pixel writes; void", evidence_keys="184.I184 184.E01"];
+    "tty184.byte" -> "case.t02.nul" [id="t02.nul", kind="model", condition="T02 iteration 3, input index 2 in explicit length", value_expr="glyph=00; cell=(3,1); origin=(24,16); all 128 background", evidence_keys="184.I184 184.E08 184.F"];
+    "tty184.bs" -> "case.t03.bs" [id="t03.bs_square", kind="model", condition="T03 iteration 1, before LX=6 LY=2 SX=2 SY=1", value_expr="LX=5 LY=2 SX=2 SY=1; draw space from SX=2,LY=2 at (2,2), pixel (16,32)", evidence_keys="184.I184 184.E04 184.E05"];
+    "tty184.wrap_x" -> "case.t04.wrap" [id="t04.last_column", kind="model", condition="T04 first A at cell (11,1); LX reaches 12", value_expr="LX:11->12->0; LY=1; SX=3; SY:2->3; next B uses LX=0,LY=1", evidence_keys="184.I184 184.E08 184.E09 184.E10"];
+    "tty184.tab" -> "case.t05.first" [id="t05.first_space", kind="model", condition="T05 iteration 1; count=0 length=1; input 09", value_expr="line:0->6->5, count:0->1; paint (10,1)", evidence_keys="184.I184 184.E06 184.E07"];
+    "case.t05.first" -> "case.t05.cont" [id="t05.follow_spaces", kind="model", condition="T05 iterations 2..6 enter via line with count=length=1", value_expr="line:5->4->3->2->1->0; count 1->0->1 each time; (11,1) then (0..3,1); SY:0->1 when wrapping LX", evidence_keys="184.I184 184.E01 184.E02 184.E07 184.E09"];
+    "case.t05.cont" -> "case.t05.done" [id="t05.finish", kind="model", condition="after fifth continuation", value_expr="count=1 line=0; LX=4 LY=1 SX=2 SY=1; no more draws", evidence_keys="184.I184 184.E01"];
+    "tty184.wrap_y" -> "case.t06.lf" [id="t06.last_row_lf", kind="model", condition="T06 LF advances LY from 3 to 4", value_expr="LX=0 LY=0 SX=8 SY=1; later A draws at (0,0)", evidence_keys="184.I184 184.E03 184.E10"];
+    "tty184.glyph" -> "case.t07.same_cell" [id="t07.repeated", kind="model", condition="T07 stable valid geometry; all three calls select the same (6,2)", value_expr="origin (48,32); glyph 41 -> 20 -> 31", evidence_keys="184.I184 184.E05 184.E08 184.F"];
+    "case.t07.same_cell" -> "case.t07.last" [id="t07.last_owner", kind="model", condition="T07 three sequential calls write both colors", value_expr="384 assignments, 128 different indices, last owner event 3; 19 FG and 109 BG there", evidence_keys="184.I184 184.E11 184.E12 184.F"];
+  }
+}
