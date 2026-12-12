@@ -1,0 +1,174 @@
+/*
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+record_type: keyboard_scancode_directed_paths
+evidence_class: 固定源码的控制和数据有向路径及选定案例的建模对应
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-43
+author_task_id: 01a2690d-4b78-7e51-9a1c-1844ed3d55d6
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+publication_status: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+phase: 2
+read_channel: X14 本机固定 Git 对象、本人首次 GitHub GET 与已核原始记录
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/253-kernel-keyboard-scancode-consumption-contract.md
+- mykernel/arch/x86_64/myos/keyboard.c
+- mykernel/arch/x86_64/include/obsolete/keyboard.h
+- mykernel/arch/x86_64/include/obsolete/device.h
+- mykernel/drivers/char/myos_tty.c
+- mykernel/drivers/char/tty_io.c
+- mykernel/include/linux/device/tty.h
+- mykernel/include/linux/kernel/bits.h
+- mykernel/scripts/options_flags.cmake
+input_identities:
+  I183:
+    path: agent-workspace/lead/MYOS2-LEAD-002/253-kernel-keyboard-scancode-consumption-contract.md
+    commit_short12: 3f423bc3a9b7
+    blob_short12: 33b3c5a2c719
+    physical_lines: [[2, 27], [249, 268], [272, 302]]
+    use: 正式 253 的身份、八例、两路要求与证据规则
+  K:
+    path: mykernel/arch/x86_64/myos/keyboard.c
+    commit_short12: a039d9803ade
+    blob_short12: a40b5c7e56b3
+    physical_lines: [[9, 24], [73, 86], [133, 141], [146, 165], [167, 279], [284, 424]]
+    use: 键盘持久状态、取码契约、解析定义及两张静态表
+  H:
+    path: mykernel/arch/x86_64/include/obsolete/keyboard.h
+    commit_short12: a039d9803ade
+    blob_short12: 4cf407b6b28d
+    physical_lines: [[23, 30], [48, 49]]
+    use: 码宽边界、表尺寸、三种特殊值及 FLAG_BREAK
+  D:
+    path: mykernel/arch/x86_64/include/obsolete/device.h
+    commit_short12: a039d9803ade
+    blob_short12: a97a1162420f
+    physical_lines: [[20, 23]]
+    use: 解析器返回 char 的声明
+  T:
+    path: mykernel/drivers/char/myos_tty.c
+    commit_short12: a039d9803ade
+    blob_short12: 439f0c43b10f
+    physical_lines: [[1, 13], [66, 84]]
+    use: 入口包含、暂存分配、循环、复制与返回
+  F:
+    path: mykernel/drivers/char/tty_io.c
+    commit_short12: a039d9803ade
+    blob_short12: 41084fc78b21
+    physical_lines: [[92, 95], [111, 114], [156, 170]]
+    use: 两张操作表及各自注册调用
+  P:
+    path: mykernel/include/linux/device/tty.h
+    commit_short12: a039d9803ade
+    blob_short12: 24b023cd1a80
+    physical_lines: [[526, 530]]
+    use: TTY 读回调原型
+  B:
+    path: mykernel/include/linux/kernel/bits.h
+    commit_short12: a039d9803ade
+    blob_short12: cd48aca4a178
+    physical_lines: [[12, 15]]
+    use: 树中的 BITS_PER_BYTE 候选定义
+  FLAGS_T:
+    path: mykernel/scripts/options_flags.cmake
+    commit_short12: a039d9803ade
+    blob_short12: 6019436417ad
+    physical_lines: [[1, 85]]
+    use: 固定 CMake 文本及 L41 历史金丝雀
+status: final
+open_questions:
+- MyOS2:183:U183-01 活动翻译单元、头、字符集和目标 ABI 的证据。
+- MyOS2:183:U183-02 字节实际可用性、设备和并发、注册及用户侧复制的观察。
+*/
+digraph keyboard_scancode_consumption_183 {
+  // Nodes
+  "tty.tty_table" [label="tty_fops.read", kind="registration"];
+  "tty.console_table" [label="console_fops.read", kind="registration"];
+  "tty.tty_init" [label="tty_cdev using tty_fops", kind="registration"];
+  "tty.console_init" [label="console_cdev using console_fops", kind="registration"];
+  "tty.read" [label="myos_tty_read", kind="call"];
+  "tty.quota" [label="counter < count", kind="condition"];
+  "kbd.parse" [label="kbd_parse_scancode", kind="call"];
+  "kbd.byte" [label="kbd_get_scancode returns one byte when supplied", kind="read"];
+  "kbd.head" [label="first byte x", kind="data"];
+  "kbd.pause" [label="E1 assigns PAUSEBREAK before tail", kind="data"];
+  "kbd.pause_tail" [label="compare five tail positions in order", kind="condition"];
+  "kbd.e0" [label="E0 overwrites x with second byte", kind="read"];
+  "kbd.print" [label="check two nested Print Screen suffix bytes", kind="condition"];
+  "kbd.right" [label="right Ctrl/Alt state assignment", kind="state"];
+  "kbd.key_guard" [label="if (key == 0)", kind="condition"];
+  "kbd.row" [label="ordinary row and preliminary make", kind="data"];
+  "kbd.column" [label="column determined by preceding left-or-right Shift", kind="data"];
+  "kbd.load" [label="read keyrow[column]", kind="data"];
+  "kbd.left" [label="left modifiers and both Shift states", kind="state"];
+  "kbd.release" [label="ordinary default clears key on release", kind="condition"];
+  "kbd.return" [label="return key from parser", kind="return"];
+  "tty.nonzero" [label="TTY tests key != 0", kind="condition"];
+  "tty.store" [label="tmpbuf[counter] = key then counter++", kind="data"];
+  "tty.copy" [label="copy_to_user length counter and then free tmpbuf", kind="call"];
+  "tty.return" [label="return counter", kind="return"];
+  "case.k02.left_release" [label="K02 call 3 consumed aa; shift_l=0, shift_r=1", kind="case"];
+  "case.k02.digit" [label="K02 call 4 reads 02 and uses column 1", kind="case"];
+  "case.k02.write" [label="K02 first output 0x21 at index 0", kind="case"];
+  "case.k05.release" [label="K05 call 2 matches e0 b7 e0 aa", kind="case"];
+  "case.k05.result" [label="K05 parser release returns PRINTSCREEN", kind="case"];
+  "case.k05.write" [label="K05 second output 0x02 at index 1", kind="case"];
+  "case.k08.request" [label="K08 call 2 requests input position 5 at pause index 3", kind="case"];
+  "case.k08.await" [label="K08 given input exhausted; outstanding get; no return edge", kind="boundary"];
+  // Edges
+  "tty.tty_table" -> "tty.tty_init" [id="f.tty_init", kind="data", condition="cdev_init(&tty_cdev, &tty_fops)", value_expr="tty_fops passed; registration outcome unobserved", evidence_keys="OF"];
+  "tty.console_table" -> "tty.console_init" [id="f.console_init", kind="data", condition="cdev_init(&console_cdev, &console_fops)", value_expr="console_fops passed; registration outcome unobserved", evidence_keys="OF"];
+  "tty.tty_table" -> "tty.read" [id="f.tty_read", kind="data", condition="tty_fops .read initializer", value_expr="myos_tty_read", evidence_keys="OF OP"];
+  "tty.console_table" -> "tty.read" [id="f.console_read", kind="data", condition="console_fops .read initializer", value_expr="myos_tty_read", evidence_keys="OF OP"];
+  "tty.read" -> "tty.quota" [id="t.start", kind="control", condition="enter read with valid allocation in model", value_expr="counter = 0", evidence_keys="OT E10"];
+  "tty.quota" -> "kbd.parse" [id="t.iterate", kind="control", condition="counter < count", value_expr="call kbd_parse_scancode()", evidence_keys="E10"];
+  "kbd.parse" -> "kbd.byte" [id="k.get_first", kind="read", condition="initial parser read", value_expr="kbd_get_scancode()", evidence_keys="E01 OG"];
+  "kbd.byte" -> "kbd.head" [id="k.assign_x", kind="data", condition="first read returns", value_expr="x = returned byte", evidence_keys="E01 OG"];
+  "kbd.head" -> "kbd.pause" [id="k.pause_detect", kind="control", condition="x == 0xe1", value_expr="key = PAUSEBREAK (0x01); make stays 0", evidence_keys="E01 E02 OH"];
+  "kbd.pause" -> "kbd.pause_tail" [id="k.pause_loop", kind="control", condition="i = 1; i < 6", value_expr="compare kbd_get_scancode() with pausebreak_scode[i]", evidence_keys="E02 OPA OG"];
+  "kbd.pause_tail" -> "kbd.byte" [id="k.pause_more", kind="read", condition="one tail call for each reached i", value_expr="read before completing comparison; one request for i=3 in K08", evidence_keys="E02 OG"];
+  "kbd.pause_tail" -> "kbd.key_guard" [id="k.pause_match", kind="control", condition="all five returned bytes equal table", value_expr="key remains 0x01; i becomes 6", evidence_keys="E02 OPA OK"];
+  "kbd.pause_tail" -> "kbd.key_guard" [id="k.pause_mismatch", kind="control", condition="a tail comparison differs", value_expr="key = 0 and break; x stays 0xe1; not exercised", evidence_keys="E02 OK"];
+  "kbd.head" -> "kbd.e0" [id="k.ext_detect", kind="control", condition="x != 0xe1 and x == 0xe0", value_expr="enter E0 branch", evidence_keys="OK"];
+  "kbd.e0" -> "kbd.byte" [id="k.ext_get", kind="read", condition="E0 branch first fetch is returned as x", value_expr="switch selects second byte", evidence_keys="OK OG"];
+  "kbd.e0" -> "kbd.print" [id="k.print_case", kind="control", condition="second byte is 0x2a or 0xb7", value_expr="next expected 0xe0; then 0x37 or 0xaa", evidence_keys="OK E03 E04"];
+  "kbd.print" -> "kbd.byte" [id="k.print_extra", kind="read", condition="first nested check passed before fourth total read", value_expr="one get per reached check; x remains second byte", evidence_keys="OK E03 E04 OG"];
+  "kbd.print" -> "kbd.key_guard" [id="k.print_match", kind="control", condition="both nested checks true", value_expr="key=0x02; make=1 for 2a or 0 for b7", evidence_keys="E03 E04 OH OK"];
+  "kbd.print" -> "kbd.key_guard" [id="k.print_mismatch", kind="control", condition="a reached nested check is false", value_expr="key remains 0; no fourth read when first nested check false; not exercised", evidence_keys="E03 E04 OK"];
+  "kbd.e0" -> "kbd.right" [id="k.right_case", kind="state", condition="second byte in 1d, 9d, 38, b8", value_expr="write ctrl_r or alt_r; make remains 0", evidence_keys="E05 OK"];
+  "kbd.right" -> "kbd.key_guard" [id="k.right_nonzero", kind="data", condition="right state assigned", value_expr="key=OTHERKEY (0x04) for press and release", evidence_keys="E05 OH OK"];
+  "kbd.e0" -> "kbd.key_guard" [id="k.ext_default", kind="control", condition="switch default, e.g. e0 48", value_expr="key=0x04; no persistent assignment", evidence_keys="OH OK"];
+  "kbd.head" -> "kbd.key_guard" [id="k.ordinary", kind="control", condition="first byte is neither e1 nor e0", value_expr="key still 0", evidence_keys="E01 OK"];
+  "kbd.key_guard" -> "kbd.return" [id="k.guard_nonzero", kind="control", condition="key != 0", value_expr="ordinary branch skipped", evidence_keys="OK"];
+  "kbd.key_guard" -> "kbd.row" [id="k.guard_zero", kind="control", condition="key == 0", value_expr="make=(x & FLAG_BREAK ? 0:1); row=(x & 0x7f)*2", evidence_keys="E06 OH OK"];
+  "kbd.row" -> "kbd.column" [id="k.row_column", kind="data", condition="ordinary block entered before modifier switch", value_expr="column 0 unless shift_l || shift_r -> 1", evidence_keys="E06 E07"];
+  "kbd.column" -> "kbd.load" [id="k.column_value", kind="data", condition="read keyrow[column]", value_expr="flat index=2*h+column; x masked to h", evidence_keys="E06 E07 OM"];
+  "kbd.load" -> "kbd.left" [id="k.update_left", kind="state", condition="masked row in 2a,36,1d,38", value_expr="assign corresponding modifier=make; set key=0", evidence_keys="E08 OK E07"];
+  "kbd.left" -> "kbd.return" [id="k.left_return", kind="control", condition="selected modifier case breaks", value_expr="key=0", evidence_keys="E08 OK"];
+  "kbd.load" -> "kbd.release" [id="k.check_release", kind="control", condition="ordinary switch default", value_expr="if (!make) key=0; otherwise keep loaded key", evidence_keys="E09 OK"];
+  "kbd.release" -> "kbd.return" [id="k.ordinary_return", kind="control", condition="ordinary default case breaks", value_expr="key is retained value or cleared zero", evidence_keys="E09 OK"];
+  "kbd.return" -> "tty.nonzero" [id="t.parsed", kind="data", condition="parser returned", value_expr="initialize this iteration char key", evidence_keys="OK E10"];
+  "tty.nonzero" -> "tty.quota" [id="t.zero", kind="control", condition="key == 0", value_expr="no temporary-buffer write and no increment", evidence_keys="E10 E11"];
+  "tty.nonzero" -> "tty.store" [id="t.nonzero", kind="control", condition="key != 0", value_expr="write at old counter, then increment", evidence_keys="E11"];
+  "tty.store" -> "tty.quota" [id="t.recheck", kind="control", condition="after increment", value_expr="compare updated counter with count", evidence_keys="E10 E11"];
+  "tty.quota" -> "tty.copy" [id="t.quota_met", kind="control", condition="counter < count is false in a finished example", value_expr="copy_to_user(buf,tmpbuf,counter); cplen stores opaque return; then free", evidence_keys="E10 E12"];
+  "tty.copy" -> "tty.return" [id="t.ret_count", kind="data", condition="copy and free returned in model", value_expr="return counter; cplen unused in return expression", evidence_keys="E12"];
+  "kbd.left" -> "case.k02.left_release" [id="k02.release_projection", kind="model", condition="K02 call 3; input position 3 = aa; prior shift=(1,1)", value_expr="shift_l=0; shift_r=1; key=0", evidence_keys="I183 E06 E07 E08"];
+  "case.k02.left_release" -> "case.k02.digit" [id="k02.next_column", kind="model", condition="K02 call 4; input position 4 = 02; shift=(0,1)", value_expr="row=0x02; column=1; flat_index=5", evidence_keys="I183 E06 E07 OM"];
+  "case.k02.digit" -> "case.k02.write" [id="k02.first_write", kind="model", condition="K02 call 4; ordinary return 0x21 != 0", value_expr="tmpbuf[0]=0x21; counter 0 -> 1", evidence_keys="I183 E07 OM E11"];
+  "kbd.print" -> "case.k05.release" [id="k05.suffix_projection", kind="model", condition="K05 call 2 positions 5..8", value_expr="both nested comparisons pass", evidence_keys="I183 E04 OK"];
+  "case.k05.release" -> "case.k05.result" [id="k05.release_to_tty", kind="model", condition="K05 release match, if(key==0) false", value_expr="key=0x02; make=0; six persistent states unchanged", evidence_keys="I183 E04 OH OK"];
+  "case.k05.result" -> "case.k05.write" [id="k05.second_write", kind="model", condition="K05 call 2 returned nonzero; prior counter=1", value_expr="tmpbuf[1]=0x02; counter 1 -> 2; input position 9 unused", evidence_keys="I183 E10 E11 OK"];
+  "kbd.pause_tail" -> "case.k08.request" [id="k08.request_projection", kind="model", condition="K08 call 2; i=3 after two successful tail comparisons", value_expr="fifth total get request; expected table byte 0xe1", evidence_keys="I183 E02 OPA OG"];
+  "case.k08.request" -> "case.k08.await" [id="k08.input_exhausted", kind="model", condition="K08 position 5 has no supplied return", value_expr="i=3, x=0xe1, key=0x01 local, make=0; no completed comparison, parser return, copy or callback return", evidence_keys="I183 E02 OPA E10 E12"];
+}
