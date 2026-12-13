@@ -1,0 +1,230 @@
+/*
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-PROTOCOL-CLASSIFICATION-194
+role: author
+product: kernel-ata-protocol-classification-paths.dot
+record_type: protocol_dispatch_graph_dot
+evidence_class: 同一有向结构的 DOT 文本与旧图补正注释
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-54
+author_task_id: 01a26fb9-7420-7490-866e-7b90cf8c630b
+produced_by: gpt-6.2-sol
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+model_per_owner: gpt-6.2-sol / max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X15
+coordinator_task_id: 01a26a95-55c4-74d2-9dcc-b5e70c61629d
+coordinator_model_per_owner: gpt-6.3-astra / ultra
+date: '2026-12-13'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+historical_master_short12: e8e60cd19540
+direct_master_short12: 265f8a5a04cd
+lead_short12: 9fd9d54f51f3
+exec_parent_short12: 6d5a42f56122
+read_channel: mixed
+read_channel_detail: 固定本机 Git 原字节与普通值。本人首次 G00 和固定入参另以 GitHub GET 核回。
+status: final
+author_state: FROZEN_CANDIDATE
+publication_status: PENDING_X15_PUBLICATION
+mainline_acceptance: PENDING
+actual_G04: PENDING_X15_PUBLICATION
+full_local_P9: NOT_RUN
+project_runtime: NOT_RUN
+project_programs_and_scripts: NOT_RUN
+preprocess: NOT_RUN
+build: NOT_RUN
+link: NOT_RUN
+graphviz: NOT_RUN
+vm: NOT_RUN
+real_io: NOT_RUN
+security_tests: NOT_RUN
+open_questions:
+- CORE-KERNEL-ATA-FLUSH-CAPABILITY-193::R193-01 已补正，待具名独审。
+- MyOS2:194:U194-01 待能对应固定源的装入对象，以及同一命令的分支输入和去向记录。
+- 延期件保留 43 个既有技术待证的完整 ID 和原重开条件。
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md
+- mykernel/include/linux/drivers/ata.h
+- mykernel/include/linux/drivers/libata.h
+- mykernel/drivers/ata/libata-core.c
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/kernel-ata-flush-capability-paths.dot
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md
+input_versions:
+  I:
+    path: agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md
+    commit_short12: 9fd9d54f51f3
+    git_blob_short12: 80dd0d797328
+    sha256_short12: d21473c50737
+    bytes: 58588
+    source_identity: 264 设计者 MYOS2-LEAD-002-CODEX-DESIGN-194 / 01a26fa9-f977-7bf1-9d3b-65731e08617c / gpt-6.2-astra / max，及协调发表人
+    source_identity_lines:
+    - 7
+    - 16
+    uses:
+    - lines:
+      - 626
+      - 635
+      data: 264 实际发表的输入表、八案 ID 和协议名
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L626-L635
+      symbol: P01–P08 输入表
+    - lines:
+      - 608
+      - 620
+      data: 六处补正、四条旧边与独立判闭条件。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L608-L620
+  A:
+    path: mykernel/include/linux/drivers/ata.h
+    commit_short12: a039d9803ade
+    git_blob_short12: 3914125da6b4
+    sha256_short12: 5a395f378934
+    bytes: 35708
+    source_identity: 许可与版权
+    source_identity_lines:
+    - 1
+    - 5
+    uses:
+    - lines:
+      - 525
+      - 528
+      data: 四个协议标志的移位赋值
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L525-L528
+      symbol: enum ata_prot_flags
+    - lines:
+      - 532
+      - 539
+      data: 八个协议枚举的右侧表达式
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L532-L539
+      symbol: enum ata_prot_flags
+    - lines:
+      - 59
+      - 59
+      data: ATA_ID_LBA_CAPACITY 起点 60。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L59
+      symbol: 取容量的条件／枚举／宏
+    - lines:
+      - 82
+      - 82
+      data: ATA_ID_LBA_CAPACITY_2 起点 100。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L82
+      symbol: 取容量的条件／枚举／宏
+    - lines:
+      - 575
+      - 578
+      data: ata_id_u32 对起点与起点加 1 分别放在位移 0、16。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L575-L578
+      symbol: 取容量的条件／枚举／宏
+    - lines:
+      - 579
+      - 584
+      data: ata_id_u64 对起点至起点加 3 分别放在位移 0、16、32、48。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L579-L584
+      symbol: 取容量的条件／枚举／宏
+  H:
+    path: mykernel/include/linux/drivers/libata.h
+    commit_short12: a039d9803ade
+    git_blob_short12: 5dc4e0c52afc
+    sha256_short12: 6f97920a0ea2
+    bytes: 72567
+    source_identity: 许可与版权
+    source_identity_lines:
+    - 1
+    - 4
+    uses:
+    - lines:
+      - 1034
+      - 1036
+      data: DMA 分类签名及按位与返回式
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1034-L1036
+      symbol: ata_is_dma
+  C:
+    path: mykernel/drivers/ata/libata-core.c
+    commit_short12: a039d9803ade
+    git_blob_short12: 7a887ba536b6
+    sha256_short12: 024bf7b1c0ed
+    bytes: 14040
+    source_identity: 文件名、许可与版权
+    source_identity_lines:
+    - 1
+    - 6
+    uses:
+    - lines:
+      - 510
+      - 514
+      data: 分支谓词和两个完整被调名
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L510-L514
+      symbol: myos_ata_qc_issue
+    - lines:
+      - 66
+      - 73
+      data: ata_id_n_sectors 的 LBA 分段。按 ata_id_has_lba48(id) 选择 ata_id_u64 与 ATA_ID_LBA_CAPACITY_2，或 ata_id_u32 与 ATA_ID_LBA_CAPACITY。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L66-L73
+      symbol: 取容量的条件／枚举／宏
+  G193:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/kernel-ata-flush-capability-paths.dot
+    commit_short12: 6d5a42f56122
+    git_blob_short12: f9958b8068c4
+    sha256_short12: 081def53daa8
+    bytes: 10808
+    source_identity: MYOS2-LEAD-002-CODEX-EXEC-53 / 01a26f88-aeea-7cc2-85c2-c59ab2e87268 / gpt-6.2-sol / max
+    source_identity_lines:
+    - 10
+    - 17
+    uses:
+    - lines:
+      - 64
+      - 64
+      data: G193-reg 原用途与旧窗。DOT 头部 C 键下的来源登记
+      url: https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/kernel-ata-flush-capability-paths.dot#L64
+    - lines:
+      - 96
+      - 96
+      data: G193-key 原用途与旧窗。DOT 注释中的 CAPACITY 键
+      url: https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/kernel-ata-flush-capability-paths.dot#L96
+  R:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md
+    commit_short12: 9fd9d54f51f3
+    git_blob_short12: ad3a61f8b018
+    sha256_short12: e45b0c7f9ca5
+    bytes: 30168
+    source_identity: 发表采纳人 MYOS2-A-X15 / 01a26a95-55c4-74d2-9dcc-b5e70c61629d / gpt-6.3-astra / ultra，内嵌独审 MYOS2-LEAD-002-CODEX-REVIEW-193 / 01a26f9d-59ae-7452-b80a-e823c05e2214 / gpt-6.2-astra / max
+    source_identity_lines:
+    - 28
+    - 46
+    uses:
+    - lines:
+      - 264
+      - 266
+      data: R193-01 具名退回和可选补正方式。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md#L264-L266
+---
+*/
+digraph protocol_dispatch_194 {
+  graph [rankdir="LR"];
+  // evidence_keys_begin
+  // evidence_key INPUT {"source": "I", "path": "agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md", "commit_short12": "9fd9d54f51f3", "lines": [626, 635], "data": "264 实际发表的输入表、八案 ID 和协议名", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L626-L635", "symbol": "P01–P08 输入表"}
+  // evidence_key BITS {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [525, 528], "data": "四个协议标志的移位赋值", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L525-L528", "symbol": "enum ata_prot_flags"}
+  // evidence_key ENUM {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [532, 539], "data": "八个协议枚举的右侧表达式", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L532-L539", "symbol": "enum ata_prot_flags"}
+  // evidence_key DMA {"source": "H", "path": "mykernel/include/linux/drivers/libata.h", "commit_short12": "a039d9803ade", "lines": [1034, 1036], "data": "DMA 分类签名及按位与返回式", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1034-L1036", "symbol": "ata_is_dma"}
+  // evidence_key ISSUE {"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [510, 514], "data": "分支谓词和两个完整被调名", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L510-L514", "symbol": "myos_ata_qc_issue"}
+  // evidence_keys_end
+  // nodes_begin
+  "drivers.ata.protocol_input" [label="协议输入", kind="model_input"];
+  "drivers.ata.protocol_dma" [label="DMA 判定", kind="source_predicate"];
+  "drivers.ata.protocol_pio_callee" [label="myos_ata_pio_qc_issue", kind="source_callee_name"];
+  "drivers.ata.protocol_dma_callee" [label="myos_ata_dma_qc_issue", kind="source_callee_name"];
+  // nodes_end
+  // edges_begin
+  "drivers.ata.protocol_input" -> "drivers.ata.protocol_dma" [id="protocol.input_to_dma", kind="model_input_to_source_predicate", condition="P01–P08 任一具名输入", value_expr="ata_is_dma(prot): bool(prot & ATA_PROT_FLAG_DMA)", case_ids="[\"P01\", \"P02\", \"P03\", \"P04\", \"P05\", \"P06\", \"P07\", \"P08\"]", evidence_keys="[\"INPUT\", \"BITS\", \"ENUM\", \"DMA\"]"];
+  "drivers.ata.protocol_dma" -> "drivers.ata.protocol_pio_callee" [id="protocol.dma_false", kind="source_callee_selection", condition="!ata_is_dma(qc->tf.protocol)", value_expr="myos_ata_pio_qc_issue(qc)", case_ids="[\"P01\", \"P02\", \"P04\", \"P06\", \"P07\"]", evidence_keys="[\"INPUT\", \"BITS\", \"ENUM\", \"DMA\", \"ISSUE\"]"];
+  "drivers.ata.protocol_dma" -> "drivers.ata.protocol_dma_callee" [id="protocol.dma_true", kind="source_callee_selection", condition="ata_is_dma(qc->tf.protocol)", value_expr="myos_ata_dma_qc_issue(qc)", case_ids="[\"P03\", \"P05\", \"P08\"]", evidence_keys="[\"INPUT\", \"BITS\", \"ENUM\", \"DMA\", \"ISSUE\"]"];
+  // edges_end
+  // R193-01 的两处旧 DOT 独立补正。旧边与本批有向图分开定位。
+  // correction {"correction_id": "G193-reg", "old_record": {"source": "G193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/kernel-ata-flush-capability-paths.dot", "commit_short12": "6d5a42f56122", "lines": [64, 64], "data": "DOT 头部 C 键下的来源登记", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/kernel-ata-flush-capability-paths.dot#L64"}, "original_use": "LBA 下按 LBA48 条件选 W100–W103 或 W60–W61 容量路径", "original_source": {"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [66, 73], "data": "旧窗实际给出 LBA 门、LBA48 条件与两组宏及枚举符号。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L66-L73"}, "corrected_use": "LBA 守卫后选择容量读法。由两个枚举号和取字宏逐字确定起点及字位。", "word_sources": [{"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [66, 73], "data": "ata_id_n_sectors 的 LBA 分段。按 ata_id_has_lba48(id) 选择 ata_id_u64 与 ATA_ID_LBA_CAPACITY_2，或 ata_id_u32 与 ATA_ID_LBA_CAPACITY。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L66-L73"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [59, 59], "data": "ATA_ID_LBA_CAPACITY 起点 60。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L59"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [82, 82], "data": "ATA_ID_LBA_CAPACITY_2 起点 100。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L82"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [575, 578], "data": "ata_id_u32 对起点与起点加 1 分别放在位移 0、16。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L575-L578"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [579, 584], "data": "ata_id_u64 对起点至起点加 3 分别放在位移 0、16、32、48。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L579-L584"}], "word_paths": [{"ata_id_has_lba": true, "ata_id_has_lba48": false, "enum_member": "ATA_ID_LBA_CAPACITY", "macro": "ata_id_u32", "start_word": 60, "word_shifts": [{"word": 60, "shift_bits": 0}, {"word": 61, "shift_bits": 16}]}, {"ata_id_has_lba": true, "ata_id_has_lba48": true, "enum_member": "ATA_ID_LBA_CAPACITY_2", "macro": "ata_id_u64", "start_word": 100, "word_shifts": [{"word": 100, "shift_bits": 0}, {"word": 101, "shift_bits": 16}, {"word": 102, "shift_bits": 32}, {"word": 103, "shift_bits": 48}]}]}
+  // correction {"correction_id": "G193-key", "old_record": {"source": "G193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/kernel-ata-flush-capability-paths.dot", "commit_short12": "6d5a42f56122", "lines": [96, 96], "data": "DOT 注释中的 CAPACITY 键", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/kernel-ata-flush-capability-paths.dot#L96"}, "original_use": "LBA 下按 LBA48 条件选 W100–W103 或 W60–W61 容量路径", "original_source": {"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [66, 73], "data": "旧窗实际给出 LBA 门、LBA48 条件与两组宏及枚举符号。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L66-L73"}, "corrected_use": "LBA 守卫后选择容量读法。由两个枚举号和取字宏逐字确定起点及字位。", "word_sources": [{"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [66, 73], "data": "ata_id_n_sectors 的 LBA 分段。按 ata_id_has_lba48(id) 选择 ata_id_u64 与 ATA_ID_LBA_CAPACITY_2，或 ata_id_u32 与 ATA_ID_LBA_CAPACITY。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L66-L73"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [59, 59], "data": "ATA_ID_LBA_CAPACITY 起点 60。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L59"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [82, 82], "data": "ATA_ID_LBA_CAPACITY_2 起点 100。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L82"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [575, 578], "data": "ata_id_u32 对起点与起点加 1 分别放在位移 0、16。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L575-L578"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [579, 584], "data": "ata_id_u64 对起点至起点加 3 分别放在位移 0、16、32、48。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L579-L584"}], "word_paths": [{"ata_id_has_lba": true, "ata_id_has_lba48": false, "enum_member": "ATA_ID_LBA_CAPACITY", "macro": "ata_id_u32", "start_word": 60, "word_shifts": [{"word": 60, "shift_bits": 0}, {"word": 61, "shift_bits": 16}]}, {"ata_id_has_lba": true, "ata_id_has_lba48": true, "enum_member": "ATA_ID_LBA_CAPACITY_2", "macro": "ata_id_u64", "start_word": 100, "word_shifts": [{"word": 100, "shift_bits": 0}, {"word": 101, "shift_bits": 16}, {"word": 102, "shift_bits": 32}, {"word": 103, "shift_bits": 48}]}]}
+  // R193-01 OPEN / CORRECTED_AWAITING_INDEPENDENT_REVIEW
+}
