@@ -1,0 +1,179 @@
+/*
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-PACKED-BCD-174
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-02'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+status: final
+open_questions: []
+phase: 2
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-34
+author_instance_id: 01a23590-9951-73b0-94e8-20bd5c556891
+author_role: 第174批后台作者
+publisher_designated: MYOS2-A-X14
+client_selected_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+record_type: kernel_packed_bcd_relationships
+evidence_class: 固定词法、分支、值流和返回关系
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/244-kernel-packed-bcd-contract.md
+- mykernel/include/linux/kernel/bcd.h
+- mykernel/lib/bcd.c
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/243-kernel-endian-arith-arrays-contract.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+- mykernel/include/linux/kernel/byteorder/generic.h
+- mykernel/include/uapi/linux/swab.h
+- mykernel/include/uapi/linux/byteorder/little_endian.h
+- mykernel/include/uapi/linux/byteorder/big_endian.h
+supersedes:
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+overlay_base_commit_short12: 1cd9d0d67812
+---
+*/
+digraph kernel_packed_bcd {
+  rankdir=LR;
+
+  // 第 174 批 BCD 图
+  "bin2bcd" [kind="CONDITIONAL_MACRO", label="bin2bcd", locators="E02"];
+  "bin2bcd.x" [kind="SCALAR_VALUE", label="稳定普通实参 x", locators="E02"];
+  "bin2bcd.probe" [kind="BUILTIN_TEST_EXPRESSION", label="__builtin_constant_p((u8 )(x))", locators="E02 O05 O06"];
+  "const_bin2bcd" [kind="ARITHMETIC_MACRO", label="const_bin2bcd 替换式 ((((x) / 10) << 4) + (x) % 10)", locators="E02 E04"];
+  "_bin2bcd" [kind="FUNCTION_DEFINITION", label="_bin2bcd", locators="O04 E07"];
+  "_bin2bcd.expression" [kind="C_ARITHMETIC_EXPRESSION", label="((val / 10) << 4) + val % 10", locators="E07"];
+  "_bin2bcd.return" [kind="RETURN_VALUE", label="return 转为 unsigned char", locators="O04 E07"];
+  "bin2bcd.result" [kind="CONDITIONAL_EXPRESSION_RESULT", label="条件结果为 int 或 unsigned int，依 x 的类型", locators="E02 O04"];
+  "bcd2bin" [kind="CONDITIONAL_MACRO", label="bcd2bin", locators="E01"];
+  "bcd2bin.x" [kind="SCALAR_VALUE", label="稳定普通实参 x", locators="E01"];
+  "bcd2bin.probe" [kind="BUILTIN_TEST_EXPRESSION", label="__builtin_constant_p((u8 )(x))", locators="E01 O05 O06"];
+  "const_bcd2bin" [kind="ARITHMETIC_MACRO", label="const_bcd2bin 替换式 (((x) & 0x0f) + ((x) >> 4) * 10)", locators="E01 E03"];
+  "_bcd2bin" [kind="FUNCTION_DEFINITION", label="_bcd2bin", locators="O03 E06"];
+  "_bcd2bin.expression" [kind="C_ARITHMETIC_EXPRESSION", label="(val & 0x0f) + (val >> 4) * 10", locators="E06"];
+  "_bcd2bin.return" [kind="RETURN_VALUE", label="return 转为 unsigned int", locators="O03 E06"];
+  "bcd2bin.result" [kind="CONDITIONAL_EXPRESSION_RESULT", label="unsigned char 输入视图下条件结果为 unsigned int", locators="E01 O03"];
+  "bcd_is_valid" [kind="PUBLIC_MACRO_ALIAS", label="bcd_is_valid(x)", locators="O01"];
+  "const_bcd_is_valid" [kind="LOGICAL_MACRO", label="const_bcd_is_valid(x) 的 &&", locators="E05"];
+  "const_bcd_is_valid.low" [kind="COMPARISON_EXPRESSION", label="((x) & 0x0f) < 10", locators="E05"];
+  "const_bcd_is_valid.high" [kind="COMPARISON_EXPRESSION", label="((x) >> 4) < 10", locators="E05"];
+  "const_bcd_is_valid.result" [kind="LOGICAL_EXPRESSION_RESULT", label="int 0 或 1", locators="E05"];
+  "bin2bcd" -> "bin2bcd.probe" [id="bin2bcd.probe_syntax", kind="CONDITION", label="问号前的条件", guard="", locators="E02"];
+  "bin2bcd.x" -> "bin2bcd.probe" [id="bin2bcd.probe_input", kind="EXPRESSION_DATA", label="u8 转换只在探针参数中", guard="", locators="E02 O05 O06"];
+  "bin2bcd" -> "const_bin2bcd" [id="bin2bcd.const_spelling", kind="MACRO_EXPANSION", label="替换式中写出的常量候选宏名", guard="", locators="E02 E04"];
+  "bin2bcd.probe" -> "const_bin2bcd" [id="bin2bcd.true", kind="CONDITIONAL_SELECTION", label="选常量算式", guard="bin2bcd.probe 为真", locators="E02 E04"];
+  "bin2bcd.x" -> "const_bin2bcd" [id="bin2bcd.const_arg", kind="ARGUMENT_VALUE_FLOW", label="保留 x 作为候选算式实参", guard="bin2bcd.probe 为真", locators="E02 E04"];
+  "const_bin2bcd" -> "bin2bcd.result" [id="bin2bcd.const_value", kind="MACRO_RESULT", label="常量候选值参加条件公共类型转换", guard="bin2bcd.probe 为真", locators="E02 E04 O04"];
+  "bin2bcd.probe" -> "_bin2bcd" [id="bin2bcd.false", kind="CONDITIONAL_SELECTION", label="选函数表达式", guard="bin2bcd.probe 为假", locators="E02 O04"];
+  "bin2bcd" -> "_bin2bcd" [id="bin2bcd.helper_call", kind="DIRECT_CALL", label="所选分支直接调用", guard="bin2bcd.probe 为假", locators="E02 O04"];
+  "bin2bcd.x" -> "_bin2bcd" [id="bin2bcd.helper_arg", kind="ARGUMENT_VALUE_FLOW", label="按形参类型传 x", guard="bin2bcd.probe 为假", locators="E02 O04"];
+  "_bin2bcd" -> "_bin2bcd.expression" [id="_bin2bcd.body", kind="CONTROL", label="在所选函数体中求算式", guard="", locators="E07"];
+  "_bin2bcd.expression" -> "_bin2bcd.return" [id="_bin2bcd.return_conversion", kind="RETURN_CONVERSION", label="按声明返回类型转换", guard="", locators="O04 E07"];
+  "_bin2bcd.return" -> "bin2bcd.result" [id="bin2bcd.helper_value", kind="RETURN_DATA", label="函数候选值参加条件公共类型转换", guard="bin2bcd.probe 为假", locators="E02 O04"];
+  "bcd2bin" -> "bcd2bin.probe" [id="bcd2bin.probe_syntax", kind="CONDITION", label="问号前的条件", guard="", locators="E01"];
+  "bcd2bin.x" -> "bcd2bin.probe" [id="bcd2bin.probe_input", kind="EXPRESSION_DATA", label="u8 转换只在探针参数中", guard="", locators="E01 O05 O06"];
+  "bcd2bin" -> "const_bcd2bin" [id="bcd2bin.const_spelling", kind="MACRO_EXPANSION", label="替换式中写出的常量候选宏名", guard="", locators="E01 E03"];
+  "bcd2bin.probe" -> "const_bcd2bin" [id="bcd2bin.true", kind="CONDITIONAL_SELECTION", label="选常量算式", guard="bcd2bin.probe 为真", locators="E01 E03"];
+  "bcd2bin.x" -> "const_bcd2bin" [id="bcd2bin.const_arg", kind="ARGUMENT_VALUE_FLOW", label="保留 x 作为候选算式实参", guard="bcd2bin.probe 为真", locators="E01 E03"];
+  "const_bcd2bin" -> "bcd2bin.result" [id="bcd2bin.const_value", kind="MACRO_RESULT", label="常量候选值参加条件公共类型转换", guard="bcd2bin.probe 为真", locators="E01 E03 O03"];
+  "bcd2bin.probe" -> "_bcd2bin" [id="bcd2bin.false", kind="CONDITIONAL_SELECTION", label="选函数表达式", guard="bcd2bin.probe 为假", locators="E01 O03"];
+  "bcd2bin" -> "_bcd2bin" [id="bcd2bin.helper_call", kind="DIRECT_CALL", label="所选分支直接调用", guard="bcd2bin.probe 为假", locators="E01 O03"];
+  "bcd2bin.x" -> "_bcd2bin" [id="bcd2bin.helper_arg", kind="ARGUMENT_VALUE_FLOW", label="按形参类型传 x", guard="bcd2bin.probe 为假", locators="E01 O03"];
+  "_bcd2bin" -> "_bcd2bin.expression" [id="_bcd2bin.body", kind="CONTROL", label="在所选函数体中求算式", guard="", locators="E06"];
+  "_bcd2bin.expression" -> "_bcd2bin.return" [id="_bcd2bin.return_conversion", kind="RETURN_CONVERSION", label="按声明返回类型转换", guard="", locators="O03 E06"];
+  "_bcd2bin.return" -> "bcd2bin.result" [id="bcd2bin.helper_value", kind="RETURN_DATA", label="函数候选值参加条件公共类型转换", guard="bcd2bin.probe 为假", locators="E01 O03"];
+  "bcd_is_valid" -> "const_bcd_is_valid" [id="valid.alias", kind="MACRO_EXPANSION", label="别名指向谓词替换式", guard="", locators="O01 E05"];
+  "const_bcd_is_valid" -> "const_bcd_is_valid.low" [id="valid.left", kind="CONTROL", label="左式先求值", guard="", locators="E05"];
+  "const_bcd_is_valid.low" -> "const_bcd_is_valid.high" [id="valid.true", kind="CONDITIONAL_SELECTION", label="左式为真才求右式", guard="低位 < 10", locators="E05"];
+  "const_bcd_is_valid.low" -> "const_bcd_is_valid.result" [id="valid.false", kind="EXPRESSION_DATA", label="短路结果为 0", guard="低位 >= 10", locators="E05"];
+  "const_bcd_is_valid.high" -> "const_bcd_is_valid.result" [id="valid.right_value", kind="EXPRESSION_DATA", label="右式决定结果", guard="低位 < 10", locators="E05"];
+
+  // R173-01。基底端点镜像仅供显示，原节点保留在 173。
+  "__swab32" [kind="SCALAR_SWAB_MACRO", label="__swab32", locators="O30", base_173_reference="true"];
+  "__swab32p" [kind="INLINE_VALUE_FUNCTION", label="__swab32p", locators="O32", base_173_reference="true"];
+  "be16_add_cpu.read" [kind="LVALUE_VALUE_READ", label="read *var", locators="F04", base_173_reference="true"];
+  "be16_add_cpu.sum" [kind="C_ARITHMETIC_EXPRESSION", label="decoded CPU value plus val", locators="F04", base_173_reference="true"];
+  "be16_to_cpu" [kind="PUBLIC_SCALAR_ALIAS", label="be16_to_cpu", locators="O07", base_173_reference="true"];
+  "be32_add_cpu.read" [kind="LVALUE_VALUE_READ", label="read *var", locators="F05", base_173_reference="true"];
+  "be32_add_cpu.sum" [kind="C_ARITHMETIC_EXPRESSION", label="decoded CPU value plus val", locators="F05", base_173_reference="true"];
+  "be32_to_cpu" [kind="PUBLIC_SCALAR_ALIAS", label="be32_to_cpu", locators="O07", base_173_reference="true"];
+  "be32_to_cpu_array.src_i" [kind="SOURCE_ELEMENT_VALUE", label="const src[i] value", locators="F10", base_173_reference="true"];
+  "be64_add_cpu.read" [kind="LVALUE_VALUE_READ", label="read *var", locators="F06", base_173_reference="true"];
+  "be64_add_cpu.sum" [kind="C_ARITHMETIC_EXPRESSION", label="decoded CPU value plus val", locators="F06", base_173_reference="true"];
+  "be64_to_cpu" [kind="PUBLIC_SCALAR_ALIAS", label="be64_to_cpu", locators="O07", base_173_reference="true"];
+  "cpu_to_be16" [kind="PUBLIC_SCALAR_ALIAS", label="cpu_to_be16", locators="O07", base_173_reference="true"];
+  "cpu_to_be32" [kind="PUBLIC_SCALAR_ALIAS", label="cpu_to_be32", locators="O07", base_173_reference="true"];
+  "cpu_to_be32_array.src_i" [kind="SOURCE_ELEMENT_VALUE", label="const src[i] value", locators="F09", base_173_reference="true"];
+  "cpu_to_be64" [kind="PUBLIC_SCALAR_ALIAS", label="cpu_to_be64", locators="O07", base_173_reference="true"];
+  "cpu_to_le16" [kind="PUBLIC_SCALAR_ALIAS", label="cpu_to_le16", locators="O07", base_173_reference="true"];
+  "cpu_to_le32" [kind="PUBLIC_SCALAR_ALIAS", label="cpu_to_le32", locators="O07", base_173_reference="true"];
+  "cpu_to_le64" [kind="PUBLIC_SCALAR_ALIAS", label="cpu_to_le64", locators="O07", base_173_reference="true"];
+  "inplace.read" [kind="ELEMENT_READ", label="generic p value read", locators="O32", base_173_reference="true"];
+  "inplace.s_assignment" [kind="ASSIGNMENT_EXPRESSION", label="generic s *p assignment", locators="O33", base_173_reference="true"];
+  "le16_add_cpu.read" [kind="LVALUE_VALUE_READ", label="read *var", locators="F01", base_173_reference="true"];
+  "le16_add_cpu.sum" [kind="C_ARITHMETIC_EXPRESSION", label="decoded CPU value plus val", locators="F01", base_173_reference="true"];
+  "le16_to_cpu" [kind="PUBLIC_SCALAR_ALIAS", label="le16_to_cpu", locators="O07", base_173_reference="true"];
+  "le32_add_cpu.read" [kind="LVALUE_VALUE_READ", label="read *var", locators="F02", base_173_reference="true"];
+  "le32_add_cpu.sum" [kind="C_ARITHMETIC_EXPRESSION", label="decoded CPU value plus val", locators="F02", base_173_reference="true"];
+  "le32_to_cpu" [kind="PUBLIC_SCALAR_ALIAS", label="le32_to_cpu", locators="O07", base_173_reference="true"];
+  "le64_add_cpu.read" [kind="LVALUE_VALUE_READ", label="read *var", locators="F03", base_173_reference="true"];
+  "le64_add_cpu.sum" [kind="C_ARITHMETIC_EXPRESSION", label="decoded CPU value plus val", locators="F03", base_173_reference="true"];
+  "le64_to_cpu" [kind="PUBLIC_SCALAR_ALIAS", label="le64_to_cpu", locators="O07", base_173_reference="true"];
+  "r173.lex.le16_add_cpu.decode" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="le16_to_cpu（le16_add_cpu 中的宏名）", locators="O08", token="le16_to_cpu", source_position="mykernel/include/linux/kernel/byteorder/generic.h:148"];
+  "r173.lex.le16_add_cpu.encode" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="cpu_to_le16（le16_add_cpu 中的宏名）", locators="O08", token="cpu_to_le16", source_position="mykernel/include/linux/kernel/byteorder/generic.h:148"];
+  "r173.lex.le32_add_cpu.decode" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="le32_to_cpu（le32_add_cpu 中的宏名）", locators="O09", token="le32_to_cpu", source_position="mykernel/include/linux/kernel/byteorder/generic.h:153"];
+  "r173.lex.le32_add_cpu.encode" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="cpu_to_le32（le32_add_cpu 中的宏名）", locators="O09", token="cpu_to_le32", source_position="mykernel/include/linux/kernel/byteorder/generic.h:153"];
+  "r173.lex.le64_add_cpu.decode" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="le64_to_cpu（le64_add_cpu 中的宏名）", locators="O10", token="le64_to_cpu", source_position="mykernel/include/linux/kernel/byteorder/generic.h:158"];
+  "r173.lex.le64_add_cpu.encode" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="cpu_to_le64（le64_add_cpu 中的宏名）", locators="O10", token="cpu_to_le64", source_position="mykernel/include/linux/kernel/byteorder/generic.h:158"];
+  "r173.lex.be16_add_cpu.decode" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="be16_to_cpu（be16_add_cpu 中的宏名）", locators="O11", token="be16_to_cpu", source_position="mykernel/include/linux/kernel/byteorder/generic.h:180"];
+  "r173.lex.be16_add_cpu.encode" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="cpu_to_be16（be16_add_cpu 中的宏名）", locators="O11", token="cpu_to_be16", source_position="mykernel/include/linux/kernel/byteorder/generic.h:180"];
+  "r173.lex.be32_add_cpu.decode" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="be32_to_cpu（be32_add_cpu 中的宏名）", locators="O12", token="be32_to_cpu", source_position="mykernel/include/linux/kernel/byteorder/generic.h:185"];
+  "r173.lex.be32_add_cpu.encode" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="cpu_to_be32（be32_add_cpu 中的宏名）", locators="O12", token="cpu_to_be32", source_position="mykernel/include/linux/kernel/byteorder/generic.h:185"];
+  "r173.lex.be64_add_cpu.decode" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="be64_to_cpu（be64_add_cpu 中的宏名）", locators="O13", token="be64_to_cpu", source_position="mykernel/include/linux/kernel/byteorder/generic.h:190"];
+  "r173.lex.be64_add_cpu.encode" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="cpu_to_be64（be64_add_cpu 中的宏名）", locators="O13", token="cpu_to_be64", source_position="mykernel/include/linux/kernel/byteorder/generic.h:190"];
+  "r173.lex.s3" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="__swab32（__swab32p 中的宏名）", locators="O16", token="__swab32", source_position="mykernel/include/uapi/linux/swab.h:194"];
+  "r173.lex.cpu_to_be32_array.macro" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="cpu_to_be32（cpu_to_be32_array 中的宏名）", locators="O14", token="cpu_to_be32", source_position="mykernel/include/linux/kernel/byteorder/generic.h:198"];
+  "r173.lex.be32_to_cpu_array.macro" [kind="MACRO_IDENTIFIER_OCCURRENCE", label="be32_to_cpu（be32_to_cpu_array 中的宏名）", locators="O15", token="be32_to_cpu", source_position="mykernel/include/linux/kernel/byteorder/generic.h:206"];
+
+  // overlay 中的 locators 是原 173 命名空间，evidence_locators_174 指本件证据。
+  "le16_add_cpu.read" -> "le16_to_cpu" [id="le16_add_cpu.decode", kind="ARGUMENT_VALUE_FLOW", label="use decoder alias on object value", guard="", locators="F01 O07", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L4696 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L308", old_kind="MACRO_EXPANSION", old_guard="", source_position="mykernel/include/linux/kernel/byteorder/generic.h:148", evidence_locators_174="O08 O07"];
+  "le16_add_cpu.sum" -> "cpu_to_le16" [id="le16_add_cpu.encode", kind="ARGUMENT_VALUE_FLOW", label="pass C addition result into encoder alias", guard="", locators="F01 O07", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L4713 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L310", old_kind="MACRO_EXPANSION", old_guard="", source_position="mykernel/include/linux/kernel/byteorder/generic.h:148", evidence_locators_174="O08 O07"];
+  "le32_add_cpu.read" -> "le32_to_cpu" [id="le32_add_cpu.decode", kind="ARGUMENT_VALUE_FLOW", label="use decoder alias on object value", guard="", locators="F02 O07", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L4754 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L315", old_kind="MACRO_EXPANSION", old_guard="", source_position="mykernel/include/linux/kernel/byteorder/generic.h:153", evidence_locators_174="O09 O07"];
+  "le32_add_cpu.sum" -> "cpu_to_le32" [id="le32_add_cpu.encode", kind="ARGUMENT_VALUE_FLOW", label="pass C addition result into encoder alias", guard="", locators="F02 O07", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L4771 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L317", old_kind="MACRO_EXPANSION", old_guard="", source_position="mykernel/include/linux/kernel/byteorder/generic.h:153", evidence_locators_174="O09 O07"];
+  "le64_add_cpu.read" -> "le64_to_cpu" [id="le64_add_cpu.decode", kind="ARGUMENT_VALUE_FLOW", label="use decoder alias on object value", guard="", locators="F03 O07", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L4812 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L322", old_kind="MACRO_EXPANSION", old_guard="", source_position="mykernel/include/linux/kernel/byteorder/generic.h:158", evidence_locators_174="O10 O07"];
+  "le64_add_cpu.sum" -> "cpu_to_le64" [id="le64_add_cpu.encode", kind="ARGUMENT_VALUE_FLOW", label="pass C addition result into encoder alias", guard="", locators="F03 O07", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L4829 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L324", old_kind="MACRO_EXPANSION", old_guard="", source_position="mykernel/include/linux/kernel/byteorder/generic.h:158", evidence_locators_174="O10 O07"];
+  "be16_add_cpu.read" -> "be16_to_cpu" [id="be16_add_cpu.decode", kind="ARGUMENT_VALUE_FLOW", label="use decoder alias on object value", guard="", locators="F04 O07", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L4870 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L329", old_kind="MACRO_EXPANSION", old_guard="", source_position="mykernel/include/linux/kernel/byteorder/generic.h:180", evidence_locators_174="O11 O07"];
+  "be16_add_cpu.sum" -> "cpu_to_be16" [id="be16_add_cpu.encode", kind="ARGUMENT_VALUE_FLOW", label="pass C addition result into encoder alias", guard="", locators="F04 O07", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L4887 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L331", old_kind="MACRO_EXPANSION", old_guard="", source_position="mykernel/include/linux/kernel/byteorder/generic.h:180", evidence_locators_174="O11 O07"];
+  "be32_add_cpu.read" -> "be32_to_cpu" [id="be32_add_cpu.decode", kind="ARGUMENT_VALUE_FLOW", label="use decoder alias on object value", guard="", locators="F05 O07", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L4928 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L336", old_kind="MACRO_EXPANSION", old_guard="", source_position="mykernel/include/linux/kernel/byteorder/generic.h:185", evidence_locators_174="O12 O07"];
+  "be32_add_cpu.sum" -> "cpu_to_be32" [id="be32_add_cpu.encode", kind="ARGUMENT_VALUE_FLOW", label="pass C addition result into encoder alias", guard="", locators="F05 O07", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L4945 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L338", old_kind="MACRO_EXPANSION", old_guard="", source_position="mykernel/include/linux/kernel/byteorder/generic.h:185", evidence_locators_174="O12 O07"];
+  "be64_add_cpu.read" -> "be64_to_cpu" [id="be64_add_cpu.decode", kind="ARGUMENT_VALUE_FLOW", label="use decoder alias on object value", guard="", locators="F06 O07", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L4986 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L343", old_kind="MACRO_EXPANSION", old_guard="", source_position="mykernel/include/linux/kernel/byteorder/generic.h:190", evidence_locators_174="O13 O07"];
+  "be64_add_cpu.sum" -> "cpu_to_be64" [id="be64_add_cpu.encode", kind="ARGUMENT_VALUE_FLOW", label="pass C addition result into encoder alias", guard="", locators="F06 O07", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L5003 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L345", old_kind="MACRO_EXPANSION", old_guard="", source_position="mykernel/include/linux/kernel/byteorder/generic.h:190", evidence_locators_174="O13 O07"];
+  "inplace.read" -> "__swab32" [id="s3", kind="ARGUMENT_VALUE_FLOW", label="generic p reads into value macro", guard="!defined(__arch_swab32p)", locators="O32 O30", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L5044 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L350", old_kind="MACRO_EXPANSION", old_guard="!defined(__arch_swab32p)", source_position="mykernel/include/uapi/linux/swab.h:194", evidence_locators_174="O16 O18"];
+  "__swab32" -> "__swab32p" [id="s4", kind="MACRO_RESULT", label="p inline returns swapped scalar", guard="!defined(__arch_swab32p)", locators="O32", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L5053 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L351", old_kind="MACRO_RESULT", old_guard="", source_position="mykernel/include/uapi/linux/swab.h:194", evidence_locators_174="O16"];
+  "__swab32p" -> "inplace.s_assignment" [id="s5", kind="RETURN_DATA", label="p return is assignment RHS", guard="!defined(__arch_swab32s)", locators="O33", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L5061 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L352", old_kind="RETURN_DATA", old_guard="", source_position="mykernel/include/uapi/linux/swab.h:262", evidence_locators_174="O17"];
+  "cpu_to_be32_array.src_i" -> "cpu_to_be32" [id="cpu_to_be32_array.macro", kind="ARGUMENT_VALUE_FLOW", label="value conversion for the direction", guard="i < len", locators="F09 O07", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L5331 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L385", old_kind="MACRO_EXPANSION", old_guard="i < len", source_position="mykernel/include/linux/kernel/byteorder/generic.h:198", evidence_locators_174="O14 O07"];
+  "be32_to_cpu_array.src_i" -> "be32_to_cpu" [id="be32_to_cpu_array.macro", kind="ARGUMENT_VALUE_FLOW", label="value conversion for the direction", guard="i < len", locators="F10 O07", overlay="corrections_173", supersedes="agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml#L5396 | agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot#L393", old_kind="MACRO_EXPANSION", old_guard="i < len", source_position="mykernel/include/linux/kernel/byteorder/generic.h:206", evidence_locators_174="O15 O07"];
+  "r173.lex.le16_add_cpu.decode" -> "le16_to_cpu" [id="r173.lex.le16_add_cpu.decode.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="", locators="O08 O07", source_position="mykernel/include/linux/kernel/byteorder/generic.h:148", reconciles="le16_add_cpu.decode", replacement_locators="O07", evaluation_path_guard="", replacement="__le16_to_cpu"];
+  "r173.lex.le16_add_cpu.encode" -> "cpu_to_le16" [id="r173.lex.le16_add_cpu.encode.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="", locators="O08 O07", source_position="mykernel/include/linux/kernel/byteorder/generic.h:148", reconciles="le16_add_cpu.encode", replacement_locators="O07", evaluation_path_guard="", replacement="__cpu_to_le16"];
+  "r173.lex.le32_add_cpu.decode" -> "le32_to_cpu" [id="r173.lex.le32_add_cpu.decode.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="", locators="O09 O07", source_position="mykernel/include/linux/kernel/byteorder/generic.h:153", reconciles="le32_add_cpu.decode", replacement_locators="O07", evaluation_path_guard="", replacement="__le32_to_cpu"];
+  "r173.lex.le32_add_cpu.encode" -> "cpu_to_le32" [id="r173.lex.le32_add_cpu.encode.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="", locators="O09 O07", source_position="mykernel/include/linux/kernel/byteorder/generic.h:153", reconciles="le32_add_cpu.encode", replacement_locators="O07", evaluation_path_guard="", replacement="__cpu_to_le32"];
+  "r173.lex.le64_add_cpu.decode" -> "le64_to_cpu" [id="r173.lex.le64_add_cpu.decode.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="", locators="O10 O07", source_position="mykernel/include/linux/kernel/byteorder/generic.h:158", reconciles="le64_add_cpu.decode", replacement_locators="O07", evaluation_path_guard="", replacement="__le64_to_cpu"];
+  "r173.lex.le64_add_cpu.encode" -> "cpu_to_le64" [id="r173.lex.le64_add_cpu.encode.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="", locators="O10 O07", source_position="mykernel/include/linux/kernel/byteorder/generic.h:158", reconciles="le64_add_cpu.encode", replacement_locators="O07", evaluation_path_guard="", replacement="__cpu_to_le64"];
+  "r173.lex.be16_add_cpu.decode" -> "be16_to_cpu" [id="r173.lex.be16_add_cpu.decode.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="", locators="O11 O07", source_position="mykernel/include/linux/kernel/byteorder/generic.h:180", reconciles="be16_add_cpu.decode", replacement_locators="O07", evaluation_path_guard="", replacement="__be16_to_cpu"];
+  "r173.lex.be16_add_cpu.encode" -> "cpu_to_be16" [id="r173.lex.be16_add_cpu.encode.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="", locators="O11 O07", source_position="mykernel/include/linux/kernel/byteorder/generic.h:180", reconciles="be16_add_cpu.encode", replacement_locators="O07", evaluation_path_guard="", replacement="__cpu_to_be16"];
+  "r173.lex.be32_add_cpu.decode" -> "be32_to_cpu" [id="r173.lex.be32_add_cpu.decode.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="", locators="O12 O07", source_position="mykernel/include/linux/kernel/byteorder/generic.h:185", reconciles="be32_add_cpu.decode", replacement_locators="O07", evaluation_path_guard="", replacement="__be32_to_cpu"];
+  "r173.lex.be32_add_cpu.encode" -> "cpu_to_be32" [id="r173.lex.be32_add_cpu.encode.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="", locators="O12 O07", source_position="mykernel/include/linux/kernel/byteorder/generic.h:185", reconciles="be32_add_cpu.encode", replacement_locators="O07", evaluation_path_guard="", replacement="__cpu_to_be32"];
+  "r173.lex.be64_add_cpu.decode" -> "be64_to_cpu" [id="r173.lex.be64_add_cpu.decode.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="", locators="O13 O07", source_position="mykernel/include/linux/kernel/byteorder/generic.h:190", reconciles="be64_add_cpu.decode", replacement_locators="O07", evaluation_path_guard="", replacement="__be64_to_cpu"];
+  "r173.lex.be64_add_cpu.encode" -> "cpu_to_be64" [id="r173.lex.be64_add_cpu.encode.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="", locators="O13 O07", source_position="mykernel/include/linux/kernel/byteorder/generic.h:190", reconciles="be64_add_cpu.encode", replacement_locators="O07", evaluation_path_guard="", replacement="__cpu_to_be64"];
+  "r173.lex.s3" -> "__swab32" [id="r173.lex.s3.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="!defined(__arch_swab32p)", locators="O16 O18", source_position="mykernel/include/uapi/linux/swab.h:194", reconciles="s3", replacement_locators="O18", evaluation_path_guard="!defined(__arch_swab32p)", replacement="O18：两种源码替换表"];
+  "r173.lex.cpu_to_be32_array.macro" -> "cpu_to_be32" [id="r173.lex.cpu_to_be32_array.macro.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="", locators="O14 O07", source_position="mykernel/include/linux/kernel/byteorder/generic.h:198", reconciles="cpu_to_be32_array.macro", replacement_locators="O07", evaluation_path_guard="i < len", replacement="__cpu_to_be32"];
+  "r173.lex.be32_to_cpu_array.macro" -> "be32_to_cpu" [id="r173.lex.be32_to_cpu_array.macro.replace", kind="MACRO_EXPANSION", label="宏名进入替换表", guard="", locators="O15 O07", source_position="mykernel/include/linux/kernel/byteorder/generic.h:206", reconciles="be32_to_cpu_array.macro", replacement_locators="O07", evaluation_path_guard="i < len", replacement="__be32_to_cpu"];
+}

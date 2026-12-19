@@ -1,0 +1,3084 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-PACKED-BCD-174
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-02'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+status: final
+open_questions: []
+phase: 2
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-34
+author_instance_id: 01a23590-9951-73b0-94e8-20bd5c556891
+author_role: 第174批后台作者
+publisher_designated: MYOS2-A-X14
+client_selected_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+record_type: kernel_packed_bcd_facts_and_boundaries
+evidence_class: 固定定义、有限数值及旧图差量
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/244-kernel-packed-bcd-contract.md
+- mykernel/include/linux/kernel/bcd.h
+- mykernel/lib/bcd.c
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/243-kernel-endian-arith-arrays-contract.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+- mykernel/include/linux/kernel/byteorder/generic.h
+- mykernel/include/uapi/linux/swab.h
+- mykernel/include/uapi/linux/byteorder/little_endian.h
+- mykernel/include/uapi/linux/byteorder/big_endian.h
+- agent-workspace/lead/MYOS2-LEAD-002/148-user-rtc-wall-clock-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+- agent-workspace/conventions.md
+- mykernel/scripts/options_flags.cmake
+- mykernel/debug/panic.c
+supersedes:
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+corrections_173:
+  qualified_id: CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01
+  author_status: CORRECTION_SUBMITTED_PENDING_INDEPENDENT_REVIEW
+  old_commit_short12: 1cd9d0d67812
+  old_facts:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+    blob_short12: 67436182e088
+  old_dot:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+    blob_short12: eccc04d24dc0
+  revisions:
+  - id: le16_add_cpu.decode
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: le16_add_cpu.decode
+      line: 4696
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: le16_add_cpu.decode
+      line: 308
+    old_facts:
+      from: le16_add_cpu.read
+      to: le16_to_cpu
+      id: le16_add_cpu.decode
+      kind: MACRO_EXPANSION
+      label: use decoder alias on object value
+      guard: ''
+      locators: &id001
+      - F01
+      - O07
+    old_dot:
+      from: le16_add_cpu.read
+      to: le16_to_cpu
+      id: le16_add_cpu.decode
+      kind: MACRO_EXPANSION
+      label: use decoder alias on object value
+      guard: ''
+      locators: *id001
+    replacement:
+      from: le16_add_cpu.read
+      to: le16_to_cpu
+      id: le16_add_cpu.decode
+      kind: ARGUMENT_VALUE_FLOW
+      label: use decoder alias on object value
+      guard: ''
+      locators: *id001
+    source:
+      locator: O08
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      symbol: le16_add_cpu
+      line: 148
+      blob_short12: 1053028a0d63
+    evidence_locators_174: &id018
+    - O08
+    - O07
+    argument: '*var'
+    lexical_edge_id: r173.lex.le16_add_cpu.decode.replace
+    replacement_forms:
+    - guard: ''
+      range:
+      - 93
+      - 93
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      locator: O07
+      replacement: __le16_to_cpu
+      continued_by_existing_edge_id: le16_to_cpu.alias
+  - id: le16_add_cpu.encode
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: le16_add_cpu.encode
+      line: 4713
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: le16_add_cpu.encode
+      line: 310
+    old_facts:
+      from: le16_add_cpu.sum
+      to: cpu_to_le16
+      id: le16_add_cpu.encode
+      kind: MACRO_EXPANSION
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: &id002
+      - F01
+      - O07
+    old_dot:
+      from: le16_add_cpu.sum
+      to: cpu_to_le16
+      id: le16_add_cpu.encode
+      kind: MACRO_EXPANSION
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: *id002
+    replacement:
+      from: le16_add_cpu.sum
+      to: cpu_to_le16
+      id: le16_add_cpu.encode
+      kind: ARGUMENT_VALUE_FLOW
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: *id002
+    source:
+      locator: O08
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      symbol: le16_add_cpu
+      line: 148
+      blob_short12: 1053028a0d63
+    evidence_locators_174: &id019
+    - O08
+    - O07
+    argument: le16_to_cpu(*var) + val
+    lexical_edge_id: r173.lex.le16_add_cpu.encode.replace
+    replacement_forms:
+    - guard: ''
+      range:
+      - 92
+      - 92
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      locator: O07
+      replacement: __cpu_to_le16
+      continued_by_existing_edge_id: cpu_to_le16.alias
+  - id: le32_add_cpu.decode
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: le32_add_cpu.decode
+      line: 4754
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: le32_add_cpu.decode
+      line: 315
+    old_facts:
+      from: le32_add_cpu.read
+      to: le32_to_cpu
+      id: le32_add_cpu.decode
+      kind: MACRO_EXPANSION
+      label: use decoder alias on object value
+      guard: ''
+      locators: &id003
+      - F02
+      - O07
+    old_dot:
+      from: le32_add_cpu.read
+      to: le32_to_cpu
+      id: le32_add_cpu.decode
+      kind: MACRO_EXPANSION
+      label: use decoder alias on object value
+      guard: ''
+      locators: *id003
+    replacement:
+      from: le32_add_cpu.read
+      to: le32_to_cpu
+      id: le32_add_cpu.decode
+      kind: ARGUMENT_VALUE_FLOW
+      label: use decoder alias on object value
+      guard: ''
+      locators: *id003
+    source:
+      locator: O09
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      symbol: le32_add_cpu
+      line: 153
+      blob_short12: 1053028a0d63
+    evidence_locators_174: &id020
+    - O09
+    - O07
+    argument: '*var'
+    lexical_edge_id: r173.lex.le32_add_cpu.decode.replace
+    replacement_forms:
+    - guard: ''
+      range:
+      - 91
+      - 91
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      locator: O07
+      replacement: __le32_to_cpu
+      continued_by_existing_edge_id: le32_to_cpu.alias
+  - id: le32_add_cpu.encode
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: le32_add_cpu.encode
+      line: 4771
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: le32_add_cpu.encode
+      line: 317
+    old_facts:
+      from: le32_add_cpu.sum
+      to: cpu_to_le32
+      id: le32_add_cpu.encode
+      kind: MACRO_EXPANSION
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: &id004
+      - F02
+      - O07
+    old_dot:
+      from: le32_add_cpu.sum
+      to: cpu_to_le32
+      id: le32_add_cpu.encode
+      kind: MACRO_EXPANSION
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: *id004
+    replacement:
+      from: le32_add_cpu.sum
+      to: cpu_to_le32
+      id: le32_add_cpu.encode
+      kind: ARGUMENT_VALUE_FLOW
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: *id004
+    source:
+      locator: O09
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      symbol: le32_add_cpu
+      line: 153
+      blob_short12: 1053028a0d63
+    evidence_locators_174: &id021
+    - O09
+    - O07
+    argument: le32_to_cpu(*var) + val
+    lexical_edge_id: r173.lex.le32_add_cpu.encode.replace
+    replacement_forms:
+    - guard: ''
+      range:
+      - 90
+      - 90
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      locator: O07
+      replacement: __cpu_to_le32
+      continued_by_existing_edge_id: cpu_to_le32.alias
+  - id: le64_add_cpu.decode
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: le64_add_cpu.decode
+      line: 4812
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: le64_add_cpu.decode
+      line: 322
+    old_facts:
+      from: le64_add_cpu.read
+      to: le64_to_cpu
+      id: le64_add_cpu.decode
+      kind: MACRO_EXPANSION
+      label: use decoder alias on object value
+      guard: ''
+      locators: &id005
+      - F03
+      - O07
+    old_dot:
+      from: le64_add_cpu.read
+      to: le64_to_cpu
+      id: le64_add_cpu.decode
+      kind: MACRO_EXPANSION
+      label: use decoder alias on object value
+      guard: ''
+      locators: *id005
+    replacement:
+      from: le64_add_cpu.read
+      to: le64_to_cpu
+      id: le64_add_cpu.decode
+      kind: ARGUMENT_VALUE_FLOW
+      label: use decoder alias on object value
+      guard: ''
+      locators: *id005
+    source:
+      locator: O10
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      symbol: le64_add_cpu
+      line: 158
+      blob_short12: 1053028a0d63
+    evidence_locators_174: &id022
+    - O10
+    - O07
+    argument: '*var'
+    lexical_edge_id: r173.lex.le64_add_cpu.decode.replace
+    replacement_forms:
+    - guard: ''
+      range:
+      - 89
+      - 89
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      locator: O07
+      replacement: __le64_to_cpu
+      continued_by_existing_edge_id: le64_to_cpu.alias
+  - id: le64_add_cpu.encode
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: le64_add_cpu.encode
+      line: 4829
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: le64_add_cpu.encode
+      line: 324
+    old_facts:
+      from: le64_add_cpu.sum
+      to: cpu_to_le64
+      id: le64_add_cpu.encode
+      kind: MACRO_EXPANSION
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: &id006
+      - F03
+      - O07
+    old_dot:
+      from: le64_add_cpu.sum
+      to: cpu_to_le64
+      id: le64_add_cpu.encode
+      kind: MACRO_EXPANSION
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: *id006
+    replacement:
+      from: le64_add_cpu.sum
+      to: cpu_to_le64
+      id: le64_add_cpu.encode
+      kind: ARGUMENT_VALUE_FLOW
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: *id006
+    source:
+      locator: O10
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      symbol: le64_add_cpu
+      line: 158
+      blob_short12: 1053028a0d63
+    evidence_locators_174: &id023
+    - O10
+    - O07
+    argument: le64_to_cpu(*var) + val
+    lexical_edge_id: r173.lex.le64_add_cpu.encode.replace
+    replacement_forms:
+    - guard: ''
+      range:
+      - 88
+      - 88
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      locator: O07
+      replacement: __cpu_to_le64
+      continued_by_existing_edge_id: cpu_to_le64.alias
+  - id: be16_add_cpu.decode
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: be16_add_cpu.decode
+      line: 4870
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: be16_add_cpu.decode
+      line: 329
+    old_facts:
+      from: be16_add_cpu.read
+      to: be16_to_cpu
+      id: be16_add_cpu.decode
+      kind: MACRO_EXPANSION
+      label: use decoder alias on object value
+      guard: ''
+      locators: &id007
+      - F04
+      - O07
+    old_dot:
+      from: be16_add_cpu.read
+      to: be16_to_cpu
+      id: be16_add_cpu.decode
+      kind: MACRO_EXPANSION
+      label: use decoder alias on object value
+      guard: ''
+      locators: *id007
+    replacement:
+      from: be16_add_cpu.read
+      to: be16_to_cpu
+      id: be16_add_cpu.decode
+      kind: ARGUMENT_VALUE_FLOW
+      label: use decoder alias on object value
+      guard: ''
+      locators: *id007
+    source:
+      locator: O11
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      symbol: be16_add_cpu
+      line: 180
+      blob_short12: 1053028a0d63
+    evidence_locators_174: &id024
+    - O11
+    - O07
+    argument: '*var'
+    lexical_edge_id: r173.lex.be16_add_cpu.decode.replace
+    replacement_forms:
+    - guard: ''
+      range:
+      - 99
+      - 99
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      locator: O07
+      replacement: __be16_to_cpu
+      continued_by_existing_edge_id: be16_to_cpu.alias
+  - id: be16_add_cpu.encode
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: be16_add_cpu.encode
+      line: 4887
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: be16_add_cpu.encode
+      line: 331
+    old_facts:
+      from: be16_add_cpu.sum
+      to: cpu_to_be16
+      id: be16_add_cpu.encode
+      kind: MACRO_EXPANSION
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: &id008
+      - F04
+      - O07
+    old_dot:
+      from: be16_add_cpu.sum
+      to: cpu_to_be16
+      id: be16_add_cpu.encode
+      kind: MACRO_EXPANSION
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: *id008
+    replacement:
+      from: be16_add_cpu.sum
+      to: cpu_to_be16
+      id: be16_add_cpu.encode
+      kind: ARGUMENT_VALUE_FLOW
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: *id008
+    source:
+      locator: O11
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      symbol: be16_add_cpu
+      line: 180
+      blob_short12: 1053028a0d63
+    evidence_locators_174: &id025
+    - O11
+    - O07
+    argument: be16_to_cpu(*var) + val
+    lexical_edge_id: r173.lex.be16_add_cpu.encode.replace
+    replacement_forms:
+    - guard: ''
+      range:
+      - 98
+      - 98
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      locator: O07
+      replacement: __cpu_to_be16
+      continued_by_existing_edge_id: cpu_to_be16.alias
+  - id: be32_add_cpu.decode
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: be32_add_cpu.decode
+      line: 4928
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: be32_add_cpu.decode
+      line: 336
+    old_facts:
+      from: be32_add_cpu.read
+      to: be32_to_cpu
+      id: be32_add_cpu.decode
+      kind: MACRO_EXPANSION
+      label: use decoder alias on object value
+      guard: ''
+      locators: &id009
+      - F05
+      - O07
+    old_dot:
+      from: be32_add_cpu.read
+      to: be32_to_cpu
+      id: be32_add_cpu.decode
+      kind: MACRO_EXPANSION
+      label: use decoder alias on object value
+      guard: ''
+      locators: *id009
+    replacement:
+      from: be32_add_cpu.read
+      to: be32_to_cpu
+      id: be32_add_cpu.decode
+      kind: ARGUMENT_VALUE_FLOW
+      label: use decoder alias on object value
+      guard: ''
+      locators: *id009
+    source:
+      locator: O12
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      symbol: be32_add_cpu
+      line: 185
+      blob_short12: 1053028a0d63
+    evidence_locators_174: &id026
+    - O12
+    - O07
+    argument: '*var'
+    lexical_edge_id: r173.lex.be32_add_cpu.decode.replace
+    replacement_forms:
+    - guard: ''
+      range:
+      - 97
+      - 97
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      locator: O07
+      replacement: __be32_to_cpu
+      continued_by_existing_edge_id: be32_to_cpu.alias
+  - id: be32_add_cpu.encode
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: be32_add_cpu.encode
+      line: 4945
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: be32_add_cpu.encode
+      line: 338
+    old_facts:
+      from: be32_add_cpu.sum
+      to: cpu_to_be32
+      id: be32_add_cpu.encode
+      kind: MACRO_EXPANSION
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: &id010
+      - F05
+      - O07
+    old_dot:
+      from: be32_add_cpu.sum
+      to: cpu_to_be32
+      id: be32_add_cpu.encode
+      kind: MACRO_EXPANSION
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: *id010
+    replacement:
+      from: be32_add_cpu.sum
+      to: cpu_to_be32
+      id: be32_add_cpu.encode
+      kind: ARGUMENT_VALUE_FLOW
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: *id010
+    source:
+      locator: O12
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      symbol: be32_add_cpu
+      line: 185
+      blob_short12: 1053028a0d63
+    evidence_locators_174: &id027
+    - O12
+    - O07
+    argument: be32_to_cpu(*var) + val
+    lexical_edge_id: r173.lex.be32_add_cpu.encode.replace
+    replacement_forms:
+    - guard: ''
+      range:
+      - 96
+      - 96
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      locator: O07
+      replacement: __cpu_to_be32
+      continued_by_existing_edge_id: cpu_to_be32.alias
+  - id: be64_add_cpu.decode
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: be64_add_cpu.decode
+      line: 4986
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: be64_add_cpu.decode
+      line: 343
+    old_facts:
+      from: be64_add_cpu.read
+      to: be64_to_cpu
+      id: be64_add_cpu.decode
+      kind: MACRO_EXPANSION
+      label: use decoder alias on object value
+      guard: ''
+      locators: &id011
+      - F06
+      - O07
+    old_dot:
+      from: be64_add_cpu.read
+      to: be64_to_cpu
+      id: be64_add_cpu.decode
+      kind: MACRO_EXPANSION
+      label: use decoder alias on object value
+      guard: ''
+      locators: *id011
+    replacement:
+      from: be64_add_cpu.read
+      to: be64_to_cpu
+      id: be64_add_cpu.decode
+      kind: ARGUMENT_VALUE_FLOW
+      label: use decoder alias on object value
+      guard: ''
+      locators: *id011
+    source:
+      locator: O13
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      symbol: be64_add_cpu
+      line: 190
+      blob_short12: 1053028a0d63
+    evidence_locators_174: &id028
+    - O13
+    - O07
+    argument: '*var'
+    lexical_edge_id: r173.lex.be64_add_cpu.decode.replace
+    replacement_forms:
+    - guard: ''
+      range:
+      - 95
+      - 95
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      locator: O07
+      replacement: __be64_to_cpu
+      continued_by_existing_edge_id: be64_to_cpu.alias
+  - id: be64_add_cpu.encode
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: be64_add_cpu.encode
+      line: 5003
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: be64_add_cpu.encode
+      line: 345
+    old_facts:
+      from: be64_add_cpu.sum
+      to: cpu_to_be64
+      id: be64_add_cpu.encode
+      kind: MACRO_EXPANSION
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: &id012
+      - F06
+      - O07
+    old_dot:
+      from: be64_add_cpu.sum
+      to: cpu_to_be64
+      id: be64_add_cpu.encode
+      kind: MACRO_EXPANSION
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: *id012
+    replacement:
+      from: be64_add_cpu.sum
+      to: cpu_to_be64
+      id: be64_add_cpu.encode
+      kind: ARGUMENT_VALUE_FLOW
+      label: pass C addition result into encoder alias
+      guard: ''
+      locators: *id012
+    source:
+      locator: O13
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      symbol: be64_add_cpu
+      line: 190
+      blob_short12: 1053028a0d63
+    evidence_locators_174: &id029
+    - O13
+    - O07
+    argument: be64_to_cpu(*var) + val
+    lexical_edge_id: r173.lex.be64_add_cpu.encode.replace
+    replacement_forms:
+    - guard: ''
+      range:
+      - 94
+      - 94
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      locator: O07
+      replacement: __cpu_to_be64
+      continued_by_existing_edge_id: cpu_to_be64.alias
+  - id: s3
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: s3
+      line: 5044
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: s3
+      line: 350
+    old_facts:
+      from: inplace.read
+      to: __swab32
+      id: s3
+      kind: MACRO_EXPANSION
+      label: generic p reads into value macro
+      guard: '!defined(__arch_swab32p)'
+      locators: &id013
+      - O32
+      - O30
+    old_dot:
+      from: inplace.read
+      to: __swab32
+      id: s3
+      kind: MACRO_EXPANSION
+      label: generic p reads into value macro
+      guard: '!defined(__arch_swab32p)'
+      locators: *id013
+    replacement:
+      from: inplace.read
+      to: __swab32
+      id: s3
+      kind: ARGUMENT_VALUE_FLOW
+      label: generic p reads into value macro
+      guard: '!defined(__arch_swab32p)'
+      locators: *id013
+    source:
+      locator: O16
+      path: mykernel/include/uapi/linux/swab.h
+      symbol: __swab32p
+      line: 194
+      blob_short12: cdb1158ef2ec
+    evidence_locators_174: &id030
+    - O16
+    - O18
+    argument: '*p'
+    lexical_edge_id: r173.lex.s3.replace
+    replacement_forms:
+    - guard: defined(__HAVE_BUILTIN_BSWAP32__)
+      range:
+      - 120
+      - 120
+      path: mykernel/include/uapi/linux/swab.h
+      locator: O18
+      replacement: (__u32)__builtin_bswap32((__u32)(x))
+    - guard: '!defined(__HAVE_BUILTIN_BSWAP32__)'
+      range:
+      - 122
+      - 125
+      path: mykernel/include/uapi/linux/swab.h
+      locator: O18
+      replacement: "(__u32)(\t\t\t\t\t\t\t\\\n\t\t\t\t\t__builtin_constant_p(x) ?\t\t\t\t\t\\\n\t\t\t\t\t\t___constant_swab32(x) : __fswab32(x)\t\\\n\t\t\t\t)\n"
+  - id: s4
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: s4
+      line: 5053
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: s4
+      line: 351
+    old_facts:
+      from: __swab32
+      to: __swab32p
+      id: s4
+      kind: MACRO_RESULT
+      label: p inline returns swapped scalar
+      guard: ''
+      locators: &id014
+      - O32
+    old_dot:
+      from: __swab32
+      to: __swab32p
+      id: s4
+      kind: MACRO_RESULT
+      label: p inline returns swapped scalar
+      guard: ''
+      locators: *id014
+    replacement:
+      from: __swab32
+      to: __swab32p
+      id: s4
+      kind: MACRO_RESULT
+      label: p inline returns swapped scalar
+      guard: '!defined(__arch_swab32p)'
+      locators: *id014
+    source:
+      locator: O16
+      path: mykernel/include/uapi/linux/swab.h
+      symbol: __swab32p
+      line: 194
+      blob_short12: cdb1158ef2ec
+    evidence_locators_174:
+    - O16
+    guard_scope: 指针函数 p 的通用体
+  - id: s5
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: s5
+      line: 5061
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: s5
+      line: 352
+    old_facts:
+      from: __swab32p
+      to: inplace.s_assignment
+      id: s5
+      kind: RETURN_DATA
+      label: p return is assignment RHS
+      guard: ''
+      locators: &id015
+      - O33
+    old_dot:
+      from: __swab32p
+      to: inplace.s_assignment
+      id: s5
+      kind: RETURN_DATA
+      label: p return is assignment RHS
+      guard: ''
+      locators: *id015
+    replacement:
+      from: __swab32p
+      to: inplace.s_assignment
+      id: s5
+      kind: RETURN_DATA
+      label: p return is assignment RHS
+      guard: '!defined(__arch_swab32s)'
+      locators: *id015
+    source:
+      locator: O17
+      path: mykernel/include/uapi/linux/swab.h
+      symbol: __swab32s
+      line: 262
+      blob_short12: cdb1158ef2ec
+    evidence_locators_174:
+    - O17
+    guard_scope: 原位函数 s 的通用体
+  - id: cpu_to_be32_array.macro
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: cpu_to_be32_array.macro
+      line: 5331
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: cpu_to_be32_array.macro
+      line: 385
+    old_facts:
+      from: cpu_to_be32_array.src_i
+      to: cpu_to_be32
+      id: cpu_to_be32_array.macro
+      kind: MACRO_EXPANSION
+      label: value conversion for the direction
+      guard: i < len
+      locators: &id016
+      - F09
+      - O07
+    old_dot:
+      from: cpu_to_be32_array.src_i
+      to: cpu_to_be32
+      id: cpu_to_be32_array.macro
+      kind: MACRO_EXPANSION
+      label: value conversion for the direction
+      guard: i < len
+      locators: *id016
+    replacement:
+      from: cpu_to_be32_array.src_i
+      to: cpu_to_be32
+      id: cpu_to_be32_array.macro
+      kind: ARGUMENT_VALUE_FLOW
+      label: value conversion for the direction
+      guard: i < len
+      locators: *id016
+    source:
+      locator: O14
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      symbol: cpu_to_be32_array
+      line: 198
+      blob_short12: 1053028a0d63
+    evidence_locators_174: &id031
+    - O14
+    - O07
+    argument: src[i]
+    lexical_edge_id: r173.lex.cpu_to_be32_array.macro.replace
+    replacement_forms:
+    - guard: ''
+      range:
+      - 96
+      - 96
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      locator: O07
+      replacement: __cpu_to_be32
+      continued_by_existing_edge_id: cpu_to_be32.alias
+  - id: be32_to_cpu_array.macro
+    supersedes:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+      commit_short12: 1cd9d0d67812
+      blob_short12: 67436182e088
+      id: be32_to_cpu_array.macro
+      line: 5396
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+      commit_short12: 1cd9d0d67812
+      blob_short12: eccc04d24dc0
+      id: be32_to_cpu_array.macro
+      line: 393
+    old_facts:
+      from: be32_to_cpu_array.src_i
+      to: be32_to_cpu
+      id: be32_to_cpu_array.macro
+      kind: MACRO_EXPANSION
+      label: value conversion for the direction
+      guard: i < len
+      locators: &id017
+      - F10
+      - O07
+    old_dot:
+      from: be32_to_cpu_array.src_i
+      to: be32_to_cpu
+      id: be32_to_cpu_array.macro
+      kind: MACRO_EXPANSION
+      label: value conversion for the direction
+      guard: i < len
+      locators: *id017
+    replacement:
+      from: be32_to_cpu_array.src_i
+      to: be32_to_cpu
+      id: be32_to_cpu_array.macro
+      kind: ARGUMENT_VALUE_FLOW
+      label: value conversion for the direction
+      guard: i < len
+      locators: *id017
+    source:
+      locator: O15
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      symbol: be32_to_cpu_array
+      line: 206
+      blob_short12: 1053028a0d63
+    evidence_locators_174: &id032
+    - O15
+    - O07
+    argument: src[i]
+    lexical_edge_id: r173.lex.be32_to_cpu_array.macro.replace
+    replacement_forms:
+    - guard: ''
+      range:
+      - 97
+      - 97
+      path: mykernel/include/linux/kernel/byteorder/generic.h
+      locator: O07
+      replacement: __be32_to_cpu
+      continued_by_existing_edge_id: be32_to_cpu.alias
+  lexical_nodes:
+  - id: r173.lex.le16_add_cpu.decode
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: le16_to_cpu（le16_add_cpu 中的宏名）
+    locators:
+    - O08
+    token: le16_to_cpu
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:148
+  - id: r173.lex.le16_add_cpu.encode
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: cpu_to_le16（le16_add_cpu 中的宏名）
+    locators:
+    - O08
+    token: cpu_to_le16
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:148
+  - id: r173.lex.le32_add_cpu.decode
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: le32_to_cpu（le32_add_cpu 中的宏名）
+    locators:
+    - O09
+    token: le32_to_cpu
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:153
+  - id: r173.lex.le32_add_cpu.encode
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: cpu_to_le32（le32_add_cpu 中的宏名）
+    locators:
+    - O09
+    token: cpu_to_le32
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:153
+  - id: r173.lex.le64_add_cpu.decode
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: le64_to_cpu（le64_add_cpu 中的宏名）
+    locators:
+    - O10
+    token: le64_to_cpu
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:158
+  - id: r173.lex.le64_add_cpu.encode
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: cpu_to_le64（le64_add_cpu 中的宏名）
+    locators:
+    - O10
+    token: cpu_to_le64
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:158
+  - id: r173.lex.be16_add_cpu.decode
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: be16_to_cpu（be16_add_cpu 中的宏名）
+    locators:
+    - O11
+    token: be16_to_cpu
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:180
+  - id: r173.lex.be16_add_cpu.encode
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: cpu_to_be16（be16_add_cpu 中的宏名）
+    locators:
+    - O11
+    token: cpu_to_be16
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:180
+  - id: r173.lex.be32_add_cpu.decode
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: be32_to_cpu（be32_add_cpu 中的宏名）
+    locators:
+    - O12
+    token: be32_to_cpu
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:185
+  - id: r173.lex.be32_add_cpu.encode
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: cpu_to_be32（be32_add_cpu 中的宏名）
+    locators:
+    - O12
+    token: cpu_to_be32
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:185
+  - id: r173.lex.be64_add_cpu.decode
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: be64_to_cpu（be64_add_cpu 中的宏名）
+    locators:
+    - O13
+    token: be64_to_cpu
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:190
+  - id: r173.lex.be64_add_cpu.encode
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: cpu_to_be64（be64_add_cpu 中的宏名）
+    locators:
+    - O13
+    token: cpu_to_be64
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:190
+  - id: r173.lex.s3
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: __swab32（__swab32p 中的宏名）
+    locators:
+    - O16
+    token: __swab32
+    source_position: mykernel/include/uapi/linux/swab.h:194
+  - id: r173.lex.cpu_to_be32_array.macro
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: cpu_to_be32（cpu_to_be32_array 中的宏名）
+    locators:
+    - O14
+    token: cpu_to_be32
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:198
+  - id: r173.lex.be32_to_cpu_array.macro
+    kind: MACRO_IDENTIFIER_OCCURRENCE
+    label: be32_to_cpu（be32_to_cpu_array 中的宏名）
+    locators:
+    - O15
+    token: be32_to_cpu
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:206
+  lexical_edges:
+  - id: r173.lex.le16_add_cpu.decode.replace
+    from: r173.lex.le16_add_cpu.decode
+    to: le16_to_cpu
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: ''
+    locators: *id018
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:148
+    reconciles: le16_add_cpu.decode
+    replacement_locators: O07
+    evaluation_path_guard: ''
+    replacement: __le16_to_cpu
+  - id: r173.lex.le16_add_cpu.encode.replace
+    from: r173.lex.le16_add_cpu.encode
+    to: cpu_to_le16
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: ''
+    locators: *id019
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:148
+    reconciles: le16_add_cpu.encode
+    replacement_locators: O07
+    evaluation_path_guard: ''
+    replacement: __cpu_to_le16
+  - id: r173.lex.le32_add_cpu.decode.replace
+    from: r173.lex.le32_add_cpu.decode
+    to: le32_to_cpu
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: ''
+    locators: *id020
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:153
+    reconciles: le32_add_cpu.decode
+    replacement_locators: O07
+    evaluation_path_guard: ''
+    replacement: __le32_to_cpu
+  - id: r173.lex.le32_add_cpu.encode.replace
+    from: r173.lex.le32_add_cpu.encode
+    to: cpu_to_le32
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: ''
+    locators: *id021
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:153
+    reconciles: le32_add_cpu.encode
+    replacement_locators: O07
+    evaluation_path_guard: ''
+    replacement: __cpu_to_le32
+  - id: r173.lex.le64_add_cpu.decode.replace
+    from: r173.lex.le64_add_cpu.decode
+    to: le64_to_cpu
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: ''
+    locators: *id022
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:158
+    reconciles: le64_add_cpu.decode
+    replacement_locators: O07
+    evaluation_path_guard: ''
+    replacement: __le64_to_cpu
+  - id: r173.lex.le64_add_cpu.encode.replace
+    from: r173.lex.le64_add_cpu.encode
+    to: cpu_to_le64
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: ''
+    locators: *id023
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:158
+    reconciles: le64_add_cpu.encode
+    replacement_locators: O07
+    evaluation_path_guard: ''
+    replacement: __cpu_to_le64
+  - id: r173.lex.be16_add_cpu.decode.replace
+    from: r173.lex.be16_add_cpu.decode
+    to: be16_to_cpu
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: ''
+    locators: *id024
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:180
+    reconciles: be16_add_cpu.decode
+    replacement_locators: O07
+    evaluation_path_guard: ''
+    replacement: __be16_to_cpu
+  - id: r173.lex.be16_add_cpu.encode.replace
+    from: r173.lex.be16_add_cpu.encode
+    to: cpu_to_be16
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: ''
+    locators: *id025
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:180
+    reconciles: be16_add_cpu.encode
+    replacement_locators: O07
+    evaluation_path_guard: ''
+    replacement: __cpu_to_be16
+  - id: r173.lex.be32_add_cpu.decode.replace
+    from: r173.lex.be32_add_cpu.decode
+    to: be32_to_cpu
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: ''
+    locators: *id026
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:185
+    reconciles: be32_add_cpu.decode
+    replacement_locators: O07
+    evaluation_path_guard: ''
+    replacement: __be32_to_cpu
+  - id: r173.lex.be32_add_cpu.encode.replace
+    from: r173.lex.be32_add_cpu.encode
+    to: cpu_to_be32
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: ''
+    locators: *id027
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:185
+    reconciles: be32_add_cpu.encode
+    replacement_locators: O07
+    evaluation_path_guard: ''
+    replacement: __cpu_to_be32
+  - id: r173.lex.be64_add_cpu.decode.replace
+    from: r173.lex.be64_add_cpu.decode
+    to: be64_to_cpu
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: ''
+    locators: *id028
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:190
+    reconciles: be64_add_cpu.decode
+    replacement_locators: O07
+    evaluation_path_guard: ''
+    replacement: __be64_to_cpu
+  - id: r173.lex.be64_add_cpu.encode.replace
+    from: r173.lex.be64_add_cpu.encode
+    to: cpu_to_be64
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: ''
+    locators: *id029
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:190
+    reconciles: be64_add_cpu.encode
+    replacement_locators: O07
+    evaluation_path_guard: ''
+    replacement: __cpu_to_be64
+  - id: r173.lex.s3.replace
+    from: r173.lex.s3
+    to: __swab32
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: '!defined(__arch_swab32p)'
+    locators: *id030
+    source_position: mykernel/include/uapi/linux/swab.h:194
+    reconciles: s3
+    replacement_locators: O18
+    evaluation_path_guard: '!defined(__arch_swab32p)'
+    replacement: O18：两种源码替换表
+  - id: r173.lex.cpu_to_be32_array.macro.replace
+    from: r173.lex.cpu_to_be32_array.macro
+    to: cpu_to_be32
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: ''
+    locators: *id031
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:198
+    reconciles: cpu_to_be32_array.macro
+    replacement_locators: O07
+    evaluation_path_guard: i < len
+    replacement: __cpu_to_be32
+  - id: r173.lex.be32_to_cpu_array.macro.replace
+    from: r173.lex.be32_to_cpu_array.macro
+    to: be32_to_cpu
+    kind: MACRO_EXPANSION
+    label: 宏名进入替换表
+    guard: ''
+    locators: *id032
+    source_position: mykernel/include/linux/kernel/byteorder/generic.h:206
+    reconciles: be32_to_cpu_array.macro
+    replacement_locators: O07
+    evaluation_path_guard: i < len
+    replacement: __be32_to_cpu
+  filter_results:
+    le16_add_cpu:
+      scope_ids:
+      - le16_add_cpu.decode
+      - le16_add_cpu.encode
+      before_macro_expansion_ids:
+      - le16_add_cpu.decode
+      - le16_add_cpu.encode
+      argument_value_flow_ids:
+      - le16_add_cpu.decode
+      - le16_add_cpu.encode
+      lexical_macro_expansion_ids:
+      - r173.lex.le16_add_cpu.decode.replace
+      - r173.lex.le16_add_cpu.encode.replace
+      retained_alias_ids:
+      - le16_to_cpu.alias
+      - cpu_to_le16.alias
+    cpu_to_be32_array:
+      scope_ids:
+      - cpu_to_be32_array.macro
+      before_macro_expansion_ids:
+      - cpu_to_be32_array.macro
+      argument_value_flow_ids:
+      - cpu_to_be32_array.macro
+      lexical_macro_expansion_ids:
+      - r173.lex.cpu_to_be32_array.macro.replace
+      retained_alias_ids:
+      - cpu_to_be32.alias
+  guard_cases:
+  - defined_arch_swab32p: false
+    defined_arch_swab32s: false
+    s4_local: true
+    s5_local: true
+    s4_then_s5_from_generic_s: true
+  - defined_arch_swab32p: false
+    defined_arch_swab32s: true
+    s4_local: true
+    s5_local: false
+    s4_then_s5_from_generic_s: false
+  - defined_arch_swab32p: true
+    defined_arch_swab32s: false
+    s4_local: false
+    s5_local: true
+    s4_then_s5_from_generic_s: false
+  - defined_arch_swab32p: true
+    defined_arch_swab32s: true
+    s4_local: false
+    s5_local: false
+    s4_then_s5_from_generic_s: false
+  coverage:
+    base_nodes: 134
+    base_edges: 228
+    updated_old_edges: 17
+    changed_kind_only: 15
+    changed_guard_only: 2
+    unmodified_old_edges: 211
+    unmodified_old_nodes: 134
+    new_lexical_nodes: 15
+    new_lexical_edges: 15
+    effective_nodes: 149
+    effective_edges: 243
+    numeric_scope_carried:
+      scenarios: 20
+      source_element_value_reads: 28
+      source_element_assignments: 28
+  upper_path: GIVEN B && old words != 0 && !defined(__arch_swab32s)
+  swab32_result_to_outer_assignment_path: GIVEN B && old words != 0 && !defined(__arch_swab32s) && !defined(__arch_swab32p)
+technical_topics:
+  given:
+    u8_bits: 8
+    unsigned_char_bits: 8
+    int_bits: 32
+    unsigned_int_bits: 32
+    decimal_input_inclusive:
+    - 0
+    - 99
+    stable_side_effect_free_values: true
+    byte_view_for_decoding_and_predicate: unsigned char（u8 的固定源码别名同型）
+    compile_selection: UNATTESTED
+  encoding:
+    locators:
+    - E02
+    - E04
+    - E07
+    - O02
+    - O04
+    - O05
+    - O06
+    selector_cast: ((u8 )(x)) 仅用于 __builtin_constant_p，候选保留 x 或转换为函数形参
+    const_expression: ((((x) / 10) << 4) + (x) % 10)
+    function_expression: ((val / 10) << 4) + val % 10
+    quotient_remainder_ranges:
+    - - 0
+      - 9
+    - - 0
+      - 9
+    shifted_range:
+    - 0
+    - 144
+    composed_numeric_bounds:
+    - 0
+    - 153
+    distinct_packed_bytes: 100
+    shift_count_type: int
+    literal_10_type: int
+    narrowing_point: _bin2bcd 的 return，unsigned int 到 unsigned char
+    function_branch_promotion_for_conditional: unsigned char -> int
+    case_results:
+    - id: A01
+      decimal_input: 0
+      packed_hex: '0x00'
+      encoding_int_argument:
+        const_branch:
+          quotient: 0
+          remainder: 0
+          shifted: 0
+          composed: 0
+          arithmetic_type: int
+          branch_type: int
+        helper_branch:
+          quotient: 0
+          remainder: 0
+          shifted: 0
+          composed: 0
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 0
+          branch_type: unsigned char
+        conditional_type: int
+        conditional_value_both_branches: 0
+      encoding_unsigned_int_argument:
+        const_branch:
+          quotient: 0
+          remainder: 0
+          shifted: 0
+          composed: 0
+          arithmetic_type: unsigned int
+          branch_type: unsigned int
+        helper_branch:
+          quotient: 0
+          remainder: 0
+          shifted: 0
+          composed: 0
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 0
+          branch_type: unsigned char
+        conditional_type: unsigned int
+        conditional_value_both_branches: 0
+      decoding_unsigned_char_view:
+        low: 0
+        high: 0
+        weighted_high: 0
+        sum: 0
+        const_branch_type: int
+        helper_body_type: int
+        helper_branch_type: unsigned int
+        conditional_type: unsigned int
+        converted_return: 0
+        conditional_value_both_branches: 0
+      decimal_roundtrip_both_types: 0
+      byte_roundtrip_both_encoding_types: '0x00'
+    - id: A02
+      decimal_input: 1
+      packed_hex: '0x01'
+      encoding_int_argument:
+        const_branch:
+          quotient: 0
+          remainder: 1
+          shifted: 0
+          composed: 1
+          arithmetic_type: int
+          branch_type: int
+        helper_branch:
+          quotient: 0
+          remainder: 1
+          shifted: 0
+          composed: 1
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 1
+          branch_type: unsigned char
+        conditional_type: int
+        conditional_value_both_branches: 1
+      encoding_unsigned_int_argument:
+        const_branch:
+          quotient: 0
+          remainder: 1
+          shifted: 0
+          composed: 1
+          arithmetic_type: unsigned int
+          branch_type: unsigned int
+        helper_branch:
+          quotient: 0
+          remainder: 1
+          shifted: 0
+          composed: 1
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 1
+          branch_type: unsigned char
+        conditional_type: unsigned int
+        conditional_value_both_branches: 1
+      decoding_unsigned_char_view:
+        low: 1
+        high: 0
+        weighted_high: 0
+        sum: 1
+        const_branch_type: int
+        helper_body_type: int
+        helper_branch_type: unsigned int
+        conditional_type: unsigned int
+        converted_return: 1
+        conditional_value_both_branches: 1
+      decimal_roundtrip_both_types: 1
+      byte_roundtrip_both_encoding_types: '0x01'
+    - id: A03
+      decimal_input: 9
+      packed_hex: '0x09'
+      encoding_int_argument:
+        const_branch:
+          quotient: 0
+          remainder: 9
+          shifted: 0
+          composed: 9
+          arithmetic_type: int
+          branch_type: int
+        helper_branch:
+          quotient: 0
+          remainder: 9
+          shifted: 0
+          composed: 9
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 9
+          branch_type: unsigned char
+        conditional_type: int
+        conditional_value_both_branches: 9
+      encoding_unsigned_int_argument:
+        const_branch:
+          quotient: 0
+          remainder: 9
+          shifted: 0
+          composed: 9
+          arithmetic_type: unsigned int
+          branch_type: unsigned int
+        helper_branch:
+          quotient: 0
+          remainder: 9
+          shifted: 0
+          composed: 9
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 9
+          branch_type: unsigned char
+        conditional_type: unsigned int
+        conditional_value_both_branches: 9
+      decoding_unsigned_char_view:
+        low: 9
+        high: 0
+        weighted_high: 0
+        sum: 9
+        const_branch_type: int
+        helper_body_type: int
+        helper_branch_type: unsigned int
+        conditional_type: unsigned int
+        converted_return: 9
+        conditional_value_both_branches: 9
+      decimal_roundtrip_both_types: 9
+      byte_roundtrip_both_encoding_types: '0x09'
+    - id: A04
+      decimal_input: 10
+      packed_hex: '0x10'
+      encoding_int_argument:
+        const_branch:
+          quotient: 1
+          remainder: 0
+          shifted: 16
+          composed: 16
+          arithmetic_type: int
+          branch_type: int
+        helper_branch:
+          quotient: 1
+          remainder: 0
+          shifted: 16
+          composed: 16
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 16
+          branch_type: unsigned char
+        conditional_type: int
+        conditional_value_both_branches: 16
+      encoding_unsigned_int_argument:
+        const_branch:
+          quotient: 1
+          remainder: 0
+          shifted: 16
+          composed: 16
+          arithmetic_type: unsigned int
+          branch_type: unsigned int
+        helper_branch:
+          quotient: 1
+          remainder: 0
+          shifted: 16
+          composed: 16
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 16
+          branch_type: unsigned char
+        conditional_type: unsigned int
+        conditional_value_both_branches: 16
+      decoding_unsigned_char_view:
+        low: 0
+        high: 1
+        weighted_high: 10
+        sum: 10
+        const_branch_type: int
+        helper_body_type: int
+        helper_branch_type: unsigned int
+        conditional_type: unsigned int
+        converted_return: 10
+        conditional_value_both_branches: 10
+      decimal_roundtrip_both_types: 10
+      byte_roundtrip_both_encoding_types: '0x10'
+    - id: A05
+      decimal_input: 19
+      packed_hex: '0x19'
+      encoding_int_argument:
+        const_branch:
+          quotient: 1
+          remainder: 9
+          shifted: 16
+          composed: 25
+          arithmetic_type: int
+          branch_type: int
+        helper_branch:
+          quotient: 1
+          remainder: 9
+          shifted: 16
+          composed: 25
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 25
+          branch_type: unsigned char
+        conditional_type: int
+        conditional_value_both_branches: 25
+      encoding_unsigned_int_argument:
+        const_branch:
+          quotient: 1
+          remainder: 9
+          shifted: 16
+          composed: 25
+          arithmetic_type: unsigned int
+          branch_type: unsigned int
+        helper_branch:
+          quotient: 1
+          remainder: 9
+          shifted: 16
+          composed: 25
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 25
+          branch_type: unsigned char
+        conditional_type: unsigned int
+        conditional_value_both_branches: 25
+      decoding_unsigned_char_view:
+        low: 9
+        high: 1
+        weighted_high: 10
+        sum: 19
+        const_branch_type: int
+        helper_body_type: int
+        helper_branch_type: unsigned int
+        conditional_type: unsigned int
+        converted_return: 19
+        conditional_value_both_branches: 19
+      decimal_roundtrip_both_types: 19
+      byte_roundtrip_both_encoding_types: '0x19'
+    - id: A06
+      decimal_input: 20
+      packed_hex: '0x20'
+      encoding_int_argument:
+        const_branch:
+          quotient: 2
+          remainder: 0
+          shifted: 32
+          composed: 32
+          arithmetic_type: int
+          branch_type: int
+        helper_branch:
+          quotient: 2
+          remainder: 0
+          shifted: 32
+          composed: 32
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 32
+          branch_type: unsigned char
+        conditional_type: int
+        conditional_value_both_branches: 32
+      encoding_unsigned_int_argument:
+        const_branch:
+          quotient: 2
+          remainder: 0
+          shifted: 32
+          composed: 32
+          arithmetic_type: unsigned int
+          branch_type: unsigned int
+        helper_branch:
+          quotient: 2
+          remainder: 0
+          shifted: 32
+          composed: 32
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 32
+          branch_type: unsigned char
+        conditional_type: unsigned int
+        conditional_value_both_branches: 32
+      decoding_unsigned_char_view:
+        low: 0
+        high: 2
+        weighted_high: 20
+        sum: 20
+        const_branch_type: int
+        helper_body_type: int
+        helper_branch_type: unsigned int
+        conditional_type: unsigned int
+        converted_return: 20
+        conditional_value_both_branches: 20
+      decimal_roundtrip_both_types: 20
+      byte_roundtrip_both_encoding_types: '0x20'
+    - id: A07
+      decimal_input: 42
+      packed_hex: '0x42'
+      encoding_int_argument:
+        const_branch:
+          quotient: 4
+          remainder: 2
+          shifted: 64
+          composed: 66
+          arithmetic_type: int
+          branch_type: int
+        helper_branch:
+          quotient: 4
+          remainder: 2
+          shifted: 64
+          composed: 66
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 66
+          branch_type: unsigned char
+        conditional_type: int
+        conditional_value_both_branches: 66
+      encoding_unsigned_int_argument:
+        const_branch:
+          quotient: 4
+          remainder: 2
+          shifted: 64
+          composed: 66
+          arithmetic_type: unsigned int
+          branch_type: unsigned int
+        helper_branch:
+          quotient: 4
+          remainder: 2
+          shifted: 64
+          composed: 66
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 66
+          branch_type: unsigned char
+        conditional_type: unsigned int
+        conditional_value_both_branches: 66
+      decoding_unsigned_char_view:
+        low: 2
+        high: 4
+        weighted_high: 40
+        sum: 42
+        const_branch_type: int
+        helper_body_type: int
+        helper_branch_type: unsigned int
+        conditional_type: unsigned int
+        converted_return: 42
+        conditional_value_both_branches: 42
+      decimal_roundtrip_both_types: 42
+      byte_roundtrip_both_encoding_types: '0x42'
+    - id: A08
+      decimal_input: 90
+      packed_hex: '0x90'
+      encoding_int_argument:
+        const_branch:
+          quotient: 9
+          remainder: 0
+          shifted: 144
+          composed: 144
+          arithmetic_type: int
+          branch_type: int
+        helper_branch:
+          quotient: 9
+          remainder: 0
+          shifted: 144
+          composed: 144
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 144
+          branch_type: unsigned char
+        conditional_type: int
+        conditional_value_both_branches: 144
+      encoding_unsigned_int_argument:
+        const_branch:
+          quotient: 9
+          remainder: 0
+          shifted: 144
+          composed: 144
+          arithmetic_type: unsigned int
+          branch_type: unsigned int
+        helper_branch:
+          quotient: 9
+          remainder: 0
+          shifted: 144
+          composed: 144
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 144
+          branch_type: unsigned char
+        conditional_type: unsigned int
+        conditional_value_both_branches: 144
+      decoding_unsigned_char_view:
+        low: 0
+        high: 9
+        weighted_high: 90
+        sum: 90
+        const_branch_type: int
+        helper_body_type: int
+        helper_branch_type: unsigned int
+        conditional_type: unsigned int
+        converted_return: 90
+        conditional_value_both_branches: 90
+      decimal_roundtrip_both_types: 90
+      byte_roundtrip_both_encoding_types: '0x90'
+    - id: A09
+      decimal_input: 99
+      packed_hex: '0x99'
+      encoding_int_argument:
+        const_branch:
+          quotient: 9
+          remainder: 9
+          shifted: 144
+          composed: 153
+          arithmetic_type: int
+          branch_type: int
+        helper_branch:
+          quotient: 9
+          remainder: 9
+          shifted: 144
+          composed: 153
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 153
+          branch_type: unsigned char
+        conditional_type: int
+        conditional_value_both_branches: 153
+      encoding_unsigned_int_argument:
+        const_branch:
+          quotient: 9
+          remainder: 9
+          shifted: 144
+          composed: 153
+          arithmetic_type: unsigned int
+          branch_type: unsigned int
+        helper_branch:
+          quotient: 9
+          remainder: 9
+          shifted: 144
+          composed: 153
+          parameter_type: unsigned int
+          arithmetic_type: unsigned int
+          converted_return: 153
+          branch_type: unsigned char
+        conditional_type: unsigned int
+        conditional_value_both_branches: 153
+      decoding_unsigned_char_view:
+        low: 9
+        high: 9
+        weighted_high: 90
+        sum: 99
+        const_branch_type: int
+        helper_body_type: int
+        helper_branch_type: unsigned int
+        conditional_type: unsigned int
+        converted_return: 99
+        conditional_value_both_branches: 99
+      decimal_roundtrip_both_types: 99
+      byte_roundtrip_both_encoding_types: '0x99'
+  validity:
+    locators:
+    - O01
+    - E05
+    alias: bcd_is_valid -> const_bcd_is_valid
+    low_test: ((x) & 0x0f) < 10
+    high_test: ((x) >> 4) < 10
+    test_order: 低位先求值，左真才求右
+    result_type: int
+    counts_derivation:
+      low_valid_choices: 10
+      low_invalid_choices: 6
+      high_valid_choices: 10
+      high_invalid_choices: 6
+      valid:
+        calculation: 10 × 10
+        count: 100
+      reject_left:
+        calculation: 6 × 16
+        count: 96
+      reject_right:
+        calculation: 10 × 6
+        count: 60
+      partition_total: 256
+    case_results:
+    - id: V01
+      raw_byte_hex: '0x00'
+      low_digit: 0
+      high_digit: 0
+      lhs_result: true
+      rhs_evaluated: true
+      rhs_result: true
+      predicate_result_int: 1
+      case_scope: 仅作判定
+    - id: V02
+      raw_byte_hex: '0x59'
+      low_digit: 9
+      high_digit: 5
+      lhs_result: true
+      rhs_evaluated: true
+      rhs_result: true
+      predicate_result_int: 1
+      case_scope: 仅作判定
+    - id: V03
+      raw_byte_hex: '0x99'
+      low_digit: 9
+      high_digit: 9
+      lhs_result: true
+      rhs_evaluated: true
+      rhs_result: true
+      predicate_result_int: 1
+      case_scope: 仅作判定
+    - id: V04
+      raw_byte_hex: '0x0a'
+      low_digit: 10
+      high_digit: 0
+      lhs_result: false
+      rhs_evaluated: false
+      rhs_result: null
+      predicate_result_int: 0
+      case_scope: 仅作判定
+    - id: V05
+      raw_byte_hex: '0xa0'
+      low_digit: 0
+      high_digit: 10
+      lhs_result: true
+      rhs_evaluated: true
+      rhs_result: false
+      predicate_result_int: 0
+      case_scope: 仅作判定
+    - id: V06
+      raw_byte_hex: '0xfa'
+      low_digit: 10
+      high_digit: 15
+      lhs_result: false
+      rhs_evaluated: false
+      rhs_result: null
+      predicate_result_int: 0
+      case_scope: 仅作判定
+  decoding_and_order:
+    locators:
+    - E01
+    - E03
+    - E06
+    - O02
+    - O03
+    const_expression: (((x) & 0x0f) + ((x) >> 4) * 10)
+    function_expression: (val & 0x0f) + (val >> 4) * 10
+    return_types_in_byte_view:
+      const_branch: int
+      helper_branch: unsigned int
+      conditional: unsigned int
+    decoded_range:
+    - 0
+    - 99
+    roundtrip_decimal: D(16q + r) = 10q + r = n
+    roundtrip_packed: E(10h + l) = 16h + l = b
+    encoded_order: 严格保序，组内相邻差 1，跨十位相邻差 7
+    within_group_adjacencies: 90
+    across_group_adjacencies: 9
+    carries:
+    - dec_before: 9
+      dec_after: 10
+      packed_before: '0x09'
+      packed_after: '0x10'
+      difference_dec: 7
+    - dec_before: 19
+      dec_after: 20
+      packed_before: '0x19'
+      packed_after: '0x20'
+      difference_dec: 7
+    - dec_before: 29
+      dec_after: 30
+      packed_before: '0x29'
+      packed_after: '0x30'
+      difference_dec: 7
+    - dec_before: 39
+      dec_after: 40
+      packed_before: '0x39'
+      packed_after: '0x40'
+      difference_dec: 7
+    - dec_before: 49
+      dec_after: 50
+      packed_before: '0x49'
+      packed_after: '0x50'
+      difference_dec: 7
+    - dec_before: 59
+      dec_after: 60
+      packed_before: '0x59'
+      packed_after: '0x60'
+      difference_dec: 7
+    - dec_before: 69
+      dec_after: 70
+      packed_before: '0x69'
+      packed_after: '0x70'
+      difference_dec: 7
+    - dec_before: 79
+      dec_after: 80
+      packed_before: '0x79'
+      packed_after: '0x80'
+      difference_dec: 7
+    - dec_before: 89
+      dec_after: 90
+      packed_before: '0x89'
+      packed_after: '0x90'
+      difference_dec: 7
+graph:
+  nodes:
+  - id: bin2bcd
+    kind: CONDITIONAL_MACRO
+    label: bin2bcd
+    locators:
+    - E02
+  - id: bin2bcd.x
+    kind: SCALAR_VALUE
+    label: 稳定普通实参 x
+    locators:
+    - E02
+  - id: bin2bcd.probe
+    kind: BUILTIN_TEST_EXPRESSION
+    label: __builtin_constant_p((u8 )(x))
+    locators:
+    - E02
+    - O05
+    - O06
+  - id: const_bin2bcd
+    kind: ARITHMETIC_MACRO
+    label: const_bin2bcd 替换式 ((((x) / 10) << 4) + (x) % 10)
+    locators:
+    - E02
+    - E04
+  - id: _bin2bcd
+    kind: FUNCTION_DEFINITION
+    label: _bin2bcd
+    locators:
+    - O04
+    - E07
+  - id: _bin2bcd.expression
+    kind: C_ARITHMETIC_EXPRESSION
+    label: ((val / 10) << 4) + val % 10
+    locators:
+    - E07
+  - id: _bin2bcd.return
+    kind: RETURN_VALUE
+    label: return 转为 unsigned char
+    locators:
+    - O04
+    - E07
+  - id: bin2bcd.result
+    kind: CONDITIONAL_EXPRESSION_RESULT
+    label: 条件结果为 int 或 unsigned int，依 x 的类型
+    locators:
+    - E02
+    - O04
+  - id: bcd2bin
+    kind: CONDITIONAL_MACRO
+    label: bcd2bin
+    locators:
+    - E01
+  - id: bcd2bin.x
+    kind: SCALAR_VALUE
+    label: 稳定普通实参 x
+    locators:
+    - E01
+  - id: bcd2bin.probe
+    kind: BUILTIN_TEST_EXPRESSION
+    label: __builtin_constant_p((u8 )(x))
+    locators:
+    - E01
+    - O05
+    - O06
+  - id: const_bcd2bin
+    kind: ARITHMETIC_MACRO
+    label: const_bcd2bin 替换式 (((x) & 0x0f) + ((x) >> 4) * 10)
+    locators:
+    - E01
+    - E03
+  - id: _bcd2bin
+    kind: FUNCTION_DEFINITION
+    label: _bcd2bin
+    locators:
+    - O03
+    - E06
+  - id: _bcd2bin.expression
+    kind: C_ARITHMETIC_EXPRESSION
+    label: (val & 0x0f) + (val >> 4) * 10
+    locators:
+    - E06
+  - id: _bcd2bin.return
+    kind: RETURN_VALUE
+    label: return 转为 unsigned int
+    locators:
+    - O03
+    - E06
+  - id: bcd2bin.result
+    kind: CONDITIONAL_EXPRESSION_RESULT
+    label: unsigned char 输入视图下条件结果为 unsigned int
+    locators:
+    - E01
+    - O03
+  - id: bcd_is_valid
+    kind: PUBLIC_MACRO_ALIAS
+    label: bcd_is_valid(x)
+    locators:
+    - O01
+  - id: const_bcd_is_valid
+    kind: LOGICAL_MACRO
+    label: const_bcd_is_valid(x) 的 &&
+    locators:
+    - E05
+  - id: const_bcd_is_valid.low
+    kind: COMPARISON_EXPRESSION
+    label: ((x) & 0x0f) < 10
+    locators:
+    - E05
+  - id: const_bcd_is_valid.high
+    kind: COMPARISON_EXPRESSION
+    label: ((x) >> 4) < 10
+    locators:
+    - E05
+  - id: const_bcd_is_valid.result
+    kind: LOGICAL_EXPRESSION_RESULT
+    label: int 0 或 1
+    locators:
+    - E05
+  edges:
+  - id: bin2bcd.probe_syntax
+    from: bin2bcd
+    to: bin2bcd.probe
+    kind: CONDITION
+    label: 问号前的条件
+    guard: ''
+    locators:
+    - E02
+  - id: bin2bcd.probe_input
+    from: bin2bcd.x
+    to: bin2bcd.probe
+    kind: EXPRESSION_DATA
+    label: u8 转换只在探针参数中
+    guard: ''
+    locators:
+    - E02
+    - O05
+    - O06
+  - id: bin2bcd.const_spelling
+    from: bin2bcd
+    to: const_bin2bcd
+    kind: MACRO_EXPANSION
+    label: 替换式中写出的常量候选宏名
+    guard: ''
+    locators:
+    - E02
+    - E04
+  - id: bin2bcd.true
+    from: bin2bcd.probe
+    to: const_bin2bcd
+    kind: CONDITIONAL_SELECTION
+    label: 选常量算式
+    guard: bin2bcd.probe 为真
+    locators:
+    - E02
+    - E04
+  - id: bin2bcd.const_arg
+    from: bin2bcd.x
+    to: const_bin2bcd
+    kind: ARGUMENT_VALUE_FLOW
+    label: 保留 x 作为候选算式实参
+    guard: bin2bcd.probe 为真
+    locators:
+    - E02
+    - E04
+  - id: bin2bcd.const_value
+    from: const_bin2bcd
+    to: bin2bcd.result
+    kind: MACRO_RESULT
+    label: 常量候选值参加条件公共类型转换
+    guard: bin2bcd.probe 为真
+    locators:
+    - E02
+    - E04
+    - O04
+  - id: bin2bcd.false
+    from: bin2bcd.probe
+    to: _bin2bcd
+    kind: CONDITIONAL_SELECTION
+    label: 选函数表达式
+    guard: bin2bcd.probe 为假
+    locators:
+    - E02
+    - O04
+  - id: bin2bcd.helper_call
+    from: bin2bcd
+    to: _bin2bcd
+    kind: DIRECT_CALL
+    label: 所选分支直接调用
+    guard: bin2bcd.probe 为假
+    locators:
+    - E02
+    - O04
+  - id: bin2bcd.helper_arg
+    from: bin2bcd.x
+    to: _bin2bcd
+    kind: ARGUMENT_VALUE_FLOW
+    label: 按形参类型传 x
+    guard: bin2bcd.probe 为假
+    locators:
+    - E02
+    - O04
+  - id: _bin2bcd.body
+    from: _bin2bcd
+    to: _bin2bcd.expression
+    kind: CONTROL
+    label: 在所选函数体中求算式
+    guard: ''
+    locators:
+    - E07
+  - id: _bin2bcd.return_conversion
+    from: _bin2bcd.expression
+    to: _bin2bcd.return
+    kind: RETURN_CONVERSION
+    label: 按声明返回类型转换
+    guard: ''
+    locators:
+    - O04
+    - E07
+  - id: bin2bcd.helper_value
+    from: _bin2bcd.return
+    to: bin2bcd.result
+    kind: RETURN_DATA
+    label: 函数候选值参加条件公共类型转换
+    guard: bin2bcd.probe 为假
+    locators:
+    - E02
+    - O04
+  - id: bcd2bin.probe_syntax
+    from: bcd2bin
+    to: bcd2bin.probe
+    kind: CONDITION
+    label: 问号前的条件
+    guard: ''
+    locators:
+    - E01
+  - id: bcd2bin.probe_input
+    from: bcd2bin.x
+    to: bcd2bin.probe
+    kind: EXPRESSION_DATA
+    label: u8 转换只在探针参数中
+    guard: ''
+    locators:
+    - E01
+    - O05
+    - O06
+  - id: bcd2bin.const_spelling
+    from: bcd2bin
+    to: const_bcd2bin
+    kind: MACRO_EXPANSION
+    label: 替换式中写出的常量候选宏名
+    guard: ''
+    locators:
+    - E01
+    - E03
+  - id: bcd2bin.true
+    from: bcd2bin.probe
+    to: const_bcd2bin
+    kind: CONDITIONAL_SELECTION
+    label: 选常量算式
+    guard: bcd2bin.probe 为真
+    locators:
+    - E01
+    - E03
+  - id: bcd2bin.const_arg
+    from: bcd2bin.x
+    to: const_bcd2bin
+    kind: ARGUMENT_VALUE_FLOW
+    label: 保留 x 作为候选算式实参
+    guard: bcd2bin.probe 为真
+    locators:
+    - E01
+    - E03
+  - id: bcd2bin.const_value
+    from: const_bcd2bin
+    to: bcd2bin.result
+    kind: MACRO_RESULT
+    label: 常量候选值参加条件公共类型转换
+    guard: bcd2bin.probe 为真
+    locators:
+    - E01
+    - E03
+    - O03
+  - id: bcd2bin.false
+    from: bcd2bin.probe
+    to: _bcd2bin
+    kind: CONDITIONAL_SELECTION
+    label: 选函数表达式
+    guard: bcd2bin.probe 为假
+    locators:
+    - E01
+    - O03
+  - id: bcd2bin.helper_call
+    from: bcd2bin
+    to: _bcd2bin
+    kind: DIRECT_CALL
+    label: 所选分支直接调用
+    guard: bcd2bin.probe 为假
+    locators:
+    - E01
+    - O03
+  - id: bcd2bin.helper_arg
+    from: bcd2bin.x
+    to: _bcd2bin
+    kind: ARGUMENT_VALUE_FLOW
+    label: 按形参类型传 x
+    guard: bcd2bin.probe 为假
+    locators:
+    - E01
+    - O03
+  - id: _bcd2bin.body
+    from: _bcd2bin
+    to: _bcd2bin.expression
+    kind: CONTROL
+    label: 在所选函数体中求算式
+    guard: ''
+    locators:
+    - E06
+  - id: _bcd2bin.return_conversion
+    from: _bcd2bin.expression
+    to: _bcd2bin.return
+    kind: RETURN_CONVERSION
+    label: 按声明返回类型转换
+    guard: ''
+    locators:
+    - O03
+    - E06
+  - id: bcd2bin.helper_value
+    from: _bcd2bin.return
+    to: bcd2bin.result
+    kind: RETURN_DATA
+    label: 函数候选值参加条件公共类型转换
+    guard: bcd2bin.probe 为假
+    locators:
+    - E01
+    - O03
+  - id: valid.alias
+    from: bcd_is_valid
+    to: const_bcd_is_valid
+    kind: MACRO_EXPANSION
+    label: 别名指向谓词替换式
+    guard: ''
+    locators:
+    - O01
+    - E05
+  - id: valid.left
+    from: const_bcd_is_valid
+    to: const_bcd_is_valid.low
+    kind: CONTROL
+    label: 左式先求值
+    guard: ''
+    locators:
+    - E05
+  - id: valid.true
+    from: const_bcd_is_valid.low
+    to: const_bcd_is_valid.high
+    kind: CONDITIONAL_SELECTION
+    label: 左式为真才求右式
+    guard: 低位 < 10
+    locators:
+    - E05
+  - id: valid.false
+    from: const_bcd_is_valid.low
+    to: const_bcd_is_valid.result
+    kind: EXPRESSION_DATA
+    label: 短路结果为 0
+    guard: 低位 >= 10
+    locators:
+    - E05
+  - id: valid.right_value
+    from: const_bcd_is_valid.high
+    to: const_bcd_is_valid.result
+    kind: EXPRESSION_DATA
+    label: 右式决定结果
+    guard: 低位 < 10
+    locators:
+    - E05
+formal_evidence:
+- id: E01
+  path: mykernel/include/linux/kernel/bcd.h
+  source_commit_short12: a039d9803ade
+  blob_short12: bd6628b4b74c
+  symbol: bcd2bin
+  physical_lines:
+  - 8
+  - 9
+  source_eof_lines: 26
+  bytes: 77
+  lf_count: 2
+  tab_count: 11
+  leading_tab_lines: 2
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t\t\t\t__builtin_constant_p((u8 )(x)) ?\t\\\n\t\t\t\tconst_bcd2bin(x) : _bcd2bin(x)\t\t\\\n"
+  scope: 常量探针及两个候选解码表达式
+  definition_lines:
+  - 7
+  - 10
+- id: E02
+  path: mykernel/include/linux/kernel/bcd.h
+  source_commit_short12: a039d9803ade
+  blob_short12: bd6628b4b74c
+  symbol: bin2bcd
+  physical_lines:
+  - 13
+  - 14
+  source_eof_lines: 26
+  bytes: 77
+  lf_count: 2
+  tab_count: 11
+  leading_tab_lines: 2
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t\t\t\t__builtin_constant_p((u8 )(x)) ?\t\\\n\t\t\t\tconst_bin2bcd(x) : _bin2bcd(x)\t\t\\\n"
+  scope: 常量探针及两个候选编码表达式
+  definition_lines:
+  - 12
+  - 15
+- id: E03
+  path: mykernel/include/linux/kernel/bcd.h
+  source_commit_short12: a039d9803ade
+  blob_short12: bd6628b4b74c
+  symbol: const_bcd2bin
+  physical_lines:
+  - 19
+  - 19
+  source_eof_lines: 26
+  bytes: 60
+  lf_count: 1
+  tab_count: 3
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t#define const_bcd2bin(x)\t\t(((x) & 0x0f) + ((x) >> 4) * 10)\n"
+  scope: 低位掩码和高位乘十
+  definition_lines:
+  - 19
+  - 19
+- id: E04
+  path: mykernel/include/linux/kernel/bcd.h
+  source_commit_short12: a039d9803ade
+  blob_short12: bd6628b4b74c
+  symbol: const_bin2bcd
+  physical_lines:
+  - 20
+  - 20
+  source_eof_lines: 26
+  bytes: 58
+  lf_count: 1
+  tab_count: 3
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t#define const_bin2bcd(x)\t\t((((x) / 10) << 4) + (x) % 10)\n"
+  scope: 除十、取余和左移四位
+  definition_lines:
+  - 20
+  - 20
+- id: E05
+  path: mykernel/include/linux/kernel/bcd.h
+  source_commit_short12: a039d9803ade
+  blob_short12: bd6628b4b74c
+  symbol: const_bcd_is_valid
+  physical_lines:
+  - 21
+  - 21
+  source_eof_lines: 26
+  bytes: 70
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t#define const_bcd_is_valid(x)\t(((x) & 0x0f) < 10 && ((x) >> 4) < 10)\n"
+  scope: 低位在左，&& 连接高位条件
+  definition_lines:
+  - 21
+  - 21
+- id: E06
+  path: mykernel/lib/bcd.c
+  source_commit_short12: a039d9803ade
+  blob_short12: 34d7c90a9361
+  symbol: _bcd2bin
+  physical_lines:
+  - 6
+  - 6
+  source_eof_lines: 11
+  bytes: 40
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\treturn (val & 0x0f) + (val >> 4) * 10;\n"
+  scope: 函数体的掩码、右移、乘十和加法
+  definition_lines:
+  - 5
+  - 7
+- id: E07
+  path: mykernel/lib/bcd.c
+  source_commit_short12: a039d9803ade
+  blob_short12: 34d7c90a9361
+  symbol: _bin2bcd
+  physical_lines:
+  - 10
+  - 10
+  source_eof_lines: 11
+  bytes: 38
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\treturn ((val / 10) << 4) + val % 10;\n"
+  scope: 函数体的商、余和合成表达式
+  definition_lines:
+  - 9
+  - 11
+ordinary_evidence:
+- id: O01
+  path: mykernel/include/linux/kernel/bcd.h
+  source_commit_short12: a039d9803ade
+  blob_short12: bd6628b4b74c
+  symbol: bcd_is_valid
+  physical_lines:
+  - 17
+  - 17
+  source_eof_lines: 26
+  bytes: 47
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t#define bcd_is_valid(x)\tconst_bcd_is_valid(x)\n"
+  scope: 谓词别名完整定义
+- id: O02
+  path: mykernel/include/linux/kernel/bcd.h
+  source_commit_short12: a039d9803ade
+  blob_short12: bd6628b4b74c
+  symbol: _bcd2bin / _bin2bcd
+  physical_lines:
+  - 23
+  - 24
+  source_eof_lines: 26
+  bytes: 118
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\tunsigned _bcd2bin(unsigned char val) __attribute_const__;\n\tunsigned char _bin2bcd(unsigned val) __attribute_const__;\n"
+  scope: 声明与参数/返回类型，属性保留原文
+- id: O03
+  path: mykernel/lib/bcd.c
+  source_commit_short12: a039d9803ade
+  blob_short12: 34d7c90a9361
+  symbol: _bcd2bin
+  physical_lines:
+  - 5
+  - 5
+  source_eof_lines: 11
+  bytes: 39
+  lf_count: 1
+  tab_count: 0
+  leading_tab_lines: 0
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: 'unsigned _bcd2bin(unsigned char val) {
+
+    '
+  scope: 定义签名，函数的 unsigned char 入参与 unsigned 返回
+- id: O04
+  path: mykernel/lib/bcd.c
+  source_commit_short12: a039d9803ade
+  blob_short12: 34d7c90a9361
+  symbol: _bin2bcd
+  physical_lines:
+  - 9
+  - 9
+  source_eof_lines: 11
+  bytes: 39
+  lf_count: 1
+  tab_count: 0
+  leading_tab_lines: 0
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: 'unsigned char _bin2bcd(unsigned val) {
+
+    '
+  scope: 定义签名，函数的 unsigned 入参与 unsigned char 返回
+- id: O05
+  path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  source_commit_short12: a039d9803ade
+  blob_short12: 101d49bbd30f
+  symbol: u8
+  physical_lines:
+  - 11
+  - 15
+  source_eof_lines: 42
+  bytes: 100
+  lf_count: 5
+  tab_count: 7
+  leading_tab_lines: 3
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "#include <uapi/asm-generic/int-ll64.h>\n\n\t#ifndef __ASSEMBLY__\n\t\ttypedef __s8\ts8;\n\t\ttypedef __u8\tu8;\n"
+  scope: 内核 __u8 到 u8 的别名
+- id: O06
+  path: mykernel/include/uapi/asm-generic/int-ll64.h
+  source_commit_short12: a039d9803ade
+  blob_short12: 14802a5ae5f4
+  symbol: __u8
+  physical_lines:
+  - 19
+  - 21
+  source_eof_lines: 39
+  bytes: 60
+  lf_count: 3
+  tab_count: 7
+  leading_tab_lines: 2
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\n\t\ttypedef signed char\t\t__s8;\n\t\ttypedef unsigned char\t__u8;\n"
+  scope: UAPI unsigned char 到 __u8 的别名
+- id: O07
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  source_commit_short12: a039d9803ade
+  blob_short12: 1053028a0d63
+  symbol: 公开标量宏名
+  physical_lines:
+  - 88
+  - 99
+  source_eof_lines: 209
+  bytes: 420
+  lf_count: 12
+  tab_count: 12
+  leading_tab_lines: 12
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t#define cpu_to_le64 __cpu_to_le64\n\t#define le64_to_cpu __le64_to_cpu\n\t#define cpu_to_le32 __cpu_to_le32\n\t#define le32_to_cpu __le32_to_cpu\n\t#define cpu_to_le16 __cpu_to_le16\n\t#define le16_to_cpu __le16_to_cpu\n\t#define cpu_to_be64 __cpu_to_be64\n\t#define be64_to_cpu __be64_to_cpu\n\t#define cpu_to_be32 __cpu_to_be32\n\t#define be32_to_cpu __be32_to_cpu\n\t#define cpu_to_be16 __cpu_to_be16\n\t#define be16_to_cpu __be16_to_cpu\n"
+  scope: 公开对象式宏替换为双下划线名称
+- id: O08
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  source_commit_short12: a039d9803ade
+  blob_short12: 1053028a0d63
+  symbol: le16_add_cpu
+  physical_lines:
+  - 148
+  - 148
+  source_eof_lines: 209
+  bytes: 47
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t\t*var = cpu_to_le16(le16_to_cpu(*var) + val);\n"
+  scope: 两处名称和具体实参位置
+- id: O09
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  source_commit_short12: a039d9803ade
+  blob_short12: 1053028a0d63
+  symbol: le32_add_cpu
+  physical_lines:
+  - 153
+  - 153
+  source_eof_lines: 209
+  bytes: 47
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t\t*var = cpu_to_le32(le32_to_cpu(*var) + val);\n"
+  scope: 两处名称和具体实参位置
+- id: O10
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  source_commit_short12: a039d9803ade
+  blob_short12: 1053028a0d63
+  symbol: le64_add_cpu
+  physical_lines:
+  - 158
+  - 158
+  source_eof_lines: 209
+  bytes: 47
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t\t*var = cpu_to_le64(le64_to_cpu(*var) + val);\n"
+  scope: 两处名称和具体实参位置
+- id: O11
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  source_commit_short12: a039d9803ade
+  blob_short12: 1053028a0d63
+  symbol: be16_add_cpu
+  physical_lines:
+  - 180
+  - 180
+  source_eof_lines: 209
+  bytes: 47
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t\t*var = cpu_to_be16(be16_to_cpu(*var) + val);\n"
+  scope: 两处名称和具体实参位置
+- id: O12
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  source_commit_short12: a039d9803ade
+  blob_short12: 1053028a0d63
+  symbol: be32_add_cpu
+  physical_lines:
+  - 185
+  - 185
+  source_eof_lines: 209
+  bytes: 47
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t\t*var = cpu_to_be32(be32_to_cpu(*var) + val);\n"
+  scope: 两处名称和具体实参位置
+- id: O13
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  source_commit_short12: a039d9803ade
+  blob_short12: 1053028a0d63
+  symbol: be64_add_cpu
+  physical_lines:
+  - 190
+  - 190
+  source_eof_lines: 209
+  bytes: 47
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t\t*var = cpu_to_be64(be64_to_cpu(*var) + val);\n"
+  scope: 两处名称和具体实参位置
+- id: O14
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  source_commit_short12: a039d9803ade
+  blob_short12: 1053028a0d63
+  symbol: cpu_to_be32_array
+  physical_lines:
+  - 197
+  - 198
+  source_eof_lines: 209
+  bytes: 61
+  lf_count: 2
+  tab_count: 5
+  leading_tab_lines: 2
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t\tfor (i = 0; i < len; i++)\n\t\t\tdst[i] = cpu_to_be32(src[i]);\n"
+  scope: 循环上界和编码的源元素实参
+- id: O15
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  source_commit_short12: a039d9803ade
+  blob_short12: 1053028a0d63
+  symbol: be32_to_cpu_array
+  physical_lines:
+  - 205
+  - 206
+  source_eof_lines: 209
+  bytes: 61
+  lf_count: 2
+  tab_count: 5
+  leading_tab_lines: 2
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t\tfor (i = 0; i < len; i++)\n\t\t\tdst[i] = be32_to_cpu(src[i]);\n"
+  scope: 循环上界和解码的源元素实参
+- id: O16
+  path: mykernel/include/uapi/linux/swab.h
+  source_commit_short12: a039d9803ade
+  blob_short12: cdb1158ef2ec
+  symbol: __swab32p
+  physical_lines:
+  - 190
+  - 196
+  source_eof_lines: 310
+  bytes: 121
+  lf_count: 7
+  tab_count: 9
+  leading_tab_lines: 7
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t__swab32p(const __u32 *p) {\n\t#ifdef __arch_swab32p\n\t\treturn __arch_swab32p(p);\n\t#else\n\t\treturn __swab32(*p);\n\t#endif\n\t}\n"
+  scope: 指针函数的两个局部备选
+- id: O17
+  path: mykernel/include/uapi/linux/swab.h
+  source_commit_short12: a039d9803ade
+  blob_short12: cdb1158ef2ec
+  symbol: __swab32s
+  physical_lines:
+  - 258
+  - 264
+  source_eof_lines: 310
+  bytes: 106
+  lf_count: 7
+  tab_count: 9
+  leading_tab_lines: 7
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t__swab32s(__u32 *p) {\n\t#ifdef __arch_swab32s\n\t\t__arch_swab32s(p);\n\t#else\n\t\t*p = __swab32p(p);\n\t#endif\n\t}\n"
+  scope: 原位函数的两个局部备选
+- id: O18
+  path: mykernel/include/uapi/linux/swab.h
+  source_commit_short12: a039d9803ade
+  blob_short12: cdb1158ef2ec
+  symbol: __swab32
+  physical_lines:
+  - 119
+  - 126
+  source_eof_lines: 310
+  bytes: 234
+  lf_count: 8
+  tab_count: 37
+  leading_tab_lines: 8
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t#ifdef __HAVE_BUILTIN_BSWAP32__\n\t#\tdefine __swab32(x)\t(__u32)__builtin_bswap32((__u32)(x))\n\t#else\n\t#\tdefine __swab32(x)\t(__u32)(\t\t\t\t\t\t\t\\\n\t\t\t\t\t__builtin_constant_p(x) ?\t\t\t\t\t\\\n\t\t\t\t\t\t___constant_swab32(x) : __fswab32(x)\t\\\n\t\t\t\t)\n\t#endif\n"
+  scope: 值宏的两个词法替换表
+- id: O19
+  path: mykernel/include/uapi/linux/byteorder/little_endian.h
+  source_commit_short12: a039d9803ade
+  blob_short12: 22ef935d42e7
+  symbol: L 的 UAPI 标量宏
+  physical_lines:
+  - 32
+  - 43
+  source_eof_lines: 106
+  bytes: 717
+  lf_count: 12
+  tab_count: 48
+  leading_tab_lines: 12
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t#define __cpu_to_le64(x)\t\t\t((__force __le64)(__u64)(x))\n\t#define __le64_to_cpu(x)\t\t\t((__force __u64)(__le64)(x))\n\t#define __cpu_to_le32(x)\t\t\t((__force __le32)(__u32)(x))\n\t#define __le32_to_cpu(x)\t\t\t((__force __u32)(__le32)(x))\n\t#define __cpu_to_le16(x)\t\t\t((__force __le16)(__u16)(x))\n\t#define __le16_to_cpu(x)\t\t\t((__force __u16)(__le16)(x))\n\t#define __cpu_to_be64(x)\t\t\t((__force __be64)__swab64((x)))\n\t#define __be64_to_cpu(x)\t\t\t__swab64((__force __u64)(__be64)(x))\n\t#define __cpu_to_be32(x)\t\t\t((__force __be32)__swab32((x)))\n\t#define __be32_to_cpu(x)\t\t\t__swab32((__force __u32)(__be32)(x))\n\t#define __cpu_to_be16(x)\t\t\t((__force __be16)__swab16((x)))\n\t#define __be16_to_cpu(x)\t\t\t__swab16((__force __u16)(__be16)(x))\n"
+  scope: 173 给定 L 模型的后续定义绑定
+- id: O20
+  path: mykernel/include/uapi/linux/byteorder/big_endian.h
+  source_commit_short12: a039d9803ade
+  blob_short12: c575127647d1
+  symbol: B 的 UAPI 标量宏
+  physical_lines:
+  - 32
+  - 43
+  source_eof_lines: 107
+  bytes: 717
+  lf_count: 12
+  tab_count: 48
+  leading_tab_lines: 12
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t#define __cpu_to_le64(x)\t\t\t((__force __le64)__swab64((x)))\n\t#define __le64_to_cpu(x)\t\t\t__swab64((__force __u64)(__le64)(x))\n\t#define __cpu_to_le32(x)\t\t\t((__force __le32)__swab32((x)))\n\t#define __le32_to_cpu(x)\t\t\t__swab32((__force __u32)(__le32)(x))\n\t#define __cpu_to_le16(x)\t\t\t((__force __le16)__swab16((x)))\n\t#define __le16_to_cpu(x)\t\t\t__swab16((__force __u16)(__le16)(x))\n\t#define __cpu_to_be64(x)\t\t\t((__force __be64)(__u64)(x))\n\t#define __be64_to_cpu(x)\t\t\t((__force __u64)(__be64)(x))\n\t#define __cpu_to_be32(x)\t\t\t((__force __be32)(__u32)(x))\n\t#define __be32_to_cpu(x)\t\t\t((__force __u32)(__be32)(x))\n\t#define __cpu_to_be16(x)\t\t\t((__force __be16)(__u16)(x))\n\t#define __be16_to_cpu(x)\t\t\t((__force __u16)(__be16)(x))\n"
+  scope: 173 给定 B 模型的后续定义绑定
+- id: O21
+  path: mykernel/include/uapi/linux/byteorder/big_endian.h
+  source_commit_short12: a039d9803ade
+  blob_short12: c575127647d1
+  symbol: __cpu_to_le32s / __le32_to_cpus
+  physical_lines:
+  - 95
+  - 96
+  source_eof_lines: 107
+  bytes: 84
+  lf_count: 2
+  tab_count: 4
+  leading_tab_lines: 2
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t#define __cpu_to_le32s(x)\t__swab32s((x))\n\t#define __le32_to_cpus(x)\t__swab32s((x))\n"
+  scope: 173 给定 B 模型进入通用原位函数的宏
+- id: O22
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  source_commit_short12: a039d9803ade
+  blob_short12: 1053028a0d63
+  symbol: le32_to_cpu_array
+  physical_lines:
+  - 164
+  - 166
+  source_eof_lines: 209
+  bytes: 54
+  lf_count: 3
+  tab_count: 8
+  leading_tab_lines: 3
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t\twhile (words--) {\n\t\t\t__le32_to_cpus(buf);\n\t\t\tbuf++;\n"
+  scope: 解码时从上层进入原位函数的循环路径
+- id: O23
+  path: mykernel/include/linux/kernel/byteorder/generic.h
+  source_commit_short12: a039d9803ade
+  blob_short12: 1053028a0d63
+  symbol: cpu_to_le32_array
+  physical_lines:
+  - 172
+  - 174
+  source_eof_lines: 209
+  bytes: 54
+  lf_count: 3
+  tab_count: 8
+  leading_tab_lines: 3
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t\twhile (words--) {\n\t\t\t__cpu_to_le32s(buf);\n\t\t\tbuf++;\n"
+  scope: 编码时从上层进入原位函数的循环路径
+- id: O24
+  path: agent-workspace/conventions.md
+  source_commit_short12: e8e60cd19540
+  blob_short12: ca21465d1319
+  symbol: 公约 §1 第2条
+  physical_lines:
+  - 6
+  - 6
+  source_eof_lines: 63
+  bytes: 196
+  lf_count: 1
+  tab_count: 0
+  leading_tab_lines: 0
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: '2. **唯一可写区**：`agent-workspace/results/<你的任务号>/`。只许**新增**文件；不改内核源码、不改 tasks/ 任务书、不碰其他任务号的目录、不改本公约。
+
+    '
+  scope: 启动原句
+- id: O25
+  path: mykernel/scripts/options_flags.cmake
+  source_commit_short12: a039d9803ade
+  blob_short12: 6019436417ad
+  symbol: CMAKE_C_FLAGS
+  physical_lines:
+  - 41
+  - 41
+  source_eof_lines: 85
+  bytes: 42
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t-m64 -mcmodel=kernel -fno-pie -fno-pic \\\n"
+  scope: time 配置金丝雀
+- id: O26
+  path: mykernel/debug/panic.c
+  source_commit_short12: a039d9803ade
+  blob_short12: 2e9d5b195559
+  symbol: panic
+  physical_lines:
+  - 79
+  - 79
+  source_eof_lines: 214
+  bytes: 32
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\tthis_cpu = smp_processor_id();\n"
+  scope: time 函数金丝雀
+- id: O27
+  path: mykernel/scripts/options_flags.cmake
+  source_commit_short12: e8e60cd19540
+  blob_short12: 69f129d529fe
+  symbol: CMAKE_C_FLAGS
+  physical_lines:
+  - 40
+  - 40
+  source_eof_lines: 79
+  bytes: 29
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\t-m64 -mcmodel=large -fPIE \\\n"
+  scope: 直接 master 配置对照
+- id: O28
+  path: mykernel/debug/panic.c
+  source_commit_short12: e8e60cd19540
+  blob_short12: a66882bf491d
+  symbol: panic
+  physical_lines:
+  - 79
+  - 79
+  source_eof_lines: 214
+  bytes: 36
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  ends_at_eof: false
+  ends_with_lf: true
+  quote: "\tthis_cpu = raw_smp_processor_id();\n"
+  scope: 直接 master 函数对照
+boundaries:
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-01
+  kind: 证据缺口
+  status: needs_evidence
+  source_ref:
+    commit_short12: a039d9803ade
+    path: mykernel/include/linux/kernel/bcd.h
+    locators_174:
+    - E01
+    - E02
+    - O05
+    - O06
+  premises: 固定文本和 244 给定的普通类型、位宽与稳定值
+  unknown: 实际活动头、编译器常量探针选择、诊断、产物符号与链接行为
+  impact: 两候选与有界数值仍可从源码分别消费
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 获得单独授权且有可信固定工具链与产物证据
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-02
+  kind: 分析边界
+  status: needs_evidence
+  source_ref:
+    commit_short12: cdd563294349
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+    physical_lines:
+    - 55
+    - 61
+  premises: BCD 字节合法与值域只按本批模型判定；三个非法样例只供谓词
+  unknown: 实际 RTC 采样、模式、时间及日历字段有效性；越域与副作用输入行为
+  impact: BCD 数值结论不授权对设备或有副作用的实参外推
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另有授权与相应设备、调用场景或扩展域证据
+full_local_P9: NOT_RUN

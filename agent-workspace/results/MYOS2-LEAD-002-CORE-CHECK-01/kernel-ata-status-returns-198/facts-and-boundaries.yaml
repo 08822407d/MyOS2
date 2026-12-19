@@ -1,0 +1,765 @@
+task_id: "MYOS2-LEAD-002-CORE-CHECK-01"
+track_id: "MYOS2-LEAD-002"
+followup_id: "CORE-KERNEL-ATA-STATUS-RETURNS-198"
+record_type: "facts_and_graph"
+evidence_class: "固定源码定义、正式合同及纯数值重建、对应历史原件"
+role: "author"
+authored_by: "MYOS2-LEAD-002-CODEX-EXEC-58"
+author_task_id: "01a274a7-a466-7f91-8d6b-5bdc66e5a380"
+produced_by: "gpt-6.2-sol"
+client_model: "gpt-6.2-sol"
+client_reasoning_effort: "max"
+model_per_owner: "gpt-6.2-sol / max"
+backend_attestation: "UNATTESTED"
+publication_assignment: "01a26a95-55c4-74d2-9dcc-b5e70c61629d"
+coordinator_task_id: "01a26a95-55c4-74d2-9dcc-b5e70c61629d"
+date: "2026-12-14"
+date_timezone: "Asia/Shanghai"
+author_binding_receipt: {"assignment": "round-198/dispatches/author.json", "assign_fields": ["canonical", "task_id", "model", "effort", "backend_attestation"], "G00": "round-198/author-g00/verified.json", "G00_fields": ["author_task_id", "author_canonical"], "G00_at": "2026-12-14T21:05:55+08:00"}
+phase: 2
+base_snapshot: "time（分支名）"
+source_pin_short12: "a039d9803ade"
+release_contract_short12: "dcf12cf07ceb"
+exec_parent_short12: "cc6afad68774"
+status: "final"
+independent_review: "PENDING"
+open_questions: ["R197-01 至 R197-05 文档补正待独审具名裁定。", "MyOS2:198:U198-01 和继承技术项按延期件等待相应记录与权限。", "完整本地 P9 及工程运行阶段为 NOT_RUN。"]
+inputs_read: ["agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md", "mykernel/include/linux/drivers/libata.h", "mykernel/include/linux/kernel/asm-generic/int-ll64.h", "mykernel/include/uapi/asm-generic/int-ll64.h", "mykernel/include/linux/drivers/ata.h", "mykernel/include/uapi/asm-generic/errno-base.h", "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sct-capabilities-197/facts-and-boundaries.yaml", "agent-workspace/lead/MYOS2-LEAD-002/267-kernel-ata-sct-capabilities-contract.md"]
+source_versions:
+  C268: {"path": "agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md", "commit_short12": "dcf12cf07ceb", "bytes": 54483, "LF": 347, "git_blob_short12": "7f6dea2ee6ef", "sha256_short12": "91eb3c8b6e89", "identity_fields": [{"role": "合同设计及协调发表", "lines": [7, 16], "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L7-L16", "sha256_short12": "d25bf69303a8", "original_values": ["authored_by: MYOS2-LEAD-002-CODEX-DESIGN-198", "designer_task_id: 01a27499-595b-7190-b282-b4f669ccf7f4", "produced_by: gpt-6.2-astra", "client_model: gpt-6.2-astra", "client_reasoning_effort: max", "model_per_owner: gpt-6.2-astra / max", "backend_attestation: UNATTESTED", "publication_assignment: MYOS2-A-X15", "coordinator_task_id: 01a26a95-55c4-74d2-9dcc-b5e70c61629d", "coordinator_model_per_owner: gpt-6.3-astra / ultra"]}]}
+  LIB: {"path": "mykernel/include/linux/drivers/libata.h", "commit_short12": "a039d9803ade", "bytes": 72567, "LF": 2043, "git_blob_short12": "5dc4e0c52afc", "sha256_short12": "6f97920a0ea2", "identity_scope": "固定源码对象。所用声明以符号与行段识别。"}
+  U8: {"path": "mykernel/include/linux/kernel/asm-generic/int-ll64.h", "commit_short12": "a039d9803ade", "bytes": 906, "LF": 41, "git_blob_short12": "101d49bbd30f", "sha256_short12": "e169e4f1c4f8", "identity_scope": "固定源码对象。所用声明以符号与行段识别。"}
+  UU8: {"path": "mykernel/include/uapi/asm-generic/int-ll64.h", "commit_short12": "a039d9803ade", "bytes": 874, "LF": 38, "git_blob_short12": "14802a5ae5f4", "sha256_short12": "99eec9bd74a3", "identity_scope": "固定源码对象。所用声明以符号与行段识别。"}
+  ATA: {"path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "bytes": 35708, "LF": 1117, "git_blob_short12": "3914125da6b4", "sha256_short12": "5a395f378934", "identity_fields": [{"role": "源码版权标注", "lines": [4, 5], "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L4-L5", "sha256_short12": "c00fe77461c1", "original_values": [" *  Copyright 2003-2004 Red Hat, Inc.  All rights reserved.", " *  Copyright 2003-2004 Jeff Garzik"]}]}
+  ERR: {"path": "mykernel/include/uapi/asm-generic/errno-base.h", "commit_short12": "a039d9803ade", "bytes": 1665, "LF": 42, "git_blob_short12": "8705e60aee51", "sha256_short12": "14ba3fde1b5a", "identity_scope": "固定源码对象。所用声明以符号与行段识别。"}
+  F197: {"path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sct-capabilities-197/facts-and-boundaries.yaml", "commit_short12": "cc6afad68774", "bytes": 41986, "LF": 155, "git_blob_short12": "09efaa3185d1", "sha256_short12": "77fe625b7093", "identity_fields": [{"role": "原作者、真实实例、可见配置、发表人", "lines": [7, 14], "target": "https://github.com/08822407d/MyOS2/blob/cc6afad68774/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sct-capabilities-197/facts-and-boundaries.yaml#L7-L14", "sha256_short12": "dcc8a126c31e", "original_values": ["authored_by: \"MYOS2-LEAD-002-CODEX-EXEC-57\"", "author_task_id: \"01a27475-ee0e-7131-aebf-272b13f24441\"", "produced_by: \"gpt-6.2-sol\"", "client_model: \"gpt-6.2-sol\"", "client_reasoning_effort: \"max\"", "model_per_owner: \"gpt-6.2-sol / max\"", "backend_attestation: \"UNATTESTED\"", "publication_assignment: \"01a26a95-55c4-74d2-9dcc-b5e70c61629d\""]}]}
+  C267: {"path": "agent-workspace/lead/MYOS2-LEAD-002/267-kernel-ata-sct-capabilities-contract.md", "commit_short12": "5b549d906a7a", "bytes": 76805, "LF": 468, "git_blob_short12": "7ada34eeabcf", "sha256_short12": "8f1df68f1479", "identity_fields": [{"role": "历史合同设计及配置", "lines": [7, 13], "target": "https://github.com/08822407d/MyOS2/blob/5b549d906a7a/agent-workspace/lead/MYOS2-LEAD-002/267-kernel-ata-sct-capabilities-contract.md#L7-L13", "sha256_short12": "9223f1ec6e6d", "original_values": ["authored_by: MYOS2-LEAD-002-CODEX-DESIGN-197", "designer_task_id: 01a27467-d280-7f42-915c-a6733f6b876f", "produced_by: gpt-6.2-astra", "client_model: gpt-6.2-astra", "client_reasoning_effort: max", "model_per_owner: gpt-6.2-astra / max", "backend_attestation: UNATTESTED"]}, {"role": "历史协调发表人、实例与配置", "lines": [14, 16], "target": "https://github.com/08822407d/MyOS2/blob/5b549d906a7a/agent-workspace/lead/MYOS2-LEAD-002/267-kernel-ata-sct-capabilities-contract.md#L14-L16", "sha256_short12": "0ce45c736d3a", "original_values": ["publication_assignment: MYOS2-A-X15", "coordinator_task_id: 01a26a95-55c4-74d2-9dcc-b5e70c61629d", "coordinator_model_per_owner: gpt-6.3-astra / ultra"]}]}
+source_uses:
+  current_stage_and_pin: {"source": "C268", "lines": [19, 21], "purpose": "本件阶段、基线及固定源码 pin", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L19-L21", "sha256_short12": "f2af4b2c94fd"}
+  current_publication_assignment: {"source": "C268", "lines": [14, 16], "purpose": "本窗协调发表人及客户端登记", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L14-L16", "sha256_short12": "0ce45c736d3a"}
+  IN: {"source": "C268", "lines": [267, 283], "purpose": "题域、返回顺序、两路重建及 14 个具名输入", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L267-L283", "sha256_short12": "cff0ff22494b"}
+  PAIR: {"source": "C268", "lines": [285, 285], "purpose": "每位 128 对、0→1、合计 1,024 对及见证的要求", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L285", "sha256_short12": "9218983b9d35"}
+  A: {"source": "LIB", "lines": [1796, 1802], "purpose": "ac_err_mask 的签名和完整定义", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1796-L1802", "sha256_short12": "4a2441eb951c"}
+  W: {"source": "LIB", "lines": [1804, 1810], "purpose": "__ac_err_mask 的签名和完整定义", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1804-L1810", "sha256_short12": "29e0389ef57f"}
+  R: {"source": "LIB", "lines": [1816, 1825], "purpose": "ata_check_ready 的签名和完整定义", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1816-L1825", "sha256_short12": "023b70353950"}
+  U8: {"source": "U8", "lines": [11, 15], "purpose": "包含 UAPI 别名所在文件并声明 u8", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/kernel/asm-generic/int-ll64.h#L11-L15", "sha256_short12": "317eb3f03553"}
+  UU8: {"source": "UU8", "lines": [20, 21], "purpose": "__u8 的 unsigned char 声明", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/uapi/asm-generic/int-ll64.h#L20-L21", "sha256_short12": "fe9f89030706"}
+  SB: {"source": "ATA", "lines": [166, 173], "purpose": "ATA_BUSY、DRQ、ERR、DF 的定义行范围", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L166-L173", "sha256_short12": "ba8b3aa12cbd"}
+  H: {"source": "LIB", "lines": [439, 439], "purpose": "AC_ERR_HSM 赋值 1 左移 1", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L439", "sha256_short12": "196f711aad45", "data": 2}
+  D: {"source": "LIB", "lines": [438, 438], "purpose": "AC_ERR_DEV 赋值 1 左移 0", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L438", "sha256_short12": "7001ec62a279", "data": 1}
+  O: {"source": "LIB", "lines": [446, 446], "purpose": "AC_ERR_OTHER 赋值 1 左移 8", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L446", "sha256_short12": "1f20bf50ac9c", "data": 256}
+  ND: {"source": "ERR", "lines": [25, 25], "purpose": "ENODEV 宏的实际数值", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/uapi/asm-generic/errno-base.h#L25", "sha256_short12": "53f9be7dcfe5", "data": 19}
+  FF_COMMENT: {"source": "LIB", "lines": [1820, 1820], "purpose": "设备语义来自这里的注释", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1820", "sha256_short12": "5159a145d618"}
+  GRAPH: {"source": "C268", "lines": [296, 318], "purpose": "两图的节点、13 边、条件、键序、计数及两个案例", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L296-L318", "sha256_short12": "fa2e62ebd65f"}
+  A_sig: {"source": "LIB", "lines": [1796, 1796], "purpose": "主掩码签名 unsigned int(u8)", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1796", "sha256_short12": "490246f4fc40"}
+  A_bq: {"source": "LIB", "lines": [1797, 1797], "purpose": "BUSY 或 DRQ 判定的组合与按位与", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1797", "sha256_short12": "96a91f5bff70"}
+  A_hsm: {"source": "LIB", "lines": [1798, 1798], "purpose": "主掩码取 HSM", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1798", "sha256_short12": "73d8bf99a967"}
+  A_ed: {"source": "LIB", "lines": [1799, 1799], "purpose": "ERR 或 DF 判定的组合与按位与", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1799", "sha256_short12": "0bb25cd81387"}
+  A_dev: {"source": "LIB", "lines": [1800, 1800], "purpose": "主掩码取 DEV", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1800", "sha256_short12": "9dea1eb416d4"}
+  A_zero: {"source": "LIB", "lines": [1801, 1801], "purpose": "主掩码原返回的字面量零", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1801", "sha256_short12": "cda23152ad99"}
+  W_sig: {"source": "LIB", "lines": [1804, 1804], "purpose": "兜底掩码签名 unsigned int(u8)", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1804", "sha256_short12": "1bf1b624c4a5"}
+  W_mask: {"source": "LIB", "lines": [1806, 1806], "purpose": "调用主掩码及该中间量的 unsigned int 声明", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1806", "sha256_short12": "8745a9c0ec78"}
+  W_zero: {"source": "LIB", "lines": [1807, 1807], "purpose": "中间量比较用数字零", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1807", "sha256_short12": "f67c6398de47"}
+  W_other: {"source": "LIB", "lines": [1808, 1808], "purpose": "零时取 OTHER", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1808", "sha256_short12": "55ab4a75c274"}
+  W_keep: {"source": "LIB", "lines": [1809, 1809], "purpose": "非零时保留 mask", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1809", "sha256_short12": "d8c0459e38e5"}
+  R_sig: {"source": "LIB", "lines": [1816, 1816], "purpose": "就绪签名 int(u8)", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1816", "sha256_short12": "51f2be710d53"}
+  R_busy: {"source": "LIB", "lines": [1817, 1817], "purpose": "BUSY 取位及逻辑非", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1817", "sha256_short12": "5bb0b3081302"}
+  R_one: {"source": "LIB", "lines": [1818, 1818], "purpose": "首分支取字面量一", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1818", "sha256_short12": "4222bf0ae3c1"}
+  R_ff: {"source": "LIB", "lines": [1821, 1821], "purpose": "字面量 0xff 及整字节比较", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1821", "sha256_short12": "56f6ff3be1ec"}
+  R_nd: {"source": "LIB", "lines": [1822, 1822], "purpose": "负号和 ENODEV 的实际使用", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1822", "sha256_short12": "f3df6c526858"}
+  R_zero: {"source": "LIB", "lines": [1824, 1824], "purpose": "末分支字面量零", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1824", "sha256_short12": "cda23152ad99"}
+  ATA_BUSY: {"source": "ATA", "lines": [166, 166], "purpose": "ATA_BUSY 枚举实际赋值", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L166", "sha256_short12": "2957d86770ae", "data": 128}
+  ATA_DF: {"source": "ATA", "lines": [168, 168], "purpose": "ATA_DF 枚举实际赋值", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L168", "sha256_short12": "d7b075971c20", "data": 32}
+  ATA_DRQ: {"source": "ATA", "lines": [170, 170], "purpose": "ATA_DRQ 枚举实际赋值", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L170", "sha256_short12": "c3c70b021189", "data": 8}
+  ATA_ERR: {"source": "ATA", "lines": [173, 173], "purpose": "ATA_ERR 枚举实际赋值", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L173", "sha256_short12": "f49546c30307", "data": 1}
+  S01: {"source": "C268", "lines": [275, 275], "purpose": "具名例 S01 的输入字节", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L275", "sha256_short12": "35e4bc04f071", "data": "00"}
+  S02: {"source": "C268", "lines": [276, 276], "purpose": "具名例 S02 的输入字节", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L276", "sha256_short12": "85747dd4826e", "data": "40"}
+  S03: {"source": "C268", "lines": [277, 277], "purpose": "具名例 S03 的输入字节", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L277", "sha256_short12": "3ceafaa4d845", "data": "01"}
+  S04: {"source": "C268", "lines": [278, 278], "purpose": "具名例 S04 的输入字节", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L278", "sha256_short12": "65d1be0d7077", "data": "20"}
+  S05: {"source": "C268", "lines": [279, 279], "purpose": "具名例 S05 的输入字节", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L279", "sha256_short12": "17dd01730134", "data": "21"}
+  S06: {"source": "C268", "lines": [280, 280], "purpose": "具名例 S06 的输入字节", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L280", "sha256_short12": "532232e8f5a6", "data": "08"}
+  S07: {"source": "C268", "lines": [281, 281], "purpose": "具名例 S07 的输入字节", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L281", "sha256_short12": "c5a53f0d4c0f", "data": "09"}
+  S08: {"source": "C268", "lines": [275, 275], "purpose": "具名例 S08 的输入字节", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L275", "sha256_short12": "35e4bc04f071", "data": "80"}
+  S09: {"source": "C268", "lines": [276, 276], "purpose": "具名例 S09 的输入字节", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L276", "sha256_short12": "85747dd4826e", "data": "81"}
+  S10: {"source": "C268", "lines": [277, 277], "purpose": "具名例 S10 的输入字节", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L277", "sha256_short12": "3ceafaa4d845", "data": "88"}
+  S11: {"source": "C268", "lines": [278, 278], "purpose": "具名例 S11 的输入字节", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L278", "sha256_short12": "65d1be0d7077", "data": "A8"}
+  S12: {"source": "C268", "lines": [279, 279], "purpose": "具名例 S12 的输入字节", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L279", "sha256_short12": "17dd01730134", "data": "7F"}
+  S13: {"source": "C268", "lines": [280, 280], "purpose": "具名例 S13 的输入字节", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L280", "sha256_short12": "532232e8f5a6", "data": "FE"}
+  S14: {"source": "C268", "lines": [281, 281], "purpose": "具名例 S14 的输入字节", "target": "https://github.com/08822407d/MyOS2/blob/dcf12cf07ceb/agent-workspace/lead/MYOS2-LEAD-002/268-kernel-ata-status-returns-contract.md#L281", "sha256_short12": "c5a53f0d4c0f", "data": "FF"}
+R197_01:
+  qualified_id: CORE-KERNEL-ATA-SCT-CAPABILITIES-197::R197-01
+  status: 已补正，待独审
+  entries:
+  - key: author_scope
+    original:
+      source: F197
+      lines:
+      - 33
+      - 33
+      purpose: 197 原用途和原字段
+      target: https://github.com/08822407d/MyOS2/blob/cc6afad68774/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sct-capabilities-197/facts-and-boundaries.yaml#L33
+      sha256_short12: 83ac850a36a4
+      data:
+        source: C267
+        lines:
+        - 441
+        - 456
+        field: 六件分工、逐件署名和结果回读条款
+        data:
+          file: facts-and-boundaries.yaml
+          phase: 2
+          deliverables:
+          - MANIFEST.md
+          - kernel-ata-sct-capabilities.md
+          - facts-and-boundaries.yaml
+          - kernel-ata-sct-capabilities-paths.dot
+          - deferred-findings.yaml
+          - evidence.md
+        excerpt_sha256_short12: cc9e526f0252
+        target: https://github.com/08822407d/MyOS2/blob/5b549d906a7a/agent-workspace/lead/MYOS2-LEAD-002/267-kernel-ata-sct-capabilities-contract.md#L441-L456
+    old_target_role: 各件交付职责
+    old_target:
+      source: C267
+      lines:
+      - 441
+      - 456
+      purpose: 原窗的实际职责约定
+      target: https://github.com/08822407d/MyOS2/blob/5b549d906a7a/agent-workspace/lead/MYOS2-LEAD-002/267-kernel-ata-sct-capabilities-contract.md#L441-L456
+      sha256_short12: cc9e526f0252
+    new_direct:
+      phase:
+        source: C267
+        lines:
+        - 19
+        - 19
+        purpose: 历史 phase 字段
+        target: https://github.com/08822407d/MyOS2/blob/5b549d906a7a/agent-workspace/lead/MYOS2-LEAD-002/267-kernel-ata-sct-capabilities-contract.md#L19
+        sha256_short12: ee3cdd491d4a
+        data: 2
+      file_and_deliverables:
+        source: C267
+        lines:
+        - 443
+        - 452
+        purpose: 原文件名与六件各自职责
+        target: https://github.com/08822407d/MyOS2/blob/5b549d906a7a/agent-workspace/lead/MYOS2-LEAD-002/267-kernel-ata-sct-capabilities-contract.md#L443-L452
+        sha256_short12: b47fe89ece43
+        data:
+          file: facts-and-boundaries.yaml
+          deliverables:
+          - MANIFEST.md
+          - kernel-ata-sct-capabilities.md
+          - facts-and-boundaries.yaml
+          - kernel-ata-sct-capabilities-paths.dot
+          - deferred-findings.yaml
+          - evidence.md
+  - key: author_boundary
+    original:
+      source: F197
+      lines:
+      - 34
+      - 34
+      purpose: 197 原用途和原字段
+      target: https://github.com/08822407d/MyOS2/blob/cc6afad68774/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sct-capabilities-197/facts-and-boundaries.yaml#L34
+      sha256_short12: cdc0dfdf4135
+      data:
+        source: C267
+        lines:
+        - 464
+        - 466
+        field: G00、写入分工与阶段2条件
+        data:
+          publisher: 01a26a95-55c4-74d2-9dcc-b5e70c61629d
+          execution:
+            full_local_P9: NOT_RUN
+            project_programs_and_scripts: NOT_RUN
+            preprocessing: NOT_RUN
+            compilation_and_link: NOT_RUN
+            graphviz: NOT_RUN
+            VM: NOT_RUN
+            device_IO: NOT_RUN
+            security_tests: NOT_RUN
+            project_runtime: NOT_RUN
+        excerpt_sha256_short12: ed2ab6691939
+        target: https://github.com/08822407d/MyOS2/blob/5b549d906a7a/agent-workspace/lead/MYOS2-LEAD-002/267-kernel-ata-sct-capabilities-contract.md#L464-L466
+    old_target_role: 作者／发表人操作边界
+    old_target:
+      source: C267
+      lines:
+      - 464
+      - 466
+      purpose: 原窗的实际职责约定
+      target: https://github.com/08822407d/MyOS2/blob/5b549d906a7a/agent-workspace/lead/MYOS2-LEAD-002/267-kernel-ata-sct-capabilities-contract.md#L464-L466
+      sha256_short12: ed2ab6691939
+    new_direct:
+      publisher_binding:
+        source: C267
+        lines:
+        - 14
+        - 16
+        purpose: 规范名、UUID、可见客户端
+        target: https://github.com/08822407d/MyOS2/blob/5b549d906a7a/agent-workspace/lead/MYOS2-LEAD-002/267-kernel-ata-sct-capabilities-contract.md#L14-L16
+        sha256_short12: 0ce45c736d3a
+        data:
+          canonical: MYOS2-A-X15
+          task_id: 01a26a95-55c4-74d2-9dcc-b5e70c61629d
+          client_selected: gpt-6.3-astra / ultra
+      recorded_execution:
+        source: F197
+        lines:
+        - 88
+        - 96
+        purpose: 197 成品本件运行状态的实际字段
+        target: https://github.com/08822407d/MyOS2/blob/cc6afad68774/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sct-capabilities-197/facts-and-boundaries.yaml#L88-L96
+        sha256_short12: ff23dab80ada
+        data:
+          full_local_P9: NOT_RUN
+          project_programs_and_scripts: NOT_RUN
+          preprocessing: NOT_RUN
+          compilation_and_link: NOT_RUN
+          graphviz: NOT_RUN
+          VM: NOT_RUN
+          device_IO: NOT_RUN
+          security_tests: NOT_RUN
+          project_runtime: NOT_RUN
+      execution_scope:
+        source: C267
+        lines:
+        - 464
+        - 466
+        purpose: 原阶段、G00、G04、运行清单与交付职责
+        target: https://github.com/08822407d/MyOS2/blob/5b549d906a7a/agent-workspace/lead/MYOS2-LEAD-002/267-kernel-ata-sct-capabilities-contract.md#L464-L466
+        sha256_short12: ed2ab6691939
+full_local_P9: "NOT_RUN"
+project_programs_and_scripts: "NOT_RUN"
+preprocessing: "NOT_RUN"
+compilation_and_link: "NOT_RUN"
+graphviz: "NOT_RUN"
+VM: "NOT_RUN"
+device_IO: "NOT_RUN"
+security_tests: "NOT_RUN"
+project_runtime: "NOT_RUN"
+input:
+  c_type: u8
+  underlying_c_type: unsigned char
+  minimum: '00'
+  maximum: FF
+  immutable: true
+  evidence_keys:
+  - IN
+  - U8
+  - UU8
+c_return_columns:
+- interface: ac_err_mask
+  c_type: unsigned int
+  signature_use: A_sig
+- interface: __ac_err_mask
+  c_type: unsigned int
+  signature_use: W_sig
+- interface: ata_check_ready
+  c_type: int
+  signature_use: R_sig
+source_constants:
+  status_bits:
+    ATA_BUSY:
+      value: 128
+      definition: ATA_BUSY
+      used_at:
+      - A_bq
+      - R_busy
+    ATA_DF:
+      value: 32
+      definition: ATA_DF
+      used_at:
+      - A_ed
+    ATA_DRQ:
+      value: 8
+      definition: ATA_DRQ
+      used_at:
+      - A_bq
+    ATA_ERR:
+      value: 1
+      definition: ATA_ERR
+      used_at:
+      - A_ed
+  completion_masks:
+    AC_ERR_HSM:
+      value: 2
+      definition: H
+      used_at: A_hsm
+    AC_ERR_DEV:
+      value: 1
+      definition: D
+      used_at: A_dev
+    AC_ERR_OTHER:
+      value: 256
+      definition: O
+      used_at: W_other
+  ENODEV:
+    value: 19
+    definition: ND
+    used_at: R_nd
+    returned: -19
+  derived_masks:
+    BUSY_or_DRQ:
+      value: 136
+      source_uses:
+      - ATA_BUSY
+      - ATA_DRQ
+      - A_bq
+    ERR_or_DF:
+      value: 33
+      source_uses:
+      - ATA_ERR
+      - ATA_DF
+      - A_ed
+  literal_locations:
+    primary_zero: A_zero
+    wrapper_zero_guard: W_zero
+    ready_one: R_one
+    ff_sentinel: R_ff
+    ready_final_zero: R_zero
+source_comment:
+  source_use: FF_COMMENT
+  statement: 注释把 0xff 解释为无设备或设备未就绪。
+  model_observable: 只核相同普通字节对应的固定返回数。
+route_A:
+  input: 整数顺序 0…255，status 固定。同值送入主掩码及就绪入口。空值为本案未求值。
+  primary:
+  - 算 status & (BUSY OR DRQ)。真时选 p_hsm 并返回 HSM。
+  - 否则算 status & (ERR OR DF)。真时选 p_dev 并返回 DEV，否则选 p_zero 返回 0。
+  wrapper:
+  - 用同一个 status 消费主掩码的 unsigned int 返回作为 mask。
+  - mask==0 取 OTHER，否则保留 mask；HSM、DEV、OTHER 各有结果节点。
+  ready:
+  - 算 status & BUSY，逻辑非为真则返回 1，哨兵判断保持空值。
+  - 否则比较整字节和 FF。相等取 -ENODEV，余下返回 0。
+  trace_fields:
+  - bq_value
+  - bq_truth
+  - ed_value
+  - ed_truth
+  - wrapper_mask
+  - wrapper_mask_is_zero
+  - busy_value
+  - busy_is_clear
+  - ff_equal
+  definitions:
+  - A
+  - W
+  - R
+route_B:
+  vector_order: b0,b1,…,b7。分别取 0/1，对 8 维向量做笛卡尔积。
+  weights:
+  - 1
+  - 2
+  - 4
+  - 8
+  - 16
+  - 32
+  - 64
+  - 128
+  word_construction: 逐位权相加，按重建字节汇入独立结果表。
+  typed_columns:
+  - unsigned int
+  - unsigned int
+  - int
+  rules:
+  - id: B_FF
+    condition: b7=1 且八位全为一
+    returns:
+    - 2
+    - 2
+    - -19
+  - id: B_BUSY
+    condition: b7=1 且至少一位为零
+    returns:
+    - 2
+    - 2
+    - 0
+  - id: B_DRQ
+    condition: b7=0 且 b3=1
+    returns:
+    - 2
+    - 2
+    - 1
+  - id: B_DEV
+    condition: b7=b3=0，b0、b5 至少一位置一
+    returns:
+    - 1
+    - 1
+    - 1
+  - id: B_ZERO
+    condition: b7=b3=b0=b5=0
+    returns:
+    - 0
+    - 256
+    - 1
+  basis:
+  - A_sig
+  - W_sig
+  - R_sig
+  - SB
+  - H
+  - D
+  - O
+  - ND
+  - R_ff
+  independence: 先独立生成带类型联合返回。每向量检查恰落一分区，然后与 A 按字节比较。
+single_bit_protocol:
+  input_limit:
+  - 0
+  - 255
+  bits:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  A_pairing: 对按位与 2^j 得零的 x 取 (x,x OR 2^j)。
+  B_pairing: 对独立位向量 b_j 为零的 x 取 (x,x+2^j)。
+  orientation: 只记录 0→1
+  value_change: 逐接口比较同一对的整数 value；类型按固定签名。
+  minimum_witness: 按原字 x 升序的第一项变化；零变化时 witness=null。
+  exception: 每位另复取 (255−2^j,255)，逐接口保留两端实值。
+  source_uses:
+  - IN
+  - PAIR
+domain_rows_format: {"fields": ["status_hex", "values_A", "values_B", "A_branches", "B_partition", "A_intermediates"], "status_hex": "两个大写十六进制字符；可按此定位，三接口列保持合同顺序。", "typed_values": {"values_A": ["unsigned int", "unsigned int", "int"], "values_B": ["unsigned int", "unsigned int", "int"], "representation": "每个值按本表对应列 C 类型解码；具名案和见证逐值置 c_type。"}, "A_intermediates": ["bq_value", "bq_truth", "ed_value", "ed_truth", "wrapper_mask", "wrapper_mask_is_zero", "busy_value", "busy_is_clear", "ff_equal"], "single_bit_details": "从任一完整原字行表取 bit 置零的 x，按相应路线上述成对式查两端行。"}
+full_domain_totals: {"A": {"records": 256, "unique": 256, "missing": [], "duplicates": {}}, "B": {"records": 256, "unique": 256, "missing": [], "duplicates": {}}, "comparison": {"typed_pairs": 768, "value_mismatches": 0, "c_type_mismatches": 0, "different_pairs": 0, "first_difference": null}, "class_count_A": 5, "class_count_B": 5, "pairs_A": 1024, "pairs_B": 1024, "source_for_counts": {"coverage_comparison": "domain_rows", "classes": "joint_categories", "single_bit_pairs": "single_bit_effects"}}
+cases:
+- {"id": "S01", "status": "00", "contract_case_line": 275, "case_source": "S01", "A": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 256}, {"c_type": "int", "value": 1}], "B": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 256}, {"c_type": "int", "value": 1}], "A_branches": ["p_zero", "w_other", "ready_yes"], "B_partition": "B_ZERO", "A_intermediates": [0, false, 0, false, 0, true, 0, true, null]}
+- {"id": "S02", "status": "40", "contract_case_line": 276, "case_source": "S02", "A": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 256}, {"c_type": "int", "value": 1}], "B": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 256}, {"c_type": "int", "value": 1}], "A_branches": ["p_zero", "w_other", "ready_yes"], "B_partition": "B_ZERO", "A_intermediates": [0, false, 0, false, 0, true, 0, true, null]}
+- {"id": "S03", "status": "01", "contract_case_line": 277, "case_source": "S03", "A": [{"c_type": "unsigned int", "value": 1}, {"c_type": "unsigned int", "value": 1}, {"c_type": "int", "value": 1}], "B": [{"c_type": "unsigned int", "value": 1}, {"c_type": "unsigned int", "value": 1}, {"c_type": "int", "value": 1}], "A_branches": ["p_dev", "w_dev", "ready_yes"], "B_partition": "B_DEV", "A_intermediates": [0, false, 1, true, 1, false, 0, true, null]}
+- {"id": "S04", "status": "20", "contract_case_line": 278, "case_source": "S04", "A": [{"c_type": "unsigned int", "value": 1}, {"c_type": "unsigned int", "value": 1}, {"c_type": "int", "value": 1}], "B": [{"c_type": "unsigned int", "value": 1}, {"c_type": "unsigned int", "value": 1}, {"c_type": "int", "value": 1}], "A_branches": ["p_dev", "w_dev", "ready_yes"], "B_partition": "B_DEV", "A_intermediates": [0, false, 32, true, 1, false, 0, true, null]}
+- {"id": "S05", "status": "21", "contract_case_line": 279, "case_source": "S05", "A": [{"c_type": "unsigned int", "value": 1}, {"c_type": "unsigned int", "value": 1}, {"c_type": "int", "value": 1}], "B": [{"c_type": "unsigned int", "value": 1}, {"c_type": "unsigned int", "value": 1}, {"c_type": "int", "value": 1}], "A_branches": ["p_dev", "w_dev", "ready_yes"], "B_partition": "B_DEV", "A_intermediates": [0, false, 33, true, 1, false, 0, true, null]}
+- {"id": "S06", "status": "08", "contract_case_line": 280, "case_source": "S06", "A": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 1}], "B": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 1}], "A_branches": ["p_hsm", "w_hsm", "ready_yes"], "B_partition": "B_DRQ", "A_intermediates": [8, true, null, null, 2, false, 0, true, null]}
+- {"id": "S07", "status": "09", "contract_case_line": 281, "case_source": "S07", "A": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 1}], "B": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 1}], "A_branches": ["p_hsm", "w_hsm", "ready_yes"], "B_partition": "B_DRQ", "A_intermediates": [8, true, null, null, 2, false, 0, true, null]}
+- {"id": "S08", "status": "80", "contract_case_line": 275, "case_source": "S08", "A": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], "B": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], "A_branches": ["p_hsm", "w_hsm", "ready_wait"], "B_partition": "B_BUSY", "A_intermediates": [128, true, null, null, 2, false, 128, false, false]}
+- {"id": "S09", "status": "81", "contract_case_line": 276, "case_source": "S09", "A": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], "B": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], "A_branches": ["p_hsm", "w_hsm", "ready_wait"], "B_partition": "B_BUSY", "A_intermediates": [128, true, null, null, 2, false, 128, false, false]}
+- {"id": "S10", "status": "88", "contract_case_line": 277, "case_source": "S10", "A": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], "B": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], "A_branches": ["p_hsm", "w_hsm", "ready_wait"], "B_partition": "B_BUSY", "A_intermediates": [136, true, null, null, 2, false, 128, false, false]}
+- {"id": "S11", "status": "A8", "contract_case_line": 278, "case_source": "S11", "A": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], "B": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], "A_branches": ["p_hsm", "w_hsm", "ready_wait"], "B_partition": "B_BUSY", "A_intermediates": [136, true, null, null, 2, false, 128, false, false]}
+- {"id": "S12", "status": "7F", "contract_case_line": 279, "case_source": "S12", "A": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 1}], "B": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 1}], "A_branches": ["p_hsm", "w_hsm", "ready_yes"], "B_partition": "B_DRQ", "A_intermediates": [8, true, null, null, 2, false, 0, true, null]}
+- {"id": "S13", "status": "FE", "contract_case_line": 280, "case_source": "S13", "A": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], "B": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], "A_branches": ["p_hsm", "w_hsm", "ready_wait"], "B_partition": "B_BUSY", "A_intermediates": [136, true, null, null, 2, false, 128, false, false]}
+- {"id": "S14", "status": "FF", "contract_case_line": 281, "case_source": "S14", "A": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}], "B": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}], "A_branches": ["p_hsm", "w_hsm", "ready_nodev"], "B_partition": "B_FF", "A_intermediates": [136, true, null, null, 2, false, 128, false, true]}
+joint_categories:
+- {"id": "C01", "returns": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 256}, {"c_type": "int", "value": 1}], "A": {"count": 16, "min": "00", "max": "56", "min_returns": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 256}, {"c_type": "int", "value": 1}], "max_returns": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 256}, {"c_type": "int", "value": 1}]}, "B": {"count": 16, "min": "00", "max": "56", "min_returns": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 256}, {"c_type": "int", "value": 1}], "max_returns": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 256}, {"c_type": "int", "value": 1}]}}
+- {"id": "C02", "returns": [{"c_type": "unsigned int", "value": 1}, {"c_type": "unsigned int", "value": 1}, {"c_type": "int", "value": 1}], "A": {"count": 48, "min": "01", "max": "77", "min_returns": [{"c_type": "unsigned int", "value": 1}, {"c_type": "unsigned int", "value": 1}, {"c_type": "int", "value": 1}], "max_returns": [{"c_type": "unsigned int", "value": 1}, {"c_type": "unsigned int", "value": 1}, {"c_type": "int", "value": 1}]}, "B": {"count": 48, "min": "01", "max": "77", "min_returns": [{"c_type": "unsigned int", "value": 1}, {"c_type": "unsigned int", "value": 1}, {"c_type": "int", "value": 1}], "max_returns": [{"c_type": "unsigned int", "value": 1}, {"c_type": "unsigned int", "value": 1}, {"c_type": "int", "value": 1}]}}
+- {"id": "C03", "returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 1}], "A": {"count": 64, "min": "08", "max": "7F", "min_returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 1}], "max_returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 1}]}, "B": {"count": 64, "min": "08", "max": "7F", "min_returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 1}], "max_returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 1}]}}
+- {"id": "C04", "returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], "A": {"count": 127, "min": "80", "max": "FE", "min_returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], "max_returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}]}, "B": {"count": 127, "min": "80", "max": "FE", "min_returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], "max_returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}]}}
+- {"id": "C05", "returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}], "A": {"count": 1, "min": "FF", "max": "FF", "min_returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}], "max_returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]}, "B": {"count": 1, "min": "FF", "max": "FF", "min_returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}], "max_returns": [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]}}
+single_bit_effects:
+- {"bit": 0, "weight": 1, "pairs_A": 128, "pairs_B": 128, "A": [{"interface": "ac_err_mask", "changed": 16, "unchanged": 112, "minimum_change_witness": {"inputs": ["00", "01"], "returns": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 1}]}}, {"interface": "__ac_err_mask", "changed": 16, "unchanged": 112, "minimum_change_witness": {"inputs": ["00", "01"], "returns": [{"c_type": "unsigned int", "value": 256}, {"c_type": "unsigned int", "value": 1}]}}, {"interface": "ata_check_ready", "changed": 1, "unchanged": 127, "minimum_change_witness": {"inputs": ["FE", "FF"], "returns": [{"c_type": "int", "value": 0}, {"c_type": "int", "value": -19}]}}], "B": [{"interface": "ac_err_mask", "changed": 16, "unchanged": 112, "minimum_change_witness": {"inputs": ["00", "01"], "returns": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 1}]}}, {"interface": "__ac_err_mask", "changed": 16, "unchanged": 112, "minimum_change_witness": {"inputs": ["00", "01"], "returns": [{"c_type": "unsigned int", "value": 256}, {"c_type": "unsigned int", "value": 1}]}}, {"interface": "ata_check_ready", "changed": 1, "unchanged": 127, "minimum_change_witness": {"inputs": ["FE", "FF"], "returns": [{"c_type": "int", "value": 0}, {"c_type": "int", "value": -19}]}}], "FF_pair": {"A": {"zero_to_ff": ["FE", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}, "B": {"zero_to_ff": ["FE", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}}}
+- {"bit": 1, "weight": 2, "pairs_A": 128, "pairs_B": 128, "A": [{"interface": "ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "__ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "ata_check_ready", "changed": 1, "unchanged": 127, "minimum_change_witness": {"inputs": ["FD", "FF"], "returns": [{"c_type": "int", "value": 0}, {"c_type": "int", "value": -19}]}}], "B": [{"interface": "ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "__ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "ata_check_ready", "changed": 1, "unchanged": 127, "minimum_change_witness": {"inputs": ["FD", "FF"], "returns": [{"c_type": "int", "value": 0}, {"c_type": "int", "value": -19}]}}], "FF_pair": {"A": {"zero_to_ff": ["FD", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}, "B": {"zero_to_ff": ["FD", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}}}
+- {"bit": 2, "weight": 4, "pairs_A": 128, "pairs_B": 128, "A": [{"interface": "ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "__ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "ata_check_ready", "changed": 1, "unchanged": 127, "minimum_change_witness": {"inputs": ["FB", "FF"], "returns": [{"c_type": "int", "value": 0}, {"c_type": "int", "value": -19}]}}], "B": [{"interface": "ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "__ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "ata_check_ready", "changed": 1, "unchanged": 127, "minimum_change_witness": {"inputs": ["FB", "FF"], "returns": [{"c_type": "int", "value": 0}, {"c_type": "int", "value": -19}]}}], "FF_pair": {"A": {"zero_to_ff": ["FB", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}, "B": {"zero_to_ff": ["FB", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}}}
+- {"bit": 3, "weight": 8, "pairs_A": 128, "pairs_B": 128, "A": [{"interface": "ac_err_mask", "changed": 64, "unchanged": 64, "minimum_change_witness": {"inputs": ["00", "08"], "returns": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 2}]}}, {"interface": "__ac_err_mask", "changed": 64, "unchanged": 64, "minimum_change_witness": {"inputs": ["00", "08"], "returns": [{"c_type": "unsigned int", "value": 256}, {"c_type": "unsigned int", "value": 2}]}}, {"interface": "ata_check_ready", "changed": 1, "unchanged": 127, "minimum_change_witness": {"inputs": ["F7", "FF"], "returns": [{"c_type": "int", "value": 0}, {"c_type": "int", "value": -19}]}}], "B": [{"interface": "ac_err_mask", "changed": 64, "unchanged": 64, "minimum_change_witness": {"inputs": ["00", "08"], "returns": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 2}]}}, {"interface": "__ac_err_mask", "changed": 64, "unchanged": 64, "minimum_change_witness": {"inputs": ["00", "08"], "returns": [{"c_type": "unsigned int", "value": 256}, {"c_type": "unsigned int", "value": 2}]}}, {"interface": "ata_check_ready", "changed": 1, "unchanged": 127, "minimum_change_witness": {"inputs": ["F7", "FF"], "returns": [{"c_type": "int", "value": 0}, {"c_type": "int", "value": -19}]}}], "FF_pair": {"A": {"zero_to_ff": ["F7", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}, "B": {"zero_to_ff": ["F7", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}}}
+- {"bit": 4, "weight": 16, "pairs_A": 128, "pairs_B": 128, "A": [{"interface": "ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "__ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "ata_check_ready", "changed": 1, "unchanged": 127, "minimum_change_witness": {"inputs": ["EF", "FF"], "returns": [{"c_type": "int", "value": 0}, {"c_type": "int", "value": -19}]}}], "B": [{"interface": "ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "__ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "ata_check_ready", "changed": 1, "unchanged": 127, "minimum_change_witness": {"inputs": ["EF", "FF"], "returns": [{"c_type": "int", "value": 0}, {"c_type": "int", "value": -19}]}}], "FF_pair": {"A": {"zero_to_ff": ["EF", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}, "B": {"zero_to_ff": ["EF", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}}}
+- {"bit": 5, "weight": 32, "pairs_A": 128, "pairs_B": 128, "A": [{"interface": "ac_err_mask", "changed": 16, "unchanged": 112, "minimum_change_witness": {"inputs": ["00", "20"], "returns": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 1}]}}, {"interface": "__ac_err_mask", "changed": 16, "unchanged": 112, "minimum_change_witness": {"inputs": ["00", "20"], "returns": [{"c_type": "unsigned int", "value": 256}, {"c_type": "unsigned int", "value": 1}]}}, {"interface": "ata_check_ready", "changed": 1, "unchanged": 127, "minimum_change_witness": {"inputs": ["DF", "FF"], "returns": [{"c_type": "int", "value": 0}, {"c_type": "int", "value": -19}]}}], "B": [{"interface": "ac_err_mask", "changed": 16, "unchanged": 112, "minimum_change_witness": {"inputs": ["00", "20"], "returns": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 1}]}}, {"interface": "__ac_err_mask", "changed": 16, "unchanged": 112, "minimum_change_witness": {"inputs": ["00", "20"], "returns": [{"c_type": "unsigned int", "value": 256}, {"c_type": "unsigned int", "value": 1}]}}, {"interface": "ata_check_ready", "changed": 1, "unchanged": 127, "minimum_change_witness": {"inputs": ["DF", "FF"], "returns": [{"c_type": "int", "value": 0}, {"c_type": "int", "value": -19}]}}], "FF_pair": {"A": {"zero_to_ff": ["DF", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}, "B": {"zero_to_ff": ["DF", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}}}
+- {"bit": 6, "weight": 64, "pairs_A": 128, "pairs_B": 128, "A": [{"interface": "ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "__ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "ata_check_ready", "changed": 1, "unchanged": 127, "minimum_change_witness": {"inputs": ["BF", "FF"], "returns": [{"c_type": "int", "value": 0}, {"c_type": "int", "value": -19}]}}], "B": [{"interface": "ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "__ac_err_mask", "changed": 0, "unchanged": 128, "minimum_change_witness": null}, {"interface": "ata_check_ready", "changed": 1, "unchanged": 127, "minimum_change_witness": {"inputs": ["BF", "FF"], "returns": [{"c_type": "int", "value": 0}, {"c_type": "int", "value": -19}]}}], "FF_pair": {"A": {"zero_to_ff": ["BF", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}, "B": {"zero_to_ff": ["BF", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 0}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}}}
+- {"bit": 7, "weight": 128, "pairs_A": 128, "pairs_B": 128, "A": [{"interface": "ac_err_mask", "changed": 64, "unchanged": 64, "minimum_change_witness": {"inputs": ["00", "80"], "returns": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 2}]}}, {"interface": "__ac_err_mask", "changed": 64, "unchanged": 64, "minimum_change_witness": {"inputs": ["00", "80"], "returns": [{"c_type": "unsigned int", "value": 256}, {"c_type": "unsigned int", "value": 2}]}}, {"interface": "ata_check_ready", "changed": 128, "unchanged": 0, "minimum_change_witness": {"inputs": ["00", "80"], "returns": [{"c_type": "int", "value": 1}, {"c_type": "int", "value": 0}]}}], "B": [{"interface": "ac_err_mask", "changed": 64, "unchanged": 64, "minimum_change_witness": {"inputs": ["00", "80"], "returns": [{"c_type": "unsigned int", "value": 0}, {"c_type": "unsigned int", "value": 2}]}}, {"interface": "__ac_err_mask", "changed": 64, "unchanged": 64, "minimum_change_witness": {"inputs": ["00", "80"], "returns": [{"c_type": "unsigned int", "value": 256}, {"c_type": "unsigned int", "value": 2}]}}, {"interface": "ata_check_ready", "changed": 128, "unchanged": 0, "minimum_change_witness": {"inputs": ["00", "80"], "returns": [{"c_type": "int", "value": 1}, {"c_type": "int", "value": 0}]}}], "FF_pair": {"A": {"zero_to_ff": ["7F", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 1}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}, "B": {"zero_to_ff": ["7F", "FF"], "returns": [[{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": 1}], [{"c_type": "unsigned int", "value": 2}, {"c_type": "unsigned int", "value": 2}, {"c_type": "int", "value": -19}]]}}}
+domain_rows:
+- ["00", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["01", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["02", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["03", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["04", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["05", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["06", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["07", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["08", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["09", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["0A", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["0B", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["0C", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["0D", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["0E", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["0F", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["10", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["11", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["12", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["13", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["14", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["15", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["16", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["17", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["18", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["19", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["1A", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["1B", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["1C", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["1D", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["1E", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["1F", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["20", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["21", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["22", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["23", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["24", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["25", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["26", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["27", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["28", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["29", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["2A", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["2B", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["2C", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["2D", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["2E", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["2F", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["30", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["31", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["32", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["33", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["34", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["35", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["36", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["37", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["38", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["39", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["3A", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["3B", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["3C", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["3D", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["3E", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["3F", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["40", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["41", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["42", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["43", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["44", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["45", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["46", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["47", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["48", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["49", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["4A", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["4B", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["4C", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["4D", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["4E", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["4F", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["50", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["51", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["52", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["53", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["54", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["55", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["56", [0, 256, 1], [0, 256, 1], ["p_zero", "w_other", "ready_yes"], "B_ZERO", [0, false, 0, false, 0, true, 0, true, null]]
+- ["57", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 1, true, 1, false, 0, true, null]]
+- ["58", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["59", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["5A", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["5B", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["5C", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["5D", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["5E", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["5F", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["60", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["61", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["62", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["63", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["64", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["65", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["66", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["67", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["68", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["69", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["6A", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["6B", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["6C", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["6D", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["6E", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["6F", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["70", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["71", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["72", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["73", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["74", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["75", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["76", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 32, true, 1, false, 0, true, null]]
+- ["77", [1, 1, 1], [1, 1, 1], ["p_dev", "w_dev", "ready_yes"], "B_DEV", [0, false, 33, true, 1, false, 0, true, null]]
+- ["78", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["79", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["7A", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["7B", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["7C", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["7D", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["7E", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["7F", [2, 2, 1], [2, 2, 1], ["p_hsm", "w_hsm", "ready_yes"], "B_DRQ", [8, true, null, null, 2, false, 0, true, null]]
+- ["80", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["81", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["82", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["83", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["84", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["85", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["86", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["87", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["88", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["89", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["8A", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["8B", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["8C", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["8D", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["8E", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["8F", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["90", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["91", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["92", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["93", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["94", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["95", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["96", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["97", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["98", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["99", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["9A", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["9B", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["9C", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["9D", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["9E", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["9F", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["A0", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["A1", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["A2", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["A3", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["A4", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["A5", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["A6", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["A7", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["A8", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["A9", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["AA", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["AB", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["AC", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["AD", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["AE", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["AF", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["B0", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["B1", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["B2", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["B3", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["B4", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["B5", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["B6", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["B7", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["B8", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["B9", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["BA", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["BB", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["BC", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["BD", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["BE", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["BF", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["C0", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["C1", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["C2", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["C3", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["C4", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["C5", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["C6", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["C7", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["C8", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["C9", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["CA", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["CB", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["CC", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["CD", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["CE", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["CF", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["D0", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["D1", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["D2", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["D3", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["D4", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["D5", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["D6", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["D7", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["D8", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["D9", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["DA", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["DB", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["DC", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["DD", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["DE", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["DF", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["E0", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["E1", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["E2", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["E3", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["E4", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["E5", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["E6", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["E7", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["E8", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["E9", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["EA", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["EB", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["EC", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["ED", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["EE", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["EF", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["F0", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["F1", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["F2", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["F3", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["F4", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["F5", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["F6", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["F7", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [128, true, null, null, 2, false, 128, false, false]]
+- ["F8", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["F9", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["FA", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["FB", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["FC", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["FD", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["FE", [2, 2, 0], [2, 2, 0], ["p_hsm", "w_hsm", "ready_wait"], "B_BUSY", [136, true, null, null, 2, false, 128, false, false]]
+- ["FF", [2, 2, -19], [2, 2, -19], ["p_hsm", "w_hsm", "ready_nodev"], "B_FF", [136, true, null, null, 2, false, 128, false, true]]
+graph_generation_basis: "由 A 的实际分支投影具名例和全域边访问。"
+graph_summary: {"nodes": 14, "edges": 13, "distinct_sources": 8, "distinct_targets": 13, "roots": ["status"], "zero_outdegree_terminals": ["ready_nodev", "ready_wait", "ready_yes", "w_dev", "w_hsm", "w_other"], "case_count": 14, "membership_cell_count": 182, "edge_counts": {"E01": 256, "E02": 256, "E03": 192, "E04": 64, "E05": 48, "E06": 16, "E07": 192, "E08": 48, "E09": 16, "E10": 128, "E11": 128, "E12": 1, "E13": 127}}
+graph_inputs:
+- {"id": "S01", "status": "00", "contract_case_line": 275, "case_source": "S01"}
+- {"id": "S02", "status": "40", "contract_case_line": 276, "case_source": "S02"}
+- {"id": "S03", "status": "01", "contract_case_line": 277, "case_source": "S03"}
+- {"id": "S04", "status": "20", "contract_case_line": 278, "case_source": "S04"}
+- {"id": "S05", "status": "21", "contract_case_line": 279, "case_source": "S05"}
+- {"id": "S06", "status": "08", "contract_case_line": 280, "case_source": "S06"}
+- {"id": "S07", "status": "09", "contract_case_line": 281, "case_source": "S07"}
+- {"id": "S08", "status": "80", "contract_case_line": 275, "case_source": "S08"}
+- {"id": "S09", "status": "81", "contract_case_line": 276, "case_source": "S09"}
+- {"id": "S10", "status": "88", "contract_case_line": 277, "case_source": "S10"}
+- {"id": "S11", "status": "A8", "contract_case_line": 278, "case_source": "S11"}
+- {"id": "S12", "status": "7F", "contract_case_line": 279, "case_source": "S12"}
+- {"id": "S13", "status": "FE", "contract_case_line": 280, "case_source": "S13"}
+- {"id": "S14", "status": "FF", "contract_case_line": 281, "case_source": "S14"}
+graph_nodes:
+- {"id": "status", "kind": "input", "label": "同一不可变 u8 状态字节", "source_uses": ["IN"]}
+- {"id": "bq", "kind": "decision", "label": "BUSY 或 DRQ 置位", "source_uses": ["A_bq"]}
+- {"id": "ed", "kind": "decision", "label": "ERR 或 DF 置位", "source_uses": ["A_ed"]}
+- {"id": "bz", "kind": "decision", "label": "BUSY 清零", "source_uses": ["R_busy"]}
+- {"id": "ff", "kind": "decision", "label": "status 等于 0xff", "source_uses": ["R_ff"]}
+- {"id": "p_hsm", "kind": "result", "label": "主掩码 HSM", "source_uses": ["A_hsm", "H"], "interface": "ac_err_mask", "c_type": "unsigned int", "value": 2}
+- {"id": "p_dev", "kind": "result", "label": "主掩码 DEV", "source_uses": ["A_dev", "D"], "interface": "ac_err_mask", "c_type": "unsigned int", "value": 1}
+- {"id": "p_zero", "kind": "result", "label": "主掩码零", "source_uses": ["A_zero"], "interface": "ac_err_mask", "c_type": "unsigned int", "value": 0}
+- {"id": "w_hsm", "kind": "terminal", "label": "兜底保留 HSM", "source_uses": ["W_keep", "H"], "interface": "__ac_err_mask", "c_type": "unsigned int", "value": 2}
+- {"id": "w_dev", "kind": "terminal", "label": "兜底保留 DEV", "source_uses": ["W_keep", "D"], "interface": "__ac_err_mask", "c_type": "unsigned int", "value": 1}
+- {"id": "w_other", "kind": "terminal", "label": "兜底替换为 OTHER", "source_uses": ["W_other", "O"], "interface": "__ac_err_mask", "c_type": "unsigned int", "value": 256}
+- {"id": "ready_yes", "kind": "terminal", "label": "就绪返回 1", "source_uses": ["R_one"], "interface": "ata_check_ready", "c_type": "int", "value": 1}
+- {"id": "ready_nodev", "kind": "terminal", "label": "FF 返回 -ENODEV", "source_uses": ["R_nd", "ND"], "interface": "ata_check_ready", "c_type": "int", "value": -19}
+- {"id": "ready_wait", "kind": "terminal", "label": "BUSY 且非 FF 返回 0", "source_uses": ["R_zero"], "interface": "ata_check_ready", "c_type": "int", "value": 0}
+graph_edges:
+- {"id": "E01", "source": "status", "target": "bq", "condition": "进入主掩码", "evidence_keys": ["IN", "A", "SB"], "contract_line": 304, "case_ids": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14"], "domain_count": 256}
+- {"id": "E02", "source": "status", "target": "bz", "condition": "进入就绪判定", "evidence_keys": ["IN", "R", "SB"], "contract_line": 305, "case_ids": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14"], "domain_count": 256}
+- {"id": "E03", "source": "bq", "target": "p_hsm", "condition": "BUSY 或 DRQ 置位", "evidence_keys": ["IN", "A", "SB", "H"], "contract_line": 306, "case_ids": ["S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14"], "domain_count": 192}
+- {"id": "E04", "source": "bq", "target": "ed", "condition": "两位均清零，进入 ERR/DF 判定", "evidence_keys": ["IN", "A", "SB"], "contract_line": 307, "case_ids": ["S01", "S02", "S03", "S04", "S05"], "domain_count": 64}
+- {"id": "E05", "source": "ed", "target": "p_dev", "condition": "ERR 或 DF 置位", "evidence_keys": ["IN", "A", "SB", "D"], "contract_line": 308, "case_ids": ["S03", "S04", "S05"], "domain_count": 48}
+- {"id": "E06", "source": "ed", "target": "p_zero", "condition": "两位均清零，返回字面量零", "evidence_keys": ["IN", "A", "SB"], "contract_line": 309, "case_ids": ["S01", "S02"], "domain_count": 16}
+- {"id": "E07", "source": "p_hsm", "target": "w_hsm", "condition": "包装接收 HSM 值，保留该值", "evidence_keys": ["IN", "A", "H", "W"], "contract_line": 310, "case_ids": ["S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14"], "domain_count": 192}
+- {"id": "E08", "source": "p_dev", "target": "w_dev", "condition": "包装接收 DEV 值，保留该值", "evidence_keys": ["IN", "A", "D", "W"], "contract_line": 311, "case_ids": ["S03", "S04", "S05"], "domain_count": 48}
+- {"id": "E09", "source": "p_zero", "target": "w_other", "condition": "包装接收零，取 OTHER", "evidence_keys": ["IN", "A", "W", "O"], "contract_line": 312, "case_ids": ["S01", "S02"], "domain_count": 16}
+- {"id": "E10", "source": "bz", "target": "ready_yes", "condition": "BUSY 清零", "evidence_keys": ["IN", "R", "SB"], "contract_line": 313, "case_ids": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S12"], "domain_count": 128}
+- {"id": "E11", "source": "bz", "target": "ff", "condition": "BUSY 置位，进入整字节哨兵判定", "evidence_keys": ["IN", "R", "SB"], "contract_line": 314, "case_ids": ["S08", "S09", "S10", "S11", "S13", "S14"], "domain_count": 128}
+- {"id": "E12", "source": "ff", "target": "ready_nodev", "condition": "字节等于 FF", "evidence_keys": ["IN", "R", "ND"], "contract_line": 315, "case_ids": ["S14"], "domain_count": 1}
+- {"id": "E13", "source": "ff", "target": "ready_wait", "condition": "字节不等于 FF", "evidence_keys": ["IN", "R"], "contract_line": 316, "case_ids": ["S08", "S09", "S10", "S11", "S13"], "domain_count": 127}

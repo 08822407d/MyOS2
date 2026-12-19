@@ -1,0 +1,80 @@
+{
+  "task_id": "MYOS2-LEAD-002-CORE-CHECK-01",
+  "track_id": "MYOS2-LEAD-002",
+  "executor_identity": "MYOS2-LEAD-002-CHAT-EXEC-29",
+  "followup_id": "CORE-KERNEL-SCANF-NUMERIC-CONVERSION-164",
+  "source_pin_short12": "a039d9803ade",
+  "read_channel": "GitHub connector; bounded expression/byte/integer model",
+  "D00": [],
+  "mainline_acceptance": "PENDING",
+  "actual_G04": "PENDING_POST_PUBLICATION",
+  "full_local_P9": "NOT_RUN",
+  "prior_closures": {
+    "R161_01": "CLOSED_DOCUMENTATION_ONLY",
+    "R161_02": "CLOSED_DOCUMENTATION_ONLY",
+    "original161": "RETURN_PRESERVED",
+    "batch161_composite": "PASS_PENDING_LOCAL",
+    "batch162": "PASS_PENDING_LOCAL",
+    "batch163": "PASS_PENDING_LOCAL / PASS_BOUNDED_SOURCE_MODEL",
+    "R159_R123_R152_R155_R158": "PRESERVED",
+    "DR002R": "RETURN/incomplete_delivery; technical_truth NOT_ASSESSED"
+  },
+  "items": [
+    {
+      "qualified_id": "CORE-USER-PRINTF-INTEGER-FORMAT-92::PF92-F03",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "R92-S01 signed intermediate stages; short width only.",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-USER-PRINTF-INTEGER-FORMAT-92::PF92-U01",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "Extreme widths and bitfield conversion remain unknown.",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-USER-PRINTF-INTEGER-FORMAT-92::PF92-U02",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "Actual varargs/ABI remain unknown.",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-USER-PRINTF-STRING-POINTER-93::SP93-U06",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "Actual output consumer/object/varargs unknown.",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-USER-PRINTF-STRING-POINTER-93::SP93-U08",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "R93-S03 classification table vs real suffix object unknown.",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-USER-PRINTK-FORMAT-BUFFER-94::PK94-F01",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "R94-S01 log prefix distinct, no reclassification.",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-USER-PRINTK-FORMAT-BUFFER-94::PK94-U06",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "Continuous objects / abnormal integers / real log consumer unknown.",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163::SN163-BINDING",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "Actual macros/DEBUG/compiler/ABI/link/ASM/format, input, target producers and execution unknown.",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163::SN163-NUMERIC",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "15 specified small-integer rows only; broader numeric, extreme widths/overflow, actual objects/ABI/runtime remain open.",
+      "owner_action_now": "none"
+    }
+  ],
+  "new_issue_ids": [],
+  "new_deferred_boundary": "No full-range numeric proof; actual compiler unsigned-to-signed, macros/ABI/link, producers/charset, real I/O/runtime UNKNOWN."
+}

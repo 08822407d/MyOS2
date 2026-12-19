@@ -1,0 +1,76 @@
+{
+  "task_id": "MYOS2-LEAD-002-CORE-CHECK-01",
+  "followup_id": "CORE-USER-LIBC-COMPARE-READ-ORDER-161",
+  "executor_identity": "MYOS2-LEAD-002-CHAT-EXEC-28",
+  "source_pin_short12": "a039d9803ade",
+  "read_channel": "GitHub connector; 自写有限字节/整数/文本模型",
+  "D00": [],
+  "actual_G04": "PENDING_POST_PUBLICATION",
+  "mainline_acceptance": "PENDING",
+  "full_local_P9": "NOT_RUN",
+  "record_type": "deferred_findings_and_boundaries",
+  "prior_closures": {
+    "R123_01": "PRESERVED",
+    "R152": "PRESERVED",
+    "R155": "PRESERVED",
+    "R158": "PRESERVED",
+    "R159_01": "CLOSED_DOCUMENTATION_ONLY_WITH_C12_RECONSTRUCTION_NOTE"
+  },
+  "items": [
+    {
+      "id": "SC123-POINTER-VALIDITY",
+      "qualified_id": "CORE-USER-LIBC-STRING-COMPARE-123/SC123-POINTER-VALIDITY",
+      "status": "PARTIAL_BOUNDED_MODEL_EVIDENCE",
+      "evidence": [
+        "A161_01–04",
+        "B161_01–06",
+        "C161_01–03"
+      ],
+      "finding": "逐次物理门与读取/后增/赋值、首停及已有状态；不证明非NUL strcmp实参合法",
+      "remaining": "实际内存/有效类型/标准库前置条件与编译器行为未证"
+    },
+    {
+      "id": "SC123-N-LIMIT",
+      "qualified_id": "CORE-USER-LIBC-STRING-COMPARE-123/SC123-N-LIMIT",
+      "status": "PARTIAL_BOUNDED_MODEL_EVIDENCE",
+      "evidence": [
+        "B161_01–06"
+      ],
+      "finding": "n/n4预算更新、作用域、实际访问区别；相等仅预算内",
+      "remaining": "不替换shell strcmp，不推广任意无效指针"
+    },
+    {
+      "id": "SC123-CMD-TABLE",
+      "qualified_id": "CORE-USER-LIBC-STRING-COMPARE-123/SC123-CMD-TABLE",
+      "status": "PARTIAL_BOUNDED_MODEL_EVIDENCE",
+      "evidence": [
+        "C161_01–03"
+      ],
+      "finding": "直接GIVEN cmd，10表项；进入与完成分开，find_cmd自身返回/首停",
+      "remaining": "真实生产链UNKNOWN；无main输出/派发/动态表证明"
+    },
+    {
+      "id": "SC123-LIBC-LINK",
+      "qualified_id": "CORE-USER-LIBC-STRING-COMPARE-123/SC123-LIBC-LINK",
+      "status": "NEEDS_EVIDENCE",
+      "remaining": "实际sh所链接实现UNKNOWN"
+    },
+    {
+      "id": "SC123-ENCODING",
+      "qualified_id": "CORE-USER-LIBC-STRING-COMPARE-123/SC123-ENCODING",
+      "status": "NEEDS_EVIDENCE",
+      "remaining": "ASCII仅GIVEN，真实执行字符集UNKNOWN"
+    },
+    {
+      "id": "SC123-RUNTIME",
+      "qualified_id": "CORE-USER-LIBC-STRING-COMPARE-123/SC123-RUNTIME",
+      "status": "NOT_RUN",
+      "remaining": "完整本地P9及所有项目执行/编译/链接/Graphviz/QEMU/实机/真实I/O NOT_RUN"
+    },
+    {
+      "id": "CR161-INPUT-PRODUCTION",
+      "status": "UNKNOWN",
+      "remaining": "cmd直接GIVEN，未证read_line/parse_command实际生产链、有效对象与真实运行；不作代码修改或扩展分析"
+    }
+  ]
+}

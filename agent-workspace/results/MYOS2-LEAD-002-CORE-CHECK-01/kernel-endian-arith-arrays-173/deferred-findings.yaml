@@ -1,0 +1,112 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+record_type: deferred_findings_173
+evidence_class: UNATTESTED_TOOLCHAIN_AND_REAL_MACHINE_BEHAVIOR
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-01'
+base_snapshot: time（分支名）
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/243-kernel-endian-arith-arrays-contract.md
+- mykernel/include/linux/kernel/byteorder/generic.h
+- mykernel/arch/x86_64/include/asm/byteorder.h
+- mykernel/include/linux/kernel/byteorder/little_endian.h
+- mykernel/include/linux/kernel/byteorder/big_endian.h
+- mykernel/include/uapi/linux/byteorder/little_endian.h
+- mykernel/include/uapi/linux/byteorder/big_endian.h
+- mykernel/include/uapi/linux/types.h
+- mykernel/include/linux/compiler/compiler_types.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- mykernel/include/linux/kernel/swab.h
+- mykernel/include/uapi/linux/swab.h
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-SWAB-TYPED-OBJECTS-172-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/00-work-order.md
+status: final
+open_questions: []
+followup_id: CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-33
+published_by: MYOS2-A-X14
+client_model_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+phase: 2
+source_pin_short12: a039d9803ade
+date_timezone: Asia/Shanghai
+D00: []
+new_D00: []
+predecessor_ruling:
+  round: 172
+  technical_acceptance: PASS_BOUNDED_SOURCE_MODEL
+  formal_acceptance: PASS_PENDING_LOCAL
+  closed_items:
+  - R170-01
+  D00: []
+  mainline_commit_short12: e9f9ccd7c0fe
+  mainline_review: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-SWAB-TYPED-OBJECTS-172-review.md
+  mainline_review_lines:
+  - 42
+  - 48
+runtime_evidence_gaps:
+- id: U173-01
+  topic: 活动类型注解和 include 选路
+  inputs:
+  - mykernel/arch/x86_64/include/asm/byteorder.h
+  - mykernel/include/linux/kernel/byteorder/little_endian.h
+  - mykernel/include/linux/kernel/byteorder/big_endian.h
+  - mykernel/include/uapi/linux/byteorder/little_endian.h
+  - mykernel/include/uapi/linux/byteorder/big_endian.h
+  - mykernel/include/linux/kernel/byteorder/generic.h
+  - mykernel/include/uapi/linux/types.h
+  - mykernel/include/linux/compiler/compiler_types.h
+  - mykernel/include/linux/kernel/types.h
+  - mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  - mykernel/include/uapi/asm-generic/int-ll64.h
+  locators:
+  - O01
+  - O02
+  - O03
+  - O04
+  - O13
+  - O14
+  - O15
+  - O16
+  - O17
+  - O19
+  - O20
+  - O21
+  established: 固定 x86_64 包含小端 wrapper；B 用另一套数值条件。模型保存标注写法并采用普通数值。
+  pending: 活动预处理配置、真实 include 解析、活动 typedef、size_t 位宽与检查器诊断。
+- id: U173-02
+  topic: 工具链选路、物理访存与目标机
+  inputs:
+  - mykernel/include/linux/kernel/byteorder/generic.h
+  - mykernel/include/uapi/linux/byteorder/little_endian.h
+  - mykernel/include/uapi/linux/byteorder/big_endian.h
+  - mykernel/include/linux/kernel/swab.h
+  - mykernel/include/uapi/linux/swab.h
+  locators:
+  - F07
+  - F08
+  - F09
+  - F10
+  - O22
+  - O26
+  - O27
+  - O28
+  - O32
+  - O33
+  established: 按给定通用算术、宏和正常对象，证明数值、局部循环状态及源模型赋值。
+  pending: 实际内建与架构实现、预处理编译链接后的结果、真实输入对象与内存布局、物理访问次数及设备运行。
+validation_exclusions:
+  full_local_P9: NOT_RUN
+  project_programs_or_scripts: NOT_RUN
+  preprocessing: NOT_RUN
+  compile_link: NOT_RUN
+  Graphviz: NOT_RUN
+  QEMU: NOT_RUN
+  hardware_devices_or_real_IO: NOT_RUN
+actual_G04: PENDING_POST_PUBLICATION
+independent_review: PENDING
+mainline_acceptance: PENDING

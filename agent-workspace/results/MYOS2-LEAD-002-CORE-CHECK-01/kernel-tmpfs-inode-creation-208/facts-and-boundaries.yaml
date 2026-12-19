@@ -1,0 +1,2582 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-TMPFS-INODE-CREATION-208
+batch: 208
+record_type: A 路有序写入与 YAML 有向图
+evidence_class: 阶段 2 固定源普通值、原字节、真实发表回读与历史具名证据
+produced_by: gpt-6.2-sol
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-68
+author_task_id: 01a28cf3-e7d7-7a93-a9b3-5de613fba468
+model_per_owner: gpt-6.2-sol / max
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X16
+date: '2026-12-19'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time @ a039d9803ade（短12，固定源码）
+release_short12: f29e226b2445
+exec_parent_short12: b95a7b943914
+read_channel: mixed
+read_channel_detail: 本人原生实读和首次 G00，固定 Git 对象与保存的实际 Contents / API Blob。协议旧枚举用 mixed 登记。
+status: final
+publication_state: LOCAL_CANDIDATE_PENDING_PUBLICATION_AND_AUTHOR_G04
+actual_G04: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING_INDEPENDENT_REVIEW
+full_local_P9: NOT_RUN
+project_runtime: NOT_RUN
+inputs_read:
+- mykernel/fs/vfs/shmem.c
+- mykernel/fs/vfs/inode.c
+- mykernel/include/linux/fs/shmem_fs.h
+- mykernel/include/uapi/linux/stddef.h
+- mykernel/include/linux/fs/fs.h
+- mykernel/include/linux/fs/vfs_s_defs.h
+- mykernel/include/uapi/linux/stat.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/uapi/asm-generic/posix_types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/mm/vm_map/vm_map_const.h
+- mykernel/include/uapi/linux/fcntl.h
+- mykernel/include/uapi/asm-generic/errno-base.h
+- mykernel/fs/vfs/dcache.c
+- mykernel/include/linux/fs/dcache.h
+- mykernel/fs/vfs/libfs.c
+- mykernel/drivers/char/char_dev.c
+- mykernel/block/fops.c
+- agent-workspace/lead/MYOS2-LEAD-002/278-kernel-tmpfs-inode-creation-contract.md
+- mykernel/scripts/options_flags.cmake
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-SUPERBLOCK-STATFS-207-review.md
+- mykernel/block/bdev.c
+- mykernel/lib/list/double_list_types.h
+- mykernel/lib/list/double_list_macro.h
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-superblock-statfs-207/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-superblock-statfs-207/kernel-superblock-statfs-paths.dot
+- agent-workspace/lead/MYOS2-LEAD-002/277-kernel-superblock-statfs-contract.md
+open_questions:
+- R207-01、R207-02、R207-03 各交独审据原笔逐项判定。
+- MyOS2:208:U208-01 的活动构建、同一对象、配额时序和可能的字节解释。
+- 完整本地 P9、项目运行和活动构建对象待相应证据。
+source_versions:
+  SH:
+    path: mykernel/fs/vfs/shmem.c
+    commit_short12: a039d9803ade
+    blob_short12: 20c907c2f8d7
+    sha256_short12: 3836854e7cc3
+    bytes: 12127
+    LF: 478
+    physical_lines: 479
+    channel: 固定 Git Blob
+  IN:
+    path: mykernel/fs/vfs/inode.c
+    commit_short12: a039d9803ade
+    blob_short12: a8dd59c50412
+    sha256_short12: 02595a62dbee
+    bytes: 9874
+    LF: 394
+    physical_lines: 395
+    channel: 固定 Git Blob
+  INFO:
+    path: mykernel/include/linux/fs/shmem_fs.h
+    commit_short12: a039d9803ade
+    blob_short12: 30a863142572
+    sha256_short12: e36cba13c91c
+    bytes: 6045
+    LF: 157
+    physical_lines: 158
+    channel: 固定 Git Blob
+  'OFF':
+    path: mykernel/include/uapi/linux/stddef.h
+    commit_short12: a039d9803ade
+    blob_short12: c183d8b445e6
+    sha256_short12: b8e9b13ee928
+    bytes: 2064
+    LF: 59
+    physical_lines: 59
+    channel: 固定 Git Blob
+  FS:
+    path: mykernel/include/linux/fs/fs.h
+    commit_short12: a039d9803ade
+    blob_short12: fe527991618b
+    sha256_short12: a05313d1cfc5
+    bytes: 121597
+    LF: 3508
+    physical_lines: 3509
+    channel: 固定 Git Blob
+  DEF:
+    path: mykernel/include/linux/fs/vfs_s_defs.h
+    commit_short12: a039d9803ade
+    blob_short12: 6d97b78b923b
+    sha256_short12: 8705b046f1d9
+    bytes: 1114
+    LF: 51
+    physical_lines: 52
+    channel: 固定 Git Blob
+  MODE:
+    path: mykernel/include/uapi/linux/stat.h
+    commit_short12: a039d9803ade
+    blob_short12: b5e64e382942
+    sha256_short12: 87110b99a8a1
+    bytes: 7595
+    LF: 188
+    physical_lines: 189
+    channel: 固定 Git Blob
+  TYP:
+    path: mykernel/include/linux/kernel/types.h
+    commit_short12: a039d9803ade
+    blob_short12: ef531baa8317
+    sha256_short12: 455ddf978d1c
+    bytes: 6524
+    LF: 240
+    physical_lines: 241
+    channel: 固定 Git Blob
+  POS:
+    path: mykernel/include/uapi/asm-generic/posix_types.h
+    commit_short12: a039d9803ade
+    blob_short12: 0246766d9a75
+    sha256_short12: 7777dfce7eee
+    bytes: 2559
+    LF: 101
+    physical_lines: 102
+    channel: 固定 Git Blob
+  LL:
+    path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+    commit_short12: a039d9803ade
+    blob_short12: 101d49bbd30f
+    sha256_short12: e169e4f1c4f8
+    bytes: 906
+    LF: 41
+    physical_lines: 42
+    channel: 固定 Git Blob
+  VM:
+    path: mykernel/mm/vm_map/vm_map_const.h
+    commit_short12: a039d9803ade
+    blob_short12: f4034dc3eeef
+    sha256_short12: 257ce00e289c
+    bytes: 12346
+    LF: 273
+    physical_lines: 274
+    channel: 固定 Git Blob
+  FCTL:
+    path: mykernel/include/uapi/linux/fcntl.h
+    commit_short12: a039d9803ade
+    blob_short12: edc30400f649
+    sha256_short12: 60083ea0d967
+    bytes: 4258
+    LF: 113
+    physical_lines: 114
+    channel: 固定 Git Blob
+  ERR:
+    path: mykernel/include/uapi/asm-generic/errno-base.h
+    commit_short12: a039d9803ade
+    blob_short12: 8705e60aee51
+    sha256_short12: 14ba3fde1b5a
+    bytes: 1665
+    LF: 42
+    physical_lines: 42
+    channel: 固定 Git Blob
+  DC:
+    path: mykernel/fs/vfs/dcache.c
+    commit_short12: a039d9803ade
+    blob_short12: eca8e13627fa
+    sha256_short12: c6d0e71c1642
+    bytes: 10660
+    LF: 424
+    physical_lines: 424
+    channel: 固定 Git Blob
+  DCH:
+    path: mykernel/include/linux/fs/dcache.h
+    commit_short12: a039d9803ade
+    blob_short12: 72fdb5b01968
+    sha256_short12: 9c0b60332c9b
+    bytes: 13463
+    LF: 415
+    physical_lines: 416
+    channel: 固定 Git Blob
+  LIB:
+    path: mykernel/fs/vfs/libfs.c
+    commit_short12: a039d9803ade
+    blob_short12: 42abf318e5f1
+    sha256_short12: e3f01f1e2668
+    bytes: 6781
+    LF: 276
+    physical_lines: 277
+    channel: 固定 Git Blob
+  CHR:
+    path: mykernel/drivers/char/char_dev.c
+    commit_short12: a039d9803ade
+    blob_short12: 3458d28ee4ec
+    sha256_short12: bbe1c9a44034
+    bytes: 4124
+    LF: 188
+    physical_lines: 189
+    channel: 固定 Git Blob
+  BLK:
+    path: mykernel/block/fops.c
+    commit_short12: a039d9803ade
+    blob_short12: 12baf0c076d6
+    sha256_short12: 0c656ac75422
+    bytes: 7748
+    LF: 283
+    physical_lines: 284
+    channel: 固定 Git Blob
+  C278:
+    path: agent-workspace/lead/MYOS2-LEAD-002/278-kernel-tmpfs-inode-creation-contract.md
+    commit_short12: f29e226b2445
+    blob_short12: 8d11722107db
+    sha256_short12: 3713126bfad7
+    bytes: 60743
+    LF: 496
+    physical_lines: 496
+    channel: 固定 Git Blob
+  TC1:
+    path: mykernel/scripts/options_flags.cmake
+    commit_short12: a039d9803ade
+    blob_short12: 6019436417ad
+    sha256_short12: 67d64e8ae02f
+    bytes: 2658
+    LF: 84
+    physical_lines: 85
+    channel: 固定 Git Blob
+  I207:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-SUPERBLOCK-STATFS-207-review.md
+    commit_short12: f29e226b2445
+    published_blob_short12: 3056d3feb7d0
+    embedded_outer_lines:
+    - 87
+    - 408
+    sha256_short12: 643094b06afe
+    bytes: 33564
+    LF: 322
+    physical_lines: 322
+    channel: 发表原件内逐字嵌入
+  AD207:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-SUPERBLOCK-STATFS-207-review.md
+    commit_short12: f29e226b2445
+    blob_short12: 3056d3feb7d0
+    sha256_short12: cee02cbdfbc7
+    bytes: 38266
+    LF: 408
+    physical_lines: 408
+    channel: 固定 Git Blob
+  BD:
+    path: mykernel/block/bdev.c
+    commit_short12: a039d9803ade
+    blob_short12: 8f675b9d5573
+    sha256_short12: 3f5fe8bc1c48
+    bytes: 9504
+    LF: 383
+    physical_lines: 384
+    channel: 固定 Git Blob
+  LH:
+    path: mykernel/lib/list/double_list_types.h
+    commit_short12: a039d9803ade
+    blob_short12: 2ef93df3fe63
+    sha256_short12: d457017a2713
+    bytes: 309
+    LF: 17
+    physical_lines: 18
+    channel: 固定 Git Blob
+  LM:
+    path: mykernel/lib/list/double_list_macro.h
+    commit_short12: a039d9803ade
+    blob_short12: 985a8262e578
+    sha256_short12: 388692fb26f5
+    bytes: 13145
+    LF: 352
+    physical_lines: 353
+    channel: 固定 Git Blob
+  A207:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-superblock-statfs-207/facts-and-boundaries.yaml
+    commit_short12: b95a7b943914
+    blob_short12: f06b2acff7a7
+    sha256_short12: 2ab537cf8d17
+    bytes: 227081
+    LF: 2452
+    physical_lines: 2452
+    channel: 固定 Git Blob
+  B207:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-superblock-statfs-207/kernel-superblock-statfs-paths.dot
+    commit_short12: b95a7b943914
+    blob_short12: 6cfcfdb6a9ce
+    sha256_short12: bdfa5e6214b2
+    bytes: 236315
+    LF: 2435
+    physical_lines: 2435
+    channel: 固定 Git Blob
+  C277:
+    path: agent-workspace/lead/MYOS2-LEAD-002/277-kernel-superblock-statfs-contract.md
+    commit_short12: 70b7e93051d2
+    blob_short12: b83b372700b6
+    sha256_short12: 01d073fd97c1
+    bytes: 44688
+    LF: 514
+    physical_lines: 514
+    channel: 固定 Git Blob
+source_ranges:
+- source: SH
+  lines:
+  - 66
+  - 67
+  sha256_short12: 3826e9289426
+  bytes: 96
+  LF: 2
+  kind: 使用点
+  used_for: 目录模拟大小
+- source: SH
+  lines:
+  - 101
+  - 104
+  sha256_short12: f9f15c71abd5
+  bytes: 86
+  LF: 4
+  kind: 使用点
+  used_for: 超级块私有对象转换
+- source: SH
+  lines:
+  - 107
+  - 111
+  sha256_short12: 5eef513146fb
+  bytes: 241
+  LF: 5
+  kind: 使用点
+  used_for: 选用表和类型表的实体声明
+- source: SH
+  lines:
+  - 114
+  - 120
+  sha256_short12: e9e869fe6fa2
+  bytes: 148
+  LF: 7
+  kind: 导航
+  used_for: 失败配额函数定义
+- source: SH
+  lines:
+  - 116
+  - 119
+  sha256_short12: 7e82b340d681
+  bytes: 96
+  LF: 4
+  kind: 使用点
+  used_for: 读取 max_inodes 和唯一配额 ++
+- source: SH
+  lines:
+  - 122
+  - 157
+  sha256_short12: fd15643f34ce
+  bytes: 950
+  LF: 36
+  kind: 导航
+  used_for: 构造器完整定义
+- source: SH
+  lines:
+  - 122
+  - 130
+  sha256_short12: 73962366b0ab
+  bytes: 245
+  LF: 9
+  kind: 使用点
+  used_for: 构造器类型、私有指针、夹具调用和返回守卫
+- source: SH
+  lines:
+  - 131
+  - 136
+  sha256_short12: a2e2543e9d26
+  bytes: 188
+  LF: 6
+  kind: 使用点
+  used_for: 子模式与块数、私有前缀的三笔行为
+- source: SH
+  lines:
+  - 138
+  - 146
+  sha256_short12: c35bc184e132
+  bytes: 249
+  LF: 9
+  kind: 使用点
+  used_for: 模式分类、特殊委托与普通表
+- source: SH
+  lines:
+  - 147
+  - 156
+  sha256_short12: 58e7d7718bdb
+  bytes: 265
+  LF: 10
+  kind: 使用点
+  used_for: 目录子大小与方法表、失败和返回
+- source: SH
+  lines:
+  - 181
+  - 199
+  sha256_short12: 5e1720da1986
+  bytes: 455
+  LF: 19
+  kind: 导航
+  used_for: 目录 mknod 的完整定义与标签
+- source: SH
+  lines:
+  - 185
+  - 188
+  sha256_short12: 393a06f14757
+  bytes: 104
+  LF: 4
+  kind: 使用点
+  used_for: -ENOSPC 初始化、父的 sb 与构造实参
+- source: SH
+  lines:
+  - 189
+  - 195
+  sha256_short12: 5d4d033a9661
+  bytes: 211
+  LF: 7
+  kind: 使用点
+  used_for: 成功后的 error、父对象、发布、dget、回返
+- source: SH
+  lines:
+  - 196
+  - 199
+  sha256_short12: a474887f1f71
+  bytes: 41
+  LF: 4
+  kind: 使用点
+  used_for: return 后的 out_iput 及本控制流边界
+- source: SH
+  lines:
+  - 201
+  - 206
+  sha256_short12: ed1d2654bfc8
+  bytes: 154
+  LF: 6
+  kind: 使用点
+  used_for: mkdir 定义及内部包装
+- source: SH
+  lines:
+  - 208
+  - 211
+  sha256_short12: f2535f6c21a1
+  bytes: 127
+  LF: 4
+  kind: 使用点
+  used_for: create 定义及直接返回
+- source: SH
+  lines:
+  - 369
+  - 379
+  sha256_short12: 3c622a7752af
+  bytes: 407
+  LF: 11
+  kind: 使用点
+  used_for: shmem_file_operations 实体及注释成员
+- source: SH
+  lines:
+  - 381
+  - 384
+  sha256_short12: 05c5d9a17725
+  bytes: 115
+  LF: 4
+  kind: 使用点
+  used_for: shmem_inode_operations 实体及注释成员
+- source: SH
+  lines:
+  - 386
+  - 394
+  sha256_short12: c6589cb6d97a
+  bytes: 241
+  LF: 9
+  kind: 使用点
+  used_for: 目录表三方法与分类所用 lookup
+- source: SH
+  lines:
+  - 396
+  - 404
+  sha256_short12: 10547a74f911
+  bytes: 240
+  LF: 9
+  kind: 使用点
+  used_for: 特殊 inode 表实体及注释成员
+- source: IN
+  lines:
+  - 378
+  - 395
+  sha256_short12: 3dba71ca3ccf
+  bytes: 484
+  LF: 17
+  kind: 导航
+  used_for: 特殊 inode 函数完整定义及尾行
+- source: IN
+  lines:
+  - 380
+  - 386
+  sha256_short12: 662bba908da2
+  bytes: 186
+  LF: 7
+  kind: 使用点
+  used_for: 模式再写、字符和块设备表、dev 透传
+- source: IN
+  lines:
+  - 388
+  - 394
+  sha256_short12: 7b5dca9b3bd0
+  bytes: 226
+  LF: 7
+  kind: 使用点
+  used_for: FIFO 注释、套接字空语句与另一分支
+- source: INFO
+  lines:
+  - 18
+  - 31
+  sha256_short12: 2f1bdafc81ee
+  bytes: 641
+  LF: 14
+  kind: 使用点
+  used_for: 活的五个前缀字段及嵌入成员
+- source: INFO
+  lines:
+  - 33
+  - 39
+  sha256_short12: 29414f4608a4
+  bytes: 425
+  LF: 7
+  kind: 使用点
+  used_for: 超级块私有区两项 inode 配额
+- source: INFO
+  lines:
+  - 52
+  - 55
+  sha256_short12: 9285ebbac70b
+  bytes: 127
+  LF: 4
+  kind: 使用点
+  used_for: 容器转换定义与返回
+- source: 'OFF'
+  lines:
+  - 9
+  - 13
+  sha256_short12: f4b64cd6dc11
+  bytes: 264
+  LF: 5
+  kind: 使用点
+  used_for: container_of 的指针换算关系
+- source: FS
+  lines:
+  - 549
+  - 553
+  sha256_short12: 38f488c7eddc
+  bytes: 101
+  LF: 5
+  kind: 使用点
+  used_for: mode 与两项投影以外的辅助标志类型
+- source: FS
+  lines:
+  - 560
+  - 562
+  sha256_short12: 79df3e82c6e8
+  bytes: 78
+  LF: 3
+  kind: 使用点
+  used_for: inode 表与所在超级块
+- source: FS
+  lines:
+  - 581
+  - 590
+  sha256_short12: 86f51b3f4865
+  bytes: 267
+  LF: 10
+  kind: 使用点
+  used_for: rdev、size、blocks 的声明
+- source: FS
+  lines:
+  - 629
+  - 632
+  sha256_short12: bb50ca5c7635
+  bytes: 118
+  LF: 4
+  kind: 使用点
+  used_for: 文件方法表指针所在联合
+- source: FS
+  lines:
+  - 1383
+  - 1383
+  sha256_short12: 7d17dcdb8033
+  bytes: 51
+  LF: 1
+  kind: 使用点
+  used_for: s_fs_info 的声明
+- source: FS
+  lines:
+  - 1910
+  - 1911
+  sha256_short12: a185258b522a
+  bytes: 96
+  LF: 2
+  kind: 使用点
+  used_for: 目录分类所用 lookup
+- source: FS
+  lines:
+  - 1918
+  - 1924
+  sha256_short12: 16a2d7284347
+  bytes: 362
+  LF: 7
+  kind: 使用点
+  used_for: 三项回调类型和形参
+- source: FS
+  lines:
+  - 2600
+  - 2601
+  sha256_short12: 514e515fb1b2
+  bytes: 78
+  LF: 2
+  kind: 使用点
+  used_for: 字符及块设备表外部类型
+- source: FS
+  lines:
+  - 2632
+  - 2632
+  sha256_short12: c438ef2e06da
+  bytes: 60
+  LF: 1
+  kind: 使用点
+  used_for: 特殊 inode 委托接口
+- source: FS
+  lines:
+  - 3235
+  - 3235
+  sha256_short12: d13a6f3d09e4
+  bytes: 48
+  LF: 1
+  kind: 使用点
+  used_for: 目录文件表的公开声明
+- source: DEF
+  lines:
+  - 19
+  - 30
+  sha256_short12: 30afa041e414
+  bytes: 302
+  LF: 12
+  kind: 使用点
+  used_for: inode_s、inode_ops_s、file_ops_s 及 fs_type_s 的类型名
+- source: MODE
+  lines:
+  - 7
+  - 26
+  sha256_short12: 211fe3c0d2f6
+  bytes: 997
+  LF: 20
+  kind: 使用点
+  used_for: 有条件的模式常量、掩码及类型谓词
+- source: TYP
+  lines:
+  - 29
+  - 35
+  sha256_short12: a69864ac5187
+  bytes: 201
+  LF: 7
+  kind: 使用点
+  used_for: dev_t 与 umode_t
+- source: TYP
+  lines:
+  - 62
+  - 62
+  sha256_short12: 90aad84e656f
+  bytes: 36
+  LF: 1
+  kind: 使用点
+  used_for: loff_t 别名
+- source: TYP
+  lines:
+  - 103
+  - 105
+  sha256_short12: 6feb14cf9eda
+  bytes: 96
+  LF: 3
+  kind: 使用点
+  used_for: 辅助无符号值类型
+- source: TYP
+  lines:
+  - 144
+  - 149
+  sha256_short12: 513a9c6ab24c
+  bytes: 112
+  LF: 6
+  kind: 使用点
+  used_for: blkcnt_t 及 pgoff_t
+- source: POS
+  lines:
+  - 89
+  - 89
+  sha256_short12: 05335d4d6768
+  bytes: 38
+  LF: 1
+  kind: 使用点
+  used_for: __kernel_loff_t 类型
+- source: LL
+  lines:
+  - 19
+  - 19
+  sha256_short12: 6a95b7c2b4c7
+  bytes: 21
+  LF: 1
+  kind: 使用点
+  used_for: u32 类型中间名
+- source: VM
+  lines:
+  - 105
+  - 105
+  sha256_short12: 123c0f0c4720
+  bytes: 76
+  LF: 1
+  kind: 使用点
+  used_for: VM_NORESERVE 操作数
+- source: FCTL
+  lines:
+  - 41
+  - 41
+  sha256_short12: 85d050aad46a
+  bytes: 73
+  LF: 1
+  kind: 使用点
+  used_for: F_SEAL_SEAL 普通常量
+- source: ERR
+  lines:
+  - 34
+  - 34
+  sha256_short12: b1edc8d5a8a2
+  bytes: 50
+  LF: 1
+  kind: 使用点
+  used_for: 整数 ENOSPC
+- source: DC
+  lines:
+  - 287
+  - 297
+  sha256_short12: 4feb80300d14
+  bytes: 271
+  LF: 11
+  kind: 使用点
+  used_for: d_inode 和投影外 d_flags 的赋值顺序
+- source: DC
+  lines:
+  - 292
+  - 292
+  sha256_short12: 2adda6e0c8d9
+  bytes: 26
+  LF: 1
+  kind: 使用点
+  used_for: d_inode 精确写点
+- source: DC
+  lines:
+  - 299
+  - 328
+  sha256_short12: 1d6f75167b4e
+  bytes: 654
+  LF: 30
+  kind: 使用点
+  used_for: 分类助手正常边界
+- source: DC
+  lines:
+  - 330
+  - 334
+  sha256_short12: 5ca2e1b32192
+  bytes: 165
+  LF: 5
+  kind: 使用点
+  used_for: 两助手次序
+- source: DC
+  lines:
+  - 351
+  - 360
+  sha256_short12: 6a318fbab26d
+  bytes: 266
+  LF: 10
+  kind: 使用点
+  used_for: void 接口与非空守卫
+- source: DCH
+  lines:
+  - 69
+  - 81
+  sha256_short12: 3ec795072c63
+  bytes: 581
+  LF: 13
+  kind: 使用点
+  used_for: d_flags、父、d_inode 与 d_sb 的类型
+- source: DCH
+  lines:
+  - 281
+  - 286
+  sha256_short12: be0d20f1859f
+  bytes: 128
+  LF: 6
+  kind: 使用点
+  used_for: 返回具名 dentry 与注释中的计数
+- source: LIB
+  lines:
+  - 266
+  - 273
+  sha256_short12: 7df062f4326f
+  bytes: 226
+  LF: 8
+  kind: 使用点
+  used_for: simple_dir_operations 实体
+- source: CHR
+  lines:
+  - 95
+  - 98
+  sha256_short12: 88b03562a996
+  bytes: 83
+  LF: 4
+  kind: 使用点
+  used_for: def_chr_fops 实体
+- source: BLK
+  lines:
+  - 268
+  - 271
+  sha256_short12: cf429a84f005
+  bytes: 113
+  LF: 4
+  kind: 使用点
+  used_for: def_blk_fops 实体与观察到的起始成员
+- source: C278
+  lines:
+  - 389
+  - 395
+  sha256_short12: 41c20bc412b8
+  bytes: 4648
+  LF: 7
+  kind: 使用点
+  used_for: 模型、夹具和记数约定
+- source: C278
+  lines:
+  - 397
+  - 409
+  sha256_short12: 4e72461aa93b
+  bytes: 1419
+  LF: 13
+  kind: 使用点
+  used_for: N 七案的实际输入
+- source: C278
+  lines:
+  - 411
+  - 422
+  sha256_short12: 0c023a2ba2b0
+  bytes: 1882
+  LF: 12
+  kind: 使用点
+  used_for: W 六案与发布边界
+- source: C278
+  lines:
+  - 424
+  - 439
+  sha256_short12: f97847cafe32
+  bytes: 2220
+  LF: 16
+  kind: 使用点
+  used_for: S 时序及两路独立约定
+- source: C278
+  lines:
+  - 441
+  - 447
+  sha256_short12: b0802e07c040
+  bytes: 1787
+  LF: 7
+  kind: 使用点
+  used_for: 拓扑、记录与抽样
+- source: TC1
+  lines:
+  - 57
+  - 70
+  sha256_short12: 094eff190e52
+  bytes: 402
+  LF: 14
+  kind: 使用点
+  used_for: 声明宏的配置文本依据
+- source: FS
+  lines:
+  - 2997
+  - 2997
+  sha256_short12: 0a640267fae8
+  bytes: 47
+  LF: 1
+  kind: 使用点
+  used_for: new_inode 的外部返回类型
+- source: C278
+  lines:
+  - 449
+  - 457
+  sha256_short12: 231f6f9e456d
+  bytes: 8661
+  LF: 9
+  kind: 使用点
+  used_for: R207 三项独立补正及复核条件
+- source: I207
+  lines:
+  - 71
+  - 85
+  sha256_short12: 67284b7beba1
+  bytes: 5945
+  LF: 15
+  kind: 使用点
+  used_for: 旧技术通过范围及三项原判、判闭条件
+- source: I207
+  lines:
+  - 314
+  - 316
+  sha256_short12: 51388e1ca6f2
+  bytes: 285
+  LF: 3
+  kind: 使用点
+  used_for: 三项具名开放
+- source: AD207
+  lines:
+  - 77
+  - 83
+  sha256_short12: 52062bd85b9a
+  bytes: 1613
+  LF: 7
+  kind: 使用点
+  used_for: X16 采纳及原作者停笔
+- source: AD207
+  lines:
+  - 161
+  - 171
+  sha256_short12: 6517fa3e5343
+  bytes: 5384
+  LF: 11
+  kind: 使用点
+  used_for: 三项原判与判闭条件的实发外层
+- source: AD207
+  lines:
+  - 400
+  - 402
+  sha256_short12: 51388e1ca6f2
+  bytes: 285
+  LF: 3
+  kind: 使用点
+  used_for: 三项开放实发签署
+- source: FS
+  lines:
+  - 2312
+  - 2342
+  sha256_short12: fac4f9dac56b
+  bytes: 1145
+  LF: 31
+  kind: 导航
+  used_for: 两个类型表共用的完整类型声明
+- source: FS
+  lines:
+  - 2313
+  - 2313
+  sha256_short12: cbe156cd21f3
+  bytes: 61
+  LF: 1
+  kind: 使用点
+  used_for: 原遗漏的 read_super 成员类型
+- source: FS
+  lines:
+  - 2316
+  - 2331
+  sha256_short12: 844250294d48
+  bytes: 715
+  LF: 16
+  kind: 使用点
+  used_for: 其余七项活动成员与 FS_USERNS_MOUNT 取值
+- source: BD
+  lines:
+  - 76
+  - 82
+  sha256_short12: d7d3483f1f57
+  bytes: 218
+  LF: 7
+  kind: 使用点
+  used_for: bdev_sops statfs 注释与活动成员
+- source: BD
+  lines:
+  - 99
+  - 104
+  sha256_short12: e9e3a55f2f84
+  bytes: 176
+  LF: 6
+  kind: 使用点
+  used_for: bd_type 的四项显式初始化
+- source: SH
+  lines:
+  - 431
+  - 437
+  sha256_short12: bc4aa11ad691
+  bytes: 188
+  LF: 7
+  kind: 使用点
+  used_for: shmem_fs_type 的四项显式初始化及 owner 注释
+- source: LH
+  lines:
+  - 8
+  - 16
+  sha256_short12: b2fbe231f21b
+  bytes: 116
+  LF: 9
+  kind: 使用点
+  used_for: 两层链表头活字段
+- source: LM
+  lines:
+  - 5
+  - 12
+  sha256_short12: 52965108e9cf
+  bytes: 173
+  LF: 8
+  kind: 使用点
+  used_for: LIST_HEADER_INIT 和 LIST_INIT 的展开
+- source: TYP
+  lines:
+  - 35
+  - 35
+  sha256_short12: 1a5635b751cd
+  bytes: 33
+  LF: 1
+  kind: 使用点
+  used_for: umode_t
+- source: TYP
+  lines:
+  - 105
+  - 105
+  sha256_short12: b5c8f805b86d
+  bytes: 32
+  LF: 1
+  kind: 使用点
+  used_for: 聚合头 count 的 ulong
+- source: A207
+  lines:
+  - 2164
+  - 2184
+  sha256_short12: ce26f13ec306
+  bytes: 400
+  LF: 21
+  kind: 使用点
+  used_for: A 旧 bd_type 清单
+- source: A207
+  lines:
+  - 2185
+  - 2208
+  sha256_short12: 3cd573ab58d8
+  bytes: 438
+  LF: 24
+  kind: 使用点
+  used_for: A 旧 shmem_fs_type 清单
+- source: B207
+  lines:
+  - 2167
+  - 2187
+  sha256_short12: 18d3feb13fcf
+  bytes: 463
+  LF: 21
+  kind: 使用点
+  used_for: B 旧 bd_type 清单
+- source: B207
+  lines:
+  - 2188
+  - 2211
+  sha256_short12: 56b0aa30a1fe
+  bytes: 510
+  LF: 24
+  kind: 使用点
+  used_for: B 旧 shmem_fs_type 清单
+- source: C277
+  lines:
+  - 434
+  - 448
+  sha256_short12: c2350d3c896f
+  bytes: 4427
+  LF: 15
+  kind: 使用点
+  used_for: 旧根初值边界
+- source: LIB
+  lines:
+  - 60
+  - 60
+  sha256_short12: 93966f6ecd8d
+  bytes: 45
+  LF: 1
+  kind: 使用点
+  used_for: 旧根实际赋值
+- source: MODE
+  lines:
+  - 13
+  - 13
+  sha256_short12: f99302178a8d
+  bytes: 53
+  LF: 1
+  kind: 使用点
+  used_for: 目录模式
+- source: MODE
+  lines:
+  - 29
+  - 30
+  sha256_short12: f1907cee8214
+  bytes: 102
+  LF: 2
+  kind: 使用点
+  used_for: 读写位
+- source: A207
+  lines:
+  - 2377
+  - 2379
+  sha256_short12: 4ff2973a2c6f
+  bytes: 43161
+  LF: 3
+  kind: 使用点
+  used_for: A 三个历史模式事件
+- source: B207
+  lines:
+  - 2344
+  - 2346
+  sha256_short12: 1ff93f42edb8
+  bytes: 43170
+  LF: 3
+  kind: 使用点
+  used_for: B 三个历史模式事件
+- &id001
+  source: A207
+  lines:
+  - 2377
+  - 2377
+  sha256_short12: '169393290436'
+  bytes: 14135
+  LF: 1
+  kind: 使用点
+  used_for: 原模式事件及布尔原值
+- &id002
+  source: A207
+  lines:
+  - 2378
+  - 2378
+  sha256_short12: 693481f27ba1
+  bytes: 14454
+  LF: 1
+  kind: 使用点
+  used_for: 原模式事件及布尔原值
+- &id003
+  source: A207
+  lines:
+  - 2379
+  - 2379
+  sha256_short12: ccf084059690
+  bytes: 14572
+  LF: 1
+  kind: 使用点
+  used_for: 原模式事件及布尔原值
+source_quote_links:
+  V1: evidence.md#v1
+  V2: evidence.md#v2
+  V3: evidence.md#v3
+  V4: evidence.md#v4
+  V5: evidence.md#v5
+  V6: evidence.md#v6
+derivation: 逐句更新具名对象和有序事件，图从函数事件的到达顺序取路径
+observation_scope:
+  arithmetic: 固定 time 源的 x86-64 LP64 普通值投影。mode 显示为八进制，dev 为单一 dev_t 值，表地址和对象指针用具名符号。
+  fixture: new_inode 只供应本案非空的活嵌入对象或 NULL。非空时 i_sb 已与入参相连。形参 dir 对直接构造结果只标识调用边界。O0 和 F0 为实题设的不同表指针。
+  prefix: 一次范围操作为 [info, &info->vfs_inode)。长度保留符号指针差。五个活标量逐项投影，显式 seals 与 flags 覆盖发生在后。填充、实际字节数及 ABI 需另证。
+  terminal: 只数六个 child inode 字段、五个私有标量、各案中的父大小及 max/free，W 与 S 再数 d_inode。i_sb / d_sb 是独立身份栏。没有子对象时各子槽不适用。
+  denominators: N/W 按彼此独立的案计终态槽。S 按六步的唯一有效对象计，H 的 i_size 进入父角色后仍是同一槽。局部 error、指针、调用和夹具供应另记，d_flags/i_opflags 在投影外。
+  liveness: 只消费限定对象的有效生命周期、路径顺序及调用边界。d_instantiate 内部分类助手按正常终止进入发布。留存语义不外推至活动构建、真实运行、并发、引用持有或布局。
+  outside: 不展开 allocator、上游准入、其它命名操作、设备分解、实际驱动回调或此前 dentry 位矩阵。
+source_types:
+  i_mode:
+  - 33184
+  - umode_t
+  - FS:549;TYP:35
+  i_blocks:
+  - 9
+  - blkcnt_t
+  - FS:590;TYP:144
+  i_size:
+  - 321
+  - loff_t
+  - FS:582;TYP:62;POS:89
+  i_op:
+  - O0
+  - const inode_ops_s *
+  - FS:560;DEF:21-22
+  i_fop:
+  - F0
+  - const file_ops_s *
+  - FS:629-632;DEF:29-30
+  i_rdev:
+  - 85
+  - dev_t
+  - FS:581;TYP:29-32
+  info.seals:
+  - 7
+  - unsigned int
+  - INFO:20
+  info.flags:
+  - 64
+  - unsigned long
+  - INFO:21
+  info.alloced:
+  - 3
+  - unsigned long
+  - INFO:22
+  info.swapped:
+  - 4
+  - unsigned long
+  - INFO:23
+  info.fallocend:
+  - 5
+  - pgoff_t
+  - INFO:24;TYP:149
+operation_tables:
+  shmem_inode_operations:
+    type: const inode_ops_s
+    forward: SH:108
+    initializer: SH:381-384
+    use: SH:144
+    active_members: []
+  shmem_file_operations:
+    type: const file_ops_s
+    forward: SH:107
+    initializer: SH:369-379
+    use: SH:145
+    active_members: []
+  shmem_dir_inode_operations:
+    type: const inode_ops_s
+    forward: SH:109
+    initializer: SH:386-394
+    use: SH:150;FS:1911,1918,1922,1924
+    active_members:
+    - create=shmem_create
+    - lookup=simple_lookup
+    - mkdir=shmem_mkdir
+    - rmdir=shmem_rmdir
+    - mknod=shmem_mknod
+    - rename=shmem_rename2
+  simple_dir_operations:
+    type: const file_ops_s
+    declaration: FS:3235
+    initializer: LIB:266-273
+    use: SH:151
+    active_members:
+    - open
+    - release
+    - llseek
+    - read
+    - iterate_shared
+  shmem_special_inode_operations:
+    type: const inode_ops_s
+    forward: SH:110
+    initializer: SH:396-404
+    use: SH:140
+    active_members: []
+  def_chr_fops:
+    type: const file_ops_s
+    declaration: FS:2601
+    initializer: CHR:95-98
+    use: IN:382
+    active_members_observed:
+    - open
+    - llseek
+  def_blk_fops:
+    type: const file_ops_s
+    declaration: FS:2600
+    initializer_prefix: BLK:268-271
+    use: IN:385
+    active_members_observed:
+    - open
+    - release
+    - llseek
+constant_operands:
+  kind_mask:
+    expression: mode & S_IFMT
+    octal: '0170000'
+    value: 61440
+    source: MODE:7-8;SH:138
+  mode_guard: defined(__KERNEL__) || !defined(__GLIBC__) || (__GLIBC__ < 2)；CMake C 配置文本带 __KERNEL__，目标构建未预处理
+  mode_kinds_octal:
+    REG: '0100000'
+    DIR: '0040000'
+    CHR: '0020000'
+    BLK: '0060000'
+    SOCK: '0140000'
+  VM_NORESERVE:
+    input: 2097152
+    hex: '0x00200000'
+    source: VM:105;SH:136,187
+  F_SEAL_SEAL:
+    input: 1
+    source: FCTL:41;SH:135
+  ENOSPC:
+    input: 28
+    source: ERR:34;SH:185
+  BOGO_DIRENT_SIZE:
+    input: 20
+    source: SH:66-67,149,190
+inputs_excluded_from_write_count:
+- i_sb / d_sb 只作身份核验
+- error 局部 int
+- new_inode 给定结果
+- d_flags / i_opflags 与对象投影分列
+- 指针求值与调用本身
+sequence_fixture:
+  P:
+    i_size: 60
+    i_sb: A
+  Q:
+    i_size: 80
+    i_sb: B
+  all_d_inode:
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  A:
+    max_inodes: 16
+    free_inodes: 5
+  B:
+    max_inodes: 0
+    free_inodes: 7
+  H_before_S1: NOT_APPLICABLE
+sequence_terminal:
+  P.i_size:
+    type: loff_t
+    before: 60
+    after: 100
+    written: true
+    last_writer: SH:190
+    net_change: true
+  A.s_fs_info.max_inodes:
+    type: unsigned long
+    before: 16
+    after: 16
+    written: false
+    last_writer: null
+    net_change: false
+  A.s_fs_info.free_inodes:
+    type: unsigned long
+    before: 5
+    after: 6
+    written: true
+    last_writer: SH:118
+    net_change: true
+  Q.i_size:
+    type: loff_t
+    before: 80
+    after: 100
+    written: true
+    last_writer: SH:190
+    net_change: true
+  B.s_fs_info.max_inodes:
+    type: unsigned long
+    before: 0
+    after: 0
+    written: false
+    last_writer: null
+    net_change: false
+  B.s_fs_info.free_inodes:
+    type: unsigned long
+    before: 7
+    after: 7
+    written: false
+    last_writer: null
+    net_change: false
+  d1.d_inode:
+    type: inode_s *
+    before: null
+    after: H
+    written: true
+    last_writer: DC:292
+    net_change: true
+  d2.d_inode:
+    type: inode_s *
+    before: null
+    after: J
+    written: true
+    last_writer: DC:292
+    net_change: true
+  d3.d_inode:
+    type: inode_s *
+    before: null
+    after: K
+    written: true
+    last_writer: DC:292
+    net_change: true
+  d4.d_inode:
+    type: inode_s *
+    before: null
+    after: null
+    written: false
+    last_writer: null
+    net_change: false
+  d5.d_inode:
+    type: inode_s *
+    before: null
+    after: null
+    written: false
+    last_writer: null
+    net_change: false
+  d6.d_inode:
+    type: inode_s *
+    before: null
+    after: L
+    written: true
+    last_writer: DC:292
+    net_change: true
+  H.i_mode:
+    type: umode_t
+    before: 33184
+    after: 16872
+    written: true
+    last_writer: SH:131
+    net_change: true
+  H.i_blocks:
+    type: blkcnt_t
+    before: 9
+    after: 0
+    written: true
+    last_writer: SH:132
+    net_change: true
+  H.i_size:
+    type: loff_t
+    before: 321
+    after: 60
+    written: true
+    last_writer: SH:190
+    net_change: true
+  H.i_op:
+    type: const inode_ops_s *
+    before: O0
+    after: '&shmem_dir_inode_operations'
+    written: true
+    last_writer: SH:150
+    net_change: true
+  H.i_fop:
+    type: const file_ops_s *
+    before: F0
+    after: '&simple_dir_operations'
+    written: true
+    last_writer: SH:151
+    net_change: true
+  H.i_rdev:
+    type: dev_t
+    before: 85
+    after: 85
+    written: false
+    last_writer: null
+    net_change: false
+  H.info.seals:
+    type: unsigned int
+    before: 7
+    after: 1
+    written: true
+    last_writer: SH:135
+    net_change: true
+  H.info.flags:
+    type: unsigned long
+    before: 64
+    after: 2097152
+    written: true
+    last_writer: SH:136
+    net_change: true
+  H.info.alloced:
+    type: unsigned long
+    before: 3
+    after: 0
+    written: true
+    last_writer: SH:134
+    net_change: true
+  H.info.swapped:
+    type: unsigned long
+    before: 4
+    after: 0
+    written: true
+    last_writer: SH:134
+    net_change: true
+  H.info.fallocend:
+    type: pgoff_t
+    before: 5
+    after: 0
+    written: true
+    last_writer: SH:134
+    net_change: true
+  J.i_mode:
+    type: umode_t
+    before: 33184
+    after: 33184
+    written: true
+    last_writer: SH:131
+    net_change: false
+  J.i_blocks:
+    type: blkcnt_t
+    before: 9
+    after: 0
+    written: true
+    last_writer: SH:132
+    net_change: true
+  J.i_size:
+    type: loff_t
+    before: 321
+    after: 321
+    written: false
+    last_writer: null
+    net_change: false
+  J.i_op:
+    type: const inode_ops_s *
+    before: O0
+    after: '&shmem_inode_operations'
+    written: true
+    last_writer: SH:144
+    net_change: true
+  J.i_fop:
+    type: const file_ops_s *
+    before: F0
+    after: '&shmem_file_operations'
+    written: true
+    last_writer: SH:145
+    net_change: true
+  J.i_rdev:
+    type: dev_t
+    before: 85
+    after: 85
+    written: false
+    last_writer: null
+    net_change: false
+  J.info.seals:
+    type: unsigned int
+    before: 7
+    after: 1
+    written: true
+    last_writer: SH:135
+    net_change: true
+  J.info.flags:
+    type: unsigned long
+    before: 64
+    after: 2097152
+    written: true
+    last_writer: SH:136
+    net_change: true
+  J.info.alloced:
+    type: unsigned long
+    before: 3
+    after: 0
+    written: true
+    last_writer: SH:134
+    net_change: true
+  J.info.swapped:
+    type: unsigned long
+    before: 4
+    after: 0
+    written: true
+    last_writer: SH:134
+    net_change: true
+  J.info.fallocend:
+    type: pgoff_t
+    before: 5
+    after: 0
+    written: true
+    last_writer: SH:134
+    net_change: true
+  K.i_mode:
+    type: umode_t
+    before: 33184
+    after: 24992
+    written: true
+    last_writer: IN:380
+    net_change: true
+  K.i_blocks:
+    type: blkcnt_t
+    before: 9
+    after: 0
+    written: true
+    last_writer: SH:132
+    net_change: true
+  K.i_size:
+    type: loff_t
+    before: 321
+    after: 321
+    written: false
+    last_writer: null
+    net_change: false
+  K.i_op:
+    type: const inode_ops_s *
+    before: O0
+    after: '&shmem_special_inode_operations'
+    written: true
+    last_writer: SH:140
+    net_change: true
+  K.i_fop:
+    type: const file_ops_s *
+    before: F0
+    after: '&def_blk_fops'
+    written: true
+    last_writer: IN:385
+    net_change: true
+  K.i_rdev:
+    type: dev_t
+    before: 85
+    after: 2082
+    written: true
+    last_writer: IN:386
+    net_change: true
+  K.info.seals:
+    type: unsigned int
+    before: 7
+    after: 1
+    written: true
+    last_writer: SH:135
+    net_change: true
+  K.info.flags:
+    type: unsigned long
+    before: 64
+    after: 2097152
+    written: true
+    last_writer: SH:136
+    net_change: true
+  K.info.alloced:
+    type: unsigned long
+    before: 3
+    after: 0
+    written: true
+    last_writer: SH:134
+    net_change: true
+  K.info.swapped:
+    type: unsigned long
+    before: 4
+    after: 0
+    written: true
+    last_writer: SH:134
+    net_change: true
+  K.info.fallocend:
+    type: pgoff_t
+    before: 5
+    after: 0
+    written: true
+    last_writer: SH:134
+    net_change: true
+  L.i_mode:
+    type: umode_t
+    before: 33184
+    after: 8576
+    written: true
+    last_writer: IN:380
+    net_change: true
+  L.i_blocks:
+    type: blkcnt_t
+    before: 9
+    after: 0
+    written: true
+    last_writer: SH:132
+    net_change: true
+  L.i_size:
+    type: loff_t
+    before: 321
+    after: 321
+    written: false
+    last_writer: null
+    net_change: false
+  L.i_op:
+    type: const inode_ops_s *
+    before: O0
+    after: '&shmem_special_inode_operations'
+    written: true
+    last_writer: SH:140
+    net_change: true
+  L.i_fop:
+    type: const file_ops_s *
+    before: F0
+    after: '&def_chr_fops'
+    written: true
+    last_writer: IN:382
+    net_change: true
+  L.i_rdev:
+    type: dev_t
+    before: 85
+    after: 1298
+    written: true
+    last_writer: IN:383
+    net_change: true
+  L.info.seals:
+    type: unsigned int
+    before: 7
+    after: 1
+    written: true
+    last_writer: SH:135
+    net_change: true
+  L.info.flags:
+    type: unsigned long
+    before: 64
+    after: 2097152
+    written: true
+    last_writer: SH:136
+    net_change: true
+  L.info.alloced:
+    type: unsigned long
+    before: 3
+    after: 0
+    written: true
+    last_writer: SH:134
+    net_change: true
+  L.info.swapped:
+    type: unsigned long
+    before: 4
+    after: 0
+    written: true
+    last_writer: SH:134
+    net_change: true
+  L.info.fallocend:
+    type: pgoff_t
+    before: 5
+    after: 0
+    written: true
+    last_writer: SH:134
+    net_change: true
+parent_size_deltas:
+  P:
+    at_parent_role_start: 60
+    final: 100
+    success_publications: 2
+    difference: 40
+    unit: 20
+  H:
+    at_parent_role_start: 40
+    final: 60
+    success_publications: 1
+    difference: 20
+    unit: 20
+  Q:
+    at_parent_role_start: 80
+    final: 100
+    success_publications: 1
+    difference: 20
+    unit: 20
+quota_deltas:
+  A:
+    initial: 5
+    final: 6
+    qualified_failure_count: 1
+    difference: 1
+  B:
+    initial: 7
+    final: 7
+    qualified_failure_count: 0
+    difference: 0
+totals:
+  N:
+    operations: 7
+    explicit_writes: 36
+    explicit_changes: 30
+    explicit_equal: 6
+    range_calls: 5
+    range_calls_with_named_change: 5
+    range_calls_without_named_change: 0
+    range_effects: 25
+    range_effect_changes: 25
+    range_effect_equal: 0
+    terminal_slots: 76
+    terminal_written: 48
+    terminal_net_changes: 47
+    terminal_never_written: 28
+    terminal_written_equal: 1
+    mode_rewrites: 3
+    child_size_writes: 1
+    parent_size_writes: 0
+    d_inode_writes: 0
+    free_inodes_writes: 1
+  W:
+    operations: 6
+    explicit_writes: 38
+    explicit_changes: 35
+    explicit_equal: 3
+    range_calls: 4
+    range_calls_with_named_change: 4
+    range_calls_without_named_change: 0
+    range_effects: 20
+    range_effect_changes: 20
+    range_effect_equal: 0
+    terminal_slots: 68
+    terminal_written: 48
+    terminal_net_changes: 47
+    terminal_never_written: 20
+    terminal_written_equal: 1
+    mode_rewrites: 2
+    child_size_writes: 1
+    parent_size_writes: 4
+    d_inode_writes: 4
+    free_inodes_writes: 1
+  S:
+    operations: 6
+    explicit_writes: 38
+    explicit_changes: 35
+    explicit_equal: 3
+    range_calls: 4
+    range_calls_with_named_change: 4
+    range_calls_without_named_change: 0
+    range_effects: 20
+    range_effect_changes: 20
+    range_effect_equal: 0
+    terminal_slots: 56
+    terminal_written: 46
+    terminal_net_changes: 45
+    terminal_never_written: 10
+    terminal_written_equal: 1
+    mode_rewrites: 2
+    child_size_writes: 1
+    parent_size_writes: 4
+    d_inode_writes: 4
+    free_inodes_writes: 1
+  all:
+    operations: 19
+    explicit_writes: 112
+    explicit_changes: 100
+    explicit_equal: 12
+    range_calls: 13
+    range_calls_with_named_change: 13
+    range_calls_without_named_change: 0
+    range_effects: 65
+    range_effect_changes: 65
+    range_effect_equal: 0
+    terminal_slots: 200
+    terminal_written: 142
+    terminal_net_changes: 139
+    terminal_never_written: 58
+    terminal_written_equal: 3
+    mode_rewrites: 7
+    child_size_writes: 3
+    parent_size_writes: 8
+    d_inode_writes: 8
+    free_inodes_writes: 3
+R207_01_types_and_initializer_scope:
+  definition: FS:2312-2342
+  fs_flags_macro: FS:2321
+  comments_in_definition:
+    parameters: 2329
+    owner: 2330
+    s_lock_key: 2333
+    s_umount_key: 2334
+    s_vfs_rename_key: 2335
+    s_writers_key: 2336
+    i_lock_key: 2338
+    i_mutex_key: 2339
+    invalidate_lock_key: 2340
+    i_mutex_dir_key: 2341
+  initializer_comments:
+    bd_type: []
+    shmem_fs_type:
+    - owner at SH:432
+  nested_value_types:
+    fs_supers.anchor: List_s
+    anchor.next: List_s *
+    anchor.prev: List_s *
+    count: ulong
+  aggregate_sources:
+  - LH:8-16
+  - LM:5-12
+  - TYP:105
+  no_callback: F03 在另一张 bdev_sops 的 statfs 资格处止于 NO_CALLBACK，报告函数返回不适用
+  qualification_source:
+  - BD:76-82
+  - C277:442
+  - I207:128
+  - AD207:214
+R207_01:
+  bd_type:
+  - member: read_super
+    ctype: super_block_s *(*)(GPT_PE_s *, void *)
+    declaration: FS:2313
+    initializer: null
+    kind: implicit_static_aggregate
+    value: null
+    value_kind: null_pointer
+    source_if_implicit: BD:99-104
+  - member: name
+    ctype: const char *
+    declaration: FS:2316
+    initializer: BD:100
+    kind: explicit
+    value: bdev
+    value_kind: string_address
+    source_if_implicit: null
+  - member: fs_flags
+    ctype: int
+    declaration: FS:2317
+    initializer: null
+    kind: implicit_static_aggregate
+    value: 0
+    value_kind: int
+    source_if_implicit: BD:99-104
+  - member: init_fs_context
+    ctype: int (*)(fs_ctxt_s *)
+    declaration: FS:2325
+    initializer: BD:101
+    kind: explicit
+    value: '&bd_init_fs_context'
+    value_kind: function_address
+    source_if_implicit: null
+  - member: mount
+    ctype: dentry_s *(*)(fs_type_s *, int, const char *, void *)
+    declaration: FS:2326
+    initializer: null
+    kind: implicit_static_aggregate
+    value: null
+    value_kind: null_pointer
+    source_if_implicit: BD:99-104
+  - member: kill_sb
+    ctype: void (*)(super_block_s *)
+    declaration: FS:2327
+    initializer: BD:102
+    kind: explicit
+    value: '&kill_anon_super'
+    value_kind: function_address
+    source_if_implicit: null
+  - member: next
+    ctype: fs_type_s *
+    declaration: FS:2328
+    initializer: null
+    kind: implicit_static_aggregate
+    value: null
+    value_kind: null_pointer
+    source_if_implicit: BD:99-104
+  - member: fs_supers
+    ctype: List_hdr_s
+    declaration: FS:2331
+    initializer: BD:103
+    kind: explicit
+    value:
+      anchor.next: '&bd_type.fs_supers.anchor'
+      anchor.prev: '&bd_type.fs_supers.anchor'
+      count: 0
+    value_kind: aggregate
+    source_if_implicit: null
+  shmem_fs_type:
+  - member: read_super
+    ctype: super_block_s *(*)(GPT_PE_s *, void *)
+    declaration: FS:2313
+    initializer: null
+    kind: implicit_static_aggregate
+    value: null
+    value_kind: null_pointer
+    source_if_implicit: SH:431-437
+  - member: name
+    ctype: const char *
+    declaration: FS:2316
+    initializer: SH:433
+    kind: explicit
+    value: tmpfs
+    value_kind: string_address
+    source_if_implicit: null
+  - member: fs_flags
+    ctype: int
+    declaration: FS:2317
+    initializer: SH:436
+    kind: explicit
+    value: 8
+    value_kind: int
+    source_if_implicit: null
+  - member: init_fs_context
+    ctype: int (*)(fs_ctxt_s *)
+    declaration: FS:2325
+    initializer: SH:434
+    kind: explicit
+    value: '&shmem_init_fs_context'
+    value_kind: function_address
+    source_if_implicit: null
+  - member: mount
+    ctype: dentry_s *(*)(fs_type_s *, int, const char *, void *)
+    declaration: FS:2326
+    initializer: null
+    kind: implicit_static_aggregate
+    value: null
+    value_kind: null_pointer
+    source_if_implicit: SH:431-437
+  - member: kill_sb
+    ctype: void (*)(super_block_s *)
+    declaration: FS:2327
+    initializer: SH:435
+    kind: explicit
+    value: '&kill_litter_super'
+    value_kind: function_address
+    source_if_implicit: null
+  - member: next
+    ctype: fs_type_s *
+    declaration: FS:2328
+    initializer: null
+    kind: implicit_static_aggregate
+    value: null
+    value_kind: null_pointer
+    source_if_implicit: SH:431-437
+  - member: fs_supers
+    ctype: List_hdr_s
+    declaration: FS:2331
+    initializer: null
+    kind: implicit_static_aggregate
+    value:
+      anchor.next: null
+      anchor.prev: null
+      count: 0
+    value_kind: aggregate
+    source_if_implicit: SH:431-437
+R207_02:
+  F01:
+    frozen:
+      phase: fill
+      field: inode.i_mode
+      target: INO_F01.i_mode
+      source_line: LIB:60
+      operand: S_IFDIR | S_IRUSR | S_IWUSR
+      operand_origin: S_IFDIR | S_IRUSR | S_IWUSR
+      before: 题设有效 inode 的原 mode
+      after: 16768
+      changed: true
+      type: umode_t
+    frozen_field_path: /fill_cases/F01/direct_assignments/9
+    frozen_source: *id001
+    corrected:
+      target: INO_F01.i_mode
+      source_line: LIB:60
+      type: umode_t
+      after: 16768
+      after_octal: '040600'
+      direct_writes: 1
+      actual_before: UNKNOWN_IN_FIXTURE
+      changed: before != 040600
+      samples:
+      - before: 16768
+        after: 16768
+        changed: false
+        direct_writes: 1
+      - before: 0
+        after: 16768
+        changed: true
+        direct_writes: 1
+  F02:
+    frozen:
+      phase: fill
+      field: inode.i_mode
+      target: INO_F02.i_mode
+      source_line: LIB:60
+      operand: S_IFDIR | S_IRUSR | S_IWUSR
+      operand_origin: S_IFDIR | S_IRUSR | S_IWUSR
+      before: 题设有效 inode 的原 mode
+      after: 16768
+      changed: true
+      type: umode_t
+    frozen_field_path: /fill_cases/F02/direct_assignments/9
+    frozen_source: *id002
+    corrected:
+      target: INO_F02.i_mode
+      source_line: LIB:60
+      type: umode_t
+      after: 16768
+      after_octal: '040600'
+      direct_writes: 1
+      actual_before: UNKNOWN_IN_FIXTURE
+      changed: before != 040600
+      samples:
+      - before: 16768
+        after: 16768
+        changed: false
+        direct_writes: 1
+      - before: 0
+        after: 16768
+        changed: true
+        direct_writes: 1
+  F03:
+    frozen:
+      phase: fill
+      field: inode.i_mode
+      target: INO_F03.i_mode
+      source_line: LIB:60
+      operand: S_IFDIR | S_IRUSR | S_IWUSR
+      operand_origin: S_IFDIR | S_IRUSR | S_IWUSR
+      before: 题设有效 inode 的原 mode
+      after: 16768
+      changed: true
+      type: umode_t
+    frozen_field_path: /fill_cases/F03/direct_assignments/11
+    frozen_source: *id003
+    corrected:
+      target: INO_F03.i_mode
+      source_line: LIB:60
+      type: umode_t
+      after: 16768
+      after_octal: '040600'
+      direct_writes: 1
+      actual_before: UNKNOWN_IN_FIXTURE
+      changed: before != 040600
+      samples:
+      - before: 16768
+        after: 16768
+        changed: false
+        direct_writes: 1
+      - before: 0
+        after: 16768
+        changed: true
+        direct_writes: 1
+cases:
+  N01:
+    case: "N01"
+    input: {"entry":"direct","input_mode":33184,"input_dev":49,"input_flags":2097184,"dentry":null,"name_label":null,"dir":"N01.P","dir.i_sb":"N01.sb","sb":"N01.sb","s_fs_info":"N01.sb.s_fs_info","new_inode_fixture_return":"N1","parent_i_op":"有效父 inode，构造器内部未消费目录表"}
+    constructor_arguments: {"sb":"N01.sb","dir":"N01.P","mode":33184,"dev":49,"flags":2097184,"KIND":32768}
+    identity_only: {"child.i_sb":"N01.sb","dentry.d_sb":null,"child_embedded_in":"info[N1].vfs_inode","seed_i_opflags":0,"seed_i_flags":0,"seed_d_flags":null}
+    returns: {"new_inode":{"type":"inode_s *","value":"N1","source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":"N1","source":"SH:156"},"init_special_inode":{"type":"void","reached":false,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":false,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":false,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":null,"reached":false,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":null,"reached":false,"source":"SH:185-195"},"directory_method":{"type":"NOT_APPLICABLE","value":null,"source":null},"external":{"type":"inode_s *","value":"N1"}}
+    prefix: {"before":{"info.seals":7,"info.flags":64,"info.alloced":3,"info.swapped":4,"info.fallocend":5},"after_range_before_overrides":{"info.seals":0,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"after_overrides":{"info.seals":1,"info.flags":2097152,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"state_if_null":null}
+    begin: {"N01.P.i_size":60,"N01.sb.s_fs_info.max_inodes":16,"N01.sb.s_fs_info.free_inodes":5,"N1.i_mode":33184,"N1.i_blocks":9,"N1.i_size":321,"N1.i_op":"O0","N1.i_fop":"F0","N1.i_rdev":85,"N1.info.seals":7,"N1.info.flags":64,"N1.info.alloced":3,"N1.info.swapped":4,"N1.info.fallocend":5}
+    end: {"N01.P.i_size":60,"N01.sb.s_fs_info.max_inodes":16,"N01.sb.s_fs_info.free_inodes":5,"N1.i_mode":33184,"N1.i_blocks":0,"N1.i_size":321,"N1.i_op":"&shmem_inode_operations","N1.i_fop":"&shmem_file_operations","N1.i_rdev":85,"N1.info.seals":1,"N1.info.flags":2097152,"N1.info.alloced":0,"N1.info.swapped":0,"N1.info.fallocend":0}
+    events:
+      - {"kind":"scalar","target":"N1.i_mode","type":"umode_t","source":"SH:131","expression":"mode","before":33184,"after":33184,"changed":false}
+      - {"kind":"scalar","target":"N1.i_blocks","type":"blkcnt_t","source":"SH:132","expression":"0","before":9,"after":0,"changed":true}
+      - {"kind":"range","target":"info[N1]","source":"SH:133-134;INFO:18-31,52-55;OFF:9-13","expression":"memset(info, 0, (char *)inode - (char *)info)","interval":"[info, &info->vfs_inode)","length":"(char *)inode - (char *)info","effects":[{"target":"N1.info.seals","type":"unsigned int","source":"SH:134","expression":"投影前缀清零","before":7,"after":0,"changed":true},{"target":"N1.info.flags","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":64,"after":0,"changed":true},{"target":"N1.info.alloced","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":3,"after":0,"changed":true},{"target":"N1.info.swapped","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":4,"after":0,"changed":true},{"target":"N1.info.fallocend","type":"pgoff_t","source":"SH:134","expression":"投影前缀清零","before":5,"after":0,"changed":true}],"changed_projected":true}
+      - {"kind":"scalar","target":"N1.info.seals","type":"unsigned int","source":"SH:135","expression":"F_SEAL_SEAL","before":0,"after":1,"changed":true}
+      - {"kind":"scalar","target":"N1.info.flags","type":"unsigned long","source":"SH:136","expression":"flags & VM_NORESERVE","before":0,"after":2097152,"changed":true}
+      - {"kind":"scalar","target":"N1.i_op","type":"const inode_ops_s *","source":"SH:144","expression":"&shmem_inode_operations","before":"O0","after":"&shmem_inode_operations","changed":true}
+      - {"kind":"scalar","target":"N1.i_fop","type":"const file_ops_s *","source":"SH:145","expression":"&shmem_file_operations","before":"F0","after":"&shmem_file_operations","changed":true}
+    call_order: [["SHMEM_SB","SH:101-104,127","N01.sb","N01.sb.s_fs_info"],["new_inode fixture","SH:129-130","N01.sb","N1"],["SHMEM_I","SH:133;INFO:52-55;OFF:9-13","N1","info[N1]"],["return shmem_get_inode","SH:156","N1"]]
+    conditions: {"constructor_non_null":true,"quota_max_if_failure":"NOT_EVALUATED","quota_free_before":5,"quota_free_after":5,"parent_before":60,"parent_after":60,"d_inode_after":"NOT_APPLICABLE"}
+    terminal: {"N01.P.i_size":{"type":"loff_t","before":60,"after":60,"written":false,"last_writer":null,"net_change":false},"N01.sb.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"N01.sb.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":5,"written":false,"last_writer":null,"net_change":false},"N1.i_mode":{"type":"umode_t","before":33184,"after":33184,"written":true,"last_writer":"SH:131","net_change":false},"N1.i_blocks":{"type":"blkcnt_t","before":9,"after":0,"written":true,"last_writer":"SH:132","net_change":true},"N1.i_size":{"type":"loff_t","before":321,"after":321,"written":false,"last_writer":null,"net_change":false},"N1.i_op":{"type":"const inode_ops_s *","before":"O0","after":"&shmem_inode_operations","written":true,"last_writer":"SH:144","net_change":true},"N1.i_fop":{"type":"const file_ops_s *","before":"F0","after":"&shmem_file_operations","written":true,"last_writer":"SH:145","net_change":true},"N1.i_rdev":{"type":"dev_t","before":85,"after":85,"written":false,"last_writer":null,"net_change":false},"N1.info.seals":{"type":"unsigned int","before":7,"after":1,"written":true,"last_writer":"SH:135","net_change":true},"N1.info.flags":{"type":"unsigned long","before":64,"after":2097152,"written":true,"last_writer":"SH:136","net_change":true},"N1.info.alloced":{"type":"unsigned long","before":3,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"N1.info.swapped":{"type":"unsigned long","before":4,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"N1.info.fallocend":{"type":"pgoff_t","before":5,"after":0,"written":true,"last_writer":"SH:134","net_change":true}}
+  N02:
+    case: "N02"
+    input: {"entry":"direct","input_mode":16872,"input_dev":50,"input_flags":32,"dentry":null,"name_label":null,"dir":"N02.P","dir.i_sb":"N02.sb","sb":"N02.sb","s_fs_info":"N02.sb.s_fs_info","new_inode_fixture_return":"N2","parent_i_op":"有效父 inode，构造器内部未消费目录表"}
+    constructor_arguments: {"sb":"N02.sb","dir":"N02.P","mode":16872,"dev":50,"flags":32,"KIND":16384}
+    identity_only: {"child.i_sb":"N02.sb","dentry.d_sb":null,"child_embedded_in":"info[N2].vfs_inode","seed_i_opflags":0,"seed_i_flags":0,"seed_d_flags":null}
+    returns: {"new_inode":{"type":"inode_s *","value":"N2","source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":"N2","source":"SH:156"},"init_special_inode":{"type":"void","reached":false,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":false,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":false,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":null,"reached":false,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":null,"reached":false,"source":"SH:185-195"},"directory_method":{"type":"NOT_APPLICABLE","value":null,"source":null},"external":{"type":"inode_s *","value":"N2"}}
+    prefix: {"before":{"info.seals":7,"info.flags":64,"info.alloced":3,"info.swapped":4,"info.fallocend":5},"after_range_before_overrides":{"info.seals":0,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"after_overrides":{"info.seals":1,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"state_if_null":null}
+    begin: {"N02.P.i_size":60,"N02.sb.s_fs_info.max_inodes":16,"N02.sb.s_fs_info.free_inodes":5,"N2.i_mode":33184,"N2.i_blocks":9,"N2.i_size":321,"N2.i_op":"O0","N2.i_fop":"F0","N2.i_rdev":85,"N2.info.seals":7,"N2.info.flags":64,"N2.info.alloced":3,"N2.info.swapped":4,"N2.info.fallocend":5}
+    end: {"N02.P.i_size":60,"N02.sb.s_fs_info.max_inodes":16,"N02.sb.s_fs_info.free_inodes":5,"N2.i_mode":16872,"N2.i_blocks":0,"N2.i_size":40,"N2.i_op":"&shmem_dir_inode_operations","N2.i_fop":"&simple_dir_operations","N2.i_rdev":85,"N2.info.seals":1,"N2.info.flags":0,"N2.info.alloced":0,"N2.info.swapped":0,"N2.info.fallocend":0}
+    events:
+      - {"kind":"scalar","target":"N2.i_mode","type":"umode_t","source":"SH:131","expression":"mode","before":33184,"after":16872,"changed":true}
+      - {"kind":"scalar","target":"N2.i_blocks","type":"blkcnt_t","source":"SH:132","expression":"0","before":9,"after":0,"changed":true}
+      - {"kind":"range","target":"info[N2]","source":"SH:133-134;INFO:18-31,52-55;OFF:9-13","expression":"memset(info, 0, (char *)inode - (char *)info)","interval":"[info, &info->vfs_inode)","length":"(char *)inode - (char *)info","effects":[{"target":"N2.info.seals","type":"unsigned int","source":"SH:134","expression":"投影前缀清零","before":7,"after":0,"changed":true},{"target":"N2.info.flags","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":64,"after":0,"changed":true},{"target":"N2.info.alloced","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":3,"after":0,"changed":true},{"target":"N2.info.swapped","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":4,"after":0,"changed":true},{"target":"N2.info.fallocend","type":"pgoff_t","source":"SH:134","expression":"投影前缀清零","before":5,"after":0,"changed":true}],"changed_projected":true}
+      - {"kind":"scalar","target":"N2.info.seals","type":"unsigned int","source":"SH:135","expression":"F_SEAL_SEAL","before":0,"after":1,"changed":true}
+      - {"kind":"scalar","target":"N2.info.flags","type":"unsigned long","source":"SH:136","expression":"flags & VM_NORESERVE","before":0,"after":0,"changed":false}
+      - {"kind":"scalar","target":"N2.i_size","type":"loff_t","source":"SH:149","expression":"2 * BOGO_DIRENT_SIZE","before":321,"after":40,"changed":true}
+      - {"kind":"scalar","target":"N2.i_op","type":"const inode_ops_s *","source":"SH:150","expression":"&shmem_dir_inode_operations","before":"O0","after":"&shmem_dir_inode_operations","changed":true}
+      - {"kind":"scalar","target":"N2.i_fop","type":"const file_ops_s *","source":"SH:151","expression":"&simple_dir_operations","before":"F0","after":"&simple_dir_operations","changed":true}
+    call_order: [["SHMEM_SB","SH:101-104,127","N02.sb","N02.sb.s_fs_info"],["new_inode fixture","SH:129-130","N02.sb","N2"],["SHMEM_I","SH:133;INFO:52-55;OFF:9-13","N2","info[N2]"],["return shmem_get_inode","SH:156","N2"]]
+    conditions: {"constructor_non_null":true,"quota_max_if_failure":"NOT_EVALUATED","quota_free_before":5,"quota_free_after":5,"parent_before":60,"parent_after":60,"d_inode_after":"NOT_APPLICABLE"}
+    terminal: {"N02.P.i_size":{"type":"loff_t","before":60,"after":60,"written":false,"last_writer":null,"net_change":false},"N02.sb.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"N02.sb.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":5,"written":false,"last_writer":null,"net_change":false},"N2.i_mode":{"type":"umode_t","before":33184,"after":16872,"written":true,"last_writer":"SH:131","net_change":true},"N2.i_blocks":{"type":"blkcnt_t","before":9,"after":0,"written":true,"last_writer":"SH:132","net_change":true},"N2.i_size":{"type":"loff_t","before":321,"after":40,"written":true,"last_writer":"SH:149","net_change":true},"N2.i_op":{"type":"const inode_ops_s *","before":"O0","after":"&shmem_dir_inode_operations","written":true,"last_writer":"SH:150","net_change":true},"N2.i_fop":{"type":"const file_ops_s *","before":"F0","after":"&simple_dir_operations","written":true,"last_writer":"SH:151","net_change":true},"N2.i_rdev":{"type":"dev_t","before":85,"after":85,"written":false,"last_writer":null,"net_change":false},"N2.info.seals":{"type":"unsigned int","before":7,"after":1,"written":true,"last_writer":"SH:135","net_change":true},"N2.info.flags":{"type":"unsigned long","before":64,"after":0,"written":true,"last_writer":"SH:136","net_change":true},"N2.info.alloced":{"type":"unsigned long","before":3,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"N2.info.swapped":{"type":"unsigned long","before":4,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"N2.info.fallocend":{"type":"pgoff_t","before":5,"after":0,"written":true,"last_writer":"SH:134","net_change":true}}
+  N03:
+    case: "N03"
+    input: {"entry":"direct","input_mode":8576,"input_dev":1297,"input_flags":0,"dentry":null,"name_label":null,"dir":"N03.P","dir.i_sb":"N03.sb","sb":"N03.sb","s_fs_info":"N03.sb.s_fs_info","new_inode_fixture_return":"N3","parent_i_op":"有效父 inode，构造器内部未消费目录表"}
+    constructor_arguments: {"sb":"N03.sb","dir":"N03.P","mode":8576,"dev":1297,"flags":0,"KIND":8192}
+    identity_only: {"child.i_sb":"N03.sb","dentry.d_sb":null,"child_embedded_in":"info[N3].vfs_inode","seed_i_opflags":0,"seed_i_flags":0,"seed_d_flags":null}
+    returns: {"new_inode":{"type":"inode_s *","value":"N3","source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":"N3","source":"SH:156"},"init_special_inode":{"type":"void","reached":true,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":false,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":false,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":null,"reached":false,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":null,"reached":false,"source":"SH:185-195"},"directory_method":{"type":"NOT_APPLICABLE","value":null,"source":null},"external":{"type":"inode_s *","value":"N3"}}
+    prefix: {"before":{"info.seals":7,"info.flags":64,"info.alloced":3,"info.swapped":4,"info.fallocend":5},"after_range_before_overrides":{"info.seals":0,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"after_overrides":{"info.seals":1,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"state_if_null":null}
+    begin: {"N03.P.i_size":60,"N03.sb.s_fs_info.max_inodes":16,"N03.sb.s_fs_info.free_inodes":5,"N3.i_mode":33184,"N3.i_blocks":9,"N3.i_size":321,"N3.i_op":"O0","N3.i_fop":"F0","N3.i_rdev":85,"N3.info.seals":7,"N3.info.flags":64,"N3.info.alloced":3,"N3.info.swapped":4,"N3.info.fallocend":5}
+    end: {"N03.P.i_size":60,"N03.sb.s_fs_info.max_inodes":16,"N03.sb.s_fs_info.free_inodes":5,"N3.i_mode":8576,"N3.i_blocks":0,"N3.i_size":321,"N3.i_op":"&shmem_special_inode_operations","N3.i_fop":"&def_chr_fops","N3.i_rdev":1297,"N3.info.seals":1,"N3.info.flags":0,"N3.info.alloced":0,"N3.info.swapped":0,"N3.info.fallocend":0}
+    events:
+      - {"kind":"scalar","target":"N3.i_mode","type":"umode_t","source":"SH:131","expression":"mode","before":33184,"after":8576,"changed":true}
+      - {"kind":"scalar","target":"N3.i_blocks","type":"blkcnt_t","source":"SH:132","expression":"0","before":9,"after":0,"changed":true}
+      - {"kind":"range","target":"info[N3]","source":"SH:133-134;INFO:18-31,52-55;OFF:9-13","expression":"memset(info, 0, (char *)inode - (char *)info)","interval":"[info, &info->vfs_inode)","length":"(char *)inode - (char *)info","effects":[{"target":"N3.info.seals","type":"unsigned int","source":"SH:134","expression":"投影前缀清零","before":7,"after":0,"changed":true},{"target":"N3.info.flags","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":64,"after":0,"changed":true},{"target":"N3.info.alloced","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":3,"after":0,"changed":true},{"target":"N3.info.swapped","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":4,"after":0,"changed":true},{"target":"N3.info.fallocend","type":"pgoff_t","source":"SH:134","expression":"投影前缀清零","before":5,"after":0,"changed":true}],"changed_projected":true}
+      - {"kind":"scalar","target":"N3.info.seals","type":"unsigned int","source":"SH:135","expression":"F_SEAL_SEAL","before":0,"after":1,"changed":true}
+      - {"kind":"scalar","target":"N3.info.flags","type":"unsigned long","source":"SH:136","expression":"flags & VM_NORESERVE","before":0,"after":0,"changed":false}
+      - {"kind":"scalar","target":"N3.i_op","type":"const inode_ops_s *","source":"SH:140","expression":"&shmem_special_inode_operations","before":"O0","after":"&shmem_special_inode_operations","changed":true}
+      - {"kind":"scalar","target":"N3.i_mode","type":"umode_t","source":"IN:380","expression":"mode","before":8576,"after":8576,"changed":false}
+      - {"kind":"scalar","target":"N3.i_fop","type":"const file_ops_s *","source":"IN:382","expression":"&def_chr_fops","before":"F0","after":"&def_chr_fops","changed":true}
+      - {"kind":"scalar","target":"N3.i_rdev","type":"dev_t","source":"IN:383","expression":"rdev (= dev)","before":85,"after":1297,"changed":true}
+    call_order: [["SHMEM_SB","SH:101-104,127","N03.sb","N03.sb.s_fs_info"],["new_inode fixture","SH:129-130","N03.sb","N3"],["SHMEM_I","SH:133;INFO:52-55;OFF:9-13","N3","info[N3]"],["init_special_inode","SH:141;IN:378-395","N3",8576,1297],["return shmem_get_inode","SH:156","N3"]]
+    conditions: {"constructor_non_null":true,"quota_max_if_failure":"NOT_EVALUATED","quota_free_before":5,"quota_free_after":5,"parent_before":60,"parent_after":60,"d_inode_after":"NOT_APPLICABLE"}
+    terminal: {"N03.P.i_size":{"type":"loff_t","before":60,"after":60,"written":false,"last_writer":null,"net_change":false},"N03.sb.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"N03.sb.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":5,"written":false,"last_writer":null,"net_change":false},"N3.i_mode":{"type":"umode_t","before":33184,"after":8576,"written":true,"last_writer":"IN:380","net_change":true},"N3.i_blocks":{"type":"blkcnt_t","before":9,"after":0,"written":true,"last_writer":"SH:132","net_change":true},"N3.i_size":{"type":"loff_t","before":321,"after":321,"written":false,"last_writer":null,"net_change":false},"N3.i_op":{"type":"const inode_ops_s *","before":"O0","after":"&shmem_special_inode_operations","written":true,"last_writer":"SH:140","net_change":true},"N3.i_fop":{"type":"const file_ops_s *","before":"F0","after":"&def_chr_fops","written":true,"last_writer":"IN:382","net_change":true},"N3.i_rdev":{"type":"dev_t","before":85,"after":1297,"written":true,"last_writer":"IN:383","net_change":true},"N3.info.seals":{"type":"unsigned int","before":7,"after":1,"written":true,"last_writer":"SH:135","net_change":true},"N3.info.flags":{"type":"unsigned long","before":64,"after":0,"written":true,"last_writer":"SH:136","net_change":true},"N3.info.alloced":{"type":"unsigned long","before":3,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"N3.info.swapped":{"type":"unsigned long","before":4,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"N3.info.fallocend":{"type":"pgoff_t","before":5,"after":0,"written":true,"last_writer":"SH:134","net_change":true}}
+  N04:
+    case: "N04"
+    input: {"entry":"direct","input_mode":24992,"input_dev":2082,"input_flags":2097152,"dentry":null,"name_label":null,"dir":"N04.P","dir.i_sb":"N04.sb","sb":"N04.sb","s_fs_info":"N04.sb.s_fs_info","new_inode_fixture_return":"N4","parent_i_op":"有效父 inode，构造器内部未消费目录表"}
+    constructor_arguments: {"sb":"N04.sb","dir":"N04.P","mode":24992,"dev":2082,"flags":2097152,"KIND":24576}
+    identity_only: {"child.i_sb":"N04.sb","dentry.d_sb":null,"child_embedded_in":"info[N4].vfs_inode","seed_i_opflags":0,"seed_i_flags":0,"seed_d_flags":null}
+    returns: {"new_inode":{"type":"inode_s *","value":"N4","source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":"N4","source":"SH:156"},"init_special_inode":{"type":"void","reached":true,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":false,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":false,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":null,"reached":false,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":null,"reached":false,"source":"SH:185-195"},"directory_method":{"type":"NOT_APPLICABLE","value":null,"source":null},"external":{"type":"inode_s *","value":"N4"}}
+    prefix: {"before":{"info.seals":7,"info.flags":64,"info.alloced":3,"info.swapped":4,"info.fallocend":5},"after_range_before_overrides":{"info.seals":0,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"after_overrides":{"info.seals":1,"info.flags":2097152,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"state_if_null":null}
+    begin: {"N04.P.i_size":60,"N04.sb.s_fs_info.max_inodes":16,"N04.sb.s_fs_info.free_inodes":5,"N4.i_mode":33184,"N4.i_blocks":9,"N4.i_size":321,"N4.i_op":"O0","N4.i_fop":"F0","N4.i_rdev":85,"N4.info.seals":7,"N4.info.flags":64,"N4.info.alloced":3,"N4.info.swapped":4,"N4.info.fallocend":5}
+    end: {"N04.P.i_size":60,"N04.sb.s_fs_info.max_inodes":16,"N04.sb.s_fs_info.free_inodes":5,"N4.i_mode":24992,"N4.i_blocks":0,"N4.i_size":321,"N4.i_op":"&shmem_special_inode_operations","N4.i_fop":"&def_blk_fops","N4.i_rdev":2082,"N4.info.seals":1,"N4.info.flags":2097152,"N4.info.alloced":0,"N4.info.swapped":0,"N4.info.fallocend":0}
+    events:
+      - {"kind":"scalar","target":"N4.i_mode","type":"umode_t","source":"SH:131","expression":"mode","before":33184,"after":24992,"changed":true}
+      - {"kind":"scalar","target":"N4.i_blocks","type":"blkcnt_t","source":"SH:132","expression":"0","before":9,"after":0,"changed":true}
+      - {"kind":"range","target":"info[N4]","source":"SH:133-134;INFO:18-31,52-55;OFF:9-13","expression":"memset(info, 0, (char *)inode - (char *)info)","interval":"[info, &info->vfs_inode)","length":"(char *)inode - (char *)info","effects":[{"target":"N4.info.seals","type":"unsigned int","source":"SH:134","expression":"投影前缀清零","before":7,"after":0,"changed":true},{"target":"N4.info.flags","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":64,"after":0,"changed":true},{"target":"N4.info.alloced","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":3,"after":0,"changed":true},{"target":"N4.info.swapped","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":4,"after":0,"changed":true},{"target":"N4.info.fallocend","type":"pgoff_t","source":"SH:134","expression":"投影前缀清零","before":5,"after":0,"changed":true}],"changed_projected":true}
+      - {"kind":"scalar","target":"N4.info.seals","type":"unsigned int","source":"SH:135","expression":"F_SEAL_SEAL","before":0,"after":1,"changed":true}
+      - {"kind":"scalar","target":"N4.info.flags","type":"unsigned long","source":"SH:136","expression":"flags & VM_NORESERVE","before":0,"after":2097152,"changed":true}
+      - {"kind":"scalar","target":"N4.i_op","type":"const inode_ops_s *","source":"SH:140","expression":"&shmem_special_inode_operations","before":"O0","after":"&shmem_special_inode_operations","changed":true}
+      - {"kind":"scalar","target":"N4.i_mode","type":"umode_t","source":"IN:380","expression":"mode","before":24992,"after":24992,"changed":false}
+      - {"kind":"scalar","target":"N4.i_fop","type":"const file_ops_s *","source":"IN:385","expression":"&def_blk_fops","before":"F0","after":"&def_blk_fops","changed":true}
+      - {"kind":"scalar","target":"N4.i_rdev","type":"dev_t","source":"IN:386","expression":"rdev (= dev)","before":85,"after":2082,"changed":true}
+    call_order: [["SHMEM_SB","SH:101-104,127","N04.sb","N04.sb.s_fs_info"],["new_inode fixture","SH:129-130","N04.sb","N4"],["SHMEM_I","SH:133;INFO:52-55;OFF:9-13","N4","info[N4]"],["init_special_inode","SH:141;IN:378-395","N4",24992,2082],["return shmem_get_inode","SH:156","N4"]]
+    conditions: {"constructor_non_null":true,"quota_max_if_failure":"NOT_EVALUATED","quota_free_before":5,"quota_free_after":5,"parent_before":60,"parent_after":60,"d_inode_after":"NOT_APPLICABLE"}
+    terminal: {"N04.P.i_size":{"type":"loff_t","before":60,"after":60,"written":false,"last_writer":null,"net_change":false},"N04.sb.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"N04.sb.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":5,"written":false,"last_writer":null,"net_change":false},"N4.i_mode":{"type":"umode_t","before":33184,"after":24992,"written":true,"last_writer":"IN:380","net_change":true},"N4.i_blocks":{"type":"blkcnt_t","before":9,"after":0,"written":true,"last_writer":"SH:132","net_change":true},"N4.i_size":{"type":"loff_t","before":321,"after":321,"written":false,"last_writer":null,"net_change":false},"N4.i_op":{"type":"const inode_ops_s *","before":"O0","after":"&shmem_special_inode_operations","written":true,"last_writer":"SH:140","net_change":true},"N4.i_fop":{"type":"const file_ops_s *","before":"F0","after":"&def_blk_fops","written":true,"last_writer":"IN:385","net_change":true},"N4.i_rdev":{"type":"dev_t","before":85,"after":2082,"written":true,"last_writer":"IN:386","net_change":true},"N4.info.seals":{"type":"unsigned int","before":7,"after":1,"written":true,"last_writer":"SH:135","net_change":true},"N4.info.flags":{"type":"unsigned long","before":64,"after":2097152,"written":true,"last_writer":"SH:136","net_change":true},"N4.info.alloced":{"type":"unsigned long","before":3,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"N4.info.swapped":{"type":"unsigned long","before":4,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"N4.info.fallocend":{"type":"pgoff_t","before":5,"after":0,"written":true,"last_writer":"SH:134","net_change":true}}
+  N05:
+    case: "N05"
+    input: {"entry":"direct","input_mode":49656,"input_dev":52,"input_flags":2097216,"dentry":null,"name_label":null,"dir":"N05.P","dir.i_sb":"N05.sb","sb":"N05.sb","s_fs_info":"N05.sb.s_fs_info","new_inode_fixture_return":"N5","parent_i_op":"有效父 inode，构造器内部未消费目录表"}
+    constructor_arguments: {"sb":"N05.sb","dir":"N05.P","mode":49656,"dev":52,"flags":2097216,"KIND":49152}
+    identity_only: {"child.i_sb":"N05.sb","dentry.d_sb":null,"child_embedded_in":"info[N5].vfs_inode","seed_i_opflags":0,"seed_i_flags":0,"seed_d_flags":null}
+    returns: {"new_inode":{"type":"inode_s *","value":"N5","source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":"N5","source":"SH:156"},"init_special_inode":{"type":"void","reached":true,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":false,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":false,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":null,"reached":false,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":null,"reached":false,"source":"SH:185-195"},"directory_method":{"type":"NOT_APPLICABLE","value":null,"source":null},"external":{"type":"inode_s *","value":"N5"}}
+    prefix: {"before":{"info.seals":7,"info.flags":64,"info.alloced":3,"info.swapped":4,"info.fallocend":5},"after_range_before_overrides":{"info.seals":0,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"after_overrides":{"info.seals":1,"info.flags":2097152,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"state_if_null":null}
+    begin: {"N05.P.i_size":60,"N05.sb.s_fs_info.max_inodes":16,"N05.sb.s_fs_info.free_inodes":5,"N5.i_mode":33184,"N5.i_blocks":9,"N5.i_size":321,"N5.i_op":"O0","N5.i_fop":"F0","N5.i_rdev":85,"N5.info.seals":7,"N5.info.flags":64,"N5.info.alloced":3,"N5.info.swapped":4,"N5.info.fallocend":5}
+    end: {"N05.P.i_size":60,"N05.sb.s_fs_info.max_inodes":16,"N05.sb.s_fs_info.free_inodes":5,"N5.i_mode":49656,"N5.i_blocks":0,"N5.i_size":321,"N5.i_op":"&shmem_special_inode_operations","N5.i_fop":"F0","N5.i_rdev":85,"N5.info.seals":1,"N5.info.flags":2097152,"N5.info.alloced":0,"N5.info.swapped":0,"N5.info.fallocend":0}
+    events:
+      - {"kind":"scalar","target":"N5.i_mode","type":"umode_t","source":"SH:131","expression":"mode","before":33184,"after":49656,"changed":true}
+      - {"kind":"scalar","target":"N5.i_blocks","type":"blkcnt_t","source":"SH:132","expression":"0","before":9,"after":0,"changed":true}
+      - {"kind":"range","target":"info[N5]","source":"SH:133-134;INFO:18-31,52-55;OFF:9-13","expression":"memset(info, 0, (char *)inode - (char *)info)","interval":"[info, &info->vfs_inode)","length":"(char *)inode - (char *)info","effects":[{"target":"N5.info.seals","type":"unsigned int","source":"SH:134","expression":"投影前缀清零","before":7,"after":0,"changed":true},{"target":"N5.info.flags","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":64,"after":0,"changed":true},{"target":"N5.info.alloced","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":3,"after":0,"changed":true},{"target":"N5.info.swapped","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":4,"after":0,"changed":true},{"target":"N5.info.fallocend","type":"pgoff_t","source":"SH:134","expression":"投影前缀清零","before":5,"after":0,"changed":true}],"changed_projected":true}
+      - {"kind":"scalar","target":"N5.info.seals","type":"unsigned int","source":"SH:135","expression":"F_SEAL_SEAL","before":0,"after":1,"changed":true}
+      - {"kind":"scalar","target":"N5.info.flags","type":"unsigned long","source":"SH:136","expression":"flags & VM_NORESERVE","before":0,"after":2097152,"changed":true}
+      - {"kind":"scalar","target":"N5.i_op","type":"const inode_ops_s *","source":"SH:140","expression":"&shmem_special_inode_operations","before":"O0","after":"&shmem_special_inode_operations","changed":true}
+      - {"kind":"scalar","target":"N5.i_mode","type":"umode_t","source":"IN:380","expression":"mode","before":49656,"after":49656,"changed":false}
+    call_order: [["SHMEM_SB","SH:101-104,127","N05.sb","N05.sb.s_fs_info"],["new_inode fixture","SH:129-130","N05.sb","N5"],["SHMEM_I","SH:133;INFO:52-55;OFF:9-13","N5","info[N5]"],["init_special_inode","SH:141;IN:378-395","N5",49656,52],["S_ISSOCK empty statement","IN:390-391",49656],["return shmem_get_inode","SH:156","N5"]]
+    conditions: {"constructor_non_null":true,"quota_max_if_failure":"NOT_EVALUATED","quota_free_before":5,"quota_free_after":5,"parent_before":60,"parent_after":60,"d_inode_after":"NOT_APPLICABLE"}
+    terminal: {"N05.P.i_size":{"type":"loff_t","before":60,"after":60,"written":false,"last_writer":null,"net_change":false},"N05.sb.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"N05.sb.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":5,"written":false,"last_writer":null,"net_change":false},"N5.i_mode":{"type":"umode_t","before":33184,"after":49656,"written":true,"last_writer":"IN:380","net_change":true},"N5.i_blocks":{"type":"blkcnt_t","before":9,"after":0,"written":true,"last_writer":"SH:132","net_change":true},"N5.i_size":{"type":"loff_t","before":321,"after":321,"written":false,"last_writer":null,"net_change":false},"N5.i_op":{"type":"const inode_ops_s *","before":"O0","after":"&shmem_special_inode_operations","written":true,"last_writer":"SH:140","net_change":true},"N5.i_fop":{"type":"const file_ops_s *","before":"F0","after":"F0","written":false,"last_writer":null,"net_change":false},"N5.i_rdev":{"type":"dev_t","before":85,"after":85,"written":false,"last_writer":null,"net_change":false},"N5.info.seals":{"type":"unsigned int","before":7,"after":1,"written":true,"last_writer":"SH:135","net_change":true},"N5.info.flags":{"type":"unsigned long","before":64,"after":2097152,"written":true,"last_writer":"SH:136","net_change":true},"N5.info.alloced":{"type":"unsigned long","before":3,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"N5.info.swapped":{"type":"unsigned long","before":4,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"N5.info.fallocend":{"type":"pgoff_t","before":5,"after":0,"written":true,"last_writer":"SH:134","net_change":true}}
+  N06:
+    case: "N06"
+    input: {"entry":"direct","input_mode":33184,"input_dev":0,"input_flags":2097152,"dentry":null,"name_label":null,"dir":"N06.P","dir.i_sb":"N06.sb","sb":"N06.sb","s_fs_info":"N06.sb.s_fs_info","new_inode_fixture_return":null,"parent_i_op":"有效父 inode，构造器内部未消费目录表"}
+    constructor_arguments: {"sb":"N06.sb","dir":"N06.P","mode":33184,"dev":0,"flags":2097152,"KIND":32768}
+    identity_only: {"child.i_sb":null,"dentry.d_sb":null,"child_embedded_in":null,"seed_i_opflags":null,"seed_i_flags":null,"seed_d_flags":null}
+    returns: {"new_inode":{"type":"inode_s *","value":null,"source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":null,"source":"SH:156"},"init_special_inode":{"type":"void","reached":false,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":true,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":false,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":null,"reached":false,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":null,"reached":false,"source":"SH:185-195"},"directory_method":{"type":"NOT_APPLICABLE","value":null,"source":null},"external":{"type":"inode_s *","value":null}}
+    prefix: {"before":null,"after_range_before_overrides":null,"after_overrides":null,"state_if_null":"NOT_APPLICABLE"}
+    begin: {"N06.P.i_size":60,"N06.sb.s_fs_info.max_inodes":16,"N06.sb.s_fs_info.free_inodes":5}
+    end: {"N06.P.i_size":60,"N06.sb.s_fs_info.max_inodes":16,"N06.sb.s_fs_info.free_inodes":6}
+    events:
+      - {"kind":"scalar","target":"N06.sb.s_fs_info.free_inodes","type":"unsigned long","source":"SH:118","expression":"sbinfo->free_inodes++","before":5,"after":6,"changed":true}
+    call_order: [["SHMEM_SB","SH:101-104,127","N06.sb","N06.sb.s_fs_info"],["new_inode fixture","SH:129-130","N06.sb",null],["shmem_free_inode","SH:114-120,154-155","N06.sb","N06.sb.s_fs_info"],["if max_inodes","SH:116-119",16,true],["return shmem_get_inode","SH:156",null]]
+    conditions: {"constructor_non_null":false,"quota_max_if_failure":16,"quota_free_before":5,"quota_free_after":6,"parent_before":60,"parent_after":60,"d_inode_after":"NOT_APPLICABLE"}
+    terminal: {"N06.P.i_size":{"type":"loff_t","before":60,"after":60,"written":false,"last_writer":null,"net_change":false},"N06.sb.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"N06.sb.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":6,"written":true,"last_writer":"SH:118","net_change":true}}
+  N07:
+    case: "N07"
+    input: {"entry":"direct","input_mode":33184,"input_dev":0,"input_flags":2097152,"dentry":null,"name_label":null,"dir":"N07.P","dir.i_sb":"N07.sb","sb":"N07.sb","s_fs_info":"N07.sb.s_fs_info","new_inode_fixture_return":null,"parent_i_op":"有效父 inode，构造器内部未消费目录表"}
+    constructor_arguments: {"sb":"N07.sb","dir":"N07.P","mode":33184,"dev":0,"flags":2097152,"KIND":32768}
+    identity_only: {"child.i_sb":null,"dentry.d_sb":null,"child_embedded_in":null,"seed_i_opflags":null,"seed_i_flags":null,"seed_d_flags":null}
+    returns: {"new_inode":{"type":"inode_s *","value":null,"source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":null,"source":"SH:156"},"init_special_inode":{"type":"void","reached":false,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":true,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":false,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":null,"reached":false,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":null,"reached":false,"source":"SH:185-195"},"directory_method":{"type":"NOT_APPLICABLE","value":null,"source":null},"external":{"type":"inode_s *","value":null}}
+    prefix: {"before":null,"after_range_before_overrides":null,"after_overrides":null,"state_if_null":"NOT_APPLICABLE"}
+    begin: {"N07.P.i_size":60,"N07.sb.s_fs_info.max_inodes":0,"N07.sb.s_fs_info.free_inodes":7}
+    end: {"N07.P.i_size":60,"N07.sb.s_fs_info.max_inodes":0,"N07.sb.s_fs_info.free_inodes":7}
+    events: []
+    call_order: [["SHMEM_SB","SH:101-104,127","N07.sb","N07.sb.s_fs_info"],["new_inode fixture","SH:129-130","N07.sb",null],["shmem_free_inode","SH:114-120,154-155","N07.sb","N07.sb.s_fs_info"],["if max_inodes","SH:116-119",0,false],["return shmem_get_inode","SH:156",null]]
+    conditions: {"constructor_non_null":false,"quota_max_if_failure":0,"quota_free_before":7,"quota_free_after":7,"parent_before":60,"parent_after":60,"d_inode_after":"NOT_APPLICABLE"}
+    terminal: {"N07.P.i_size":{"type":"loff_t","before":60,"after":60,"written":false,"last_writer":null,"net_change":false},"N07.sb.s_fs_info.max_inodes":{"type":"unsigned long","before":0,"after":0,"written":false,"last_writer":null,"net_change":false},"N07.sb.s_fs_info.free_inodes":{"type":"unsigned long","before":7,"after":7,"written":false,"last_writer":null,"net_change":false}}
+  W01:
+    case: "W01"
+    input: {"entry":"create","input_mode":416,"input_dev":null,"input_flags":null,"dentry":"W01.d","name_label":null,"dir":"W01.P","dir.i_sb":"W01.sb","sb":"W01.sb","s_fs_info":"W01.sb.s_fs_info","new_inode_fixture_return":"C1","parent_i_op":"shmem_dir_inode_operations"}
+    constructor_arguments: {"sb":"W01.sb","dir":"W01.P","mode":33184,"dev":0,"flags":2097152,"KIND":32768}
+    identity_only: {"child.i_sb":"W01.sb","dentry.d_sb":"W01.sb","child_embedded_in":"info[C1].vfs_inode","seed_i_opflags":0,"seed_i_flags":0,"seed_d_flags":0}
+    returns: {"new_inode":{"type":"inode_s *","value":"C1","source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":"C1","source":"SH:156"},"init_special_inode":{"type":"void","reached":false,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":false,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":true,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":"W01.d","reached":true,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":0,"reached":true,"source":"SH:185-195"},"directory_method":{"type":"int","value":0,"source":"SH:210"},"external":{"type":"int","value":0}}
+    prefix: {"before":{"info.seals":7,"info.flags":64,"info.alloced":3,"info.swapped":4,"info.fallocend":5},"after_range_before_overrides":{"info.seals":0,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"after_overrides":{"info.seals":1,"info.flags":2097152,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"state_if_null":null}
+    begin: {"W01.P.i_size":60,"W01.sb.s_fs_info.max_inodes":16,"W01.sb.s_fs_info.free_inodes":5,"W01.d.d_inode":null,"C1.i_mode":33184,"C1.i_blocks":9,"C1.i_size":321,"C1.i_op":"O0","C1.i_fop":"F0","C1.i_rdev":85,"C1.info.seals":7,"C1.info.flags":64,"C1.info.alloced":3,"C1.info.swapped":4,"C1.info.fallocend":5}
+    end: {"W01.P.i_size":80,"W01.sb.s_fs_info.max_inodes":16,"W01.sb.s_fs_info.free_inodes":5,"W01.d.d_inode":"C1","C1.i_mode":33184,"C1.i_blocks":0,"C1.i_size":321,"C1.i_op":"&shmem_inode_operations","C1.i_fop":"&shmem_file_operations","C1.i_rdev":85,"C1.info.seals":1,"C1.info.flags":2097152,"C1.info.alloced":0,"C1.info.swapped":0,"C1.info.fallocend":0}
+    events:
+      - {"kind":"scalar","target":"C1.i_mode","type":"umode_t","source":"SH:131","expression":"mode","before":33184,"after":33184,"changed":false}
+      - {"kind":"scalar","target":"C1.i_blocks","type":"blkcnt_t","source":"SH:132","expression":"0","before":9,"after":0,"changed":true}
+      - {"kind":"range","target":"info[C1]","source":"SH:133-134;INFO:18-31,52-55;OFF:9-13","expression":"memset(info, 0, (char *)inode - (char *)info)","interval":"[info, &info->vfs_inode)","length":"(char *)inode - (char *)info","effects":[{"target":"C1.info.seals","type":"unsigned int","source":"SH:134","expression":"投影前缀清零","before":7,"after":0,"changed":true},{"target":"C1.info.flags","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":64,"after":0,"changed":true},{"target":"C1.info.alloced","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":3,"after":0,"changed":true},{"target":"C1.info.swapped","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":4,"after":0,"changed":true},{"target":"C1.info.fallocend","type":"pgoff_t","source":"SH:134","expression":"投影前缀清零","before":5,"after":0,"changed":true}],"changed_projected":true}
+      - {"kind":"scalar","target":"C1.info.seals","type":"unsigned int","source":"SH:135","expression":"F_SEAL_SEAL","before":0,"after":1,"changed":true}
+      - {"kind":"scalar","target":"C1.info.flags","type":"unsigned long","source":"SH:136","expression":"flags & VM_NORESERVE","before":0,"after":2097152,"changed":true}
+      - {"kind":"scalar","target":"C1.i_op","type":"const inode_ops_s *","source":"SH:144","expression":"&shmem_inode_operations","before":"O0","after":"&shmem_inode_operations","changed":true}
+      - {"kind":"scalar","target":"C1.i_fop","type":"const file_ops_s *","source":"SH:145","expression":"&shmem_file_operations","before":"F0","after":"&shmem_file_operations","changed":true}
+      - {"kind":"scalar","target":"W01.P.i_size","type":"loff_t","source":"SH:190","expression":"dir->i_size += BOGO_DIRENT_SIZE","before":60,"after":80,"changed":true}
+      - {"kind":"scalar","target":"W01.d.d_inode","type":"inode_s *","source":"DC:292","expression":"dentry->d_inode = inode","before":null,"after":"C1","changed":true}
+    call_order: [["shmem_dir_inode_operations.create","SH:386-394;FS:1918-1924","W01.P","W01.d",416,null],["shmem_create → shmem_mknod","SH:208-211","W01.P","W01.d",33184,0],["local error initialization","SH:185",-28],["shmem_mknod → shmem_get_inode","SH:187","W01.sb","W01.P",33184,0,2097152],["SHMEM_SB","SH:101-104,127","W01.sb","W01.sb.s_fs_info"],["new_inode fixture","SH:129-130","W01.sb","C1"],["SHMEM_I","SH:133;INFO:52-55;OFF:9-13","C1","info[C1]"],["return shmem_get_inode","SH:156","C1"],["local error = 0","SH:189",0],["d_instantiate","SH:192;DC:351-360","W01.d","C1"],["__d_instantiate; d_flags_for_inode normally returns","DC:299-334","W01.d","C1"],["__d_set_inode_and_type; d_inode before projected-out d_flags","DC:287-297","W01.d","C1"],["dget returns supplied dentry; discarded","SH:193;DCH:281-286","W01.d","W01.d"],["return shmem_mknod","SH:195",0],["return shmem_create","SH:210",0]]
+    conditions: {"constructor_non_null":true,"quota_max_if_failure":"NOT_EVALUATED","quota_free_before":5,"quota_free_after":5,"parent_before":60,"parent_after":80,"d_inode_after":"C1"}
+    terminal: {"W01.P.i_size":{"type":"loff_t","before":60,"after":80,"written":true,"last_writer":"SH:190","net_change":true},"W01.sb.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"W01.sb.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":5,"written":false,"last_writer":null,"net_change":false},"W01.d.d_inode":{"type":"inode_s *","before":null,"after":"C1","written":true,"last_writer":"DC:292","net_change":true},"C1.i_mode":{"type":"umode_t","before":33184,"after":33184,"written":true,"last_writer":"SH:131","net_change":false},"C1.i_blocks":{"type":"blkcnt_t","before":9,"after":0,"written":true,"last_writer":"SH:132","net_change":true},"C1.i_size":{"type":"loff_t","before":321,"after":321,"written":false,"last_writer":null,"net_change":false},"C1.i_op":{"type":"const inode_ops_s *","before":"O0","after":"&shmem_inode_operations","written":true,"last_writer":"SH:144","net_change":true},"C1.i_fop":{"type":"const file_ops_s *","before":"F0","after":"&shmem_file_operations","written":true,"last_writer":"SH:145","net_change":true},"C1.i_rdev":{"type":"dev_t","before":85,"after":85,"written":false,"last_writer":null,"net_change":false},"C1.info.seals":{"type":"unsigned int","before":7,"after":1,"written":true,"last_writer":"SH:135","net_change":true},"C1.info.flags":{"type":"unsigned long","before":64,"after":2097152,"written":true,"last_writer":"SH:136","net_change":true},"C1.info.alloced":{"type":"unsigned long","before":3,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"C1.info.swapped":{"type":"unsigned long","before":4,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"C1.info.fallocend":{"type":"pgoff_t","before":5,"after":0,"written":true,"last_writer":"SH:134","net_change":true}}
+  W02:
+    case: "W02"
+    input: {"entry":"mkdir","input_mode":488,"input_dev":null,"input_flags":null,"dentry":"W02.d","name_label":null,"dir":"W02.P","dir.i_sb":"W02.sb","sb":"W02.sb","s_fs_info":"W02.sb.s_fs_info","new_inode_fixture_return":"C2","parent_i_op":"shmem_dir_inode_operations"}
+    constructor_arguments: {"sb":"W02.sb","dir":"W02.P","mode":16872,"dev":0,"flags":2097152,"KIND":16384}
+    identity_only: {"child.i_sb":"W02.sb","dentry.d_sb":"W02.sb","child_embedded_in":"info[C2].vfs_inode","seed_i_opflags":0,"seed_i_flags":0,"seed_d_flags":0}
+    returns: {"new_inode":{"type":"inode_s *","value":"C2","source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":"C2","source":"SH:156"},"init_special_inode":{"type":"void","reached":false,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":false,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":true,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":"W02.d","reached":true,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":0,"reached":true,"source":"SH:185-195"},"directory_method":{"type":"int","value":0,"source":"SH:204-205"},"external":{"type":"int","value":0}}
+    prefix: {"before":{"info.seals":7,"info.flags":64,"info.alloced":3,"info.swapped":4,"info.fallocend":5},"after_range_before_overrides":{"info.seals":0,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"after_overrides":{"info.seals":1,"info.flags":2097152,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"state_if_null":null}
+    begin: {"W02.P.i_size":60,"W02.sb.s_fs_info.max_inodes":16,"W02.sb.s_fs_info.free_inodes":5,"W02.d.d_inode":null,"C2.i_mode":33184,"C2.i_blocks":9,"C2.i_size":321,"C2.i_op":"O0","C2.i_fop":"F0","C2.i_rdev":85,"C2.info.seals":7,"C2.info.flags":64,"C2.info.alloced":3,"C2.info.swapped":4,"C2.info.fallocend":5}
+    end: {"W02.P.i_size":80,"W02.sb.s_fs_info.max_inodes":16,"W02.sb.s_fs_info.free_inodes":5,"W02.d.d_inode":"C2","C2.i_mode":16872,"C2.i_blocks":0,"C2.i_size":40,"C2.i_op":"&shmem_dir_inode_operations","C2.i_fop":"&simple_dir_operations","C2.i_rdev":85,"C2.info.seals":1,"C2.info.flags":2097152,"C2.info.alloced":0,"C2.info.swapped":0,"C2.info.fallocend":0}
+    events:
+      - {"kind":"scalar","target":"C2.i_mode","type":"umode_t","source":"SH:131","expression":"mode","before":33184,"after":16872,"changed":true}
+      - {"kind":"scalar","target":"C2.i_blocks","type":"blkcnt_t","source":"SH:132","expression":"0","before":9,"after":0,"changed":true}
+      - {"kind":"range","target":"info[C2]","source":"SH:133-134;INFO:18-31,52-55;OFF:9-13","expression":"memset(info, 0, (char *)inode - (char *)info)","interval":"[info, &info->vfs_inode)","length":"(char *)inode - (char *)info","effects":[{"target":"C2.info.seals","type":"unsigned int","source":"SH:134","expression":"投影前缀清零","before":7,"after":0,"changed":true},{"target":"C2.info.flags","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":64,"after":0,"changed":true},{"target":"C2.info.alloced","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":3,"after":0,"changed":true},{"target":"C2.info.swapped","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":4,"after":0,"changed":true},{"target":"C2.info.fallocend","type":"pgoff_t","source":"SH:134","expression":"投影前缀清零","before":5,"after":0,"changed":true}],"changed_projected":true}
+      - {"kind":"scalar","target":"C2.info.seals","type":"unsigned int","source":"SH:135","expression":"F_SEAL_SEAL","before":0,"after":1,"changed":true}
+      - {"kind":"scalar","target":"C2.info.flags","type":"unsigned long","source":"SH:136","expression":"flags & VM_NORESERVE","before":0,"after":2097152,"changed":true}
+      - {"kind":"scalar","target":"C2.i_size","type":"loff_t","source":"SH:149","expression":"2 * BOGO_DIRENT_SIZE","before":321,"after":40,"changed":true}
+      - {"kind":"scalar","target":"C2.i_op","type":"const inode_ops_s *","source":"SH:150","expression":"&shmem_dir_inode_operations","before":"O0","after":"&shmem_dir_inode_operations","changed":true}
+      - {"kind":"scalar","target":"C2.i_fop","type":"const file_ops_s *","source":"SH:151","expression":"&simple_dir_operations","before":"F0","after":"&simple_dir_operations","changed":true}
+      - {"kind":"scalar","target":"W02.P.i_size","type":"loff_t","source":"SH:190","expression":"dir->i_size += BOGO_DIRENT_SIZE","before":60,"after":80,"changed":true}
+      - {"kind":"scalar","target":"W02.d.d_inode","type":"inode_s *","source":"DC:292","expression":"dentry->d_inode = inode","before":null,"after":"C2","changed":true}
+    call_order: [["shmem_dir_inode_operations.mkdir","SH:386-394;FS:1918-1924","W02.P","W02.d",488,null],["shmem_mkdir → shmem_mknod","SH:201-206","W02.P","W02.d",16872,0],["local error initialization","SH:185",-28],["shmem_mknod → shmem_get_inode","SH:187","W02.sb","W02.P",16872,0,2097152],["SHMEM_SB","SH:101-104,127","W02.sb","W02.sb.s_fs_info"],["new_inode fixture","SH:129-130","W02.sb","C2"],["SHMEM_I","SH:133;INFO:52-55;OFF:9-13","C2","info[C2]"],["return shmem_get_inode","SH:156","C2"],["local error = 0","SH:189",0],["d_instantiate","SH:192;DC:351-360","W02.d","C2"],["__d_instantiate; d_flags_for_inode normally returns","DC:299-334","W02.d","C2"],["__d_set_inode_and_type; d_inode before projected-out d_flags","DC:287-297","W02.d","C2"],["dget returns supplied dentry; discarded","SH:193;DCH:281-286","W02.d","W02.d"],["return shmem_mknod","SH:195",0],["return shmem_mkdir","SH:204-205",0]]
+    conditions: {"constructor_non_null":true,"quota_max_if_failure":"NOT_EVALUATED","quota_free_before":5,"quota_free_after":5,"parent_before":60,"parent_after":80,"d_inode_after":"C2"}
+    terminal: {"W02.P.i_size":{"type":"loff_t","before":60,"after":80,"written":true,"last_writer":"SH:190","net_change":true},"W02.sb.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"W02.sb.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":5,"written":false,"last_writer":null,"net_change":false},"W02.d.d_inode":{"type":"inode_s *","before":null,"after":"C2","written":true,"last_writer":"DC:292","net_change":true},"C2.i_mode":{"type":"umode_t","before":33184,"after":16872,"written":true,"last_writer":"SH:131","net_change":true},"C2.i_blocks":{"type":"blkcnt_t","before":9,"after":0,"written":true,"last_writer":"SH:132","net_change":true},"C2.i_size":{"type":"loff_t","before":321,"after":40,"written":true,"last_writer":"SH:149","net_change":true},"C2.i_op":{"type":"const inode_ops_s *","before":"O0","after":"&shmem_dir_inode_operations","written":true,"last_writer":"SH:150","net_change":true},"C2.i_fop":{"type":"const file_ops_s *","before":"F0","after":"&simple_dir_operations","written":true,"last_writer":"SH:151","net_change":true},"C2.i_rdev":{"type":"dev_t","before":85,"after":85,"written":false,"last_writer":null,"net_change":false},"C2.info.seals":{"type":"unsigned int","before":7,"after":1,"written":true,"last_writer":"SH:135","net_change":true},"C2.info.flags":{"type":"unsigned long","before":64,"after":2097152,"written":true,"last_writer":"SH:136","net_change":true},"C2.info.alloced":{"type":"unsigned long","before":3,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"C2.info.swapped":{"type":"unsigned long","before":4,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"C2.info.fallocend":{"type":"pgoff_t","before":5,"after":0,"written":true,"last_writer":"SH:134","net_change":true}}
+  W03:
+    case: "W03"
+    input: {"entry":"mknod","input_mode":8576,"input_dev":1297,"input_flags":null,"dentry":"W03.d","name_label":null,"dir":"W03.P","dir.i_sb":"W03.sb","sb":"W03.sb","s_fs_info":"W03.sb.s_fs_info","new_inode_fixture_return":"C3","parent_i_op":"shmem_dir_inode_operations"}
+    constructor_arguments: {"sb":"W03.sb","dir":"W03.P","mode":8576,"dev":1297,"flags":2097152,"KIND":8192}
+    identity_only: {"child.i_sb":"W03.sb","dentry.d_sb":"W03.sb","child_embedded_in":"info[C3].vfs_inode","seed_i_opflags":0,"seed_i_flags":0,"seed_d_flags":0}
+    returns: {"new_inode":{"type":"inode_s *","value":"C3","source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":"C3","source":"SH:156"},"init_special_inode":{"type":"void","reached":true,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":false,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":true,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":"W03.d","reached":true,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":0,"reached":true,"source":"SH:185-195"},"directory_method":{"type":"int","value":0,"source":"SH:195"},"external":{"type":"int","value":0}}
+    prefix: {"before":{"info.seals":7,"info.flags":64,"info.alloced":3,"info.swapped":4,"info.fallocend":5},"after_range_before_overrides":{"info.seals":0,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"after_overrides":{"info.seals":1,"info.flags":2097152,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"state_if_null":null}
+    begin: {"W03.P.i_size":60,"W03.sb.s_fs_info.max_inodes":16,"W03.sb.s_fs_info.free_inodes":5,"W03.d.d_inode":null,"C3.i_mode":33184,"C3.i_blocks":9,"C3.i_size":321,"C3.i_op":"O0","C3.i_fop":"F0","C3.i_rdev":85,"C3.info.seals":7,"C3.info.flags":64,"C3.info.alloced":3,"C3.info.swapped":4,"C3.info.fallocend":5}
+    end: {"W03.P.i_size":80,"W03.sb.s_fs_info.max_inodes":16,"W03.sb.s_fs_info.free_inodes":5,"W03.d.d_inode":"C3","C3.i_mode":8576,"C3.i_blocks":0,"C3.i_size":321,"C3.i_op":"&shmem_special_inode_operations","C3.i_fop":"&def_chr_fops","C3.i_rdev":1297,"C3.info.seals":1,"C3.info.flags":2097152,"C3.info.alloced":0,"C3.info.swapped":0,"C3.info.fallocend":0}
+    events:
+      - {"kind":"scalar","target":"C3.i_mode","type":"umode_t","source":"SH:131","expression":"mode","before":33184,"after":8576,"changed":true}
+      - {"kind":"scalar","target":"C3.i_blocks","type":"blkcnt_t","source":"SH:132","expression":"0","before":9,"after":0,"changed":true}
+      - {"kind":"range","target":"info[C3]","source":"SH:133-134;INFO:18-31,52-55;OFF:9-13","expression":"memset(info, 0, (char *)inode - (char *)info)","interval":"[info, &info->vfs_inode)","length":"(char *)inode - (char *)info","effects":[{"target":"C3.info.seals","type":"unsigned int","source":"SH:134","expression":"投影前缀清零","before":7,"after":0,"changed":true},{"target":"C3.info.flags","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":64,"after":0,"changed":true},{"target":"C3.info.alloced","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":3,"after":0,"changed":true},{"target":"C3.info.swapped","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":4,"after":0,"changed":true},{"target":"C3.info.fallocend","type":"pgoff_t","source":"SH:134","expression":"投影前缀清零","before":5,"after":0,"changed":true}],"changed_projected":true}
+      - {"kind":"scalar","target":"C3.info.seals","type":"unsigned int","source":"SH:135","expression":"F_SEAL_SEAL","before":0,"after":1,"changed":true}
+      - {"kind":"scalar","target":"C3.info.flags","type":"unsigned long","source":"SH:136","expression":"flags & VM_NORESERVE","before":0,"after":2097152,"changed":true}
+      - {"kind":"scalar","target":"C3.i_op","type":"const inode_ops_s *","source":"SH:140","expression":"&shmem_special_inode_operations","before":"O0","after":"&shmem_special_inode_operations","changed":true}
+      - {"kind":"scalar","target":"C3.i_mode","type":"umode_t","source":"IN:380","expression":"mode","before":8576,"after":8576,"changed":false}
+      - {"kind":"scalar","target":"C3.i_fop","type":"const file_ops_s *","source":"IN:382","expression":"&def_chr_fops","before":"F0","after":"&def_chr_fops","changed":true}
+      - {"kind":"scalar","target":"C3.i_rdev","type":"dev_t","source":"IN:383","expression":"rdev (= dev)","before":85,"after":1297,"changed":true}
+      - {"kind":"scalar","target":"W03.P.i_size","type":"loff_t","source":"SH:190","expression":"dir->i_size += BOGO_DIRENT_SIZE","before":60,"after":80,"changed":true}
+      - {"kind":"scalar","target":"W03.d.d_inode","type":"inode_s *","source":"DC:292","expression":"dentry->d_inode = inode","before":null,"after":"C3","changed":true}
+    call_order: [["shmem_dir_inode_operations.mknod","SH:386-394;FS:1918-1924","W03.P","W03.d",8576,1297],["local error initialization","SH:185",-28],["shmem_mknod → shmem_get_inode","SH:187","W03.sb","W03.P",8576,1297,2097152],["SHMEM_SB","SH:101-104,127","W03.sb","W03.sb.s_fs_info"],["new_inode fixture","SH:129-130","W03.sb","C3"],["SHMEM_I","SH:133;INFO:52-55;OFF:9-13","C3","info[C3]"],["init_special_inode","SH:141;IN:378-395","C3",8576,1297],["return shmem_get_inode","SH:156","C3"],["local error = 0","SH:189",0],["d_instantiate","SH:192;DC:351-360","W03.d","C3"],["__d_instantiate; d_flags_for_inode normally returns","DC:299-334","W03.d","C3"],["__d_set_inode_and_type; d_inode before projected-out d_flags","DC:287-297","W03.d","C3"],["dget returns supplied dentry; discarded","SH:193;DCH:281-286","W03.d","W03.d"],["return shmem_mknod","SH:195",0]]
+    conditions: {"constructor_non_null":true,"quota_max_if_failure":"NOT_EVALUATED","quota_free_before":5,"quota_free_after":5,"parent_before":60,"parent_after":80,"d_inode_after":"C3"}
+    terminal: {"W03.P.i_size":{"type":"loff_t","before":60,"after":80,"written":true,"last_writer":"SH:190","net_change":true},"W03.sb.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"W03.sb.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":5,"written":false,"last_writer":null,"net_change":false},"W03.d.d_inode":{"type":"inode_s *","before":null,"after":"C3","written":true,"last_writer":"DC:292","net_change":true},"C3.i_mode":{"type":"umode_t","before":33184,"after":8576,"written":true,"last_writer":"IN:380","net_change":true},"C3.i_blocks":{"type":"blkcnt_t","before":9,"after":0,"written":true,"last_writer":"SH:132","net_change":true},"C3.i_size":{"type":"loff_t","before":321,"after":321,"written":false,"last_writer":null,"net_change":false},"C3.i_op":{"type":"const inode_ops_s *","before":"O0","after":"&shmem_special_inode_operations","written":true,"last_writer":"SH:140","net_change":true},"C3.i_fop":{"type":"const file_ops_s *","before":"F0","after":"&def_chr_fops","written":true,"last_writer":"IN:382","net_change":true},"C3.i_rdev":{"type":"dev_t","before":85,"after":1297,"written":true,"last_writer":"IN:383","net_change":true},"C3.info.seals":{"type":"unsigned int","before":7,"after":1,"written":true,"last_writer":"SH:135","net_change":true},"C3.info.flags":{"type":"unsigned long","before":64,"after":2097152,"written":true,"last_writer":"SH:136","net_change":true},"C3.info.alloced":{"type":"unsigned long","before":3,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"C3.info.swapped":{"type":"unsigned long","before":4,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"C3.info.fallocend":{"type":"pgoff_t","before":5,"after":0,"written":true,"last_writer":"SH:134","net_change":true}}
+  W04:
+    case: "W04"
+    input: {"entry":"mknod","input_mode":24992,"input_dev":2082,"input_flags":null,"dentry":"W04.d","name_label":null,"dir":"W04.P","dir.i_sb":"W04.sb","sb":"W04.sb","s_fs_info":"W04.sb.s_fs_info","new_inode_fixture_return":"C4","parent_i_op":"shmem_dir_inode_operations"}
+    constructor_arguments: {"sb":"W04.sb","dir":"W04.P","mode":24992,"dev":2082,"flags":2097152,"KIND":24576}
+    identity_only: {"child.i_sb":"W04.sb","dentry.d_sb":"W04.sb","child_embedded_in":"info[C4].vfs_inode","seed_i_opflags":0,"seed_i_flags":0,"seed_d_flags":0}
+    returns: {"new_inode":{"type":"inode_s *","value":"C4","source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":"C4","source":"SH:156"},"init_special_inode":{"type":"void","reached":true,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":false,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":true,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":"W04.d","reached":true,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":0,"reached":true,"source":"SH:185-195"},"directory_method":{"type":"int","value":0,"source":"SH:195"},"external":{"type":"int","value":0}}
+    prefix: {"before":{"info.seals":7,"info.flags":64,"info.alloced":3,"info.swapped":4,"info.fallocend":5},"after_range_before_overrides":{"info.seals":0,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"after_overrides":{"info.seals":1,"info.flags":2097152,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"state_if_null":null}
+    begin: {"W04.P.i_size":60,"W04.sb.s_fs_info.max_inodes":16,"W04.sb.s_fs_info.free_inodes":5,"W04.d.d_inode":null,"C4.i_mode":33184,"C4.i_blocks":9,"C4.i_size":321,"C4.i_op":"O0","C4.i_fop":"F0","C4.i_rdev":85,"C4.info.seals":7,"C4.info.flags":64,"C4.info.alloced":3,"C4.info.swapped":4,"C4.info.fallocend":5}
+    end: {"W04.P.i_size":80,"W04.sb.s_fs_info.max_inodes":16,"W04.sb.s_fs_info.free_inodes":5,"W04.d.d_inode":"C4","C4.i_mode":24992,"C4.i_blocks":0,"C4.i_size":321,"C4.i_op":"&shmem_special_inode_operations","C4.i_fop":"&def_blk_fops","C4.i_rdev":2082,"C4.info.seals":1,"C4.info.flags":2097152,"C4.info.alloced":0,"C4.info.swapped":0,"C4.info.fallocend":0}
+    events:
+      - {"kind":"scalar","target":"C4.i_mode","type":"umode_t","source":"SH:131","expression":"mode","before":33184,"after":24992,"changed":true}
+      - {"kind":"scalar","target":"C4.i_blocks","type":"blkcnt_t","source":"SH:132","expression":"0","before":9,"after":0,"changed":true}
+      - {"kind":"range","target":"info[C4]","source":"SH:133-134;INFO:18-31,52-55;OFF:9-13","expression":"memset(info, 0, (char *)inode - (char *)info)","interval":"[info, &info->vfs_inode)","length":"(char *)inode - (char *)info","effects":[{"target":"C4.info.seals","type":"unsigned int","source":"SH:134","expression":"投影前缀清零","before":7,"after":0,"changed":true},{"target":"C4.info.flags","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":64,"after":0,"changed":true},{"target":"C4.info.alloced","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":3,"after":0,"changed":true},{"target":"C4.info.swapped","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":4,"after":0,"changed":true},{"target":"C4.info.fallocend","type":"pgoff_t","source":"SH:134","expression":"投影前缀清零","before":5,"after":0,"changed":true}],"changed_projected":true}
+      - {"kind":"scalar","target":"C4.info.seals","type":"unsigned int","source":"SH:135","expression":"F_SEAL_SEAL","before":0,"after":1,"changed":true}
+      - {"kind":"scalar","target":"C4.info.flags","type":"unsigned long","source":"SH:136","expression":"flags & VM_NORESERVE","before":0,"after":2097152,"changed":true}
+      - {"kind":"scalar","target":"C4.i_op","type":"const inode_ops_s *","source":"SH:140","expression":"&shmem_special_inode_operations","before":"O0","after":"&shmem_special_inode_operations","changed":true}
+      - {"kind":"scalar","target":"C4.i_mode","type":"umode_t","source":"IN:380","expression":"mode","before":24992,"after":24992,"changed":false}
+      - {"kind":"scalar","target":"C4.i_fop","type":"const file_ops_s *","source":"IN:385","expression":"&def_blk_fops","before":"F0","after":"&def_blk_fops","changed":true}
+      - {"kind":"scalar","target":"C4.i_rdev","type":"dev_t","source":"IN:386","expression":"rdev (= dev)","before":85,"after":2082,"changed":true}
+      - {"kind":"scalar","target":"W04.P.i_size","type":"loff_t","source":"SH:190","expression":"dir->i_size += BOGO_DIRENT_SIZE","before":60,"after":80,"changed":true}
+      - {"kind":"scalar","target":"W04.d.d_inode","type":"inode_s *","source":"DC:292","expression":"dentry->d_inode = inode","before":null,"after":"C4","changed":true}
+    call_order: [["shmem_dir_inode_operations.mknod","SH:386-394;FS:1918-1924","W04.P","W04.d",24992,2082],["local error initialization","SH:185",-28],["shmem_mknod → shmem_get_inode","SH:187","W04.sb","W04.P",24992,2082,2097152],["SHMEM_SB","SH:101-104,127","W04.sb","W04.sb.s_fs_info"],["new_inode fixture","SH:129-130","W04.sb","C4"],["SHMEM_I","SH:133;INFO:52-55;OFF:9-13","C4","info[C4]"],["init_special_inode","SH:141;IN:378-395","C4",24992,2082],["return shmem_get_inode","SH:156","C4"],["local error = 0","SH:189",0],["d_instantiate","SH:192;DC:351-360","W04.d","C4"],["__d_instantiate; d_flags_for_inode normally returns","DC:299-334","W04.d","C4"],["__d_set_inode_and_type; d_inode before projected-out d_flags","DC:287-297","W04.d","C4"],["dget returns supplied dentry; discarded","SH:193;DCH:281-286","W04.d","W04.d"],["return shmem_mknod","SH:195",0]]
+    conditions: {"constructor_non_null":true,"quota_max_if_failure":"NOT_EVALUATED","quota_free_before":5,"quota_free_after":5,"parent_before":60,"parent_after":80,"d_inode_after":"C4"}
+    terminal: {"W04.P.i_size":{"type":"loff_t","before":60,"after":80,"written":true,"last_writer":"SH:190","net_change":true},"W04.sb.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"W04.sb.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":5,"written":false,"last_writer":null,"net_change":false},"W04.d.d_inode":{"type":"inode_s *","before":null,"after":"C4","written":true,"last_writer":"DC:292","net_change":true},"C4.i_mode":{"type":"umode_t","before":33184,"after":24992,"written":true,"last_writer":"IN:380","net_change":true},"C4.i_blocks":{"type":"blkcnt_t","before":9,"after":0,"written":true,"last_writer":"SH:132","net_change":true},"C4.i_size":{"type":"loff_t","before":321,"after":321,"written":false,"last_writer":null,"net_change":false},"C4.i_op":{"type":"const inode_ops_s *","before":"O0","after":"&shmem_special_inode_operations","written":true,"last_writer":"SH:140","net_change":true},"C4.i_fop":{"type":"const file_ops_s *","before":"F0","after":"&def_blk_fops","written":true,"last_writer":"IN:385","net_change":true},"C4.i_rdev":{"type":"dev_t","before":85,"after":2082,"written":true,"last_writer":"IN:386","net_change":true},"C4.info.seals":{"type":"unsigned int","before":7,"after":1,"written":true,"last_writer":"SH:135","net_change":true},"C4.info.flags":{"type":"unsigned long","before":64,"after":2097152,"written":true,"last_writer":"SH:136","net_change":true},"C4.info.alloced":{"type":"unsigned long","before":3,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"C4.info.swapped":{"type":"unsigned long","before":4,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"C4.info.fallocend":{"type":"pgoff_t","before":5,"after":0,"written":true,"last_writer":"SH:134","net_change":true}}
+  W05:
+    case: "W05"
+    input: {"entry":"create","input_mode":416,"input_dev":null,"input_flags":null,"dentry":"W05.d","name_label":null,"dir":"W05.P","dir.i_sb":"W05.sb","sb":"W05.sb","s_fs_info":"W05.sb.s_fs_info","new_inode_fixture_return":null,"parent_i_op":"shmem_dir_inode_operations"}
+    constructor_arguments: {"sb":"W05.sb","dir":"W05.P","mode":33184,"dev":0,"flags":2097152,"KIND":32768}
+    identity_only: {"child.i_sb":null,"dentry.d_sb":"W05.sb","child_embedded_in":null,"seed_i_opflags":null,"seed_i_flags":null,"seed_d_flags":0}
+    returns: {"new_inode":{"type":"inode_s *","value":null,"source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":null,"source":"SH:156"},"init_special_inode":{"type":"void","reached":false,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":true,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":false,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":null,"reached":false,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":-28,"reached":true,"source":"SH:185-195"},"directory_method":{"type":"int","value":-28,"source":"SH:210"},"external":{"type":"int","value":-28}}
+    prefix: {"before":null,"after_range_before_overrides":null,"after_overrides":null,"state_if_null":"NOT_APPLICABLE"}
+    begin: {"W05.P.i_size":60,"W05.sb.s_fs_info.max_inodes":16,"W05.sb.s_fs_info.free_inodes":5,"W05.d.d_inode":null}
+    end: {"W05.P.i_size":60,"W05.sb.s_fs_info.max_inodes":16,"W05.sb.s_fs_info.free_inodes":6,"W05.d.d_inode":null}
+    events:
+      - {"kind":"scalar","target":"W05.sb.s_fs_info.free_inodes","type":"unsigned long","source":"SH:118","expression":"sbinfo->free_inodes++","before":5,"after":6,"changed":true}
+    call_order: [["shmem_dir_inode_operations.create","SH:386-394;FS:1918-1924","W05.P","W05.d",416,null],["shmem_create → shmem_mknod","SH:208-211","W05.P","W05.d",33184,0],["local error initialization","SH:185",-28],["shmem_mknod → shmem_get_inode","SH:187","W05.sb","W05.P",33184,0,2097152],["SHMEM_SB","SH:101-104,127","W05.sb","W05.sb.s_fs_info"],["new_inode fixture","SH:129-130","W05.sb",null],["shmem_free_inode","SH:114-120,154-155","W05.sb","W05.sb.s_fs_info"],["if max_inodes","SH:116-119",16,true],["return shmem_get_inode","SH:156",null],["return shmem_mknod","SH:195",-28],["return shmem_create","SH:210",-28]]
+    conditions: {"constructor_non_null":false,"quota_max_if_failure":16,"quota_free_before":5,"quota_free_after":6,"parent_before":60,"parent_after":60,"d_inode_after":null}
+    terminal: {"W05.P.i_size":{"type":"loff_t","before":60,"after":60,"written":false,"last_writer":null,"net_change":false},"W05.sb.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"W05.sb.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":6,"written":true,"last_writer":"SH:118","net_change":true},"W05.d.d_inode":{"type":"inode_s *","before":null,"after":null,"written":false,"last_writer":null,"net_change":false}}
+  W06:
+    case: "W06"
+    input: {"entry":"mkdir","input_mode":488,"input_dev":null,"input_flags":null,"dentry":"W06.d","name_label":null,"dir":"W06.P","dir.i_sb":"W06.sb","sb":"W06.sb","s_fs_info":"W06.sb.s_fs_info","new_inode_fixture_return":null,"parent_i_op":"shmem_dir_inode_operations"}
+    constructor_arguments: {"sb":"W06.sb","dir":"W06.P","mode":16872,"dev":0,"flags":2097152,"KIND":16384}
+    identity_only: {"child.i_sb":null,"dentry.d_sb":"W06.sb","child_embedded_in":null,"seed_i_opflags":null,"seed_i_flags":null,"seed_d_flags":0}
+    returns: {"new_inode":{"type":"inode_s *","value":null,"source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":null,"source":"SH:156"},"init_special_inode":{"type":"void","reached":false,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":true,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":false,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":null,"reached":false,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":-28,"reached":true,"source":"SH:185-195"},"directory_method":{"type":"int","value":-28,"source":"SH:204-205"},"external":{"type":"int","value":-28}}
+    prefix: {"before":null,"after_range_before_overrides":null,"after_overrides":null,"state_if_null":"NOT_APPLICABLE"}
+    begin: {"W06.P.i_size":60,"W06.sb.s_fs_info.max_inodes":0,"W06.sb.s_fs_info.free_inodes":7,"W06.d.d_inode":null}
+    end: {"W06.P.i_size":60,"W06.sb.s_fs_info.max_inodes":0,"W06.sb.s_fs_info.free_inodes":7,"W06.d.d_inode":null}
+    events: []
+    call_order: [["shmem_dir_inode_operations.mkdir","SH:386-394;FS:1918-1924","W06.P","W06.d",488,null],["shmem_mkdir → shmem_mknod","SH:201-206","W06.P","W06.d",16872,0],["local error initialization","SH:185",-28],["shmem_mknod → shmem_get_inode","SH:187","W06.sb","W06.P",16872,0,2097152],["SHMEM_SB","SH:101-104,127","W06.sb","W06.sb.s_fs_info"],["new_inode fixture","SH:129-130","W06.sb",null],["shmem_free_inode","SH:114-120,154-155","W06.sb","W06.sb.s_fs_info"],["if max_inodes","SH:116-119",0,false],["return shmem_get_inode","SH:156",null],["return shmem_mknod","SH:195",-28],["return shmem_mkdir","SH:204-205",-28]]
+    conditions: {"constructor_non_null":false,"quota_max_if_failure":0,"quota_free_before":7,"quota_free_after":7,"parent_before":60,"parent_after":60,"d_inode_after":null}
+    terminal: {"W06.P.i_size":{"type":"loff_t","before":60,"after":60,"written":false,"last_writer":null,"net_change":false},"W06.sb.s_fs_info.max_inodes":{"type":"unsigned long","before":0,"after":0,"written":false,"last_writer":null,"net_change":false},"W06.sb.s_fs_info.free_inodes":{"type":"unsigned long","before":7,"after":7,"written":false,"last_writer":null,"net_change":false},"W06.d.d_inode":{"type":"inode_s *","before":null,"after":null,"written":false,"last_writer":null,"net_change":false}}
+  S1:
+    case: "S1"
+    input: {"entry":"mkdir","input_mode":488,"input_dev":null,"input_flags":null,"dentry":"d1","name_label":"sub","dir":"P","dir.i_sb":"A","sb":"A","s_fs_info":"A.s_fs_info","new_inode_fixture_return":"H","parent_i_op":"shmem_dir_inode_operations"}
+    constructor_arguments: {"sb":"A","dir":"P","mode":16872,"dev":0,"flags":2097152,"KIND":16384}
+    identity_only: {"child.i_sb":"A","dentry.d_sb":"A","child_embedded_in":"info[H].vfs_inode","seed_i_opflags":0,"seed_i_flags":0,"seed_d_flags":0}
+    returns: {"new_inode":{"type":"inode_s *","value":"H","source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":"H","source":"SH:156"},"init_special_inode":{"type":"void","reached":false,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":false,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":true,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":"d1","reached":true,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":0,"reached":true,"source":"SH:185-195"},"directory_method":{"type":"int","value":0,"source":"SH:204-205"},"external":{"type":"int","value":0}}
+    prefix: {"before":{"info.seals":7,"info.flags":64,"info.alloced":3,"info.swapped":4,"info.fallocend":5},"after_range_before_overrides":{"info.seals":0,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"after_overrides":{"info.seals":1,"info.flags":2097152,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"state_if_null":null}
+    begin: {"P.i_size":60,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":5,"d1.d_inode":null,"H.i_mode":33184,"H.i_blocks":9,"H.i_size":321,"H.i_op":"O0","H.i_fop":"F0","H.i_rdev":85,"H.info.seals":7,"H.info.flags":64,"H.info.alloced":3,"H.info.swapped":4,"H.info.fallocend":5}
+    end: {"P.i_size":80,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":5,"d1.d_inode":"H","H.i_mode":16872,"H.i_blocks":0,"H.i_size":40,"H.i_op":"&shmem_dir_inode_operations","H.i_fop":"&simple_dir_operations","H.i_rdev":85,"H.info.seals":1,"H.info.flags":2097152,"H.info.alloced":0,"H.info.swapped":0,"H.info.fallocend":0}
+    events:
+      - {"kind":"scalar","target":"H.i_mode","type":"umode_t","source":"SH:131","expression":"mode","before":33184,"after":16872,"changed":true}
+      - {"kind":"scalar","target":"H.i_blocks","type":"blkcnt_t","source":"SH:132","expression":"0","before":9,"after":0,"changed":true}
+      - {"kind":"range","target":"info[H]","source":"SH:133-134;INFO:18-31,52-55;OFF:9-13","expression":"memset(info, 0, (char *)inode - (char *)info)","interval":"[info, &info->vfs_inode)","length":"(char *)inode - (char *)info","effects":[{"target":"H.info.seals","type":"unsigned int","source":"SH:134","expression":"投影前缀清零","before":7,"after":0,"changed":true},{"target":"H.info.flags","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":64,"after":0,"changed":true},{"target":"H.info.alloced","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":3,"after":0,"changed":true},{"target":"H.info.swapped","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":4,"after":0,"changed":true},{"target":"H.info.fallocend","type":"pgoff_t","source":"SH:134","expression":"投影前缀清零","before":5,"after":0,"changed":true}],"changed_projected":true}
+      - {"kind":"scalar","target":"H.info.seals","type":"unsigned int","source":"SH:135","expression":"F_SEAL_SEAL","before":0,"after":1,"changed":true}
+      - {"kind":"scalar","target":"H.info.flags","type":"unsigned long","source":"SH:136","expression":"flags & VM_NORESERVE","before":0,"after":2097152,"changed":true}
+      - {"kind":"scalar","target":"H.i_size","type":"loff_t","source":"SH:149","expression":"2 * BOGO_DIRENT_SIZE","before":321,"after":40,"changed":true}
+      - {"kind":"scalar","target":"H.i_op","type":"const inode_ops_s *","source":"SH:150","expression":"&shmem_dir_inode_operations","before":"O0","after":"&shmem_dir_inode_operations","changed":true}
+      - {"kind":"scalar","target":"H.i_fop","type":"const file_ops_s *","source":"SH:151","expression":"&simple_dir_operations","before":"F0","after":"&simple_dir_operations","changed":true}
+      - {"kind":"scalar","target":"P.i_size","type":"loff_t","source":"SH:190","expression":"dir->i_size += BOGO_DIRENT_SIZE","before":60,"after":80,"changed":true}
+      - {"kind":"scalar","target":"d1.d_inode","type":"inode_s *","source":"DC:292","expression":"dentry->d_inode = inode","before":null,"after":"H","changed":true}
+    call_order: [["shmem_dir_inode_operations.mkdir","SH:386-394;FS:1918-1924","P","d1",488,null],["shmem_mkdir → shmem_mknod","SH:201-206","P","d1",16872,0],["local error initialization","SH:185",-28],["shmem_mknod → shmem_get_inode","SH:187","A","P",16872,0,2097152],["SHMEM_SB","SH:101-104,127","A","A.s_fs_info"],["new_inode fixture","SH:129-130","A","H"],["SHMEM_I","SH:133;INFO:52-55;OFF:9-13","H","info[H]"],["return shmem_get_inode","SH:156","H"],["local error = 0","SH:189",0],["d_instantiate","SH:192;DC:351-360","d1","H"],["__d_instantiate; d_flags_for_inode normally returns","DC:299-334","d1","H"],["__d_set_inode_and_type; d_inode before projected-out d_flags","DC:287-297","d1","H"],["dget returns supplied dentry; discarded","SH:193;DCH:281-286","d1","d1"],["return shmem_mknod","SH:195",0],["return shmem_mkdir","SH:204-205",0]]
+    conditions: {"constructor_non_null":true,"quota_max_if_failure":"NOT_EVALUATED","quota_free_before":5,"quota_free_after":5,"parent_before":60,"parent_after":80,"d_inode_after":"H"}
+    terminal: {"P.i_size":{"type":"loff_t","before":60,"after":80,"written":true,"last_writer":"SH:190","net_change":true},"A.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"A.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":5,"written":false,"last_writer":null,"net_change":false},"d1.d_inode":{"type":"inode_s *","before":null,"after":"H","written":true,"last_writer":"DC:292","net_change":true},"H.i_mode":{"type":"umode_t","before":33184,"after":16872,"written":true,"last_writer":"SH:131","net_change":true},"H.i_blocks":{"type":"blkcnt_t","before":9,"after":0,"written":true,"last_writer":"SH:132","net_change":true},"H.i_size":{"type":"loff_t","before":321,"after":40,"written":true,"last_writer":"SH:149","net_change":true},"H.i_op":{"type":"const inode_ops_s *","before":"O0","after":"&shmem_dir_inode_operations","written":true,"last_writer":"SH:150","net_change":true},"H.i_fop":{"type":"const file_ops_s *","before":"F0","after":"&simple_dir_operations","written":true,"last_writer":"SH:151","net_change":true},"H.i_rdev":{"type":"dev_t","before":85,"after":85,"written":false,"last_writer":null,"net_change":false},"H.info.seals":{"type":"unsigned int","before":7,"after":1,"written":true,"last_writer":"SH:135","net_change":true},"H.info.flags":{"type":"unsigned long","before":64,"after":2097152,"written":true,"last_writer":"SH:136","net_change":true},"H.info.alloced":{"type":"unsigned long","before":3,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"H.info.swapped":{"type":"unsigned long","before":4,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"H.info.fallocend":{"type":"pgoff_t","before":5,"after":0,"written":true,"last_writer":"SH:134","net_change":true}}
+    sequence_identity: {"dir.i_op":"&shmem_dir_inode_operations","dir.i_sb":"A","dentry.d_sb":"A","H.i_sb":"A"}
+    sequence_before: {"P.i_size":60,"H.i_size":"NOT_APPLICABLE","Q.i_size":80,"d1.d_inode":null,"d2.d_inode":null,"d3.d_inode":null,"d4.d_inode":null,"d5.d_inode":null,"d6.d_inode":null,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":5,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7}
+    sequence_after: {"P.i_size":80,"H.i_size":40,"Q.i_size":80,"d1.d_inode":"H","d2.d_inode":null,"d3.d_inode":null,"d4.d_inode":null,"d5.d_inode":null,"d6.d_inode":null,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":5,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7}
+  S2:
+    case: "S2"
+    input: {"entry":"create","input_mode":416,"input_dev":null,"input_flags":null,"dentry":"d2","name_label":"data","dir":"H","dir.i_sb":"A","sb":"A","s_fs_info":"A.s_fs_info","new_inode_fixture_return":"J","parent_i_op":"shmem_dir_inode_operations"}
+    constructor_arguments: {"sb":"A","dir":"H","mode":33184,"dev":0,"flags":2097152,"KIND":32768}
+    identity_only: {"child.i_sb":"A","dentry.d_sb":"A","child_embedded_in":"info[J].vfs_inode","seed_i_opflags":0,"seed_i_flags":0,"seed_d_flags":0}
+    returns: {"new_inode":{"type":"inode_s *","value":"J","source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":"J","source":"SH:156"},"init_special_inode":{"type":"void","reached":false,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":false,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":true,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":"d2","reached":true,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":0,"reached":true,"source":"SH:185-195"},"directory_method":{"type":"int","value":0,"source":"SH:210"},"external":{"type":"int","value":0}}
+    prefix: {"before":{"info.seals":7,"info.flags":64,"info.alloced":3,"info.swapped":4,"info.fallocend":5},"after_range_before_overrides":{"info.seals":0,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"after_overrides":{"info.seals":1,"info.flags":2097152,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"state_if_null":null}
+    begin: {"H.i_size":40,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":5,"d2.d_inode":null,"J.i_mode":33184,"J.i_blocks":9,"J.i_size":321,"J.i_op":"O0","J.i_fop":"F0","J.i_rdev":85,"J.info.seals":7,"J.info.flags":64,"J.info.alloced":3,"J.info.swapped":4,"J.info.fallocend":5}
+    end: {"H.i_size":60,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":5,"d2.d_inode":"J","J.i_mode":33184,"J.i_blocks":0,"J.i_size":321,"J.i_op":"&shmem_inode_operations","J.i_fop":"&shmem_file_operations","J.i_rdev":85,"J.info.seals":1,"J.info.flags":2097152,"J.info.alloced":0,"J.info.swapped":0,"J.info.fallocend":0}
+    events:
+      - {"kind":"scalar","target":"J.i_mode","type":"umode_t","source":"SH:131","expression":"mode","before":33184,"after":33184,"changed":false}
+      - {"kind":"scalar","target":"J.i_blocks","type":"blkcnt_t","source":"SH:132","expression":"0","before":9,"after":0,"changed":true}
+      - {"kind":"range","target":"info[J]","source":"SH:133-134;INFO:18-31,52-55;OFF:9-13","expression":"memset(info, 0, (char *)inode - (char *)info)","interval":"[info, &info->vfs_inode)","length":"(char *)inode - (char *)info","effects":[{"target":"J.info.seals","type":"unsigned int","source":"SH:134","expression":"投影前缀清零","before":7,"after":0,"changed":true},{"target":"J.info.flags","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":64,"after":0,"changed":true},{"target":"J.info.alloced","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":3,"after":0,"changed":true},{"target":"J.info.swapped","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":4,"after":0,"changed":true},{"target":"J.info.fallocend","type":"pgoff_t","source":"SH:134","expression":"投影前缀清零","before":5,"after":0,"changed":true}],"changed_projected":true}
+      - {"kind":"scalar","target":"J.info.seals","type":"unsigned int","source":"SH:135","expression":"F_SEAL_SEAL","before":0,"after":1,"changed":true}
+      - {"kind":"scalar","target":"J.info.flags","type":"unsigned long","source":"SH:136","expression":"flags & VM_NORESERVE","before":0,"after":2097152,"changed":true}
+      - {"kind":"scalar","target":"J.i_op","type":"const inode_ops_s *","source":"SH:144","expression":"&shmem_inode_operations","before":"O0","after":"&shmem_inode_operations","changed":true}
+      - {"kind":"scalar","target":"J.i_fop","type":"const file_ops_s *","source":"SH:145","expression":"&shmem_file_operations","before":"F0","after":"&shmem_file_operations","changed":true}
+      - {"kind":"scalar","target":"H.i_size","type":"loff_t","source":"SH:190","expression":"dir->i_size += BOGO_DIRENT_SIZE","before":40,"after":60,"changed":true}
+      - {"kind":"scalar","target":"d2.d_inode","type":"inode_s *","source":"DC:292","expression":"dentry->d_inode = inode","before":null,"after":"J","changed":true}
+    call_order: [["shmem_dir_inode_operations.create","SH:386-394;FS:1918-1924","H","d2",416,null],["shmem_create → shmem_mknod","SH:208-211","H","d2",33184,0],["local error initialization","SH:185",-28],["shmem_mknod → shmem_get_inode","SH:187","A","H",33184,0,2097152],["SHMEM_SB","SH:101-104,127","A","A.s_fs_info"],["new_inode fixture","SH:129-130","A","J"],["SHMEM_I","SH:133;INFO:52-55;OFF:9-13","J","info[J]"],["return shmem_get_inode","SH:156","J"],["local error = 0","SH:189",0],["d_instantiate","SH:192;DC:351-360","d2","J"],["__d_instantiate; d_flags_for_inode normally returns","DC:299-334","d2","J"],["__d_set_inode_and_type; d_inode before projected-out d_flags","DC:287-297","d2","J"],["dget returns supplied dentry; discarded","SH:193;DCH:281-286","d2","d2"],["return shmem_mknod","SH:195",0],["return shmem_create","SH:210",0]]
+    conditions: {"constructor_non_null":true,"quota_max_if_failure":"NOT_EVALUATED","quota_free_before":5,"quota_free_after":5,"parent_before":40,"parent_after":60,"d_inode_after":"J"}
+    terminal: {"H.i_size":{"type":"loff_t","before":40,"after":60,"written":true,"last_writer":"SH:190","net_change":true},"A.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"A.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":5,"written":false,"last_writer":null,"net_change":false},"d2.d_inode":{"type":"inode_s *","before":null,"after":"J","written":true,"last_writer":"DC:292","net_change":true},"J.i_mode":{"type":"umode_t","before":33184,"after":33184,"written":true,"last_writer":"SH:131","net_change":false},"J.i_blocks":{"type":"blkcnt_t","before":9,"after":0,"written":true,"last_writer":"SH:132","net_change":true},"J.i_size":{"type":"loff_t","before":321,"after":321,"written":false,"last_writer":null,"net_change":false},"J.i_op":{"type":"const inode_ops_s *","before":"O0","after":"&shmem_inode_operations","written":true,"last_writer":"SH:144","net_change":true},"J.i_fop":{"type":"const file_ops_s *","before":"F0","after":"&shmem_file_operations","written":true,"last_writer":"SH:145","net_change":true},"J.i_rdev":{"type":"dev_t","before":85,"after":85,"written":false,"last_writer":null,"net_change":false},"J.info.seals":{"type":"unsigned int","before":7,"after":1,"written":true,"last_writer":"SH:135","net_change":true},"J.info.flags":{"type":"unsigned long","before":64,"after":2097152,"written":true,"last_writer":"SH:136","net_change":true},"J.info.alloced":{"type":"unsigned long","before":3,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"J.info.swapped":{"type":"unsigned long","before":4,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"J.info.fallocend":{"type":"pgoff_t","before":5,"after":0,"written":true,"last_writer":"SH:134","net_change":true}}
+    sequence_identity: {"dir.i_op":"&shmem_dir_inode_operations","dir.i_sb":"A","dentry.d_sb":"A","H.i_sb":"A"}
+    sequence_before: {"P.i_size":80,"H.i_size":40,"Q.i_size":80,"d1.d_inode":"H","d2.d_inode":null,"d3.d_inode":null,"d4.d_inode":null,"d5.d_inode":null,"d6.d_inode":null,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":5,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7}
+    sequence_after: {"P.i_size":80,"H.i_size":60,"Q.i_size":80,"d1.d_inode":"H","d2.d_inode":"J","d3.d_inode":null,"d4.d_inode":null,"d5.d_inode":null,"d6.d_inode":null,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":5,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7}
+  S3:
+    case: "S3"
+    input: {"entry":"mknod","input_mode":24992,"input_dev":2082,"input_flags":null,"dentry":"d3","name_label":"disk","dir":"P","dir.i_sb":"A","sb":"A","s_fs_info":"A.s_fs_info","new_inode_fixture_return":"K","parent_i_op":"shmem_dir_inode_operations"}
+    constructor_arguments: {"sb":"A","dir":"P","mode":24992,"dev":2082,"flags":2097152,"KIND":24576}
+    identity_only: {"child.i_sb":"A","dentry.d_sb":"A","child_embedded_in":"info[K].vfs_inode","seed_i_opflags":0,"seed_i_flags":0,"seed_d_flags":0}
+    returns: {"new_inode":{"type":"inode_s *","value":"K","source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":"K","source":"SH:156"},"init_special_inode":{"type":"void","reached":true,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":false,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":true,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":"d3","reached":true,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":0,"reached":true,"source":"SH:185-195"},"directory_method":{"type":"int","value":0,"source":"SH:195"},"external":{"type":"int","value":0}}
+    prefix: {"before":{"info.seals":7,"info.flags":64,"info.alloced":3,"info.swapped":4,"info.fallocend":5},"after_range_before_overrides":{"info.seals":0,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"after_overrides":{"info.seals":1,"info.flags":2097152,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"state_if_null":null}
+    begin: {"P.i_size":80,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":5,"d3.d_inode":null,"K.i_mode":33184,"K.i_blocks":9,"K.i_size":321,"K.i_op":"O0","K.i_fop":"F0","K.i_rdev":85,"K.info.seals":7,"K.info.flags":64,"K.info.alloced":3,"K.info.swapped":4,"K.info.fallocend":5}
+    end: {"P.i_size":100,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":5,"d3.d_inode":"K","K.i_mode":24992,"K.i_blocks":0,"K.i_size":321,"K.i_op":"&shmem_special_inode_operations","K.i_fop":"&def_blk_fops","K.i_rdev":2082,"K.info.seals":1,"K.info.flags":2097152,"K.info.alloced":0,"K.info.swapped":0,"K.info.fallocend":0}
+    events:
+      - {"kind":"scalar","target":"K.i_mode","type":"umode_t","source":"SH:131","expression":"mode","before":33184,"after":24992,"changed":true}
+      - {"kind":"scalar","target":"K.i_blocks","type":"blkcnt_t","source":"SH:132","expression":"0","before":9,"after":0,"changed":true}
+      - {"kind":"range","target":"info[K]","source":"SH:133-134;INFO:18-31,52-55;OFF:9-13","expression":"memset(info, 0, (char *)inode - (char *)info)","interval":"[info, &info->vfs_inode)","length":"(char *)inode - (char *)info","effects":[{"target":"K.info.seals","type":"unsigned int","source":"SH:134","expression":"投影前缀清零","before":7,"after":0,"changed":true},{"target":"K.info.flags","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":64,"after":0,"changed":true},{"target":"K.info.alloced","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":3,"after":0,"changed":true},{"target":"K.info.swapped","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":4,"after":0,"changed":true},{"target":"K.info.fallocend","type":"pgoff_t","source":"SH:134","expression":"投影前缀清零","before":5,"after":0,"changed":true}],"changed_projected":true}
+      - {"kind":"scalar","target":"K.info.seals","type":"unsigned int","source":"SH:135","expression":"F_SEAL_SEAL","before":0,"after":1,"changed":true}
+      - {"kind":"scalar","target":"K.info.flags","type":"unsigned long","source":"SH:136","expression":"flags & VM_NORESERVE","before":0,"after":2097152,"changed":true}
+      - {"kind":"scalar","target":"K.i_op","type":"const inode_ops_s *","source":"SH:140","expression":"&shmem_special_inode_operations","before":"O0","after":"&shmem_special_inode_operations","changed":true}
+      - {"kind":"scalar","target":"K.i_mode","type":"umode_t","source":"IN:380","expression":"mode","before":24992,"after":24992,"changed":false}
+      - {"kind":"scalar","target":"K.i_fop","type":"const file_ops_s *","source":"IN:385","expression":"&def_blk_fops","before":"F0","after":"&def_blk_fops","changed":true}
+      - {"kind":"scalar","target":"K.i_rdev","type":"dev_t","source":"IN:386","expression":"rdev (= dev)","before":85,"after":2082,"changed":true}
+      - {"kind":"scalar","target":"P.i_size","type":"loff_t","source":"SH:190","expression":"dir->i_size += BOGO_DIRENT_SIZE","before":80,"after":100,"changed":true}
+      - {"kind":"scalar","target":"d3.d_inode","type":"inode_s *","source":"DC:292","expression":"dentry->d_inode = inode","before":null,"after":"K","changed":true}
+    call_order: [["shmem_dir_inode_operations.mknod","SH:386-394;FS:1918-1924","P","d3",24992,2082],["local error initialization","SH:185",-28],["shmem_mknod → shmem_get_inode","SH:187","A","P",24992,2082,2097152],["SHMEM_SB","SH:101-104,127","A","A.s_fs_info"],["new_inode fixture","SH:129-130","A","K"],["SHMEM_I","SH:133;INFO:52-55;OFF:9-13","K","info[K]"],["init_special_inode","SH:141;IN:378-395","K",24992,2082],["return shmem_get_inode","SH:156","K"],["local error = 0","SH:189",0],["d_instantiate","SH:192;DC:351-360","d3","K"],["__d_instantiate; d_flags_for_inode normally returns","DC:299-334","d3","K"],["__d_set_inode_and_type; d_inode before projected-out d_flags","DC:287-297","d3","K"],["dget returns supplied dentry; discarded","SH:193;DCH:281-286","d3","d3"],["return shmem_mknod","SH:195",0]]
+    conditions: {"constructor_non_null":true,"quota_max_if_failure":"NOT_EVALUATED","quota_free_before":5,"quota_free_after":5,"parent_before":80,"parent_after":100,"d_inode_after":"K"}
+    terminal: {"P.i_size":{"type":"loff_t","before":80,"after":100,"written":true,"last_writer":"SH:190","net_change":true},"A.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"A.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":5,"written":false,"last_writer":null,"net_change":false},"d3.d_inode":{"type":"inode_s *","before":null,"after":"K","written":true,"last_writer":"DC:292","net_change":true},"K.i_mode":{"type":"umode_t","before":33184,"after":24992,"written":true,"last_writer":"IN:380","net_change":true},"K.i_blocks":{"type":"blkcnt_t","before":9,"after":0,"written":true,"last_writer":"SH:132","net_change":true},"K.i_size":{"type":"loff_t","before":321,"after":321,"written":false,"last_writer":null,"net_change":false},"K.i_op":{"type":"const inode_ops_s *","before":"O0","after":"&shmem_special_inode_operations","written":true,"last_writer":"SH:140","net_change":true},"K.i_fop":{"type":"const file_ops_s *","before":"F0","after":"&def_blk_fops","written":true,"last_writer":"IN:385","net_change":true},"K.i_rdev":{"type":"dev_t","before":85,"after":2082,"written":true,"last_writer":"IN:386","net_change":true},"K.info.seals":{"type":"unsigned int","before":7,"after":1,"written":true,"last_writer":"SH:135","net_change":true},"K.info.flags":{"type":"unsigned long","before":64,"after":2097152,"written":true,"last_writer":"SH:136","net_change":true},"K.info.alloced":{"type":"unsigned long","before":3,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"K.info.swapped":{"type":"unsigned long","before":4,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"K.info.fallocend":{"type":"pgoff_t","before":5,"after":0,"written":true,"last_writer":"SH:134","net_change":true}}
+    sequence_identity: {"dir.i_op":"&shmem_dir_inode_operations","dir.i_sb":"A","dentry.d_sb":"A","H.i_sb":"A"}
+    sequence_before: {"P.i_size":80,"H.i_size":60,"Q.i_size":80,"d1.d_inode":"H","d2.d_inode":"J","d3.d_inode":null,"d4.d_inode":null,"d5.d_inode":null,"d6.d_inode":null,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":5,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7}
+    sequence_after: {"P.i_size":100,"H.i_size":60,"Q.i_size":80,"d1.d_inode":"H","d2.d_inode":"J","d3.d_inode":"K","d4.d_inode":null,"d5.d_inode":null,"d6.d_inode":null,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":5,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7}
+  S4:
+    case: "S4"
+    input: {"entry":"mknod","input_mode":8576,"input_dev":1297,"input_flags":null,"dentry":"d4","name_label":"tty1","dir":"H","dir.i_sb":"A","sb":"A","s_fs_info":"A.s_fs_info","new_inode_fixture_return":null,"parent_i_op":"shmem_dir_inode_operations"}
+    constructor_arguments: {"sb":"A","dir":"H","mode":8576,"dev":1297,"flags":2097152,"KIND":8192}
+    identity_only: {"child.i_sb":null,"dentry.d_sb":"A","child_embedded_in":null,"seed_i_opflags":null,"seed_i_flags":null,"seed_d_flags":0}
+    returns: {"new_inode":{"type":"inode_s *","value":null,"source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":null,"source":"SH:156"},"init_special_inode":{"type":"void","reached":false,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":true,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":false,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":null,"reached":false,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":-28,"reached":true,"source":"SH:185-195"},"directory_method":{"type":"int","value":-28,"source":"SH:195"},"external":{"type":"int","value":-28}}
+    prefix: {"before":null,"after_range_before_overrides":null,"after_overrides":null,"state_if_null":"NOT_APPLICABLE"}
+    begin: {"H.i_size":60,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":5,"d4.d_inode":null}
+    end: {"H.i_size":60,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":6,"d4.d_inode":null}
+    events:
+      - {"kind":"scalar","target":"A.s_fs_info.free_inodes","type":"unsigned long","source":"SH:118","expression":"sbinfo->free_inodes++","before":5,"after":6,"changed":true}
+    call_order: [["shmem_dir_inode_operations.mknod","SH:386-394;FS:1918-1924","H","d4",8576,1297],["local error initialization","SH:185",-28],["shmem_mknod → shmem_get_inode","SH:187","A","H",8576,1297,2097152],["SHMEM_SB","SH:101-104,127","A","A.s_fs_info"],["new_inode fixture","SH:129-130","A",null],["shmem_free_inode","SH:114-120,154-155","A","A.s_fs_info"],["if max_inodes","SH:116-119",16,true],["return shmem_get_inode","SH:156",null],["return shmem_mknod","SH:195",-28]]
+    conditions: {"constructor_non_null":false,"quota_max_if_failure":16,"quota_free_before":5,"quota_free_after":6,"parent_before":60,"parent_after":60,"d_inode_after":null}
+    terminal: {"H.i_size":{"type":"loff_t","before":60,"after":60,"written":false,"last_writer":null,"net_change":false},"A.s_fs_info.max_inodes":{"type":"unsigned long","before":16,"after":16,"written":false,"last_writer":null,"net_change":false},"A.s_fs_info.free_inodes":{"type":"unsigned long","before":5,"after":6,"written":true,"last_writer":"SH:118","net_change":true},"d4.d_inode":{"type":"inode_s *","before":null,"after":null,"written":false,"last_writer":null,"net_change":false}}
+    sequence_identity: {"dir.i_op":"&shmem_dir_inode_operations","dir.i_sb":"A","dentry.d_sb":"A","H.i_sb":"A"}
+    sequence_before: {"P.i_size":100,"H.i_size":60,"Q.i_size":80,"d1.d_inode":"H","d2.d_inode":"J","d3.d_inode":"K","d4.d_inode":null,"d5.d_inode":null,"d6.d_inode":null,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":5,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7}
+    sequence_after: {"P.i_size":100,"H.i_size":60,"Q.i_size":80,"d1.d_inode":"H","d2.d_inode":"J","d3.d_inode":"K","d4.d_inode":null,"d5.d_inode":null,"d6.d_inode":null,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":6,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7}
+  S5:
+    case: "S5"
+    input: {"entry":"mkdir","input_mode":488,"input_dev":null,"input_flags":null,"dentry":"d5","name_label":"spare","dir":"Q","dir.i_sb":"B","sb":"B","s_fs_info":"B.s_fs_info","new_inode_fixture_return":null,"parent_i_op":"shmem_dir_inode_operations"}
+    constructor_arguments: {"sb":"B","dir":"Q","mode":16872,"dev":0,"flags":2097152,"KIND":16384}
+    identity_only: {"child.i_sb":null,"dentry.d_sb":"B","child_embedded_in":null,"seed_i_opflags":null,"seed_i_flags":null,"seed_d_flags":0}
+    returns: {"new_inode":{"type":"inode_s *","value":null,"source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":null,"source":"SH:156"},"init_special_inode":{"type":"void","reached":false,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":true,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":false,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":null,"reached":false,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":-28,"reached":true,"source":"SH:185-195"},"directory_method":{"type":"int","value":-28,"source":"SH:204-205"},"external":{"type":"int","value":-28}}
+    prefix: {"before":null,"after_range_before_overrides":null,"after_overrides":null,"state_if_null":"NOT_APPLICABLE"}
+    begin: {"Q.i_size":80,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7,"d5.d_inode":null}
+    end: {"Q.i_size":80,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7,"d5.d_inode":null}
+    events: []
+    call_order: [["shmem_dir_inode_operations.mkdir","SH:386-394;FS:1918-1924","Q","d5",488,null],["shmem_mkdir → shmem_mknod","SH:201-206","Q","d5",16872,0],["local error initialization","SH:185",-28],["shmem_mknod → shmem_get_inode","SH:187","B","Q",16872,0,2097152],["SHMEM_SB","SH:101-104,127","B","B.s_fs_info"],["new_inode fixture","SH:129-130","B",null],["shmem_free_inode","SH:114-120,154-155","B","B.s_fs_info"],["if max_inodes","SH:116-119",0,false],["return shmem_get_inode","SH:156",null],["return shmem_mknod","SH:195",-28],["return shmem_mkdir","SH:204-205",-28]]
+    conditions: {"constructor_non_null":false,"quota_max_if_failure":0,"quota_free_before":7,"quota_free_after":7,"parent_before":80,"parent_after":80,"d_inode_after":null}
+    terminal: {"Q.i_size":{"type":"loff_t","before":80,"after":80,"written":false,"last_writer":null,"net_change":false},"B.s_fs_info.max_inodes":{"type":"unsigned long","before":0,"after":0,"written":false,"last_writer":null,"net_change":false},"B.s_fs_info.free_inodes":{"type":"unsigned long","before":7,"after":7,"written":false,"last_writer":null,"net_change":false},"d5.d_inode":{"type":"inode_s *","before":null,"after":null,"written":false,"last_writer":null,"net_change":false}}
+    sequence_identity: {"dir.i_op":"&shmem_dir_inode_operations","dir.i_sb":"B","dentry.d_sb":"B","H.i_sb":"A"}
+    sequence_before: {"P.i_size":100,"H.i_size":60,"Q.i_size":80,"d1.d_inode":"H","d2.d_inode":"J","d3.d_inode":"K","d4.d_inode":null,"d5.d_inode":null,"d6.d_inode":null,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":6,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7}
+    sequence_after: {"P.i_size":100,"H.i_size":60,"Q.i_size":80,"d1.d_inode":"H","d2.d_inode":"J","d3.d_inode":"K","d4.d_inode":null,"d5.d_inode":null,"d6.d_inode":null,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":6,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7}
+  S6:
+    case: "S6"
+    input: {"entry":"mknod","input_mode":8576,"input_dev":1298,"input_flags":null,"dentry":"d6","name_label":"tty2","dir":"Q","dir.i_sb":"B","sb":"B","s_fs_info":"B.s_fs_info","new_inode_fixture_return":"L","parent_i_op":"shmem_dir_inode_operations"}
+    constructor_arguments: {"sb":"B","dir":"Q","mode":8576,"dev":1298,"flags":2097152,"KIND":8192}
+    identity_only: {"child.i_sb":"B","dentry.d_sb":"B","child_embedded_in":"info[L].vfs_inode","seed_i_opflags":0,"seed_i_flags":0,"seed_d_flags":0}
+    returns: {"new_inode":{"type":"inode_s *","value":"L","source":"SH:129;C278:393"},"shmem_get_inode":{"type":"inode_s *","value":"L","source":"SH:156"},"init_special_inode":{"type":"void","reached":true,"source":"SH:140-141;IN:378"},"shmem_free_inode":{"type":"void","reached":false,"source":"SH:114,154-155"},"d_instantiate":{"type":"void","reached":true,"source":"SH:192;DC:351-360"},"dget":{"type":"dentry_s *","value":"d6","reached":true,"used_by_caller":false,"source":"SH:193;DCH:281-286"},"shmem_mknod":{"type":"int","value":0,"reached":true,"source":"SH:185-195"},"directory_method":{"type":"int","value":0,"source":"SH:195"},"external":{"type":"int","value":0}}
+    prefix: {"before":{"info.seals":7,"info.flags":64,"info.alloced":3,"info.swapped":4,"info.fallocend":5},"after_range_before_overrides":{"info.seals":0,"info.flags":0,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"after_overrides":{"info.seals":1,"info.flags":2097152,"info.alloced":0,"info.swapped":0,"info.fallocend":0},"state_if_null":null}
+    begin: {"Q.i_size":80,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7,"d6.d_inode":null,"L.i_mode":33184,"L.i_blocks":9,"L.i_size":321,"L.i_op":"O0","L.i_fop":"F0","L.i_rdev":85,"L.info.seals":7,"L.info.flags":64,"L.info.alloced":3,"L.info.swapped":4,"L.info.fallocend":5}
+    end: {"Q.i_size":100,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7,"d6.d_inode":"L","L.i_mode":8576,"L.i_blocks":0,"L.i_size":321,"L.i_op":"&shmem_special_inode_operations","L.i_fop":"&def_chr_fops","L.i_rdev":1298,"L.info.seals":1,"L.info.flags":2097152,"L.info.alloced":0,"L.info.swapped":0,"L.info.fallocend":0}
+    events:
+      - {"kind":"scalar","target":"L.i_mode","type":"umode_t","source":"SH:131","expression":"mode","before":33184,"after":8576,"changed":true}
+      - {"kind":"scalar","target":"L.i_blocks","type":"blkcnt_t","source":"SH:132","expression":"0","before":9,"after":0,"changed":true}
+      - {"kind":"range","target":"info[L]","source":"SH:133-134;INFO:18-31,52-55;OFF:9-13","expression":"memset(info, 0, (char *)inode - (char *)info)","interval":"[info, &info->vfs_inode)","length":"(char *)inode - (char *)info","effects":[{"target":"L.info.seals","type":"unsigned int","source":"SH:134","expression":"投影前缀清零","before":7,"after":0,"changed":true},{"target":"L.info.flags","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":64,"after":0,"changed":true},{"target":"L.info.alloced","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":3,"after":0,"changed":true},{"target":"L.info.swapped","type":"unsigned long","source":"SH:134","expression":"投影前缀清零","before":4,"after":0,"changed":true},{"target":"L.info.fallocend","type":"pgoff_t","source":"SH:134","expression":"投影前缀清零","before":5,"after":0,"changed":true}],"changed_projected":true}
+      - {"kind":"scalar","target":"L.info.seals","type":"unsigned int","source":"SH:135","expression":"F_SEAL_SEAL","before":0,"after":1,"changed":true}
+      - {"kind":"scalar","target":"L.info.flags","type":"unsigned long","source":"SH:136","expression":"flags & VM_NORESERVE","before":0,"after":2097152,"changed":true}
+      - {"kind":"scalar","target":"L.i_op","type":"const inode_ops_s *","source":"SH:140","expression":"&shmem_special_inode_operations","before":"O0","after":"&shmem_special_inode_operations","changed":true}
+      - {"kind":"scalar","target":"L.i_mode","type":"umode_t","source":"IN:380","expression":"mode","before":8576,"after":8576,"changed":false}
+      - {"kind":"scalar","target":"L.i_fop","type":"const file_ops_s *","source":"IN:382","expression":"&def_chr_fops","before":"F0","after":"&def_chr_fops","changed":true}
+      - {"kind":"scalar","target":"L.i_rdev","type":"dev_t","source":"IN:383","expression":"rdev (= dev)","before":85,"after":1298,"changed":true}
+      - {"kind":"scalar","target":"Q.i_size","type":"loff_t","source":"SH:190","expression":"dir->i_size += BOGO_DIRENT_SIZE","before":80,"after":100,"changed":true}
+      - {"kind":"scalar","target":"d6.d_inode","type":"inode_s *","source":"DC:292","expression":"dentry->d_inode = inode","before":null,"after":"L","changed":true}
+    call_order: [["shmem_dir_inode_operations.mknod","SH:386-394;FS:1918-1924","Q","d6",8576,1298],["local error initialization","SH:185",-28],["shmem_mknod → shmem_get_inode","SH:187","B","Q",8576,1298,2097152],["SHMEM_SB","SH:101-104,127","B","B.s_fs_info"],["new_inode fixture","SH:129-130","B","L"],["SHMEM_I","SH:133;INFO:52-55;OFF:9-13","L","info[L]"],["init_special_inode","SH:141;IN:378-395","L",8576,1298],["return shmem_get_inode","SH:156","L"],["local error = 0","SH:189",0],["d_instantiate","SH:192;DC:351-360","d6","L"],["__d_instantiate; d_flags_for_inode normally returns","DC:299-334","d6","L"],["__d_set_inode_and_type; d_inode before projected-out d_flags","DC:287-297","d6","L"],["dget returns supplied dentry; discarded","SH:193;DCH:281-286","d6","d6"],["return shmem_mknod","SH:195",0]]
+    conditions: {"constructor_non_null":true,"quota_max_if_failure":"NOT_EVALUATED","quota_free_before":7,"quota_free_after":7,"parent_before":80,"parent_after":100,"d_inode_after":"L"}
+    terminal: {"Q.i_size":{"type":"loff_t","before":80,"after":100,"written":true,"last_writer":"SH:190","net_change":true},"B.s_fs_info.max_inodes":{"type":"unsigned long","before":0,"after":0,"written":false,"last_writer":null,"net_change":false},"B.s_fs_info.free_inodes":{"type":"unsigned long","before":7,"after":7,"written":false,"last_writer":null,"net_change":false},"d6.d_inode":{"type":"inode_s *","before":null,"after":"L","written":true,"last_writer":"DC:292","net_change":true},"L.i_mode":{"type":"umode_t","before":33184,"after":8576,"written":true,"last_writer":"IN:380","net_change":true},"L.i_blocks":{"type":"blkcnt_t","before":9,"after":0,"written":true,"last_writer":"SH:132","net_change":true},"L.i_size":{"type":"loff_t","before":321,"after":321,"written":false,"last_writer":null,"net_change":false},"L.i_op":{"type":"const inode_ops_s *","before":"O0","after":"&shmem_special_inode_operations","written":true,"last_writer":"SH:140","net_change":true},"L.i_fop":{"type":"const file_ops_s *","before":"F0","after":"&def_chr_fops","written":true,"last_writer":"IN:382","net_change":true},"L.i_rdev":{"type":"dev_t","before":85,"after":1298,"written":true,"last_writer":"IN:383","net_change":true},"L.info.seals":{"type":"unsigned int","before":7,"after":1,"written":true,"last_writer":"SH:135","net_change":true},"L.info.flags":{"type":"unsigned long","before":64,"after":2097152,"written":true,"last_writer":"SH:136","net_change":true},"L.info.alloced":{"type":"unsigned long","before":3,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"L.info.swapped":{"type":"unsigned long","before":4,"after":0,"written":true,"last_writer":"SH:134","net_change":true},"L.info.fallocend":{"type":"pgoff_t","before":5,"after":0,"written":true,"last_writer":"SH:134","net_change":true}}
+    sequence_identity: {"dir.i_op":"&shmem_dir_inode_operations","dir.i_sb":"B","dentry.d_sb":"B","H.i_sb":"A"}
+    sequence_before: {"P.i_size":100,"H.i_size":60,"Q.i_size":80,"d1.d_inode":"H","d2.d_inode":"J","d3.d_inode":"K","d4.d_inode":null,"d5.d_inode":null,"d6.d_inode":null,"A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":6,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7}
+    sequence_after: {"P.i_size":100,"H.i_size":60,"Q.i_size":100,"d1.d_inode":"H","d2.d_inode":"J","d3.d_inode":"K","d4.d_inode":null,"d5.d_inode":null,"d6.d_inode":"L","A.s_fs_info.max_inodes":16,"A.s_fs_info.free_inodes":6,"B.s_fs_info.max_inodes":0,"B.s_fs_info.free_inodes":7}
+graph_nodes:
+  N: {"label":"new_inode 给定结果","action_source":"SH:127,129-130","return":null}
+  I: {"label":"构造器完成，返回非空 inode_s *","action_source":"SH:131-153,156;IN:378-395","return":null}
+  QG: {"label":"NULL 路取当次 sb.s_fs_info 并读 max_inodes","action_source":"SH:101-104,114-120,154-155","return":null}
+  U: {"label":"当次 sb 的 free_inodes 自增","action_source":"SH:116-119","return":null}
+  S: {"label":"局部 error=0，父 i_size 加 20","action_source":"SH:189-190","return":null}
+  B: {"label":"d_instantiate 发布 d_inode，再 dget","action_source":"SH:192-193;DC:287-297,299-334,351-360;DCH:281-286","return":null}
+  OK: {"label":"目录方法返回 int 0","action_source":"SH:195,204-205,210","return":{"type":"int","value":0}}
+  ERR: {"label":"构造器先返回 NULL，目录方法返回 int -ENOSPC","action_source":"SH:154-156,185,195,204-205,210","return":{"type":"int","value":-28}}
+graph_edges:
+  E1: {"from":"N","to":"I","guard":"new_inode != NULL","branch_value":true}
+  E2: {"from":"N","to":"QG","guard":"new_inode != NULL","branch_value":false}
+  E3: {"from":"I","to":"S","guard":"unconditional","branch_value":true}
+  E4: {"from":"S","to":"B","guard":"unconditional","branch_value":true}
+  E5: {"from":"B","to":"OK","guard":"unconditional","branch_value":true}
+  E6: {"from":"QG","to":"U","guard":"max_inodes != 0","branch_value":true}
+  E7: {"from":"QG","to":"ERR","guard":"max_inodes != 0","branch_value":false}
+  E8: {"from":"U","to":"ERR","guard":"unconditional","branch_value":true}
+coordinates:
+  - {"case":"W01","edge":"E1","from":"N","to":"I","source_visited":true,"guard":"new_inode != NULL","guard_operand":"C1","evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["return C1","inode_s *"],"action_source":"SH:131-153,156;IN:378-395","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W01","edge":"E2","from":"N","to":"QG","source_visited":true,"guard":"new_inode != NULL","guard_operand":"C1","evaluated":true,"branch_value":false,"traversals":0,"zero_reason":"OTHER_BRANCH","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:101-104,114-120,154-155","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W01","edge":"E3","from":"I","to":"S","source_visited":true,"guard":"unconditional","guard_operand":null,"evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["local error=0","W01.P.i_size",60,80],"action_source":"SH:189-190","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W01","edge":"E4","from":"S","to":"B","source_visited":true,"guard":"unconditional","guard_operand":null,"evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["d_instantiate","W01.d","C1","dget","W01.d"],"action_source":"SH:192-193;DC:287-297,299-334,351-360;DCH:281-286","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W01","edge":"E5","from":"B","to":"OK","source_visited":true,"guard":"unconditional","guard_operand":null,"evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["directory method","int",0],"action_source":"SH:195,204-205,210","edge_destination_terminal":"OK","case_terminal":"OK"}
+  - {"case":"W01","edge":"E6","from":"QG","to":"U","source_visited":false,"guard":"max_inodes != 0","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:116-119","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W01","edge":"E7","from":"QG","to":"ERR","source_visited":false,"guard":"max_inodes != 0","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":false,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:154-156,185,195,204-205,210","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W01","edge":"E8","from":"U","to":"ERR","source_visited":false,"guard":"unconditional","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:154-156,185,195,204-205,210","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W02","edge":"E1","from":"N","to":"I","source_visited":true,"guard":"new_inode != NULL","guard_operand":"C2","evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["return C2","inode_s *"],"action_source":"SH:131-153,156;IN:378-395","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W02","edge":"E2","from":"N","to":"QG","source_visited":true,"guard":"new_inode != NULL","guard_operand":"C2","evaluated":true,"branch_value":false,"traversals":0,"zero_reason":"OTHER_BRANCH","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:101-104,114-120,154-155","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W02","edge":"E3","from":"I","to":"S","source_visited":true,"guard":"unconditional","guard_operand":null,"evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["local error=0","W02.P.i_size",60,80],"action_source":"SH:189-190","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W02","edge":"E4","from":"S","to":"B","source_visited":true,"guard":"unconditional","guard_operand":null,"evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["d_instantiate","W02.d","C2","dget","W02.d"],"action_source":"SH:192-193;DC:287-297,299-334,351-360;DCH:281-286","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W02","edge":"E5","from":"B","to":"OK","source_visited":true,"guard":"unconditional","guard_operand":null,"evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["directory method","int",0],"action_source":"SH:195,204-205,210","edge_destination_terminal":"OK","case_terminal":"OK"}
+  - {"case":"W02","edge":"E6","from":"QG","to":"U","source_visited":false,"guard":"max_inodes != 0","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:116-119","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W02","edge":"E7","from":"QG","to":"ERR","source_visited":false,"guard":"max_inodes != 0","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":false,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:154-156,185,195,204-205,210","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W02","edge":"E8","from":"U","to":"ERR","source_visited":false,"guard":"unconditional","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:154-156,185,195,204-205,210","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W03","edge":"E1","from":"N","to":"I","source_visited":true,"guard":"new_inode != NULL","guard_operand":"C3","evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["return C3","inode_s *"],"action_source":"SH:131-153,156;IN:378-395","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W03","edge":"E2","from":"N","to":"QG","source_visited":true,"guard":"new_inode != NULL","guard_operand":"C3","evaluated":true,"branch_value":false,"traversals":0,"zero_reason":"OTHER_BRANCH","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:101-104,114-120,154-155","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W03","edge":"E3","from":"I","to":"S","source_visited":true,"guard":"unconditional","guard_operand":null,"evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["local error=0","W03.P.i_size",60,80],"action_source":"SH:189-190","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W03","edge":"E4","from":"S","to":"B","source_visited":true,"guard":"unconditional","guard_operand":null,"evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["d_instantiate","W03.d","C3","dget","W03.d"],"action_source":"SH:192-193;DC:287-297,299-334,351-360;DCH:281-286","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W03","edge":"E5","from":"B","to":"OK","source_visited":true,"guard":"unconditional","guard_operand":null,"evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["directory method","int",0],"action_source":"SH:195,204-205,210","edge_destination_terminal":"OK","case_terminal":"OK"}
+  - {"case":"W03","edge":"E6","from":"QG","to":"U","source_visited":false,"guard":"max_inodes != 0","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:116-119","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W03","edge":"E7","from":"QG","to":"ERR","source_visited":false,"guard":"max_inodes != 0","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":false,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:154-156,185,195,204-205,210","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W03","edge":"E8","from":"U","to":"ERR","source_visited":false,"guard":"unconditional","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:154-156,185,195,204-205,210","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W04","edge":"E1","from":"N","to":"I","source_visited":true,"guard":"new_inode != NULL","guard_operand":"C4","evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["return C4","inode_s *"],"action_source":"SH:131-153,156;IN:378-395","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W04","edge":"E2","from":"N","to":"QG","source_visited":true,"guard":"new_inode != NULL","guard_operand":"C4","evaluated":true,"branch_value":false,"traversals":0,"zero_reason":"OTHER_BRANCH","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:101-104,114-120,154-155","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W04","edge":"E3","from":"I","to":"S","source_visited":true,"guard":"unconditional","guard_operand":null,"evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["local error=0","W04.P.i_size",60,80],"action_source":"SH:189-190","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W04","edge":"E4","from":"S","to":"B","source_visited":true,"guard":"unconditional","guard_operand":null,"evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["d_instantiate","W04.d","C4","dget","W04.d"],"action_source":"SH:192-193;DC:287-297,299-334,351-360;DCH:281-286","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W04","edge":"E5","from":"B","to":"OK","source_visited":true,"guard":"unconditional","guard_operand":null,"evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["directory method","int",0],"action_source":"SH:195,204-205,210","edge_destination_terminal":"OK","case_terminal":"OK"}
+  - {"case":"W04","edge":"E6","from":"QG","to":"U","source_visited":false,"guard":"max_inodes != 0","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:116-119","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W04","edge":"E7","from":"QG","to":"ERR","source_visited":false,"guard":"max_inodes != 0","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":false,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:154-156,185,195,204-205,210","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W04","edge":"E8","from":"U","to":"ERR","source_visited":false,"guard":"unconditional","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:154-156,185,195,204-205,210","edge_destination_terminal":null,"case_terminal":"OK"}
+  - {"case":"W05","edge":"E1","from":"N","to":"I","source_visited":true,"guard":"new_inode != NULL","guard_operand":null,"evaluated":false,"branch_value":true,"traversals":0,"zero_reason":"OTHER_BRANCH","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:131-153,156;IN:378-395","edge_destination_terminal":null,"case_terminal":"ERR"}
+  - {"case":"W05","edge":"E2","from":"N","to":"QG","source_visited":true,"guard":"new_inode != NULL","guard_operand":null,"evaluated":false,"branch_value":false,"traversals":1,"zero_reason":null,"destination_action":["W05.sb.s_fs_info",16],"action_source":"SH:101-104,114-120,154-155","edge_destination_terminal":null,"case_terminal":"ERR"}
+  - {"case":"W05","edge":"E3","from":"I","to":"S","source_visited":false,"guard":"unconditional","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:189-190","edge_destination_terminal":null,"case_terminal":"ERR"}
+  - {"case":"W05","edge":"E4","from":"S","to":"B","source_visited":false,"guard":"unconditional","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:192-193;DC:287-297,299-334,351-360;DCH:281-286","edge_destination_terminal":null,"case_terminal":"ERR"}
+  - {"case":"W05","edge":"E5","from":"B","to":"OK","source_visited":false,"guard":"unconditional","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:195,204-205,210","edge_destination_terminal":null,"case_terminal":"ERR"}
+  - {"case":"W05","edge":"E6","from":"QG","to":"U","source_visited":true,"guard":"max_inodes != 0","guard_operand":16,"evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["W05.sb.s_fs_info.free_inodes",5,6],"action_source":"SH:116-119","edge_destination_terminal":null,"case_terminal":"ERR"}
+  - {"case":"W05","edge":"E7","from":"QG","to":"ERR","source_visited":true,"guard":"max_inodes != 0","guard_operand":16,"evaluated":true,"branch_value":false,"traversals":0,"zero_reason":"OTHER_BRANCH","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:154-156,185,195,204-205,210","edge_destination_terminal":null,"case_terminal":"ERR"}
+  - {"case":"W05","edge":"E8","from":"U","to":"ERR","source_visited":true,"guard":"unconditional","guard_operand":null,"evaluated":true,"branch_value":true,"traversals":1,"zero_reason":null,"destination_action":["shmem_get_inode","inode_s *",null,"directory method","int",-28],"action_source":"SH:154-156,185,195,204-205,210","edge_destination_terminal":"ERR","case_terminal":"ERR"}
+  - {"case":"W06","edge":"E1","from":"N","to":"I","source_visited":true,"guard":"new_inode != NULL","guard_operand":null,"evaluated":false,"branch_value":true,"traversals":0,"zero_reason":"OTHER_BRANCH","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:131-153,156;IN:378-395","edge_destination_terminal":null,"case_terminal":"ERR"}
+  - {"case":"W06","edge":"E2","from":"N","to":"QG","source_visited":true,"guard":"new_inode != NULL","guard_operand":null,"evaluated":false,"branch_value":false,"traversals":1,"zero_reason":null,"destination_action":["W06.sb.s_fs_info",0],"action_source":"SH:101-104,114-120,154-155","edge_destination_terminal":null,"case_terminal":"ERR"}
+  - {"case":"W06","edge":"E3","from":"I","to":"S","source_visited":false,"guard":"unconditional","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:189-190","edge_destination_terminal":null,"case_terminal":"ERR"}
+  - {"case":"W06","edge":"E4","from":"S","to":"B","source_visited":false,"guard":"unconditional","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:192-193;DC:287-297,299-334,351-360;DCH:281-286","edge_destination_terminal":null,"case_terminal":"ERR"}
+  - {"case":"W06","edge":"E5","from":"B","to":"OK","source_visited":false,"guard":"unconditional","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:195,204-205,210","edge_destination_terminal":null,"case_terminal":"ERR"}
+  - {"case":"W06","edge":"E6","from":"QG","to":"U","source_visited":true,"guard":"max_inodes != 0","guard_operand":0,"evaluated":false,"branch_value":true,"traversals":0,"zero_reason":"OTHER_BRANCH","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:116-119","edge_destination_terminal":null,"case_terminal":"ERR"}
+  - {"case":"W06","edge":"E7","from":"QG","to":"ERR","source_visited":true,"guard":"max_inodes != 0","guard_operand":0,"evaluated":false,"branch_value":false,"traversals":1,"zero_reason":null,"destination_action":["shmem_get_inode","inode_s *",null,"directory method","int",-28],"action_source":"SH:154-156,185,195,204-205,210","edge_destination_terminal":"ERR","case_terminal":"ERR"}
+  - {"case":"W06","edge":"E8","from":"U","to":"ERR","source_visited":false,"guard":"unconditional","guard_operand":"NOT_EVALUATED","evaluated":"NOT_EVALUATED","branch_value":true,"traversals":0,"zero_reason":"SOURCE_NOT_REACHED","destination_action":"NOT_REACHED_VIA_EDGE","action_source":"SH:154-156,185,195,204-205,210","edge_destination_terminal":null,"case_terminal":"ERR"}
+graph_sample_cases: ["W02","W05","W06"]
+graph_paths:
+  W01: {"entry":"N","entry_operand":"C1","entry_source":"SH:127,129-130","path":["N","I","S","B","OK"],"terminal":"OK","return":{"type":"int","value":0},"cells":8,"positive":4,"zero":4,"traversals":4}
+  W02: {"entry":"N","entry_operand":"C2","entry_source":"SH:127,129-130","path":["N","I","S","B","OK"],"terminal":"OK","return":{"type":"int","value":0},"cells":8,"positive":4,"zero":4,"traversals":4}
+  W03: {"entry":"N","entry_operand":"C3","entry_source":"SH:127,129-130","path":["N","I","S","B","OK"],"terminal":"OK","return":{"type":"int","value":0},"cells":8,"positive":4,"zero":4,"traversals":4}
+  W04: {"entry":"N","entry_operand":"C4","entry_source":"SH:127,129-130","path":["N","I","S","B","OK"],"terminal":"OK","return":{"type":"int","value":0},"cells":8,"positive":4,"zero":4,"traversals":4}
+  W05: {"entry":"N","entry_operand":null,"entry_source":"SH:127,129-130","path":["N","QG","U","ERR"],"terminal":"ERR","return":{"type":"int","value":-28},"cells":8,"positive":3,"zero":5,"traversals":3}
+  W06: {"entry":"N","entry_operand":null,"entry_source":"SH:127,129-130","path":["N","QG","ERR"],"terminal":"ERR","return":{"type":"int","value":-28},"cells":8,"positive":2,"zero":6,"traversals":2}
+graph_totals: {"cells":48,"positive":21,"zero":27,"traversals":21}
+graph_sample_totals: {"cells":24,"positive":9,"zero":15,"traversals":9}

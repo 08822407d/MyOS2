@@ -1,0 +1,257 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+record_type: deferred_findings_172
+evidence_class: DOCUMENTATION_CORRECTION_AND_UNATTESTED_RUNTIME_BINDINGS
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-01'
+base_snapshot: time（分支名）
+inputs_read:
+- mykernel/include/uapi/linux/swab.h
+- mykernel/include/linux/kernel/swab.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/uapi/linux/types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- agent-workspace/lead/MYOS2-LEAD-002/242-kernel-swab-typed-objects-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-SWAB-SCALAR-PERMUTATIONS-171-review.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/kernel-byteorder-24-48.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/evidence.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-swab-scalar-permutations-171/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/MANIFEST.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-HEX-GROUPED-FORMAT-169-review.md
+- agent-workspace/conventions.md
+status: final
+open_questions: []
+followup_id: CORE-KERNEL-SWAB-TYPED-OBJECTS-172
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-33
+published_by: MYOS2-A-X14
+model_client_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+phase: 2
+source_pin_short12: a039d9803ade
+date_timezone: Asia/Shanghai
+D00:
+- R170-01
+new_D00: []
+corrections_170:
+  qualified_id: CORE-KERNEL-BYTEORDER-24-48-170::R170-01
+  author_state: TWO_FINAL_LISTS_READY_FOR_MAINLINE_REVIEW
+  mainline_close: PENDING
+  prior_disposition: OPEN_ONLY_FOR_TWO_INPUTS_READ_LISTS
+  ruling:
+    repo: lead
+    commit_short12: 1c25020322d1
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-SWAB-SCALAR-PERMUTATIONS-171-review.md
+    blob_short12: 5a6aca316697
+  ruling_lines:
+  - 46
+  - 48
+  input_list_patches:
+    REPORT170:
+      original_170:
+        repo: exec
+        commit_short12: 2779a273de6a
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/kernel-byteorder-24-48.md
+        blob_short12: 1af874337ff3
+        filename: kernel-byteorder-24-48.md
+        yaml_at_start: false
+        original_inputs_read_field: null
+        original_purpose: BE24、LE24、BE48 三专题与十行、逐读逐写、R169-01 订正。
+      supersedes:
+        repo: exec
+        commit_short12: 49d0d76e3c26
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-swab-scalar-permutations-171/facts-and-boundaries.yaml
+        blob_short12: edb863c0902c
+        scoped_fields:
+        - field: corrections_170.file_metadata_appendix[1].appended_metadata_fields.inputs_read
+          physical_lines:
+          - 6831
+          - 6842
+          evidence_id: P04
+        - field: corrections_170.file_metadata_appendix[1].portable_metadata.inputs_read
+          physical_lines:
+          - 6855
+          - 6866
+          evidence_id: P05
+        applies_to: 这两个清单字段的消费值
+      set_difference:
+        old_items: 11
+        old_distinct: 11
+        preserved_items: 11
+        added_paths_in_order:
+        - agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-HEX-GROUPED-FORMAT-169-review.md
+        - mykernel/include/linux/kernel/types.h
+        - mykernel/include/uapi/linux/types.h
+        - mykernel/include/linux/kernel/asm-generic/int-ll64.h
+        - mykernel/include/uapi/asm-generic/int-ll64.h
+        removed_paths: []
+        new_items: 16
+        new_distinct: 16
+        duplicates_removed_from_old_and_added: 0
+      appended_metadata_fields:
+        inputs_read:
+        - agent-workspace/lead/MYOS2-LEAD-002/240-kernel-byteorder-24-48-contract.md
+        - mykernel/include/linux/kernel/asm-generic/unaligned.h
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/MANIFEST.md
+        - mykernel/lib/digit/hexdump.c
+        - mykernel/lib/printf/vsprintf.c
+        - mykernel/include/linux/kernel/hex.h
+        - mykernel/include/linux/kernel/ctype.h
+        - mykernel/lib/ctype.c
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format.md
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+        - agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-HEX-GROUPED-FORMAT-169-review.md
+        - mykernel/include/linux/kernel/types.h
+        - mykernel/include/uapi/linux/types.h
+        - mykernel/include/linux/kernel/asm-generic/int-ll64.h
+        - mykernel/include/uapi/asm-generic/int-ll64.h
+      portable_metadata:
+        inputs_read:
+        - agent-workspace/lead/MYOS2-LEAD-002/240-kernel-byteorder-24-48-contract.md
+        - mykernel/include/linux/kernel/asm-generic/unaligned.h
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/MANIFEST.md
+        - mykernel/lib/digit/hexdump.c
+        - mykernel/lib/printf/vsprintf.c
+        - mykernel/include/linux/kernel/hex.h
+        - mykernel/include/linux/kernel/ctype.h
+        - mykernel/lib/ctype.c
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format.md
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+        - agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-HEX-GROUPED-FORMAT-169-review.md
+        - mykernel/include/linux/kernel/types.h
+        - mykernel/include/uapi/linux/types.h
+        - mykernel/include/linux/kernel/asm-generic/int-ll64.h
+        - mykernel/include/uapi/asm-generic/int-ll64.h
+      consumer_entry:
+        file: facts-and-boundaries.yaml
+        pointer: /corrections_170/input_list_patches/REPORT170/portable_metadata
+        deferred_copy: deferred-findings.yaml#/corrections_170/input_list_patches/REPORT170
+    EVIDENCE170:
+      original_170:
+        repo: exec
+        commit_short12: 2779a273de6a
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/evidence.md
+        blob_short12: 50cfa2b6bf1a
+        filename: evidence.md
+        yaml_at_start: false
+        original_inputs_read_field: null
+        original_purpose: 13 个正式窗、53 个普通定位的原始码点和 TAB/LF，覆盖源码与旧件。
+      supersedes:
+        repo: exec
+        commit_short12: 49d0d76e3c26
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-swab-scalar-permutations-171/facts-and-boundaries.yaml
+        blob_short12: edb863c0902c
+        scoped_fields:
+        - field: corrections_170.file_metadata_appendix[5].appended_metadata_fields.inputs_read
+          physical_lines:
+          - 7310
+          - 7327
+          evidence_id: P06
+        - field: corrections_170.file_metadata_appendix[5].portable_metadata.inputs_read
+          physical_lines:
+          - 7340
+          - 7357
+          evidence_id: P07
+        applies_to: 这两个清单字段的消费值
+      set_difference:
+        old_items: 17
+        old_distinct: 17
+        preserved_items: 17
+        added_paths_in_order:
+        - agent-workspace/conventions.md
+        removed_paths: []
+        new_items: 18
+        new_distinct: 18
+        duplicates_removed_from_old_and_added: 0
+      appended_metadata_fields:
+        inputs_read:
+        - agent-workspace/lead/MYOS2-LEAD-002/240-kernel-byteorder-24-48-contract.md
+        - mykernel/include/linux/kernel/asm-generic/unaligned.h
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/MANIFEST.md
+        - mykernel/lib/digit/hexdump.c
+        - mykernel/lib/printf/vsprintf.c
+        - mykernel/include/linux/kernel/hex.h
+        - mykernel/include/linux/kernel/ctype.h
+        - mykernel/lib/ctype.c
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format.md
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+        - mykernel/include/linux/kernel/types.h
+        - mykernel/include/uapi/linux/types.h
+        - mykernel/include/linux/kernel/asm-generic/int-ll64.h
+        - mykernel/include/uapi/asm-generic/int-ll64.h
+        - mykernel/scripts/options_flags.cmake
+        - mykernel/debug/panic.c
+        - agent-workspace/conventions.md
+      portable_metadata:
+        inputs_read:
+        - agent-workspace/lead/MYOS2-LEAD-002/240-kernel-byteorder-24-48-contract.md
+        - mykernel/include/linux/kernel/asm-generic/unaligned.h
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/MANIFEST.md
+        - mykernel/lib/digit/hexdump.c
+        - mykernel/lib/printf/vsprintf.c
+        - mykernel/include/linux/kernel/hex.h
+        - mykernel/include/linux/kernel/ctype.h
+        - mykernel/lib/ctype.c
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format.md
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+        - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+        - mykernel/include/linux/kernel/types.h
+        - mykernel/include/uapi/linux/types.h
+        - mykernel/include/linux/kernel/asm-generic/int-ll64.h
+        - mykernel/include/uapi/asm-generic/int-ll64.h
+        - mykernel/scripts/options_flags.cmake
+        - mykernel/debug/panic.c
+        - agent-workspace/conventions.md
+      consumer_entry:
+        file: facts-and-boundaries.yaml
+        pointer: /corrections_170/input_list_patches/EVIDENCE170/portable_metadata
+        deferred_copy: deferred-findings.yaml#/corrections_170/input_list_patches/EVIDENCE170
+runtime_evidence_gaps:
+- id: U172-01
+  concern: 活动类型链与编译选择
+  inputs:
+  - mykernel/include/uapi/linux/swab.h
+  - mykernel/include/linux/kernel/swab.h
+  - mykernel/include/linux/kernel/types.h
+  - mykernel/include/uapi/linux/types.h
+  - mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  - mykernel/include/uapi/asm-generic/int-ll64.h
+  locators:
+  - O01
+  - O15
+  - O20
+  - O30
+  - O31
+  - O32
+  - O33
+  open: 实际 typedef、include 解析、架构替代、内建与预处理分支及生成指令。
+  known: 源码条件及给定对象类型和数值路线。
+- id: U172-02
+  concern: 机器访问与真实调用
+  inputs:
+  - mykernel/include/uapi/linux/swab.h
+  - mykernel/include/linux/kernel/swab.h
+  locators:
+  - F01
+  - F06
+  - F11
+  - F13
+  open: 实际输入对象、目标机器对齐和物理加载／存储频率、执行与真实 I/O。
+  known: 源模型的给定活对象、明确的值读取、赋值和局部下标推进。
+validation_exclusions:
+  full_local_P9: NOT_RUN
+  project_programs_or_scripts: NOT_RUN
+  preprocessing: NOT_RUN
+  compile_link: NOT_RUN
+  Graphviz: NOT_RUN
+  QEMU: NOT_RUN
+  hardware_devices_or_real_IO: NOT_RUN
+actual_G04: PENDING_POST_PUBLICATION
+independent_review: PENDING
+mainline_acceptance: PENDING

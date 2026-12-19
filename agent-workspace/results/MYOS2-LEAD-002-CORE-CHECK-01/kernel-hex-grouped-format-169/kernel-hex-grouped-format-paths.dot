@@ -1,0 +1,139 @@
+/*
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-HEX-GROUPED-FORMAT-169
+record_type: bounded_paths_169
+conversation_display_name: MYOS2-A-X14a 代码分析执行
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-33
+produced_by: Codex／gpt-6.2-sol／max（客户端派发）
+model_per_owner: Sol／Max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+date: '2026-12-01'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+status: final
+inputs_read:
+- mykernel/lib/digit/hexdump.c
+- mykernel/lib/printf/vsprintf.c
+- mykernel/include/linux/kernel/ctype.h
+open_questions: []
+---
+*/
+digraph kernel_hex_grouped_format_169 {
+  rankdir=LR;
+  node [shape=box];
+  "lib.digit.entry" [label="hex_dump_to_buffer", kind="function"];
+  "lib.digit.normalize" [label="rowsize / len / groupsize", kind="control"];
+  "lib.digit.group_ok" [label="is_power_of_2", kind="function"];
+  "lib.digit.select" [label="grouped 2 / 4 / 8 or scalar 1", kind="control"];
+  "lib.digit.group_span" [label="Given group span and ptrN + j", kind="data"];
+  "lib.digit.get_unaligned" [label="get_unaligned", kind="macro"];
+  "lib.digit.packed_member" [label="__get_unaligned_t", kind="macro"];
+  "lib.digit.group_call" [label="Grouped formatter callsite", kind="control"];
+  "lib.digit.group_gate" [label="ret >= B - lx", kind="control"];
+  "lib.digit.group_advance" [label="lx += ret", kind="control"];
+  "lib.digit.scalar_gates" [label="Bounded high / low / space gates", kind="control"];
+  "lib.digit.scalar_digits" [label="hex_asc_hi / hex_asc_lo", kind="macro"];
+  "lib.digit.after_hex" [label="ascii flag", kind="control"];
+  "lib.digit.pad_gate" [label="ASCII padding gate", kind="control"];
+  "lib.digit.ascii_gate" [label="ASCII character gate before input read", kind="control"];
+  "lib.digit.ascii_value" [label="Given input character", kind="data"];
+  "lib.digit.isascii" [label="isascii", kind="macro"];
+  "lib.digit.isprint" [label="isprint", kind="macro"];
+  "lib.digit.ismask" [label="__ismask and _ctype class lookup", kind="macro"];
+  "lib.digit.out" [label="OUT[131] initial 7e and ordered byte events", kind="data"];
+  "lib.digit.nil" [label="nil: NUL then return lx", kind="control"];
+  "lib.digit.overflow2" [label="overflow2: NUL, then lx++", kind="control"];
+  "lib.digit.overflow1" [label="overflow1: full length demand", kind="control"];
+  "lib.digit.return" [label="Helper return", kind="result"];
+  "lib.printf.snprintf" [label="snprintf and va_list setup", kind="function"];
+  "lib.printf.vsnprintf" [label="vsnprintf: start and permission end", kind="function"];
+  "lib.printf.format_decode" [label="format_decode, per token", kind="function"];
+  "lib.printf.skip_atoi" [label="skip_atoi: width and precision", kind="function"];
+  "lib.printf.isdigit" [label="isdigit", kind="function"];
+  "lib.printf.tolower" [label="_tolower", kind="function"];
+  "lib.printf.dispatch" [label="%s then %x or %llx", kind="control"];
+  "lib.printf.string" [label="string", kind="function"];
+  "lib.printf.check_pointer" [label="check_pointer", kind="function"];
+  "lib.printf.check_pointer_msg" [label="check_pointer_msg", kind="function"];
+  "lib.printf.literal_pass" [label="Given literal passes address screen", kind="condition"];
+  "lib.printf.string_nocheck" [label="string_nocheck", kind="function"];
+  "lib.printf.widen_string" [label="widen_string returns early", kind="function"];
+  "lib.printf.numeric_fetch" [label="actual variadic consumption", kind="macro"];
+  "lib.printf.number" [label="number: lowercase hex, backwards workspace", kind="function"];
+  "lib.printf.formatted_end" [label="vsnprintf ending NUL and logical ret", kind="control"];
+  "lib.printf.bindings" [label="Given type, object and macro bindings", kind="condition"];
+  "lib.digit.entry" -> "lib.digit.normalize" [label="start", kind="LOCAL_CONTROL"];
+  "lib.digit.normalize" -> "lib.digit.group_ok" [label="validate groupsize", kind="DIRECT_CALL"];
+  "lib.digit.group_ok" -> "lib.digit.normalize" [label="power of two boolean", kind="RETURN_DATA"];
+  "lib.digit.normalize" -> "lib.digit.select" [label="set group and ASCII column", kind="LOCAL_CONTROL"];
+  "lib.digit.select" -> "lib.digit.group_span" [label="group is 2, 4 or 8", kind="LOCAL_CONTROL"];
+  "lib.digit.group_span" -> "lib.digit.get_unaligned" [label="sizeof(*ptrN) scale", kind="EXPRESSION_DATA"];
+  "lib.digit.get_unaligned" -> "lib.digit.packed_member" [label="typeof(*(ptr)), packed member", kind="MACRO_EXPANSION"];
+  "lib.digit.packed_member" -> "lib.digit.group_call" [label="native integer", kind="EXPRESSION_DATA"];
+  "lib.digit.group_call" -> "lib.printf.snprintf" [label="format and two variadic arguments", kind="DIRECT_CALL"];
+  "lib.printf.snprintf" -> "lib.printf.vsnprintf" [label="forward va_list", kind="DIRECT_CALL"];
+  "lib.printf.vsnprintf" -> "lib.printf.format_decode" [label="decode the next token", kind="DIRECT_CALL"];
+  "lib.printf.format_decode" -> "lib.printf.skip_atoi" [label="numeric field width and precision", kind="DIRECT_CALL"];
+  "lib.printf.skip_atoi" -> "lib.printf.format_decode" [label="parsed small integer", kind="RETURN_DATA"];
+  "lib.printf.format_decode" -> "lib.printf.isdigit" [label="test format characters", kind="DIRECT_CALL"];
+  "lib.printf.skip_atoi" -> "lib.printf.isdigit" [label="continue decimal parsing", kind="DIRECT_CALL"];
+  "lib.printf.format_decode" -> "lib.printf.tolower" [label="qualifier recognition", kind="DIRECT_CALL"];
+  "lib.printf.format_decode" -> "lib.printf.dispatch" [label="consumed format bytes", kind="RETURN_DATA"];
+  "lib.printf.format_decode" -> "lib.printf.dispatch" [label="decoded fields via spec out-parameter", kind="EXPRESSION_DATA"];
+  "lib.printf.dispatch" -> "lib.printf.string" [label="first conversion", kind="DIRECT_CALL"];
+  "lib.printf.string" -> "lib.printf.check_pointer" [label="address gate with buf out-parameter", kind="DIRECT_CALL"];
+  "lib.printf.check_pointer" -> "lib.printf.check_pointer_msg" [label="query literal admission", kind="DIRECT_CALL"];
+  "lib.printf.literal_pass" -> "lib.printf.check_pointer_msg" [label="selected normal addresses", kind="CONDITIONAL_BINDING"];
+  "lib.printf.check_pointer_msg" -> "lib.printf.check_pointer" [label="NULL in fixed rows", kind="RETURN_DATA"];
+  "lib.printf.check_pointer" -> "lib.printf.string" [label="integer zero", kind="RETURN_DATA"];
+  "lib.printf.string" -> "lib.printf.string_nocheck" [label="admitted string", kind="DIRECT_CALL"];
+  "lib.printf.string_nocheck" -> "lib.digit.out" [label="separator when admitted by end", kind="DATA_WRITE"];
+  "lib.printf.string_nocheck" -> "lib.printf.widen_string" [label="width is -1", kind="DIRECT_CALL"];
+  "lib.printf.widen_string" -> "lib.printf.string_nocheck" [label="same cursor", kind="RETURN_DATA"];
+  "lib.printf.string_nocheck" -> "lib.printf.string" [label="cursor after separator scan", kind="RETURN_DATA"];
+  "lib.printf.string" -> "lib.printf.vsnprintf" [label="cursor to next token", kind="RETURN_DATA"];
+  "lib.printf.dispatch" -> "lib.printf.numeric_fetch" [label="va_arg selected by decoded type", kind="MACRO_EXPANSION"];
+  "lib.printf.numeric_fetch" -> "lib.printf.number" [label="convert to unsigned long long num", kind="EXPRESSION_DATA"];
+  "lib.printf.dispatch" -> "lib.printf.number" [label="second conversion", kind="DIRECT_CALL"];
+  "lib.printf.number" -> "lib.digit.out" [label="digits while cursor < end", kind="DATA_WRITE"];
+  "lib.printf.number" -> "lib.printf.vsnprintf" [label="logical cursor, including suppressed stores", kind="RETURN_DATA"];
+  "lib.printf.vsnprintf" -> "lib.printf.formatted_end" [label="both conversions completed", kind="LOCAL_CONTROL"];
+  "lib.printf.formatted_end" -> "lib.digit.out" [label="NUL at str or end[-1]", kind="DATA_WRITE"];
+  "lib.printf.formatted_end" -> "lib.printf.snprintf" [label="logical str - start", kind="RETURN_DATA"];
+  "lib.printf.snprintf" -> "lib.digit.group_gate" [label="logical ret", kind="RETURN_DATA"];
+  "lib.printf.bindings" -> "lib.digit.packed_member" [label="given packed access and native byte order", kind="CONDITIONAL_BINDING"];
+  "lib.printf.bindings" -> "lib.printf.numeric_fetch" [label="given promotions and value correspondence", kind="CONDITIONAL_BINDING"];
+  "lib.printf.bindings" -> "lib.printf.vsnprintf" [label="both cursor and end within OUT", kind="CONDITIONAL_BINDING"];
+  "lib.digit.group_gate" -> "lib.digit.overflow1" [label="ret >= remaining", kind="LOCAL_CONTROL"];
+  "lib.digit.group_gate" -> "lib.digit.group_advance" [label="ret < remaining", kind="LOCAL_CONTROL"];
+  "lib.digit.group_advance" -> "lib.digit.group_span" [label="next group exists", kind="LOCAL_CONTROL"];
+  "lib.digit.group_advance" -> "lib.digit.after_hex" [label="groups complete", kind="LOCAL_CONTROL"];
+  "lib.digit.select" -> "lib.digit.scalar_gates" [label="effective group is 1", kind="LOCAL_CONTROL"];
+  "lib.digit.scalar_gates" -> "lib.digit.scalar_digits" [label="within the permitted output bound", kind="MACRO_EXPANSION"];
+  "lib.digit.scalar_digits" -> "lib.digit.out" [label="high and low digits", kind="DATA_WRITE"];
+  "lib.digit.scalar_gates" -> "lib.digit.out" [label="separator when permitted", kind="DATA_WRITE"];
+  "lib.digit.scalar_gates" -> "lib.digit.overflow2" [label="gate fails before trailing space in D169_02", kind="LOCAL_CONTROL"];
+  "lib.digit.after_hex" -> "lib.digit.nil" [label="ASCII false", kind="LOCAL_CONTROL"];
+  "lib.digit.after_hex" -> "lib.digit.pad_gate" [label="ASCII true", kind="LOCAL_CONTROL"];
+  "lib.digit.pad_gate" -> "lib.digit.out" [label="permitted alignment space", kind="DATA_WRITE"];
+  "lib.digit.pad_gate" -> "lib.digit.ascii_gate" [label="ASCII column reached", kind="LOCAL_CONTROL"];
+  "lib.digit.pad_gate" -> "lib.digit.overflow2" [label="capacity gate fails before padding", kind="LOCAL_CONTROL"];
+  "lib.digit.ascii_gate" -> "lib.digit.ascii_value" [label="capacity checked before fetching byte", kind="LOCAL_CONTROL"];
+  "lib.digit.ascii_gate" -> "lib.digit.overflow2" [label="capacity insufficient for next character", kind="LOCAL_CONTROL"];
+  "lib.digit.ascii_value" -> "lib.digit.isascii" [label="byte consumed by ASCII test", kind="EXPRESSION_DATA"];
+  "lib.digit.isascii" -> "lib.digit.isprint" [label="in range in all modeled ASCII reads", kind="SHORT_CIRCUIT_CONTROL"];
+  "lib.digit.isprint" -> "lib.digit.ismask" [label="ctype mask and table index", kind="MACRO_EXPANSION"];
+  "lib.digit.ismask" -> "lib.digit.out" [label="given character printable by table/mask", kind="DATA_WRITE"];
+  "lib.digit.ascii_value" -> "lib.digit.ascii_gate" [label="next character exists", kind="LOCAL_CONTROL"];
+  "lib.digit.ascii_value" -> "lib.digit.nil" [label="all ASCII characters written", kind="LOCAL_CONTROL"];
+  "lib.digit.nil" -> "lib.digit.out" [label="write NUL without postincrement", kind="DATA_WRITE"];
+  "lib.digit.nil" -> "lib.digit.return" [label="return current lx", kind="RETURN_DATA"];
+  "lib.digit.overflow2" -> "lib.digit.out" [label="write NUL at old lx", kind="DATA_WRITE"];
+  "lib.digit.overflow2" -> "lib.digit.overflow1" [label="postincrement then fall through", kind="LOCAL_CONTROL"];
+  "lib.digit.overflow1" -> "lib.digit.return" [label="return full demand", kind="RETURN_DATA"];
+}

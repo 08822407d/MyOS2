@@ -1,0 +1,1299 @@
+{
+  "task_id": "MYOS2-LEAD-002-CORE-CHECK-01",
+  "track_id": "MYOS2-LEAD-002",
+  "followup_id": "CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168",
+  "executor_identity": "MYOS2-LEAD-002-CHAT-EXEC-31",
+  "conversation_display_name": "MYOS2-A-C12d 代码分析执行",
+  "produced_by": "GPT-6.2",
+  "model_per_owner": "GPT-6.2 Sol＋Extra／次一档＋高推理",
+  "actual_backend_model": "UNATTESTED",
+  "actual_reasoning_effort": "UNATTESTED",
+  "date": "2026-11-30",
+  "date_timezone": "Asia/Shanghai",
+  "phase": 2,
+  "base_snapshot": "time（分支名）",
+  "source_pin_short12": "a039d9803ade",
+  "direct_master_short12": "e8e60cd19540",
+  "lead_pin_short12": "7a6da85cabe1",
+  "execution_parent_short12": "c645b279a8cf",
+  "record_type": "bounded_static_wrapper_model",
+  "status": "PREPARED_PENDING_ACTUAL_G04",
+  "D00": [],
+  "mainline_acceptance": "PENDING",
+  "actual_G04": "PENDING_POST_PUBLICATION",
+  "full_local_P9": "NOT_RUN",
+  "GIVEN": {
+    "rowsize": [
+      16,
+      32,
+      24
+    ],
+    "len_max": 63,
+    "groupsize": 1,
+    "IN_byte": "0x41",
+    "ptr": "IN+0",
+    "level": "<7>",
+    "prefix_str": "hex: ",
+    "linebuf_capacity": 131
+  },
+  "helper_reused_from_167": {
+    "reviewed_batch": "167",
+    "technical_scope": "hex_dump_to_buffer bounded helper behavior only",
+    "ascii_true_return": "ascii_column + linelen",
+    "ascii_false_nonzero_return": "3 * linelen - 1",
+    "nul_termination": "helper nil path writes linebuf[lx]='\\\\0'; wrapper consumes C string",
+    "P6_recounted": 0
+  },
+  "wrapper_rules": {
+    "rowsize_normalization": "rowsize not in {16,32} becomes 16",
+    "loop": "for (i=0; i<len; i+=rowsize)",
+    "linelen": "min(remaining,rowsize)",
+    "remaining": "remaining -= rowsize (not linelen)",
+    "pointer": "ptr+i",
+    "linebuf": "unsigned char[131]",
+    "helper_return_consumed": false,
+    "printk_calls_per_iteration": 1,
+    "printk_return_consumed": false
+  },
+  "types": {
+    "len": "size_t",
+    "remaining": "int",
+    "i": "int",
+    "rowsize": "int",
+    "linelen": "int",
+    "groupsize": "int",
+    "linebuf": "unsigned char[131]",
+    "helper_parameter": "char *linebuf",
+    "helper_return": "int",
+    "printk_return": "int",
+    "prefix_type": "int"
+  },
+  "prefix_routes": {
+    "DUMP_PREFIX_NONE": {
+      "value": 0,
+      "explicit_case": false,
+      "route": "default",
+      "format": "\"%s%s%s\\n\""
+    },
+    "DUMP_PREFIX_ADDRESS": {
+      "value": 1,
+      "route": "ADDRESS",
+      "format": "\"%s%s%p: %s\\n\""
+    },
+    "DUMP_PREFIX_OFFSET": {
+      "value": 2,
+      "route": "OFFSET",
+      "format": "\"%s%s%.8x: %s\\n\""
+    },
+    "unknown": {
+      "value": 99,
+      "route": "default",
+      "format": "\"%s%s%s\\n\""
+    }
+  },
+  "source_index": [
+    {
+      "key": "H",
+      "path": "mykernel/lib/digit/hexdump.c",
+      "blob_short12": "44e5a2adf92a",
+      "bytes": 8661,
+      "lf": 295,
+      "physical_lines": 295,
+      "eof": "LF",
+      "crlf": 0,
+      "independent_git_blob_sha1_match": true
+    },
+    {
+      "key": "K",
+      "path": "mykernel/include/linux/debug/printk.h",
+      "blob_short12": "def2a49f2b8f",
+      "bytes": 8011,
+      "lf": 240,
+      "physical_lines": 241,
+      "eof": "NONE",
+      "crlf": 0,
+      "independent_git_blob_sha1_match": true
+    },
+    {
+      "key": "M",
+      "path": "mykernel/include/linux/kernel/minmax.h",
+      "blob_short12": "d22095ba1acc",
+      "bytes": 4681,
+      "lf": 162,
+      "physical_lines": 162,
+      "eof": "LF",
+      "crlf": 0,
+      "independent_git_blob_sha1_match": true
+    },
+    {
+      "key": "X",
+      "path": "mykernel/include/linux/kernel/export.h",
+      "blob_short12": "139abb47cb01",
+      "bytes": 5548,
+      "lf": 162,
+      "physical_lines": 162,
+      "eof": "LF",
+      "crlf": 0,
+      "independent_git_blob_sha1_match": true
+    },
+    {
+      "key": "C",
+      "path": "mykernel/scripts/options_flags.cmake",
+      "blob_short12": "6019436417ad",
+      "bytes": 2658,
+      "lf": 84,
+      "physical_lines": 85,
+      "eof": "NONE",
+      "crlf": 0,
+      "independent_git_blob_sha1_match": true
+    }
+  ],
+  "formal_windows": [
+    {
+      "id": "E001",
+      "path": "mykernel/lib/digit/hexdump.c",
+      "symbol": "print_hex_dump",
+      "contract_range": "263–267",
+      "quote_range": "267–267",
+      "quote": "\tconst u8 *ptr = buf;",
+      "line_count": 1,
+      "blob_short12": "44e5a2adf92a",
+      "line_endings": [
+        "LF"
+      ]
+    },
+    {
+      "id": "E002",
+      "path": "mykernel/lib/digit/hexdump.c",
+      "symbol": "print_hex_dump",
+      "contract_range": "268–272",
+      "quote_range": "268–272",
+      "quote": "\tint i, linelen, remaining = len;\n\tunsigned char linebuf[32 * 3 + 2 + 32 + 1];\n\n\tif (rowsize != 16 && rowsize != 32)\n\t\trowsize = 16;",
+      "line_count": 5,
+      "blob_short12": "44e5a2adf92a",
+      "line_endings": [
+        "LF",
+        "LF",
+        "LF",
+        "LF",
+        "LF"
+      ]
+    },
+    {
+      "id": "E003",
+      "path": "mykernel/lib/digit/hexdump.c",
+      "symbol": "print_hex_dump",
+      "contract_range": "274–278",
+      "quote_range": "274–278",
+      "quote": "\tfor (i = 0; i < len; i += rowsize) {\n\t\tlinelen = min(remaining, rowsize);\n\t\tremaining -= rowsize;\n\n\t\thex_dump_to_buffer(ptr + i, linelen, rowsize, groupsize,",
+      "line_count": 5,
+      "blob_short12": "44e5a2adf92a",
+      "line_endings": [
+        "LF",
+        "LF",
+        "LF",
+        "LF",
+        "LF"
+      ]
+    },
+    {
+      "id": "E004",
+      "path": "mykernel/lib/digit/hexdump.c",
+      "symbol": "print_hex_dump",
+      "contract_range": "279–283",
+      "quote_range": "279–283",
+      "quote": "\t\t\t\t   linebuf, sizeof(linebuf), ascii);\n\n\t\tswitch (prefix_type) {\n\t\tcase DUMP_PREFIX_ADDRESS:\n\t\t\tprintk(\"%s%s%p: %s\\n\",",
+      "line_count": 5,
+      "blob_short12": "44e5a2adf92a",
+      "line_endings": [
+        "LF",
+        "LF",
+        "LF",
+        "LF",
+        "LF"
+      ]
+    },
+    {
+      "id": "E005",
+      "path": "mykernel/lib/digit/hexdump.c",
+      "symbol": "print_hex_dump",
+      "contract_range": "284–288",
+      "quote_range": "284–288",
+      "quote": "\t\t\t\t   level, prefix_str, ptr + i, linebuf);\n\t\t\tbreak;\n\t\tcase DUMP_PREFIX_OFFSET:\n\t\t\tprintk(\"%s%s%.8x: %s\\n\", level, prefix_str, i, linebuf);\n\t\t\tbreak;",
+      "line_count": 5,
+      "blob_short12": "44e5a2adf92a",
+      "line_endings": [
+        "LF",
+        "LF",
+        "LF",
+        "LF",
+        "LF"
+      ]
+    },
+    {
+      "id": "E006",
+      "path": "mykernel/lib/digit/hexdump.c",
+      "symbol": "print_hex_dump",
+      "contract_range": "289–293",
+      "quote_range": "289–293",
+      "quote": "\t\tdefault:\n\t\t\tprintk(\"%s%s%s\\n\", level, prefix_str, linebuf);\n\t\t\tbreak;\n\t\t}\n\t}",
+      "line_count": 5,
+      "blob_short12": "44e5a2adf92a",
+      "line_endings": [
+        "LF",
+        "LF",
+        "LF",
+        "LF",
+        "LF"
+      ]
+    },
+    {
+      "id": "E007",
+      "path": "mykernel/lib/digit/hexdump.c",
+      "symbol": "print_hex_dump",
+      "contract_range": "294–295",
+      "quote_range": "291–293",
+      "quote": "\t\t\tbreak;\n\t\t}\n\t}",
+      "line_count": 3,
+      "blob_short12": "44e5a2adf92a",
+      "line_endings": [
+        "LF",
+        "LF",
+        "LF"
+      ]
+    },
+    {
+      "id": "E010",
+      "path": "mykernel/include/linux/kernel/minmax.h",
+      "symbol": "__cmp",
+      "contract_range": "29–33",
+      "quote_range": "28–28",
+      "quote": "\t#define __cmp(x, y, op)\t((x) op (y) ? (x) : (y))",
+      "line_count": 1,
+      "blob_short12": "d22095ba1acc",
+      "line_endings": [
+        "LF"
+      ]
+    },
+    {
+      "id": "E011",
+      "path": "mykernel/include/linux/kernel/minmax.h",
+      "symbol": "__cmp_once",
+      "contract_range": "34–35",
+      "quote_range": "30–34",
+      "quote": "\t#define __cmp_once(x, y, unique_x, unique_y, op) ({\t\\\n\t\t\t\ttypeof(x) unique_x = (x);\t\t\t\t\\\n\t\t\t\ttypeof(y) unique_y = (y);\t\t\t\t\\\n\t\t\t\t__cmp(unique_x, unique_y, op);\t\t\t\\\n\t\t\t})",
+      "line_count": 5,
+      "blob_short12": "d22095ba1acc",
+      "line_endings": [
+        "LF",
+        "LF",
+        "LF",
+        "LF",
+        "LF"
+      ]
+    },
+    {
+      "id": "E012",
+      "path": "mykernel/include/linux/kernel/minmax.h",
+      "symbol": "min",
+      "contract_range": "51–52",
+      "quote_range": "51–51",
+      "quote": "\t#define min(x, y)\t__cmp(x, y, <)",
+      "line_count": 1,
+      "blob_short12": "d22095ba1acc",
+      "line_endings": [
+        "LF"
+      ]
+    },
+    {
+      "id": "E013",
+      "path": "mykernel/include/linux/kernel/export.h",
+      "symbol": "EXPORT_SYMBOL",
+      "contract_range": "5–8",
+      "quote_range": "5–5",
+      "quote": "\t#define EXPORT_SYMBOL(sym)",
+      "line_count": 1,
+      "blob_short12": "139abb47cb01",
+      "line_endings": [
+        "LF"
+      ]
+    },
+    {
+      "id": "E019",
+      "path": "mykernel/lib/digit/hexdump.c",
+      "symbol": "hex_dump_to_buffer",
+      "contract_range": "130–134",
+      "quote_range": "133–134",
+      "quote": "\tconst u8 *ptr = buf;\n\tint ngroups;",
+      "line_count": 2,
+      "blob_short12": "44e5a2adf92a",
+      "line_endings": [
+        "LF",
+        "LF"
+      ]
+    }
+  ],
+  "ordinary_locators": [
+    {
+      "id": "E008",
+      "path": "mykernel/include/linux/debug/printk.h",
+      "symbol": "DUMP_PREFIX_NONE",
+      "range": "228–230",
+      "quote": "\t\tDUMP_PREFIX_NONE,\n\t\tDUMP_PREFIX_ADDRESS,\n\t\tDUMP_PREFIX_OFFSET",
+      "purpose": "活动DUMP_PREFIX枚举声明；非定义体，不计P6"
+    },
+    {
+      "id": "E009",
+      "path": "mykernel/include/linux/debug/printk.h",
+      "symbol": "printk",
+      "range": "109–111",
+      "quote": "\tint vprintk(const char *fmt, va_list args);\n\tasmlinkage __printf(1, 2) __cold\n\tint printk(const char *fmt, ...);",
+      "purpose": "活动printk函数原型；非函数定义体，不计P6"
+    },
+    {
+      "id": "E014",
+      "path": "mykernel/scripts/options_flags.cmake",
+      "symbol": "CMAKE_C_FLAGS",
+      "range": "39–43",
+      "purpose": "CMake赋值/编译配置定位；非函数/宏定义体，不计P6"
+    },
+    {
+      "id": "E015",
+      "path": "mykernel/scripts/options_flags.cmake",
+      "symbol": "CMAKE_C_FLAGS",
+      "range": "47–51",
+      "purpose": "CMake赋值/编译配置定位；非函数/宏定义体，不计P6"
+    },
+    {
+      "id": "E016",
+      "path": "mykernel/scripts/options_flags.cmake",
+      "symbol": "CMAKE_C_FLAGS",
+      "range": "58–62",
+      "purpose": "CMake赋值/编译配置定位；非函数/宏定义体，不计P6"
+    },
+    {
+      "id": "E017",
+      "path": "mykernel/scripts/options_flags.cmake",
+      "symbol": "CMAKE_C_FLAGS",
+      "range": "63–67",
+      "purpose": "CMake赋值/编译配置定位；非函数/宏定义体，不计P6"
+    },
+    {
+      "id": "E018",
+      "path": "mykernel/scripts/options_flags.cmake",
+      "symbol": "CMAKE_C_FLAGS",
+      "range": "68–70",
+      "purpose": "CMake赋值/编译配置定位；非函数/宏定义体，不计P6"
+    }
+  ],
+  "supplementary_locators": [
+    {
+      "id": "S01",
+      "path": "mykernel/lib/digit/hexdump.c",
+      "range": "1–20",
+      "purpose": "确认hexdump.c包含minmax.h与export.h；不计P6",
+      "quote": "// SPDX-License-Identifier: GPL-2.0-only\n/*\n * lib/hexdump.c\n */\n\n#include <linux/kernel/types.h>\n#include <linux/kernel/ctype.h>\n#include <linux/lib/errno.h>\n#include <linux/kernel/kernel.h>\n#include <linux/kernel/minmax.h>\n#include <linux/kernel/export.h>\n#include <asm-generic/unaligned.h>\n\n\n#include <linux/kernel/log2.h>\n\nconst char hex_asc[] = \"0123456789abcdef\";\nEXPORT_SYMBOL(hex_asc);\nconst char hex_asc_upper[] = \"0123456789ABCDEF\";\nEXPORT_SYMBOL(hex_asc_upper);"
+    },
+    {
+      "id": "S02",
+      "path": "mykernel/lib/digit/hexdump.c",
+      "range": "130–132",
+      "purpose": "hex_dump_to_buffer函数签名与char *linebuf形参；类型对照，不计P6",
+      "quote": "int\nhex_dump_to_buffer(const void *buf, size_t len, int rowsize,\n\t\tint groupsize, char *linebuf, size_t linebuflen, bool ascii) {"
+    },
+    {
+      "id": "S03",
+      "path": "mykernel/lib/digit/hexdump.c",
+      "range": "263–266",
+      "purpose": "print_hex_dump函数签名；确认rowsize/len等形参，不计P6",
+      "quote": "void\nprint_hex_dump(const char *level, const char *prefix_str,\n\t\tint prefix_type, int rowsize, int groupsize,\n\t\tconst void *buf, size_t len, bool ascii) {"
+    },
+    {
+      "id": "S04",
+      "path": "mykernel/lib/digit/hexdump.c",
+      "range": "295",
+      "purpose": "EXPORT_SYMBOL(print_hex_dump)调用位于函数定义体外；不计P6",
+      "quote": "EXPORT_SYMBOL(print_hex_dump);"
+    },
+    {
+      "id": "S05",
+      "path": "mykernel/include/linux/debug/printk.h",
+      "range": "232–239",
+      "purpose": "被注释的helper/print_hex_dump/print_hex_dump_bytes原型；不计P6",
+      "quote": "\t// extern void hex_dump_to_buffer(const void *buf, size_t len,\n\t// \t\t\t       int rowsize, int groupsize,\n\t// \t\t\t       char *linebuf, size_t linebuflen, bool ascii);\n\t// extern void print_hex_dump(const char *level, const char *prefix_str,\n\t// \t\t\t   int prefix_type, int rowsize, int groupsize,\n\t// \t\t\t   const void *buf, size_t len, bool ascii);\n\t// extern void print_hex_dump_bytes(const char *prefix_str, int prefix_type,\n\t// \t\t\t\t const void *buf, size_t len);"
+    },
+    {
+      "id": "S06",
+      "path": "mykernel/include/linux/kernel/minmax.h",
+      "range": "29–35",
+      "purpose": "保留237原E010/E011定位范围，说明其与实际__cmp/__cmp_once定义边界不符；不计P6",
+      "quote": "\n\t#define __cmp_once(x, y, unique_x, unique_y, op) ({\t\\\n\t\t\t\ttypeof(x) unique_x = (x);\t\t\t\t\\\n\t\t\t\ttypeof(y) unique_y = (y);\t\t\t\t\\\n\t\t\t\t__cmp(unique_x, unique_y, op);\t\t\t\\\n\t\t\t})\n"
+    },
+    {
+      "id": "S07",
+      "path": "mykernel/include/linux/kernel/export.h",
+      "range": "5–8",
+      "purpose": "保留237原E013范围；仅第5行定义EXPORT_SYMBOL，其余为相邻兄弟宏；不计P6",
+      "quote": "\t#define EXPORT_SYMBOL(sym)\n\t#define EXPORT_SYMBOL_GPL(sym)\n\t#define EXPORT_SYMBOL_NS(sym, ns)\n\t#define EXPORT_SYMBOL_NS_GPL(sym, ns)"
+    },
+    {
+      "id": "S08",
+      "path": "mykernel/scripts/options_flags.cmake",
+      "range": "52",
+      "purpose": "-Wextra在此文件中为注释，不推断最终全局警告配置；不计P6",
+      "quote": "# -Wextra"
+    }
+  ],
+  "cases": [
+    {
+      "id": "H168_01",
+      "scenario": "A",
+      "given": {
+        "rowsize_input": 16,
+        "len": 0,
+        "prefix_type": 0,
+        "ascii": false,
+        "groupsize": 1,
+        "IN_byte": "0x41",
+        "IN_length": 0,
+        "ptr": "IN+0",
+        "level": "<7>",
+        "prefix_str": "hex: ",
+        "linebuf_capacity": 131
+      },
+      "rowsize_effective": 16,
+      "rowsize_normalized": false,
+      "ascii_column": 49,
+      "linelen_sequence": [],
+      "remaining_after_each": [],
+      "i_sequence": [],
+      "final_i": 0,
+      "final_remaining": 0,
+      "iterations": [],
+      "helper_calls": 0,
+      "printk_calls": 0,
+      "linebuf_uninitialized_and_unread": true
+    },
+    {
+      "id": "H168_02",
+      "scenario": "A",
+      "given": {
+        "rowsize_input": 16,
+        "len": 16,
+        "prefix_type": 0,
+        "ascii": true,
+        "groupsize": 1,
+        "IN_byte": "0x41",
+        "IN_length": 16,
+        "ptr": "IN+0",
+        "level": "<7>",
+        "prefix_str": "hex: ",
+        "linebuf_capacity": 131
+      },
+      "rowsize_effective": 16,
+      "rowsize_normalized": false,
+      "ascii_column": 49,
+      "linelen_sequence": [
+        16
+      ],
+      "remaining_after_each": [
+        0
+      ],
+      "i_sequence": [
+        0
+      ],
+      "final_i": 16,
+      "final_remaining": 0,
+      "iterations": [
+        {
+          "i": 0,
+          "ptr_offset": 0,
+          "linelen": 16,
+          "remaining_after": 0,
+          "helper_return": 65,
+          "linebuf_content": "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41  AAAAAAAAAAAAAAAA",
+          "linebuf_chars": 65,
+          "nul_offset": 65,
+          "required_bytes": 66,
+          "capacity": 131,
+          "capacity_slack": 65,
+          "prefix_route": "DEFAULT",
+          "printk_format": "%s%s%s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41  AAAAAAAAAAAAAAAA"
+          ],
+          "offset_formatted": null,
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        }
+      ],
+      "helper_calls": 1,
+      "printk_calls": 1,
+      "linebuf_uninitialized_and_unread": false
+    },
+    {
+      "id": "H168_03",
+      "scenario": "B",
+      "given": {
+        "rowsize_input": 16,
+        "len": 17,
+        "prefix_type": 2,
+        "ascii": true,
+        "groupsize": 1,
+        "IN_byte": "0x41",
+        "IN_length": 17,
+        "ptr": "IN+0",
+        "level": "<7>",
+        "prefix_str": "hex: ",
+        "linebuf_capacity": 131
+      },
+      "rowsize_effective": 16,
+      "rowsize_normalized": false,
+      "ascii_column": 49,
+      "linelen_sequence": [
+        16,
+        1
+      ],
+      "remaining_after_each": [
+        1,
+        -15
+      ],
+      "i_sequence": [
+        0,
+        16
+      ],
+      "final_i": 32,
+      "final_remaining": -15,
+      "iterations": [
+        {
+          "i": 0,
+          "ptr_offset": 0,
+          "linelen": 16,
+          "remaining_after": 1,
+          "helper_return": 65,
+          "linebuf_content": "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41  AAAAAAAAAAAAAAAA",
+          "linebuf_chars": 65,
+          "nul_offset": 65,
+          "required_bytes": 66,
+          "capacity": 131,
+          "capacity_slack": 65,
+          "prefix_route": "OFFSET",
+          "printk_format": "%s%s%.8x: %s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            0,
+            "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41  AAAAAAAAAAAAAAAA"
+          ],
+          "offset_formatted": "00000000",
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        },
+        {
+          "i": 16,
+          "ptr_offset": 16,
+          "linelen": 1,
+          "remaining_after": -15,
+          "helper_return": 50,
+          "linebuf_content": "41                                               A",
+          "linebuf_chars": 50,
+          "nul_offset": 50,
+          "required_bytes": 51,
+          "capacity": 131,
+          "capacity_slack": 80,
+          "prefix_route": "OFFSET",
+          "printk_format": "%s%s%.8x: %s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            16,
+            "41                                               A"
+          ],
+          "offset_formatted": "00000010",
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        }
+      ],
+      "helper_calls": 2,
+      "printk_calls": 2,
+      "linebuf_uninitialized_and_unread": false
+    },
+    {
+      "id": "H168_04",
+      "scenario": "B",
+      "given": {
+        "rowsize_input": 16,
+        "len": 31,
+        "prefix_type": 1,
+        "ascii": false,
+        "groupsize": 1,
+        "IN_byte": "0x41",
+        "IN_length": 31,
+        "ptr": "IN+0",
+        "level": "<7>",
+        "prefix_str": "hex: ",
+        "linebuf_capacity": 131
+      },
+      "rowsize_effective": 16,
+      "rowsize_normalized": false,
+      "ascii_column": 49,
+      "linelen_sequence": [
+        16,
+        15
+      ],
+      "remaining_after_each": [
+        15,
+        -1
+      ],
+      "i_sequence": [
+        0,
+        16
+      ],
+      "final_i": 32,
+      "final_remaining": -1,
+      "iterations": [
+        {
+          "i": 0,
+          "ptr_offset": 0,
+          "linelen": 16,
+          "remaining_after": 15,
+          "helper_return": 47,
+          "linebuf_content": "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41",
+          "linebuf_chars": 47,
+          "nul_offset": 47,
+          "required_bytes": 48,
+          "capacity": 131,
+          "capacity_slack": 83,
+          "prefix_route": "ADDRESS",
+          "printk_format": "%s%s%p: %s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            "IN+0",
+            "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41"
+          ],
+          "offset_formatted": null,
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        },
+        {
+          "i": 16,
+          "ptr_offset": 16,
+          "linelen": 15,
+          "remaining_after": -1,
+          "helper_return": 44,
+          "linebuf_content": "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41",
+          "linebuf_chars": 44,
+          "nul_offset": 44,
+          "required_bytes": 45,
+          "capacity": 131,
+          "capacity_slack": 86,
+          "prefix_route": "ADDRESS",
+          "printk_format": "%s%s%p: %s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            "IN+16",
+            "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41"
+          ],
+          "offset_formatted": null,
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        }
+      ],
+      "helper_calls": 2,
+      "printk_calls": 2,
+      "linebuf_uninitialized_and_unread": false
+    },
+    {
+      "id": "H168_05",
+      "scenario": "C",
+      "given": {
+        "rowsize_input": 32,
+        "len": 33,
+        "prefix_type": 1,
+        "ascii": true,
+        "groupsize": 1,
+        "IN_byte": "0x41",
+        "IN_length": 33,
+        "ptr": "IN+0",
+        "level": "<7>",
+        "prefix_str": "hex: ",
+        "linebuf_capacity": 131
+      },
+      "rowsize_effective": 32,
+      "rowsize_normalized": false,
+      "ascii_column": 97,
+      "linelen_sequence": [
+        32,
+        1
+      ],
+      "remaining_after_each": [
+        1,
+        -31
+      ],
+      "i_sequence": [
+        0,
+        32
+      ],
+      "final_i": 64,
+      "final_remaining": -31,
+      "iterations": [
+        {
+          "i": 0,
+          "ptr_offset": 0,
+          "linelen": 32,
+          "remaining_after": 1,
+          "helper_return": 129,
+          "linebuf_content": "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41  AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "linebuf_chars": 129,
+          "nul_offset": 129,
+          "required_bytes": 130,
+          "capacity": 131,
+          "capacity_slack": 1,
+          "prefix_route": "ADDRESS",
+          "printk_format": "%s%s%p: %s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            "IN+0",
+            "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41  AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          ],
+          "offset_formatted": null,
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        },
+        {
+          "i": 32,
+          "ptr_offset": 32,
+          "linelen": 1,
+          "remaining_after": -31,
+          "helper_return": 98,
+          "linebuf_content": "41                                                                                               A",
+          "linebuf_chars": 98,
+          "nul_offset": 98,
+          "required_bytes": 99,
+          "capacity": 131,
+          "capacity_slack": 32,
+          "prefix_route": "ADDRESS",
+          "printk_format": "%s%s%p: %s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            "IN+32",
+            "41                                                                                               A"
+          ],
+          "offset_formatted": null,
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        }
+      ],
+      "helper_calls": 2,
+      "printk_calls": 2,
+      "linebuf_uninitialized_and_unread": false
+    },
+    {
+      "id": "H168_06",
+      "scenario": "C",
+      "given": {
+        "rowsize_input": 32,
+        "len": 63,
+        "prefix_type": 2,
+        "ascii": false,
+        "groupsize": 1,
+        "IN_byte": "0x41",
+        "IN_length": 63,
+        "ptr": "IN+0",
+        "level": "<7>",
+        "prefix_str": "hex: ",
+        "linebuf_capacity": 131
+      },
+      "rowsize_effective": 32,
+      "rowsize_normalized": false,
+      "ascii_column": 97,
+      "linelen_sequence": [
+        32,
+        31
+      ],
+      "remaining_after_each": [
+        31,
+        -1
+      ],
+      "i_sequence": [
+        0,
+        32
+      ],
+      "final_i": 64,
+      "final_remaining": -1,
+      "iterations": [
+        {
+          "i": 0,
+          "ptr_offset": 0,
+          "linelen": 32,
+          "remaining_after": 31,
+          "helper_return": 95,
+          "linebuf_content": "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41",
+          "linebuf_chars": 95,
+          "nul_offset": 95,
+          "required_bytes": 96,
+          "capacity": 131,
+          "capacity_slack": 35,
+          "prefix_route": "OFFSET",
+          "printk_format": "%s%s%.8x: %s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            0,
+            "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41"
+          ],
+          "offset_formatted": "00000000",
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        },
+        {
+          "i": 32,
+          "ptr_offset": 32,
+          "linelen": 31,
+          "remaining_after": -1,
+          "helper_return": 92,
+          "linebuf_content": "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41",
+          "linebuf_chars": 92,
+          "nul_offset": 92,
+          "required_bytes": 93,
+          "capacity": 131,
+          "capacity_slack": 38,
+          "prefix_route": "OFFSET",
+          "printk_format": "%s%s%.8x: %s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            32,
+            "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41"
+          ],
+          "offset_formatted": "00000020",
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        }
+      ],
+      "helper_calls": 2,
+      "printk_calls": 2,
+      "linebuf_uninitialized_and_unread": false
+    },
+    {
+      "id": "H168_07",
+      "scenario": "D",
+      "given": {
+        "rowsize_input": 24,
+        "len": 3,
+        "prefix_type": 0,
+        "ascii": false,
+        "groupsize": 1,
+        "IN_byte": "0x41",
+        "IN_length": 3,
+        "ptr": "IN+0",
+        "level": "<7>",
+        "prefix_str": "hex: ",
+        "linebuf_capacity": 131
+      },
+      "rowsize_effective": 16,
+      "rowsize_normalized": true,
+      "ascii_column": 49,
+      "linelen_sequence": [
+        3
+      ],
+      "remaining_after_each": [
+        -13
+      ],
+      "i_sequence": [
+        0
+      ],
+      "final_i": 16,
+      "final_remaining": -13,
+      "iterations": [
+        {
+          "i": 0,
+          "ptr_offset": 0,
+          "linelen": 3,
+          "remaining_after": -13,
+          "helper_return": 8,
+          "linebuf_content": "41 41 41",
+          "linebuf_chars": 8,
+          "nul_offset": 8,
+          "required_bytes": 9,
+          "capacity": 131,
+          "capacity_slack": 122,
+          "prefix_route": "DEFAULT",
+          "printk_format": "%s%s%s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            "41 41 41"
+          ],
+          "offset_formatted": null,
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        }
+      ],
+      "helper_calls": 1,
+      "printk_calls": 1,
+      "linebuf_uninitialized_and_unread": false
+    },
+    {
+      "id": "H168_08",
+      "scenario": "D",
+      "given": {
+        "rowsize_input": 24,
+        "len": 17,
+        "prefix_type": 0,
+        "ascii": true,
+        "groupsize": 1,
+        "IN_byte": "0x41",
+        "IN_length": 17,
+        "ptr": "IN+0",
+        "level": "<7>",
+        "prefix_str": "hex: ",
+        "linebuf_capacity": 131
+      },
+      "rowsize_effective": 16,
+      "rowsize_normalized": true,
+      "ascii_column": 49,
+      "linelen_sequence": [
+        16,
+        1
+      ],
+      "remaining_after_each": [
+        1,
+        -15
+      ],
+      "i_sequence": [
+        0,
+        16
+      ],
+      "final_i": 32,
+      "final_remaining": -15,
+      "iterations": [
+        {
+          "i": 0,
+          "ptr_offset": 0,
+          "linelen": 16,
+          "remaining_after": 1,
+          "helper_return": 65,
+          "linebuf_content": "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41  AAAAAAAAAAAAAAAA",
+          "linebuf_chars": 65,
+          "nul_offset": 65,
+          "required_bytes": 66,
+          "capacity": 131,
+          "capacity_slack": 65,
+          "prefix_route": "DEFAULT",
+          "printk_format": "%s%s%s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            "41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41  AAAAAAAAAAAAAAAA"
+          ],
+          "offset_formatted": null,
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        },
+        {
+          "i": 16,
+          "ptr_offset": 16,
+          "linelen": 1,
+          "remaining_after": -15,
+          "helper_return": 50,
+          "linebuf_content": "41                                               A",
+          "linebuf_chars": 50,
+          "nul_offset": 50,
+          "required_bytes": 51,
+          "capacity": 131,
+          "capacity_slack": 80,
+          "prefix_route": "DEFAULT",
+          "printk_format": "%s%s%s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            "41                                               A"
+          ],
+          "offset_formatted": null,
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        }
+      ],
+      "helper_calls": 2,
+      "printk_calls": 2,
+      "linebuf_uninitialized_and_unread": false
+    },
+    {
+      "id": "H168_09",
+      "scenario": "E",
+      "given": {
+        "rowsize_input": 16,
+        "len": 1,
+        "prefix_type": 0,
+        "ascii": false,
+        "groupsize": 1,
+        "IN_byte": "0x41",
+        "IN_length": 1,
+        "ptr": "IN+0",
+        "level": "<7>",
+        "prefix_str": "hex: ",
+        "linebuf_capacity": 131
+      },
+      "rowsize_effective": 16,
+      "rowsize_normalized": false,
+      "ascii_column": 49,
+      "linelen_sequence": [
+        1
+      ],
+      "remaining_after_each": [
+        -15
+      ],
+      "i_sequence": [
+        0
+      ],
+      "final_i": 16,
+      "final_remaining": -15,
+      "iterations": [
+        {
+          "i": 0,
+          "ptr_offset": 0,
+          "linelen": 1,
+          "remaining_after": -15,
+          "helper_return": 2,
+          "linebuf_content": "41",
+          "linebuf_chars": 2,
+          "nul_offset": 2,
+          "required_bytes": 3,
+          "capacity": 131,
+          "capacity_slack": 128,
+          "prefix_route": "DEFAULT",
+          "printk_format": "%s%s%s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            "41"
+          ],
+          "offset_formatted": null,
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        }
+      ],
+      "helper_calls": 1,
+      "printk_calls": 1,
+      "linebuf_uninitialized_and_unread": false
+    },
+    {
+      "id": "H168_10",
+      "scenario": "E",
+      "given": {
+        "rowsize_input": 16,
+        "len": 1,
+        "prefix_type": 1,
+        "ascii": false,
+        "groupsize": 1,
+        "IN_byte": "0x41",
+        "IN_length": 1,
+        "ptr": "IN+0",
+        "level": "<7>",
+        "prefix_str": "hex: ",
+        "linebuf_capacity": 131
+      },
+      "rowsize_effective": 16,
+      "rowsize_normalized": false,
+      "ascii_column": 49,
+      "linelen_sequence": [
+        1
+      ],
+      "remaining_after_each": [
+        -15
+      ],
+      "i_sequence": [
+        0
+      ],
+      "final_i": 16,
+      "final_remaining": -15,
+      "iterations": [
+        {
+          "i": 0,
+          "ptr_offset": 0,
+          "linelen": 1,
+          "remaining_after": -15,
+          "helper_return": 2,
+          "linebuf_content": "41",
+          "linebuf_chars": 2,
+          "nul_offset": 2,
+          "required_bytes": 3,
+          "capacity": 131,
+          "capacity_slack": 128,
+          "prefix_route": "ADDRESS",
+          "printk_format": "%s%s%p: %s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            "IN+0",
+            "41"
+          ],
+          "offset_formatted": null,
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        }
+      ],
+      "helper_calls": 1,
+      "printk_calls": 1,
+      "linebuf_uninitialized_and_unread": false
+    },
+    {
+      "id": "H168_11",
+      "scenario": "E",
+      "given": {
+        "rowsize_input": 16,
+        "len": 1,
+        "prefix_type": 2,
+        "ascii": false,
+        "groupsize": 1,
+        "IN_byte": "0x41",
+        "IN_length": 1,
+        "ptr": "IN+0",
+        "level": "<7>",
+        "prefix_str": "hex: ",
+        "linebuf_capacity": 131
+      },
+      "rowsize_effective": 16,
+      "rowsize_normalized": false,
+      "ascii_column": 49,
+      "linelen_sequence": [
+        1
+      ],
+      "remaining_after_each": [
+        -15
+      ],
+      "i_sequence": [
+        0
+      ],
+      "final_i": 16,
+      "final_remaining": -15,
+      "iterations": [
+        {
+          "i": 0,
+          "ptr_offset": 0,
+          "linelen": 1,
+          "remaining_after": -15,
+          "helper_return": 2,
+          "linebuf_content": "41",
+          "linebuf_chars": 2,
+          "nul_offset": 2,
+          "required_bytes": 3,
+          "capacity": 131,
+          "capacity_slack": 128,
+          "prefix_route": "OFFSET",
+          "printk_format": "%s%s%.8x: %s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            0,
+            "41"
+          ],
+          "offset_formatted": "00000000",
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        }
+      ],
+      "helper_calls": 1,
+      "printk_calls": 1,
+      "linebuf_uninitialized_and_unread": false
+    },
+    {
+      "id": "H168_12",
+      "scenario": "E",
+      "given": {
+        "rowsize_input": 16,
+        "len": 1,
+        "prefix_type": 99,
+        "ascii": false,
+        "groupsize": 1,
+        "IN_byte": "0x41",
+        "IN_length": 1,
+        "ptr": "IN+0",
+        "level": "<7>",
+        "prefix_str": "hex: ",
+        "linebuf_capacity": 131
+      },
+      "rowsize_effective": 16,
+      "rowsize_normalized": false,
+      "ascii_column": 49,
+      "linelen_sequence": [
+        1
+      ],
+      "remaining_after_each": [
+        -15
+      ],
+      "i_sequence": [
+        0
+      ],
+      "final_i": 16,
+      "final_remaining": -15,
+      "iterations": [
+        {
+          "i": 0,
+          "ptr_offset": 0,
+          "linelen": 1,
+          "remaining_after": -15,
+          "helper_return": 2,
+          "linebuf_content": "41",
+          "linebuf_chars": 2,
+          "nul_offset": 2,
+          "required_bytes": 3,
+          "capacity": 131,
+          "capacity_slack": 128,
+          "prefix_route": "DEFAULT",
+          "printk_format": "%s%s%s\\n",
+          "printk_args": [
+            "<7>",
+            "hex: ",
+            "41"
+          ],
+          "offset_formatted": null,
+          "helper_return_consumed": false,
+          "printk_return_consumed": false
+        }
+      ],
+      "helper_calls": 1,
+      "printk_calls": 1,
+      "linebuf_uninitialized_and_unread": false
+    }
+  ],
+  "counts": {
+    "scenarios": 5,
+    "cases": 12,
+    "loop_iterations": 16,
+    "helper_calls": 16,
+    "printk_calls": 16,
+    "formal_P2_P6_windows": 12,
+    "ordinary_fixed_locators": 7,
+    "supplementary_locators": 8,
+    "max_linebuf_chars": 129,
+    "max_required_bytes_with_NUL": 130,
+    "min_capacity_slack_bytes": 1,
+    "route_counts": {
+      "DEFAULT": 6,
+      "OFFSET": 5,
+      "ADDRESS": 5
+    }
+  },
+  "cross_checks": {
+    "case_rows": 12,
+    "linelen_and_remaining_match_contract": true,
+    "all_given_len_le_63": true,
+    "all_helper_calls_equal_printk_calls": true,
+    "all_linebuf_required_le_131": true,
+    "no_helper_call_for_zero_len": true
+  },
+  "dot_summary": {
+    "nodes": 160,
+    "edges": 148,
+    "clusters": 12,
+    "graphviz_executed": false
+  }
+}

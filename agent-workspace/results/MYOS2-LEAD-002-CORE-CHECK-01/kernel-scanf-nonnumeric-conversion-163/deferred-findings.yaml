@@ -1,0 +1,70 @@
+{
+  "task_id": "MYOS2-LEAD-002-CORE-CHECK-01",
+  "track_id": "MYOS2-LEAD-002",
+  "executor_identity": "MYOS2-LEAD-002-CHAT-EXEC-28",
+  "followup_id": "CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163",
+  "D00": [],
+  "source_pin_short12": "a039d9803ade",
+  "read_channel": "GitHub connector; bounded source model",
+  "mainline_acceptance": "PENDING",
+  "actual_G04": "PENDING_POST_PUBLICATION",
+  "full_local_P9": "NOT_RUN",
+  "prior_closures": {
+    "R161_01": "CLOSED_DOCUMENTATION_ONLY",
+    "R161_02": "CLOSED_DOCUMENTATION_ONLY",
+    "batch161_composite": "PASS_PENDING_LOCAL",
+    "original161": "RETURN_PRESERVED",
+    "batch162": "PASS_PENDING_LOCAL",
+    "R159_R123_R152_R155_R158": "PRESERVED"
+  },
+  "items": [
+    {
+      "qualified_id": "CORE-USER-PRINTF-INTEGER-FORMAT-92::PF92-F03",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "R92-S01原条件候选，长宽中间有符号算术；本次短宽不关闭",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-USER-PRINTF-INTEGER-FORMAT-92::PF92-U01",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "原极端值/位域边界保留",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-USER-PRINTF-INTEGER-FORMAT-92::PF92-U02",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "真实变参ABI缺口保留",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-USER-PRINTF-STRING-POINTER-93::SP93-U06",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "原输出消费者/对象/变参未知",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-USER-PRINTF-STRING-POINTER-93::SP93-U08",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "原ctype/后缀对象范围未知，R93-S03保留",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-USER-PRINTK-FORMAT-BUFFER-94::PK94-U06",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "日志前缀数值/连续对象，R94-S01保留",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163::SN163-BINDING",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "真实宏/DEBUG/ABI/链接/ASM、格式/输入/目标对象生产及运行未证",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163::SN163-NUMERIC",
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "数字转换、长宽及真实输入范围不在本包",
+      "owner_action_now": "none"
+    }
+  ]
+}

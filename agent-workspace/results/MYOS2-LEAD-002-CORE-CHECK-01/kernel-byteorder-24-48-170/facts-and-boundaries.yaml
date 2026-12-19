@@ -1,0 +1,5276 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-BYTEORDER-24-48-170
+conversation_display_name: MYOS2-A-X14a 代码分析执行
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-33
+published_by: MYOS2-A-X14
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+client_selected_model: gpt-6.2-sol
+client_selected_reasoning_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+date: '2026-12-01'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+status: final
+record_type: bounded_facts_and_boundaries_170
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/00-work-order.md
+- agent-workspace/lead/MYOS2-LEAD-002/240-kernel-byteorder-24-48-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-HEX-GROUPED-FORMAT-169-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/237a-168-evidence-window-clarification.md
+- agent-workspace/lead/MYOS2-LEAD-002/239-codex-local-migration/02-model-collaboration.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/MANIFEST.md
+- mykernel/include/linux/kernel/asm-generic/unaligned.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/uapi/linux/types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- agent-workspace/conventions.md
+- mykernel/scripts/options_flags.cmake
+- mykernel/debug/panic.c
+- mykernel/lib/digit/hexdump.c
+- mykernel/lib/printf/vsprintf.c
+- mykernel/include/linux/kernel/hex.h
+- mykernel/include/linux/kernel/ctype.h
+- mykernel/lib/ctype.c
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+open_questions: []
+evidence_class: SOURCE_WINDOWS_AND_CONDITIONAL_STATIC_MODEL
+GIVEN:
+  model_class: GIVEN_BOUNDED_STATIC_SOURCE_MODEL
+  byte_bits: 8
+  int_bits: 32
+  u32_bits: 32
+  u64_bits: 64
+  type_bindings:
+    u8: unsigned char
+    u32: unsigned int
+    u64: unsigned long long
+  array_length_bytes: 12
+  pointer_entry_offset: 2
+  case_arrays_independent: true
+  input_output_objects_distinct: true
+  objects_alive_for_all_operations: true
+  row_reset: true
+  pure_read_exterior_bytes: 保留给定对象各自初值，输入未指定其数值
+  out_initial_byte_hex: a5
+  put_readback_on_same_out_object_after_put_returns: true
+  getter_relative_operand_order: UNSPECIFIED
+  host_endian_parameter: UNUSED_BY_SELECTED_EXPLICIT_BYTE_ALGORITHMS
+  scope_text: 每次读写都有完整的三或六个可访问 u8 元素，读回只在写函数返回后进行
+unverified_bindings:
+- id: U170-01
+  title: 类型头实际绑定
+  earliest_locator: O15–O18
+  given: u8/u32/u64 的位宽和无符号基础类型由合同给定。
+  requires_for_runtime_consumption: 实际 include 搜索、条件宏和活动 typedef，预处理、编译及链接证据。
+  disposition: CONDITIONAL_ONLY
+  affects_this_model: false
+- id: U170-02
+  title: 对象、ABI 与机器访问
+  earliest_locator: O02–O13、F01–F13
+  given: 12 个活的 u8 元素，从下标 2 开始，访问足量，给定数组互不别名。
+  requires_for_runtime_consumption: 真实调用方给出的对象生命期、可访问跨度、运行时对齐、目标 ABI、指令和物理访问行为。
+  disposition: CONDITIONAL_ONLY
+  affects_this_model: false
+validation_exclusions:
+  full_local_P9: NOT_RUN
+  project_program_or_script: NOT_RUN
+  preprocessing: NOT_RUN
+  compilation: NOT_RUN
+  linking: NOT_RUN
+  graphviz: NOT_RUN
+  qemu: NOT_RUN
+  actual_hardware_and_device_io: NOT_RUN
+interfaces:
+  BE24.get:
+    outer_symbol: get_unaligned_be24
+    inner_symbol: __get_unaligned_be24
+    return_type: u32
+    outer_parameters: const void *p
+    inner_parameters: const u8 *p
+    outer_definition_lines:
+    - 90
+    - 93
+    inner_definition_lines:
+    - 85
+    - 88
+    outer_body_locator: F02
+    inner_body_locators:
+    - F01
+    outer_signature_locator: O03
+    inner_signature_locator: O02
+    forwarded_arguments:
+    - p
+    outer_passing: BY_VALUE
+  LE24.get:
+    outer_symbol: get_unaligned_le24
+    inner_symbol: __get_unaligned_le24
+    return_type: u32
+    outer_parameters: const void *p
+    inner_parameters: const u8 *p
+    outer_definition_lines:
+    - 100
+    - 103
+    inner_definition_lines:
+    - 95
+    - 98
+    outer_body_locator: F04
+    inner_body_locators:
+    - F03
+    outer_signature_locator: O05
+    inner_signature_locator: O04
+    forwarded_arguments:
+    - p
+    outer_passing: BY_VALUE
+  BE24.put:
+    outer_symbol: put_unaligned_be24
+    inner_symbol: __put_unaligned_be24
+    return_type: void
+    outer_parameters: const u32 val, void *p
+    inner_parameters: const u32 val, u8 *p
+    outer_definition_lines:
+    - 112
+    - 115
+    inner_definition_lines:
+    - 105
+    - 110
+    outer_body_locator: F06
+    inner_body_locators:
+    - F05
+    outer_signature_locator: O07
+    inner_signature_locator: O06
+    forwarded_arguments:
+    - val
+    - p
+    outer_passing: BY_VALUE
+  LE24.put:
+    outer_symbol: put_unaligned_le24
+    inner_symbol: __put_unaligned_le24
+    return_type: void
+    outer_parameters: const u32 val, void *p
+    inner_parameters: const u32 val, u8 *p
+    outer_definition_lines:
+    - 124
+    - 127
+    inner_definition_lines:
+    - 117
+    - 122
+    outer_body_locator: F08
+    inner_body_locators:
+    - F07
+    outer_signature_locator: O09
+    inner_signature_locator: O08
+    forwarded_arguments:
+    - val
+    - p
+    outer_passing: BY_VALUE
+  BE48.get:
+    outer_symbol: get_unaligned_be48
+    inner_symbol: __get_unaligned_be48
+    return_type: u64
+    outer_parameters: const void *p
+    inner_parameters: const u8 *p
+    outer_definition_lines:
+    - 150
+    - 153
+    inner_definition_lines:
+    - 144
+    - 148
+    outer_body_locator: F13
+    inner_body_locators:
+    - F12
+    outer_signature_locator: O13
+    inner_signature_locator: O12
+    forwarded_arguments:
+    - p
+    outer_passing: BY_VALUE
+  BE48.put:
+    outer_symbol: put_unaligned_be48
+    inner_symbol: __put_unaligned_be48
+    return_type: void
+    outer_parameters: const u64 val, void *p
+    inner_parameters: const u64 val, u8 *p
+    outer_definition_lines:
+    - 139
+    - 142
+    inner_definition_lines:
+    - 129
+    - 137
+    outer_body_locator: F11
+    inner_body_locators:
+    - F09
+    - F10
+    outer_signature_locator: O11
+    inner_signature_locator: O10
+    forwarded_arguments:
+    - val
+    - p
+    outer_passing: BY_VALUE
+relations:
+  be24_lanes_high_to_low:
+  - 16
+  - 8
+  - 0
+  le24_lanes_low_to_high:
+  - 0
+  - 8
+  - 16
+  be48_lanes_high_to_low:
+  - 40
+  - 32
+  - 24
+  - 16
+  - 8
+  - 0
+  same_order: read_E(put_E(v)) = v mod 2^w, w = 24 or 48 for the modeled interfaces
+  opposite_order_24: if low-24 digits high-to-low are a,b,c, different-order readback gives c,b,a
+  symmetric_24: opposite-order and same-order values are equal iff a == c
+  write_cast: for these 8-bit u8 elements, store = floor(v / 2^shift) mod 256
+  pairwise_disjoint_objects_for_different_write_instances: true
+  read_write_span_24_half_open:
+  - 2
+  - 5
+  read_write_span_48_half_open:
+  - 2
+  - 8
+  last_write_offset_by_width:
+    24: 4
+    48: 7
+  advancement_after_last_write_by_width:
+    24: 5
+    48: 8
+  u8_promotes_to_int_when: INT_MAX >= U8_MAX = 255 for u8 equal to unsigned char; GIVEN int is 32 bits
+  largest_int_shifted_term_hex: 00ff0000
+  max_be48_high_term_hex: 0000ff0000000000
+  max_or_result_24_hex: 00ffffff
+  max_or_result_48_hex: 0000ffffffffffff
+  p_index_2:
+    BE24:
+      source: p[2]
+      type: int
+      explicit_shift_bits: null
+      context: integer promotion at OR
+    LE24:
+      source: p[2] << 16
+      type: int
+      explicit_shift_bits: 16
+      context: integer promotion before shift
+    BE48:
+      source: (u64)p[2] << 24
+      type: u64
+      explicit_shift_bits: 24
+      context: explicit u64 cast before shift
+cases:
+- id: A01
+  input:
+    type: given_bytes
+    value_hex: 12 34 56
+  objects:
+  - id: A01.IN
+    element_type: u8
+    length: 12
+    initial_supplied_bytes_hex: 12 34 56
+    supplied_intervals_half_open:
+    - - 2
+      - 5
+    initial_values_other_indexes: UNSPECIFIED_BY_GIVEN
+    all_object_elements_unmodified: true
+  operations:
+  - id: A01.1
+    kind: get
+    interface: BE24.get
+    role: given_bytes
+    source_object: A01.IN
+    after_completed_put: null
+    outer_symbol: get_unaligned_be24
+    inner_symbol: __get_unaligned_be24
+    formal_evidence_ids:
+    - F02
+    - F01
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: 12 34 56
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: '12'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000012'
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: '00120000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00120000'
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: '34'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000034'
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: '00003400'
+      converted_for_or_to: int
+      or_operand_value_hex: '00003400'
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: '56'
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: '00000056'
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: '00000056'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000056'
+    expression_type: int
+    or_prefix_results_hex:
+    - '00123400'
+    - '00123456'
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: '00123456'
+    returned_field_width_hex: '123456'
+  - id: A01.2
+    kind: get
+    interface: LE24.get
+    role: given_bytes
+    source_object: A01.IN
+    after_completed_put: null
+    outer_symbol: get_unaligned_le24
+    inner_symbol: __get_unaligned_le24
+    formal_evidence_ids:
+    - F04
+    - F03
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: 12 34 56
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: '12'
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: '00000012'
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: '00000012'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000012'
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: '34'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000034'
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: '00003400'
+      converted_for_or_to: int
+      or_operand_value_hex: '00003400'
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: '56'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000056'
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: '00560000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00560000'
+    expression_type: int
+    or_prefix_results_hex:
+    - '00003412'
+    - '00563412'
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: '00563412'
+    returned_field_width_hex: '563412'
+- id: A02
+  input:
+    type: given_bytes
+    value_hex: 80 ff 01
+  objects:
+  - id: A02.IN
+    element_type: u8
+    length: 12
+    initial_supplied_bytes_hex: 80 ff 01
+    supplied_intervals_half_open:
+    - - 2
+      - 5
+    initial_values_other_indexes: UNSPECIFIED_BY_GIVEN
+    all_object_elements_unmodified: true
+  operations:
+  - id: A02.1
+    kind: get
+    interface: BE24.get
+    role: given_bytes
+    source_object: A02.IN
+    after_completed_put: null
+    outer_symbol: get_unaligned_be24
+    inner_symbol: __get_unaligned_be24
+    formal_evidence_ids:
+    - F02
+    - F01
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: 80 ff 01
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: '80'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 00000080
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: 00800000
+      converted_for_or_to: int
+      or_operand_value_hex: 00800000
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: ff
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000ff
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: 0000ff00
+      converted_for_or_to: int
+      or_operand_value_hex: 0000ff00
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: '01'
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: '00000001'
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: '00000001'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000001'
+    expression_type: int
+    or_prefix_results_hex:
+    - 0080ff00
+    - 0080ff01
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: 0080ff01
+    returned_field_width_hex: 80ff01
+  - id: A02.2
+    kind: get
+    interface: LE24.get
+    role: given_bytes
+    source_object: A02.IN
+    after_completed_put: null
+    outer_symbol: get_unaligned_le24
+    inner_symbol: __get_unaligned_le24
+    formal_evidence_ids:
+    - F04
+    - F03
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: 80 ff 01
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: '80'
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: 00000080
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: 00000080
+      converted_for_or_to: int
+      or_operand_value_hex: 00000080
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: ff
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000ff
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: 0000ff00
+      converted_for_or_to: int
+      or_operand_value_hex: 0000ff00
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: '01'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000001'
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: '00010000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00010000'
+    expression_type: int
+    or_prefix_results_hex:
+    - 0000ff80
+    - 0001ff80
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: 0001ff80
+    returned_field_width_hex: 01ff80
+- id: A03
+  input:
+    type: given_bytes
+    value_hex: 00 a5 00
+  objects:
+  - id: A03.IN
+    element_type: u8
+    length: 12
+    initial_supplied_bytes_hex: 00 a5 00
+    supplied_intervals_half_open:
+    - - 2
+      - 5
+    initial_values_other_indexes: UNSPECIFIED_BY_GIVEN
+    all_object_elements_unmodified: true
+  operations:
+  - id: A03.1
+    kind: get
+    interface: BE24.get
+    role: given_bytes
+    source_object: A03.IN
+    after_completed_put: null
+    outer_symbol: get_unaligned_be24
+    inner_symbol: __get_unaligned_be24
+    formal_evidence_ids:
+    - F02
+    - F01
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: 00 a5 00
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: a5
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000a5
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: 0000a500
+      converted_for_or_to: int
+      or_operand_value_hex: 0000a500
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    expression_type: int
+    or_prefix_results_hex:
+    - 0000a500
+    - 0000a500
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: 0000a500
+    returned_field_width_hex: 00a500
+  - id: A03.2
+    kind: get
+    interface: LE24.get
+    role: given_bytes
+    source_object: A03.IN
+    after_completed_put: null
+    outer_symbol: get_unaligned_le24
+    inner_symbol: __get_unaligned_le24
+    formal_evidence_ids:
+    - F04
+    - F03
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: 00 a5 00
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: a5
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000a5
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: 0000a500
+      converted_for_or_to: int
+      or_operand_value_hex: 0000a500
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    expression_type: int
+    or_prefix_results_hex:
+    - 0000a500
+    - 0000a500
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: 0000a500
+    returned_field_width_hex: 00a500
+- id: B01
+  input:
+    type: u32
+    value_hex: 89abcdef
+  objects:
+  - id: B01.OUT.BE24
+    element_type: u8
+    length: 12
+    initial_fill_hex: a5
+    entry_pointer_designator: '&array[2]'
+    live_through_readbacks: true
+  - id: B01.OUT.LE24
+    element_type: u8
+    length: 12
+    initial_fill_hex: a5
+    entry_pointer_designator: '&array[2]'
+    live_through_readbacks: true
+  operations:
+  - id: B01.1
+    kind: put
+    interface: BE24.put
+    outer_symbol: put_unaligned_be24
+    inner_symbol: __put_unaligned_be24
+    formal_evidence_ids:
+    - F06
+    - F05
+    destination_object: B01.OUT.BE24
+    array_byte_length: 12
+    entry_pointer_offset: 2
+    input_type: u32
+    input_full_width_hex: 89abcdef
+    low_field_bits_hex: abcdef
+    discarded_high_bits_hex: '89'
+    return_type: void
+    element_value_reads: 0
+    byte_assignments: 3
+    write_order: SUCCESSIVE_FULL_EXPRESSIONS
+    writes:
+    - statement_number: 1
+      source_line: 107
+      rhs_type: u32
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 16
+      rhs_full_width_hex: 000089ab
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B01.OUT.BE24
+      previous_byte_hex: a5
+      stored_byte_hex: ab
+      store_array_offset: 2
+      p_postincrement_result_offset: 2
+      p_offset_after_full_expression: 3
+    - statement_number: 2
+      source_line: 108
+      rhs_type: u32
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 8
+      rhs_full_width_hex: 0089abcd
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B01.OUT.BE24
+      previous_byte_hex: a5
+      stored_byte_hex: cd
+      store_array_offset: 3
+      p_postincrement_result_offset: 3
+      p_offset_after_full_expression: 4
+    - statement_number: 3
+      source_line: 109
+      rhs_type: u32
+      operation: UNSHIFTED_VAL
+      shift_bits: 0
+      rhs_full_width_hex: 89abcdef
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B01.OUT.BE24
+      previous_byte_hex: a5
+      stored_byte_hex: ef
+      store_array_offset: 4
+      p_postincrement_result_offset: 4
+      p_offset_after_full_expression: 5
+    last_stored_array_offset: 4
+    inner_p_offset_after_last_full_expression: 5
+    caller_pointer_after_offset: 2
+    last_inner_p_is_in_array: true
+    initial_image_hex: a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5
+    stored_lane_bytes_hex: ab cd ef
+    final_image_hex: a5 a5 ab cd ef a5 a5 a5 a5 a5 a5 a5
+    unchanged_intervals_half_open:
+    - - 0
+      - 2
+    - - 5
+      - 12
+  - id: B01.2
+    kind: get
+    interface: BE24.get
+    role: same_order_readback
+    source_object: B01.OUT.BE24
+    after_completed_put: B01.1
+    outer_symbol: get_unaligned_be24
+    inner_symbol: __get_unaligned_be24
+    formal_evidence_ids:
+    - F02
+    - F01
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: ab cd ef
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: ab
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000ab
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: 00ab0000
+      converted_for_or_to: int
+      or_operand_value_hex: 00ab0000
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: cd
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000cd
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: 0000cd00
+      converted_for_or_to: int
+      or_operand_value_hex: 0000cd00
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: ef
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: 000000ef
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: 000000ef
+      converted_for_or_to: int
+      or_operand_value_hex: 000000ef
+    expression_type: int
+    or_prefix_results_hex:
+    - 00abcd00
+    - 00abcdef
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: 00abcdef
+    returned_field_width_hex: abcdef
+  - id: B01.3
+    kind: get
+    interface: LE24.get
+    role: opposite_order_readback
+    source_object: B01.OUT.BE24
+    after_completed_put: B01.1
+    outer_symbol: get_unaligned_le24
+    inner_symbol: __get_unaligned_le24
+    formal_evidence_ids:
+    - F04
+    - F03
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: ab cd ef
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: ab
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: 000000ab
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: 000000ab
+      converted_for_or_to: int
+      or_operand_value_hex: 000000ab
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: cd
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000cd
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: 0000cd00
+      converted_for_or_to: int
+      or_operand_value_hex: 0000cd00
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: ef
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000ef
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: 00ef0000
+      converted_for_or_to: int
+      or_operand_value_hex: 00ef0000
+    expression_type: int
+    or_prefix_results_hex:
+    - 0000cdab
+    - 00efcdab
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: 00efcdab
+    returned_field_width_hex: efcdab
+  - id: B01.4
+    kind: put
+    interface: LE24.put
+    outer_symbol: put_unaligned_le24
+    inner_symbol: __put_unaligned_le24
+    formal_evidence_ids:
+    - F08
+    - F07
+    destination_object: B01.OUT.LE24
+    array_byte_length: 12
+    entry_pointer_offset: 2
+    input_type: u32
+    input_full_width_hex: 89abcdef
+    low_field_bits_hex: abcdef
+    discarded_high_bits_hex: '89'
+    return_type: void
+    element_value_reads: 0
+    byte_assignments: 3
+    write_order: SUCCESSIVE_FULL_EXPRESSIONS
+    writes:
+    - statement_number: 1
+      source_line: 119
+      rhs_type: u32
+      operation: UNSHIFTED_VAL
+      shift_bits: 0
+      rhs_full_width_hex: 89abcdef
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B01.OUT.LE24
+      previous_byte_hex: a5
+      stored_byte_hex: ef
+      store_array_offset: 2
+      p_postincrement_result_offset: 2
+      p_offset_after_full_expression: 3
+    - statement_number: 2
+      source_line: 120
+      rhs_type: u32
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 8
+      rhs_full_width_hex: 0089abcd
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B01.OUT.LE24
+      previous_byte_hex: a5
+      stored_byte_hex: cd
+      store_array_offset: 3
+      p_postincrement_result_offset: 3
+      p_offset_after_full_expression: 4
+    - statement_number: 3
+      source_line: 121
+      rhs_type: u32
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 16
+      rhs_full_width_hex: 000089ab
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B01.OUT.LE24
+      previous_byte_hex: a5
+      stored_byte_hex: ab
+      store_array_offset: 4
+      p_postincrement_result_offset: 4
+      p_offset_after_full_expression: 5
+    last_stored_array_offset: 4
+    inner_p_offset_after_last_full_expression: 5
+    caller_pointer_after_offset: 2
+    last_inner_p_is_in_array: true
+    initial_image_hex: a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5
+    stored_lane_bytes_hex: ef cd ab
+    final_image_hex: a5 a5 ef cd ab a5 a5 a5 a5 a5 a5 a5
+    unchanged_intervals_half_open:
+    - - 0
+      - 2
+    - - 5
+      - 12
+  - id: B01.5
+    kind: get
+    interface: LE24.get
+    role: same_order_readback
+    source_object: B01.OUT.LE24
+    after_completed_put: B01.4
+    outer_symbol: get_unaligned_le24
+    inner_symbol: __get_unaligned_le24
+    formal_evidence_ids:
+    - F04
+    - F03
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: ef cd ab
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: ef
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: 000000ef
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: 000000ef
+      converted_for_or_to: int
+      or_operand_value_hex: 000000ef
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: cd
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000cd
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: 0000cd00
+      converted_for_or_to: int
+      or_operand_value_hex: 0000cd00
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: ab
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000ab
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: 00ab0000
+      converted_for_or_to: int
+      or_operand_value_hex: 00ab0000
+    expression_type: int
+    or_prefix_results_hex:
+    - 0000cdef
+    - 00abcdef
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: 00abcdef
+    returned_field_width_hex: abcdef
+  - id: B01.6
+    kind: get
+    interface: BE24.get
+    role: opposite_order_readback
+    source_object: B01.OUT.LE24
+    after_completed_put: B01.4
+    outer_symbol: get_unaligned_be24
+    inner_symbol: __get_unaligned_be24
+    formal_evidence_ids:
+    - F02
+    - F01
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: ef cd ab
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: ef
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000ef
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: 00ef0000
+      converted_for_or_to: int
+      or_operand_value_hex: 00ef0000
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: cd
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000cd
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: 0000cd00
+      converted_for_or_to: int
+      or_operand_value_hex: 0000cd00
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: ab
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: 000000ab
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: 000000ab
+      converted_for_or_to: int
+      or_operand_value_hex: 000000ab
+    expression_type: int
+    or_prefix_results_hex:
+    - 00efcd00
+    - 00efcdab
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: 00efcdab
+    returned_field_width_hex: efcdab
+- id: B02
+  input:
+    type: u32
+    value_hex: ff000001
+  objects:
+  - id: B02.OUT.BE24
+    element_type: u8
+    length: 12
+    initial_fill_hex: a5
+    entry_pointer_designator: '&array[2]'
+    live_through_readbacks: true
+  - id: B02.OUT.LE24
+    element_type: u8
+    length: 12
+    initial_fill_hex: a5
+    entry_pointer_designator: '&array[2]'
+    live_through_readbacks: true
+  operations:
+  - id: B02.1
+    kind: put
+    interface: BE24.put
+    outer_symbol: put_unaligned_be24
+    inner_symbol: __put_unaligned_be24
+    formal_evidence_ids:
+    - F06
+    - F05
+    destination_object: B02.OUT.BE24
+    array_byte_length: 12
+    entry_pointer_offset: 2
+    input_type: u32
+    input_full_width_hex: ff000001
+    low_field_bits_hex: '000001'
+    discarded_high_bits_hex: ff
+    return_type: void
+    element_value_reads: 0
+    byte_assignments: 3
+    write_order: SUCCESSIVE_FULL_EXPRESSIONS
+    writes:
+    - statement_number: 1
+      source_line: 107
+      rhs_type: u32
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 16
+      rhs_full_width_hex: 0000ff00
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B02.OUT.BE24
+      previous_byte_hex: a5
+      stored_byte_hex: '00'
+      store_array_offset: 2
+      p_postincrement_result_offset: 2
+      p_offset_after_full_expression: 3
+    - statement_number: 2
+      source_line: 108
+      rhs_type: u32
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 8
+      rhs_full_width_hex: 00ff0000
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B02.OUT.BE24
+      previous_byte_hex: a5
+      stored_byte_hex: '00'
+      store_array_offset: 3
+      p_postincrement_result_offset: 3
+      p_offset_after_full_expression: 4
+    - statement_number: 3
+      source_line: 109
+      rhs_type: u32
+      operation: UNSHIFTED_VAL
+      shift_bits: 0
+      rhs_full_width_hex: ff000001
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B02.OUT.BE24
+      previous_byte_hex: a5
+      stored_byte_hex: '01'
+      store_array_offset: 4
+      p_postincrement_result_offset: 4
+      p_offset_after_full_expression: 5
+    last_stored_array_offset: 4
+    inner_p_offset_after_last_full_expression: 5
+    caller_pointer_after_offset: 2
+    last_inner_p_is_in_array: true
+    initial_image_hex: a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5
+    stored_lane_bytes_hex: 00 00 01
+    final_image_hex: a5 a5 00 00 01 a5 a5 a5 a5 a5 a5 a5
+    unchanged_intervals_half_open:
+    - - 0
+      - 2
+    - - 5
+      - 12
+  - id: B02.2
+    kind: get
+    interface: BE24.get
+    role: same_order_readback
+    source_object: B02.OUT.BE24
+    after_completed_put: B02.1
+    outer_symbol: get_unaligned_be24
+    inner_symbol: __get_unaligned_be24
+    formal_evidence_ids:
+    - F02
+    - F01
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: 00 00 01
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: '01'
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: '00000001'
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: '00000001'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000001'
+    expression_type: int
+    or_prefix_results_hex:
+    - '00000000'
+    - '00000001'
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: '00000001'
+    returned_field_width_hex: '000001'
+  - id: B02.3
+    kind: get
+    interface: LE24.get
+    role: opposite_order_readback
+    source_object: B02.OUT.BE24
+    after_completed_put: B02.1
+    outer_symbol: get_unaligned_le24
+    inner_symbol: __get_unaligned_le24
+    formal_evidence_ids:
+    - F04
+    - F03
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: 00 00 01
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: '01'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000001'
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: '00010000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00010000'
+    expression_type: int
+    or_prefix_results_hex:
+    - '00000000'
+    - '00010000'
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: '00010000'
+    returned_field_width_hex: '010000'
+  - id: B02.4
+    kind: put
+    interface: LE24.put
+    outer_symbol: put_unaligned_le24
+    inner_symbol: __put_unaligned_le24
+    formal_evidence_ids:
+    - F08
+    - F07
+    destination_object: B02.OUT.LE24
+    array_byte_length: 12
+    entry_pointer_offset: 2
+    input_type: u32
+    input_full_width_hex: ff000001
+    low_field_bits_hex: '000001'
+    discarded_high_bits_hex: ff
+    return_type: void
+    element_value_reads: 0
+    byte_assignments: 3
+    write_order: SUCCESSIVE_FULL_EXPRESSIONS
+    writes:
+    - statement_number: 1
+      source_line: 119
+      rhs_type: u32
+      operation: UNSHIFTED_VAL
+      shift_bits: 0
+      rhs_full_width_hex: ff000001
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B02.OUT.LE24
+      previous_byte_hex: a5
+      stored_byte_hex: '01'
+      store_array_offset: 2
+      p_postincrement_result_offset: 2
+      p_offset_after_full_expression: 3
+    - statement_number: 2
+      source_line: 120
+      rhs_type: u32
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 8
+      rhs_full_width_hex: 00ff0000
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B02.OUT.LE24
+      previous_byte_hex: a5
+      stored_byte_hex: '00'
+      store_array_offset: 3
+      p_postincrement_result_offset: 3
+      p_offset_after_full_expression: 4
+    - statement_number: 3
+      source_line: 121
+      rhs_type: u32
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 16
+      rhs_full_width_hex: 0000ff00
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B02.OUT.LE24
+      previous_byte_hex: a5
+      stored_byte_hex: '00'
+      store_array_offset: 4
+      p_postincrement_result_offset: 4
+      p_offset_after_full_expression: 5
+    last_stored_array_offset: 4
+    inner_p_offset_after_last_full_expression: 5
+    caller_pointer_after_offset: 2
+    last_inner_p_is_in_array: true
+    initial_image_hex: a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5
+    stored_lane_bytes_hex: 01 00 00
+    final_image_hex: a5 a5 01 00 00 a5 a5 a5 a5 a5 a5 a5
+    unchanged_intervals_half_open:
+    - - 0
+      - 2
+    - - 5
+      - 12
+  - id: B02.5
+    kind: get
+    interface: LE24.get
+    role: same_order_readback
+    source_object: B02.OUT.LE24
+    after_completed_put: B02.4
+    outer_symbol: get_unaligned_le24
+    inner_symbol: __get_unaligned_le24
+    formal_evidence_ids:
+    - F04
+    - F03
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: 01 00 00
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: '01'
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: '00000001'
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: '00000001'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000001'
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    expression_type: int
+    or_prefix_results_hex:
+    - '00000001'
+    - '00000001'
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: '00000001'
+    returned_field_width_hex: '000001'
+  - id: B02.6
+    kind: get
+    interface: BE24.get
+    role: opposite_order_readback
+    source_object: B02.OUT.LE24
+    after_completed_put: B02.4
+    outer_symbol: get_unaligned_be24
+    inner_symbol: __get_unaligned_be24
+    formal_evidence_ids:
+    - F02
+    - F01
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: 01 00 00
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: '01'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000001'
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: '00010000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00010000'
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    expression_type: int
+    or_prefix_results_hex:
+    - '00010000'
+    - '00010000'
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: '00010000'
+    returned_field_width_hex: '010000'
+- id: B03
+  input:
+    type: u32
+    value_hex: 00aa00aa
+  objects:
+  - id: B03.OUT.BE24
+    element_type: u8
+    length: 12
+    initial_fill_hex: a5
+    entry_pointer_designator: '&array[2]'
+    live_through_readbacks: true
+  - id: B03.OUT.LE24
+    element_type: u8
+    length: 12
+    initial_fill_hex: a5
+    entry_pointer_designator: '&array[2]'
+    live_through_readbacks: true
+  operations:
+  - id: B03.1
+    kind: put
+    interface: BE24.put
+    outer_symbol: put_unaligned_be24
+    inner_symbol: __put_unaligned_be24
+    formal_evidence_ids:
+    - F06
+    - F05
+    destination_object: B03.OUT.BE24
+    array_byte_length: 12
+    entry_pointer_offset: 2
+    input_type: u32
+    input_full_width_hex: 00aa00aa
+    low_field_bits_hex: aa00aa
+    discarded_high_bits_hex: '00'
+    return_type: void
+    element_value_reads: 0
+    byte_assignments: 3
+    write_order: SUCCESSIVE_FULL_EXPRESSIONS
+    writes:
+    - statement_number: 1
+      source_line: 107
+      rhs_type: u32
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 16
+      rhs_full_width_hex: 000000aa
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B03.OUT.BE24
+      previous_byte_hex: a5
+      stored_byte_hex: aa
+      store_array_offset: 2
+      p_postincrement_result_offset: 2
+      p_offset_after_full_expression: 3
+    - statement_number: 2
+      source_line: 108
+      rhs_type: u32
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 8
+      rhs_full_width_hex: 0000aa00
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B03.OUT.BE24
+      previous_byte_hex: a5
+      stored_byte_hex: '00'
+      store_array_offset: 3
+      p_postincrement_result_offset: 3
+      p_offset_after_full_expression: 4
+    - statement_number: 3
+      source_line: 109
+      rhs_type: u32
+      operation: UNSHIFTED_VAL
+      shift_bits: 0
+      rhs_full_width_hex: 00aa00aa
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B03.OUT.BE24
+      previous_byte_hex: a5
+      stored_byte_hex: aa
+      store_array_offset: 4
+      p_postincrement_result_offset: 4
+      p_offset_after_full_expression: 5
+    last_stored_array_offset: 4
+    inner_p_offset_after_last_full_expression: 5
+    caller_pointer_after_offset: 2
+    last_inner_p_is_in_array: true
+    initial_image_hex: a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5
+    stored_lane_bytes_hex: aa 00 aa
+    final_image_hex: a5 a5 aa 00 aa a5 a5 a5 a5 a5 a5 a5
+    unchanged_intervals_half_open:
+    - - 0
+      - 2
+    - - 5
+      - 12
+  - id: B03.2
+    kind: get
+    interface: BE24.get
+    role: same_order_readback
+    source_object: B03.OUT.BE24
+    after_completed_put: B03.1
+    outer_symbol: get_unaligned_be24
+    inner_symbol: __get_unaligned_be24
+    formal_evidence_ids:
+    - F02
+    - F01
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: aa 00 aa
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: aa
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000aa
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: 00aa0000
+      converted_for_or_to: int
+      or_operand_value_hex: 00aa0000
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: aa
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: 000000aa
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: 000000aa
+      converted_for_or_to: int
+      or_operand_value_hex: 000000aa
+    expression_type: int
+    or_prefix_results_hex:
+    - 00aa0000
+    - 00aa00aa
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: 00aa00aa
+    returned_field_width_hex: aa00aa
+  - id: B03.3
+    kind: get
+    interface: LE24.get
+    role: opposite_order_readback
+    source_object: B03.OUT.BE24
+    after_completed_put: B03.1
+    outer_symbol: get_unaligned_le24
+    inner_symbol: __get_unaligned_le24
+    formal_evidence_ids:
+    - F04
+    - F03
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: aa 00 aa
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: aa
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: 000000aa
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: 000000aa
+      converted_for_or_to: int
+      or_operand_value_hex: 000000aa
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: aa
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000aa
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: 00aa0000
+      converted_for_or_to: int
+      or_operand_value_hex: 00aa0000
+    expression_type: int
+    or_prefix_results_hex:
+    - 000000aa
+    - 00aa00aa
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: 00aa00aa
+    returned_field_width_hex: aa00aa
+  - id: B03.4
+    kind: put
+    interface: LE24.put
+    outer_symbol: put_unaligned_le24
+    inner_symbol: __put_unaligned_le24
+    formal_evidence_ids:
+    - F08
+    - F07
+    destination_object: B03.OUT.LE24
+    array_byte_length: 12
+    entry_pointer_offset: 2
+    input_type: u32
+    input_full_width_hex: 00aa00aa
+    low_field_bits_hex: aa00aa
+    discarded_high_bits_hex: '00'
+    return_type: void
+    element_value_reads: 0
+    byte_assignments: 3
+    write_order: SUCCESSIVE_FULL_EXPRESSIONS
+    writes:
+    - statement_number: 1
+      source_line: 119
+      rhs_type: u32
+      operation: UNSHIFTED_VAL
+      shift_bits: 0
+      rhs_full_width_hex: 00aa00aa
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B03.OUT.LE24
+      previous_byte_hex: a5
+      stored_byte_hex: aa
+      store_array_offset: 2
+      p_postincrement_result_offset: 2
+      p_offset_after_full_expression: 3
+    - statement_number: 2
+      source_line: 120
+      rhs_type: u32
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 8
+      rhs_full_width_hex: 0000aa00
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B03.OUT.LE24
+      previous_byte_hex: a5
+      stored_byte_hex: '00'
+      store_array_offset: 3
+      p_postincrement_result_offset: 3
+      p_offset_after_full_expression: 4
+    - statement_number: 3
+      source_line: 121
+      rhs_type: u32
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 16
+      rhs_full_width_hex: 000000aa
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: B03.OUT.LE24
+      previous_byte_hex: a5
+      stored_byte_hex: aa
+      store_array_offset: 4
+      p_postincrement_result_offset: 4
+      p_offset_after_full_expression: 5
+    last_stored_array_offset: 4
+    inner_p_offset_after_last_full_expression: 5
+    caller_pointer_after_offset: 2
+    last_inner_p_is_in_array: true
+    initial_image_hex: a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5
+    stored_lane_bytes_hex: aa 00 aa
+    final_image_hex: a5 a5 aa 00 aa a5 a5 a5 a5 a5 a5 a5
+    unchanged_intervals_half_open:
+    - - 0
+      - 2
+    - - 5
+      - 12
+  - id: B03.5
+    kind: get
+    interface: LE24.get
+    role: same_order_readback
+    source_object: B03.OUT.LE24
+    after_completed_put: B03.4
+    outer_symbol: get_unaligned_le24
+    inner_symbol: __get_unaligned_le24
+    formal_evidence_ids:
+    - F04
+    - F03
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: aa 00 aa
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: aa
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: 000000aa
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: 000000aa
+      converted_for_or_to: int
+      or_operand_value_hex: 000000aa
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: aa
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000aa
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: 00aa0000
+      converted_for_or_to: int
+      or_operand_value_hex: 00aa0000
+    expression_type: int
+    or_prefix_results_hex:
+    - 000000aa
+    - 00aa00aa
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: 00aa00aa
+    returned_field_width_hex: aa00aa
+  - id: B03.6
+    kind: get
+    interface: BE24.get
+    role: opposite_order_readback
+    source_object: B03.OUT.LE24
+    after_completed_put: B03.4
+    outer_symbol: get_unaligned_be24
+    inner_symbol: __get_unaligned_be24
+    formal_evidence_ids:
+    - F02
+    - F01
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: aa 00 aa
+    element_value_reads: 3
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: aa
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 000000aa
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: 00aa0000
+      converted_for_or_to: int
+      or_operand_value_hex: 00aa0000
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: '00000000'
+      converted_for_or_to: int
+      or_operand_value_hex: '00000000'
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: aa
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: 000000aa
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: 000000aa
+      converted_for_or_to: int
+      or_operand_value_hex: 000000aa
+    expression_type: int
+    or_prefix_results_hex:
+    - 00aa0000
+    - 00aa00aa
+    return_conversion: INT_TO_U32_PRESERVES_NONNEGATIVE_VALUE
+    returned_type: u32
+    returned_full_width_hex: 00aa00aa
+    returned_field_width_hex: aa00aa
+- id: C01
+  input:
+    type: given_bytes
+    value_hex: 01 23 45 67 89 ab
+  objects:
+  - id: C01.IN
+    element_type: u8
+    length: 12
+    initial_supplied_bytes_hex: 01 23 45 67 89 ab
+    supplied_intervals_half_open:
+    - - 2
+      - 8
+    initial_values_other_indexes: UNSPECIFIED_BY_GIVEN
+    all_object_elements_unmodified: true
+  operations:
+  - id: C01.1
+    kind: get
+    interface: BE48.get
+    role: given_bytes
+    source_object: C01.IN
+    after_completed_put: null
+    outer_symbol: get_unaligned_be48
+    inner_symbol: __get_unaligned_be48
+    formal_evidence_ids:
+    - F13
+    - F12
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: 01 23 45 67 89 ab
+    element_value_reads: 6
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: '01'
+      conversion: EXPLICIT_U8_TO_U64_BEFORE_SHIFT
+      term_type: u64
+      converted_value_hex: '0000000000000001'
+      operation: LEFT_SHIFT
+      shift_bits: 40
+      weight: 1099511627776
+      term_value_hex: '0000010000000000'
+      converted_for_or_to: u64
+      or_operand_value_hex: '0000010000000000'
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: '23'
+      conversion: EXPLICIT_U8_TO_U64_BEFORE_SHIFT
+      term_type: u64
+      converted_value_hex: '0000000000000023'
+      operation: LEFT_SHIFT
+      shift_bits: 32
+      weight: 4294967296
+      term_value_hex: '0000002300000000'
+      converted_for_or_to: u64
+      or_operand_value_hex: '0000002300000000'
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: '45'
+      conversion: EXPLICIT_U8_TO_U64_BEFORE_SHIFT
+      term_type: u64
+      converted_value_hex: '0000000000000045'
+      operation: LEFT_SHIFT
+      shift_bits: 24
+      weight: 16777216
+      term_value_hex: '0000000045000000'
+      converted_for_or_to: u64
+      or_operand_value_hex: '0000000045000000'
+    - p_index: 3
+      array_offset: 5
+      source_element_type: u8
+      byte_hex: '67'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000067'
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: '00670000'
+      converted_for_or_to: u64
+      or_operand_value_hex: '0000000000670000'
+    - p_index: 4
+      array_offset: 6
+      source_element_type: u8
+      byte_hex: '89'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 00000089
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: 00008900
+      converted_for_or_to: u64
+      or_operand_value_hex: 0000000000008900
+    - p_index: 5
+      array_offset: 7
+      source_element_type: u8
+      byte_hex: ab
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: 000000ab
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: 000000ab
+      converted_for_or_to: u64
+      or_operand_value_hex: 00000000000000ab
+    expression_type: u64
+    or_prefix_results_hex:
+    - '0000012300000000'
+    - '0000012345000000'
+    - '0000012345670000'
+    - 0000012345678900
+    - 00000123456789ab
+    return_conversion: U64_VALUE_PRESERVED
+    returned_type: u64
+    returned_full_width_hex: 00000123456789ab
+    returned_field_width_hex: 0123456789ab
+- id: C02
+  input:
+    type: given_bytes
+    value_hex: ff 00 80 7f 01 fe
+  objects:
+  - id: C02.IN
+    element_type: u8
+    length: 12
+    initial_supplied_bytes_hex: ff 00 80 7f 01 fe
+    supplied_intervals_half_open:
+    - - 2
+      - 8
+    initial_values_other_indexes: UNSPECIFIED_BY_GIVEN
+    all_object_elements_unmodified: true
+  operations:
+  - id: C02.1
+    kind: get
+    interface: BE48.get
+    role: given_bytes
+    source_object: C02.IN
+    after_completed_put: null
+    outer_symbol: get_unaligned_be48
+    inner_symbol: __get_unaligned_be48
+    formal_evidence_ids:
+    - F13
+    - F12
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: ff 00 80 7f 01 fe
+    element_value_reads: 6
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: ff
+      conversion: EXPLICIT_U8_TO_U64_BEFORE_SHIFT
+      term_type: u64
+      converted_value_hex: 00000000000000ff
+      operation: LEFT_SHIFT
+      shift_bits: 40
+      weight: 1099511627776
+      term_value_hex: 0000ff0000000000
+      converted_for_or_to: u64
+      or_operand_value_hex: 0000ff0000000000
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: EXPLICIT_U8_TO_U64_BEFORE_SHIFT
+      term_type: u64
+      converted_value_hex: '0000000000000000'
+      operation: LEFT_SHIFT
+      shift_bits: 32
+      weight: 4294967296
+      term_value_hex: '0000000000000000'
+      converted_for_or_to: u64
+      or_operand_value_hex: '0000000000000000'
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: '80'
+      conversion: EXPLICIT_U8_TO_U64_BEFORE_SHIFT
+      term_type: u64
+      converted_value_hex: 0000000000000080
+      operation: LEFT_SHIFT
+      shift_bits: 24
+      weight: 16777216
+      term_value_hex: 0000000080000000
+      converted_for_or_to: u64
+      or_operand_value_hex: 0000000080000000
+    - p_index: 3
+      array_offset: 5
+      source_element_type: u8
+      byte_hex: 7f
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 0000007f
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: 007f0000
+      converted_for_or_to: u64
+      or_operand_value_hex: 00000000007f0000
+    - p_index: 4
+      array_offset: 6
+      source_element_type: u8
+      byte_hex: '01'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000001'
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: '00000100'
+      converted_for_or_to: u64
+      or_operand_value_hex: '0000000000000100'
+    - p_index: 5
+      array_offset: 7
+      source_element_type: u8
+      byte_hex: fe
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: 000000fe
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: 000000fe
+      converted_for_or_to: u64
+      or_operand_value_hex: 00000000000000fe
+    expression_type: u64
+    or_prefix_results_hex:
+    - 0000ff0000000000
+    - 0000ff0080000000
+    - 0000ff00807f0000
+    - 0000ff00807f0100
+    - 0000ff00807f01fe
+    return_conversion: U64_VALUE_PRESERVED
+    returned_type: u64
+    returned_full_width_hex: 0000ff00807f01fe
+    returned_field_width_hex: ff00807f01fe
+- id: C03
+  input:
+    type: u64
+    value_hex: beef123456789abc
+  objects:
+  - id: C03.OUT.BE48
+    element_type: u8
+    length: 12
+    initial_fill_hex: a5
+    entry_pointer_designator: '&array[2]'
+    live_through_readbacks: true
+  operations:
+  - id: C03.1
+    kind: put
+    interface: BE48.put
+    outer_symbol: put_unaligned_be48
+    inner_symbol: __put_unaligned_be48
+    formal_evidence_ids:
+    - F11
+    - F09
+    - F10
+    destination_object: C03.OUT.BE48
+    array_byte_length: 12
+    entry_pointer_offset: 2
+    input_type: u64
+    input_full_width_hex: beef123456789abc
+    low_field_bits_hex: 123456789abc
+    discarded_high_bits_hex: beef
+    return_type: void
+    element_value_reads: 0
+    byte_assignments: 6
+    write_order: SUCCESSIVE_FULL_EXPRESSIONS
+    writes:
+    - statement_number: 1
+      source_line: 131
+      rhs_type: u64
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 40
+      rhs_full_width_hex: 0000000000beef12
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: C03.OUT.BE48
+      previous_byte_hex: a5
+      stored_byte_hex: '12'
+      store_array_offset: 2
+      p_postincrement_result_offset: 2
+      p_offset_after_full_expression: 3
+    - statement_number: 2
+      source_line: 132
+      rhs_type: u64
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 32
+      rhs_full_width_hex: 00000000beef1234
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: C03.OUT.BE48
+      previous_byte_hex: a5
+      stored_byte_hex: '34'
+      store_array_offset: 3
+      p_postincrement_result_offset: 3
+      p_offset_after_full_expression: 4
+    - statement_number: 3
+      source_line: 133
+      rhs_type: u64
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 24
+      rhs_full_width_hex: 000000beef123456
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: C03.OUT.BE48
+      previous_byte_hex: a5
+      stored_byte_hex: '56'
+      store_array_offset: 4
+      p_postincrement_result_offset: 4
+      p_offset_after_full_expression: 5
+    - statement_number: 4
+      source_line: 134
+      rhs_type: u64
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 16
+      rhs_full_width_hex: 0000beef12345678
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: C03.OUT.BE48
+      previous_byte_hex: a5
+      stored_byte_hex: '78'
+      store_array_offset: 5
+      p_postincrement_result_offset: 5
+      p_offset_after_full_expression: 6
+    - statement_number: 5
+      source_line: 135
+      rhs_type: u64
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 8
+      rhs_full_width_hex: 00beef123456789a
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: C03.OUT.BE48
+      previous_byte_hex: a5
+      stored_byte_hex: 9a
+      store_array_offset: 6
+      p_postincrement_result_offset: 6
+      p_offset_after_full_expression: 7
+    - statement_number: 6
+      source_line: 136
+      rhs_type: u64
+      operation: UNSHIFTED_VAL
+      shift_bits: 0
+      rhs_full_width_hex: beef123456789abc
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: C03.OUT.BE48
+      previous_byte_hex: a5
+      stored_byte_hex: bc
+      store_array_offset: 7
+      p_postincrement_result_offset: 7
+      p_offset_after_full_expression: 8
+    last_stored_array_offset: 7
+    inner_p_offset_after_last_full_expression: 8
+    caller_pointer_after_offset: 2
+    last_inner_p_is_in_array: true
+    initial_image_hex: a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5
+    stored_lane_bytes_hex: 12 34 56 78 9a bc
+    final_image_hex: a5 a5 12 34 56 78 9a bc a5 a5 a5 a5
+    unchanged_intervals_half_open:
+    - - 0
+      - 2
+    - - 8
+      - 12
+  - id: C03.2
+    kind: get
+    interface: BE48.get
+    role: same_order_readback
+    source_object: C03.OUT.BE48
+    after_completed_put: C03.1
+    outer_symbol: get_unaligned_be48
+    inner_symbol: __get_unaligned_be48
+    formal_evidence_ids:
+    - F13
+    - F12
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: 12 34 56 78 9a bc
+    element_value_reads: 6
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: '12'
+      conversion: EXPLICIT_U8_TO_U64_BEFORE_SHIFT
+      term_type: u64
+      converted_value_hex: '0000000000000012'
+      operation: LEFT_SHIFT
+      shift_bits: 40
+      weight: 1099511627776
+      term_value_hex: '0000120000000000'
+      converted_for_or_to: u64
+      or_operand_value_hex: '0000120000000000'
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: '34'
+      conversion: EXPLICIT_U8_TO_U64_BEFORE_SHIFT
+      term_type: u64
+      converted_value_hex: '0000000000000034'
+      operation: LEFT_SHIFT
+      shift_bits: 32
+      weight: 4294967296
+      term_value_hex: '0000003400000000'
+      converted_for_or_to: u64
+      or_operand_value_hex: '0000003400000000'
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: '56'
+      conversion: EXPLICIT_U8_TO_U64_BEFORE_SHIFT
+      term_type: u64
+      converted_value_hex: '0000000000000056'
+      operation: LEFT_SHIFT
+      shift_bits: 24
+      weight: 16777216
+      term_value_hex: '0000000056000000'
+      converted_for_or_to: u64
+      or_operand_value_hex: '0000000056000000'
+    - p_index: 3
+      array_offset: 5
+      source_element_type: u8
+      byte_hex: '78'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 00000078
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: 00780000
+      converted_for_or_to: u64
+      or_operand_value_hex: 0000000000780000
+    - p_index: 4
+      array_offset: 6
+      source_element_type: u8
+      byte_hex: 9a
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: 0000009a
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: 00009a00
+      converted_for_or_to: u64
+      or_operand_value_hex: 0000000000009a00
+    - p_index: 5
+      array_offset: 7
+      source_element_type: u8
+      byte_hex: bc
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: 000000bc
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: 000000bc
+      converted_for_or_to: u64
+      or_operand_value_hex: 00000000000000bc
+    expression_type: u64
+    or_prefix_results_hex:
+    - '0000123400000000'
+    - '0000123456000000'
+    - 0000123456780000
+    - 0000123456789a00
+    - 0000123456789abc
+    return_conversion: U64_VALUE_PRESERVED
+    returned_type: u64
+    returned_full_width_hex: 0000123456789abc
+    returned_field_width_hex: 123456789abc
+- id: C04
+  input:
+    type: u64
+    value_hex: ffff800000000001
+  objects:
+  - id: C04.OUT.BE48
+    element_type: u8
+    length: 12
+    initial_fill_hex: a5
+    entry_pointer_designator: '&array[2]'
+    live_through_readbacks: true
+  operations:
+  - id: C04.1
+    kind: put
+    interface: BE48.put
+    outer_symbol: put_unaligned_be48
+    inner_symbol: __put_unaligned_be48
+    formal_evidence_ids:
+    - F11
+    - F09
+    - F10
+    destination_object: C04.OUT.BE48
+    array_byte_length: 12
+    entry_pointer_offset: 2
+    input_type: u64
+    input_full_width_hex: ffff800000000001
+    low_field_bits_hex: '800000000001'
+    discarded_high_bits_hex: ffff
+    return_type: void
+    element_value_reads: 0
+    byte_assignments: 6
+    write_order: SUCCESSIVE_FULL_EXPRESSIONS
+    writes:
+    - statement_number: 1
+      source_line: 131
+      rhs_type: u64
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 40
+      rhs_full_width_hex: 0000000000ffff80
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: C04.OUT.BE48
+      previous_byte_hex: a5
+      stored_byte_hex: '80'
+      store_array_offset: 2
+      p_postincrement_result_offset: 2
+      p_offset_after_full_expression: 3
+    - statement_number: 2
+      source_line: 132
+      rhs_type: u64
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 32
+      rhs_full_width_hex: 00000000ffff8000
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: C04.OUT.BE48
+      previous_byte_hex: a5
+      stored_byte_hex: '00'
+      store_array_offset: 3
+      p_postincrement_result_offset: 3
+      p_offset_after_full_expression: 4
+    - statement_number: 3
+      source_line: 133
+      rhs_type: u64
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 24
+      rhs_full_width_hex: 000000ffff800000
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: C04.OUT.BE48
+      previous_byte_hex: a5
+      stored_byte_hex: '00'
+      store_array_offset: 4
+      p_postincrement_result_offset: 4
+      p_offset_after_full_expression: 5
+    - statement_number: 4
+      source_line: 134
+      rhs_type: u64
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 16
+      rhs_full_width_hex: 0000ffff80000000
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: C04.OUT.BE48
+      previous_byte_hex: a5
+      stored_byte_hex: '00'
+      store_array_offset: 5
+      p_postincrement_result_offset: 5
+      p_offset_after_full_expression: 6
+    - statement_number: 5
+      source_line: 135
+      rhs_type: u64
+      operation: UNSIGNED_RIGHT_SHIFT
+      shift_bits: 8
+      rhs_full_width_hex: 00ffff8000000000
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: C04.OUT.BE48
+      previous_byte_hex: a5
+      stored_byte_hex: '00'
+      store_array_offset: 6
+      p_postincrement_result_offset: 6
+      p_offset_after_full_expression: 7
+    - statement_number: 6
+      source_line: 136
+      rhs_type: u64
+      operation: UNSHIFTED_VAL
+      shift_bits: 0
+      rhs_full_width_hex: ffff800000000001
+      conversion_to_lvalue_type: UNSIGNED_MODULO_256
+      destination_element_type: u8
+      destination_object: C04.OUT.BE48
+      previous_byte_hex: a5
+      stored_byte_hex: '01'
+      store_array_offset: 7
+      p_postincrement_result_offset: 7
+      p_offset_after_full_expression: 8
+    last_stored_array_offset: 7
+    inner_p_offset_after_last_full_expression: 8
+    caller_pointer_after_offset: 2
+    last_inner_p_is_in_array: true
+    initial_image_hex: a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5 a5
+    stored_lane_bytes_hex: 80 00 00 00 00 01
+    final_image_hex: a5 a5 80 00 00 00 00 01 a5 a5 a5 a5
+    unchanged_intervals_half_open:
+    - - 0
+      - 2
+    - - 8
+      - 12
+  - id: C04.2
+    kind: get
+    interface: BE48.get
+    role: same_order_readback
+    source_object: C04.OUT.BE48
+    after_completed_put: C04.1
+    outer_symbol: get_unaligned_be48
+    inner_symbol: __get_unaligned_be48
+    formal_evidence_ids:
+    - F13
+    - F12
+    entry_pointer_offset: 2
+    local_pointer_after_offset: 2
+    caller_pointer_after_offset: 2
+    array_bytes_accessed_hex: 80 00 00 00 00 01
+    element_value_reads: 6
+    byte_assignments: 0
+    operand_fetch_order: UNSPECIFIED
+    term_listing_order: BY_SOURCE_OPERAND_POSITION
+    or_grouping: LEFT_ASSOCIATIVE_EXPRESSION_TREE
+    terms:
+    - p_index: 0
+      array_offset: 2
+      source_element_type: u8
+      byte_hex: '80'
+      conversion: EXPLICIT_U8_TO_U64_BEFORE_SHIFT
+      term_type: u64
+      converted_value_hex: 0000000000000080
+      operation: LEFT_SHIFT
+      shift_bits: 40
+      weight: 1099511627776
+      term_value_hex: 0000800000000000
+      converted_for_or_to: u64
+      or_operand_value_hex: 0000800000000000
+    - p_index: 1
+      array_offset: 3
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: EXPLICIT_U8_TO_U64_BEFORE_SHIFT
+      term_type: u64
+      converted_value_hex: '0000000000000000'
+      operation: LEFT_SHIFT
+      shift_bits: 32
+      weight: 4294967296
+      term_value_hex: '0000000000000000'
+      converted_for_or_to: u64
+      or_operand_value_hex: '0000000000000000'
+    - p_index: 2
+      array_offset: 4
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: EXPLICIT_U8_TO_U64_BEFORE_SHIFT
+      term_type: u64
+      converted_value_hex: '0000000000000000'
+      operation: LEFT_SHIFT
+      shift_bits: 24
+      weight: 16777216
+      term_value_hex: '0000000000000000'
+      converted_for_or_to: u64
+      or_operand_value_hex: '0000000000000000'
+    - p_index: 3
+      array_offset: 5
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: LEFT_SHIFT
+      shift_bits: 16
+      weight: 65536
+      term_value_hex: '00000000'
+      converted_for_or_to: u64
+      or_operand_value_hex: '0000000000000000'
+    - p_index: 4
+      array_offset: 6
+      source_element_type: u8
+      byte_hex: '00'
+      conversion: INTEGER_PROMOTION_TO_INT_BEFORE_SHIFT
+      term_type: int
+      converted_value_hex: '00000000'
+      operation: LEFT_SHIFT
+      shift_bits: 8
+      weight: 256
+      term_value_hex: '00000000'
+      converted_for_or_to: u64
+      or_operand_value_hex: '0000000000000000'
+    - p_index: 5
+      array_offset: 7
+      source_element_type: u8
+      byte_hex: '01'
+      conversion: INTEGER_PROMOTION_TO_INT_AT_OR
+      term_type: int
+      converted_value_hex: '00000001'
+      operation: UNSHIFTED
+      shift_bits: 0
+      weight: 1
+      term_value_hex: '00000001'
+      converted_for_or_to: u64
+      or_operand_value_hex: '0000000000000001'
+    expression_type: u64
+    or_prefix_results_hex:
+    - 0000800000000000
+    - 0000800000000000
+    - 0000800000000000
+    - 0000800000000000
+    - 0000800000000001
+    return_conversion: U64_VALUE_PRESERVED
+    returned_type: u64
+    returned_full_width_hex: 0000800000000001
+    returned_field_width_hex: '800000000001'
+summary:
+  cases: 10
+  get_calls: 22
+  put_calls: 8
+  outer_operations: 30
+  inner_operations: 30
+  element_value_reads: 78
+  byte_assignments: 30
+graph:
+  classification: 240 selected routines and target-specific R169-01 replacements
+  nodes:
+  - id: given.input
+    label: Live GIVEN input u8[12]
+    kind: ARRAY_OBJECT
+    source_locators: []
+  - id: given.out
+    label: Independent GIVEN OUT u8[12], initial a5
+    kind: ARRAY_OBJECT
+    source_locators: []
+  - id: given.start
+    label: Entry p = &array[2], passed by value
+    kind: ARRAY_POINTER
+    source_locators: []
+  - id: given.readback
+    label: Readback begins after the same OUT put returns
+    kind: CASE_SEQUENCE
+    source_locators: []
+  - id: get_unaligned_be24
+    label: get_unaligned_be24
+    kind: OUTER_FUNCTION
+    source_locators:
+    - O03
+    - F02
+  - id: __get_unaligned_be24
+    label: __get_unaligned_be24
+    kind: INNER_FUNCTION
+    source_locators:
+    - O02
+    - F01
+  - id: BE24.get.array-elements
+    label: u8 element values at p[0..2]
+    kind: ARRAY_VALUE
+    source_locators:
+    - F01
+  - id: BE24.get.or-expression
+    label: typed shifts and bitwise OR
+    kind: VALUE_EXPRESSION
+    source_locators:
+    - F01
+  - id: get_unaligned_le24
+    label: get_unaligned_le24
+    kind: OUTER_FUNCTION
+    source_locators:
+    - O05
+    - F04
+  - id: __get_unaligned_le24
+    label: __get_unaligned_le24
+    kind: INNER_FUNCTION
+    source_locators:
+    - O04
+    - F03
+  - id: LE24.get.array-elements
+    label: u8 element values at p[0..2]
+    kind: ARRAY_VALUE
+    source_locators:
+    - F03
+  - id: LE24.get.or-expression
+    label: typed shifts and bitwise OR
+    kind: VALUE_EXPRESSION
+    source_locators:
+    - F03
+  - id: put_unaligned_be24
+    label: put_unaligned_be24
+    kind: OUTER_FUNCTION
+    source_locators:
+    - O07
+    - F06
+  - id: __put_unaligned_be24
+    label: __put_unaligned_be24
+    kind: INNER_FUNCTION
+    source_locators:
+    - O06
+    - F05
+  - id: BE24.put.rhs
+    label: unsigned RHS shifts or identity
+    kind: VALUE_EXPRESSION
+    source_locators:
+    - F05
+  - id: BE24.put.p-postincrement
+    label: local p++ in each full expression
+    kind: POSTINCREMENT_EXPRESSION
+    source_locators:
+    - F05
+  - id: BE24.put.assign
+    label: inner assignment to u8 lvalue
+    kind: BYTE_ASSIGNMENT
+    source_locators:
+    - F05
+  - id: BE24.put.p-after
+    label: next local p by end of the full expression
+    kind: ARRAY_POINTER
+    source_locators:
+    - F05
+  - id: put_unaligned_le24
+    label: put_unaligned_le24
+    kind: OUTER_FUNCTION
+    source_locators:
+    - O09
+    - F08
+  - id: __put_unaligned_le24
+    label: __put_unaligned_le24
+    kind: INNER_FUNCTION
+    source_locators:
+    - O08
+    - F07
+  - id: LE24.put.rhs
+    label: unsigned RHS shifts or identity
+    kind: VALUE_EXPRESSION
+    source_locators:
+    - F07
+  - id: LE24.put.p-postincrement
+    label: local p++ in each full expression
+    kind: POSTINCREMENT_EXPRESSION
+    source_locators:
+    - F07
+  - id: LE24.put.assign
+    label: inner assignment to u8 lvalue
+    kind: BYTE_ASSIGNMENT
+    source_locators:
+    - F07
+  - id: LE24.put.p-after
+    label: next local p by end of the full expression
+    kind: ARRAY_POINTER
+    source_locators:
+    - F07
+  - id: get_unaligned_be48
+    label: get_unaligned_be48
+    kind: OUTER_FUNCTION
+    source_locators:
+    - O13
+    - F13
+  - id: __get_unaligned_be48
+    label: __get_unaligned_be48
+    kind: INNER_FUNCTION
+    source_locators:
+    - O12
+    - F12
+  - id: BE48.get.array-elements
+    label: u8 element values at p[0..5]
+    kind: ARRAY_VALUE
+    source_locators:
+    - F12
+  - id: BE48.get.or-expression
+    label: typed shifts and bitwise OR
+    kind: VALUE_EXPRESSION
+    source_locators:
+    - F12
+  - id: put_unaligned_be48
+    label: put_unaligned_be48
+    kind: OUTER_FUNCTION
+    source_locators:
+    - O11
+    - F11
+  - id: __put_unaligned_be48
+    label: __put_unaligned_be48
+    kind: INNER_FUNCTION
+    source_locators:
+    - O10
+    - F09
+    - F10
+  - id: BE48.put.rhs
+    label: unsigned RHS shifts or identity
+    kind: VALUE_EXPRESSION
+    source_locators:
+    - F09
+    - F10
+  - id: BE48.put.p-postincrement
+    label: local p++ in each full expression
+    kind: POSTINCREMENT_EXPRESSION
+    source_locators:
+    - F09
+    - F10
+  - id: BE48.put.assign
+    label: inner assignment to u8 lvalue
+    kind: BYTE_ASSIGNMENT
+    source_locators:
+    - F09
+    - F10
+  - id: BE48.put.p-after
+    label: next local p by end of the full expression
+    kind: ARRAY_POINTER
+    source_locators:
+    - F09
+    - F10
+  - id: lib.digit.scalar_digits
+    label: hex_asc_hi / hex_asc_lo
+    kind: macro
+    source_locators:
+    - R07
+    - R08
+  - id: lib.digit.ascii_value
+    label: Given input character
+    kind: data
+    source_locators:
+    - R09
+  - id: lib.digit.isascii
+    label: isascii
+    kind: macro
+    source_locators:
+    - R11
+  - id: lib.digit.isprint
+    label: isprint
+    kind: macro
+    source_locators:
+    - R11
+  - id: lib.digit.ismask
+    label: __ismask and _ctype class lookup
+    kind: macro
+    source_locators:
+    - R10
+    - R11
+    - R12
+  - id: lib.digit.out
+    label: OUT[131] initial 7e and ordered byte events
+    kind: data
+    source_locators:
+    - R04
+    - R09
+  - id: lib.digit.scalar_hi_assignment
+    label: hex_dump_to_buffer high digit assignment (H197)
+    kind: BYTE_ASSIGNMENT
+    source_locators:
+    - R04
+  - id: lib.digit.scalar_lo_assignment
+    label: hex_dump_to_buffer low digit assignment (H200)
+    kind: BYTE_ASSIGNMENT
+    source_locators:
+    - R04
+  - id: lib.digit.ascii_printable_condition
+    label: short-circuit isascii(ch) && isprint(ch)
+    kind: PREDICATE
+    source_locators:
+    - R09
+    - R11
+  - id: lib.digit.ascii_selected_value
+    label: helper ternary selects ch or dot
+    kind: VALUE_EXPRESSION
+    source_locators:
+    - R09
+  - id: lib.digit.ascii_assignment
+    label: hex_dump_to_buffer ASCII assignment (H220)
+    kind: BYTE_ASSIGNMENT
+    source_locators:
+    - R09
+  edges:
+  - id: U-BE24-GET-ENTRY
+    from: given.start
+    to: get_unaligned_be24
+    kind: POINTER_DATA
+    label: same designated element at entry
+    source_locators:
+    - O03
+  - id: U-BE24-GET-CALL
+    from: get_unaligned_be24
+    to: __get_unaligned_be24
+    kind: DIRECT_CALL
+    label: forward p
+    source_locators:
+    - F02
+  - id: U-BE24-GET-INPUT
+    from: given.input
+    to: BE24.get.array-elements
+    kind: ARRAY_VALUE_READ
+    label: given input, operand order unspecified
+    source_locators:
+    - F01
+  - id: U-BE24-GET-READBACK
+    from: given.readback
+    to: BE24.get.array-elements
+    kind: ARRAY_VALUE_READ
+    label: readback of completed OUT, operand order unspecified
+    source_locators:
+    - F01
+  - id: U-BE24-GET-SELECT
+    from: __get_unaligned_be24
+    to: BE24.get.array-elements
+    kind: EXPRESSION_BINDING
+    label: p indexes select the byte values
+    source_locators:
+    - F01
+  - id: U-BE24-GET-COMBINE
+    from: BE24.get.array-elements
+    to: BE24.get.or-expression
+    kind: EXPRESSION_DATA
+    label: convert and place byte terms
+    source_locators:
+    - F01
+  - id: U-BE24-GET-FORM
+    from: BE24.get.or-expression
+    to: __get_unaligned_be24
+    kind: RETURN_DATA
+    label: inner returns u32
+    source_locators:
+    - F01
+  - id: U-BE24-GET-RETURN
+    from: __get_unaligned_be24
+    to: get_unaligned_be24
+    kind: RETURN_DATA
+    label: outer returns same u32 value
+    source_locators:
+    - F02
+  - id: U-LE24-GET-ENTRY
+    from: given.start
+    to: get_unaligned_le24
+    kind: POINTER_DATA
+    label: same designated element at entry
+    source_locators:
+    - O05
+  - id: U-LE24-GET-CALL
+    from: get_unaligned_le24
+    to: __get_unaligned_le24
+    kind: DIRECT_CALL
+    label: forward p
+    source_locators:
+    - F04
+  - id: U-LE24-GET-INPUT
+    from: given.input
+    to: LE24.get.array-elements
+    kind: ARRAY_VALUE_READ
+    label: given input, operand order unspecified
+    source_locators:
+    - F03
+  - id: U-LE24-GET-READBACK
+    from: given.readback
+    to: LE24.get.array-elements
+    kind: ARRAY_VALUE_READ
+    label: readback of completed OUT, operand order unspecified
+    source_locators:
+    - F03
+  - id: U-LE24-GET-SELECT
+    from: __get_unaligned_le24
+    to: LE24.get.array-elements
+    kind: EXPRESSION_BINDING
+    label: p indexes select the byte values
+    source_locators:
+    - F03
+  - id: U-LE24-GET-COMBINE
+    from: LE24.get.array-elements
+    to: LE24.get.or-expression
+    kind: EXPRESSION_DATA
+    label: convert and place byte terms
+    source_locators:
+    - F03
+  - id: U-LE24-GET-FORM
+    from: LE24.get.or-expression
+    to: __get_unaligned_le24
+    kind: RETURN_DATA
+    label: inner returns u32
+    source_locators:
+    - F03
+  - id: U-LE24-GET-RETURN
+    from: __get_unaligned_le24
+    to: get_unaligned_le24
+    kind: RETURN_DATA
+    label: outer returns same u32 value
+    source_locators:
+    - F04
+  - id: U-BE24-PUT-ENTRY
+    from: given.start
+    to: put_unaligned_be24
+    kind: POINTER_DATA
+    label: same designated element at entry
+    source_locators:
+    - O07
+  - id: U-BE24-PUT-CALL
+    from: put_unaligned_be24
+    to: __put_unaligned_be24
+    kind: DIRECT_CALL
+    label: forward val, p
+    source_locators:
+    - F06
+  - id: U-BE24-PUT-RHS
+    from: __put_unaligned_be24
+    to: BE24.put.rhs
+    kind: EXPRESSION_BINDING
+    label: evaluate val or unsigned val >> shift
+    source_locators:
+    - F05
+  - id: U-BE24-PUT-PINC
+    from: __put_unaligned_be24
+    to: BE24.put.p-postincrement
+    kind: EXPRESSION_BINDING
+    label: evaluate p++ for this lvalue
+    source_locators:
+    - F05
+  - id: U-BE24-PUT-BYTE
+    from: BE24.put.rhs
+    to: BE24.put.assign
+    kind: EXPRESSION_DATA
+    label: u8 assignment applies modulo 256
+    source_locators:
+    - F05
+  - id: U-BE24-PUT-ADDR
+    from: BE24.put.p-postincrement
+    to: BE24.put.assign
+    kind: POINTER_DATA
+    label: value of p++ designates old p
+    source_locators:
+    - F05
+  - id: U-BE24-PUT-ADV
+    from: BE24.put.p-postincrement
+    to: BE24.put.p-after
+    kind: POINTER_ADVANCE
+    label: local p advanced once by full-expression end
+    source_locators:
+    - F05
+  - id: U-BE24-PUT-STORE
+    from: BE24.put.assign
+    to: given.out
+    kind: DATA_WRITE
+    label: assignment stores one u8 at the old p
+    source_locators:
+    - F05
+  - id: U-BE24-PUT-DONE
+    from: __put_unaligned_be24
+    to: put_unaligned_be24
+    kind: VOID_RETURN
+    label: callee and wrapper complete with void
+    source_locators:
+    - F06
+  - id: U-BE24-PUT-ORDER
+    from: put_unaligned_be24
+    to: given.readback
+    kind: CASE_SEQUENCE
+    label: given case waits for the put return
+    source_locators:
+    - F06
+  - id: U-LE24-PUT-ENTRY
+    from: given.start
+    to: put_unaligned_le24
+    kind: POINTER_DATA
+    label: same designated element at entry
+    source_locators:
+    - O09
+  - id: U-LE24-PUT-CALL
+    from: put_unaligned_le24
+    to: __put_unaligned_le24
+    kind: DIRECT_CALL
+    label: forward val, p
+    source_locators:
+    - F08
+  - id: U-LE24-PUT-RHS
+    from: __put_unaligned_le24
+    to: LE24.put.rhs
+    kind: EXPRESSION_BINDING
+    label: evaluate val or unsigned val >> shift
+    source_locators:
+    - F07
+  - id: U-LE24-PUT-PINC
+    from: __put_unaligned_le24
+    to: LE24.put.p-postincrement
+    kind: EXPRESSION_BINDING
+    label: evaluate p++ for this lvalue
+    source_locators:
+    - F07
+  - id: U-LE24-PUT-BYTE
+    from: LE24.put.rhs
+    to: LE24.put.assign
+    kind: EXPRESSION_DATA
+    label: u8 assignment applies modulo 256
+    source_locators:
+    - F07
+  - id: U-LE24-PUT-ADDR
+    from: LE24.put.p-postincrement
+    to: LE24.put.assign
+    kind: POINTER_DATA
+    label: value of p++ designates old p
+    source_locators:
+    - F07
+  - id: U-LE24-PUT-ADV
+    from: LE24.put.p-postincrement
+    to: LE24.put.p-after
+    kind: POINTER_ADVANCE
+    label: local p advanced once by full-expression end
+    source_locators:
+    - F07
+  - id: U-LE24-PUT-STORE
+    from: LE24.put.assign
+    to: given.out
+    kind: DATA_WRITE
+    label: assignment stores one u8 at the old p
+    source_locators:
+    - F07
+  - id: U-LE24-PUT-DONE
+    from: __put_unaligned_le24
+    to: put_unaligned_le24
+    kind: VOID_RETURN
+    label: callee and wrapper complete with void
+    source_locators:
+    - F08
+  - id: U-LE24-PUT-ORDER
+    from: put_unaligned_le24
+    to: given.readback
+    kind: CASE_SEQUENCE
+    label: given case waits for the put return
+    source_locators:
+    - F08
+  - id: U-BE48-GET-ENTRY
+    from: given.start
+    to: get_unaligned_be48
+    kind: POINTER_DATA
+    label: same designated element at entry
+    source_locators:
+    - O13
+  - id: U-BE48-GET-CALL
+    from: get_unaligned_be48
+    to: __get_unaligned_be48
+    kind: DIRECT_CALL
+    label: forward p
+    source_locators:
+    - F13
+  - id: U-BE48-GET-INPUT
+    from: given.input
+    to: BE48.get.array-elements
+    kind: ARRAY_VALUE_READ
+    label: given input, operand order unspecified
+    source_locators:
+    - F12
+  - id: U-BE48-GET-READBACK
+    from: given.readback
+    to: BE48.get.array-elements
+    kind: ARRAY_VALUE_READ
+    label: readback of completed BE48 OUT, operand order unspecified
+    source_locators:
+    - F12
+  - id: U-BE48-GET-SELECT
+    from: __get_unaligned_be48
+    to: BE48.get.array-elements
+    kind: EXPRESSION_BINDING
+    label: p indexes select the byte values
+    source_locators:
+    - F12
+  - id: U-BE48-GET-COMBINE
+    from: BE48.get.array-elements
+    to: BE48.get.or-expression
+    kind: EXPRESSION_DATA
+    label: convert and place byte terms
+    source_locators:
+    - F12
+  - id: U-BE48-GET-FORM
+    from: BE48.get.or-expression
+    to: __get_unaligned_be48
+    kind: RETURN_DATA
+    label: inner returns u64
+    source_locators:
+    - F12
+  - id: U-BE48-GET-RETURN
+    from: __get_unaligned_be48
+    to: get_unaligned_be48
+    kind: RETURN_DATA
+    label: outer returns same u64 value
+    source_locators:
+    - F13
+  - id: U-BE48-PUT-ENTRY
+    from: given.start
+    to: put_unaligned_be48
+    kind: POINTER_DATA
+    label: same designated element at entry
+    source_locators:
+    - O11
+  - id: U-BE48-PUT-CALL
+    from: put_unaligned_be48
+    to: __put_unaligned_be48
+    kind: DIRECT_CALL
+    label: forward val, p
+    source_locators:
+    - F11
+  - id: U-BE48-PUT-RHS
+    from: __put_unaligned_be48
+    to: BE48.put.rhs
+    kind: EXPRESSION_BINDING
+    label: evaluate val or unsigned val >> shift
+    source_locators:
+    - F09
+    - F10
+  - id: U-BE48-PUT-PINC
+    from: __put_unaligned_be48
+    to: BE48.put.p-postincrement
+    kind: EXPRESSION_BINDING
+    label: evaluate p++ for this lvalue
+    source_locators:
+    - F09
+    - F10
+  - id: U-BE48-PUT-BYTE
+    from: BE48.put.rhs
+    to: BE48.put.assign
+    kind: EXPRESSION_DATA
+    label: u8 assignment applies modulo 256
+    source_locators:
+    - F09
+    - F10
+  - id: U-BE48-PUT-ADDR
+    from: BE48.put.p-postincrement
+    to: BE48.put.assign
+    kind: POINTER_DATA
+    label: value of p++ designates old p
+    source_locators:
+    - F09
+    - F10
+  - id: U-BE48-PUT-ADV
+    from: BE48.put.p-postincrement
+    to: BE48.put.p-after
+    kind: POINTER_ADVANCE
+    label: local p advanced once by full-expression end
+    source_locators:
+    - F09
+    - F10
+  - id: U-BE48-PUT-STORE
+    from: BE48.put.assign
+    to: given.out
+    kind: DATA_WRITE
+    label: assignment stores one u8 at the old p
+    source_locators:
+    - F09
+    - F10
+  - id: U-BE48-PUT-DONE
+    from: __put_unaligned_be48
+    to: put_unaligned_be48
+    kind: VOID_RETURN
+    label: callee and wrapper complete with void
+    source_locators:
+    - F11
+  - id: U-BE48-PUT-ORDER
+    from: put_unaligned_be48
+    to: given.readback
+    kind: CASE_SEQUENCE
+    label: given case waits for the put return
+    source_locators:
+    - F11
+  - id: U-READBACK-OBJECT
+    from: given.out
+    to: given.readback
+    kind: OBJECT_BINDING
+    label: readback designates the same live OUT through a fresh call with entry p
+    source_locators: []
+  - id: R-G01
+    from: lib.digit.scalar_digits
+    to: lib.digit.scalar_hi_assignment
+    kind: EXPRESSION_DATA
+    label: high digit from hex_asc
+    source_locators:
+    - R04
+    - R07
+    - R08
+  - id: R-G02
+    from: lib.digit.scalar_digits
+    to: lib.digit.scalar_lo_assignment
+    kind: EXPRESSION_DATA
+    label: low digit from hex_asc
+    source_locators:
+    - R04
+    - R07
+    - R08
+  - id: R-G03
+    from: lib.digit.scalar_hi_assignment
+    to: lib.digit.out
+    kind: DATA_WRITE
+    label: helper stores high digit
+    source_locators:
+    - R04
+  - id: R-G04
+    from: lib.digit.scalar_lo_assignment
+    to: lib.digit.out
+    kind: DATA_WRITE
+    label: helper stores low digit
+    source_locators:
+    - R04
+  - id: R-G05
+    from: lib.digit.ascii_value
+    to: lib.digit.isascii
+    kind: EXPRESSION_DATA
+    label: probe ch for ASCII range
+    source_locators:
+    - R09
+    - R11
+  - id: R-G06
+    from: lib.digit.isascii
+    to: lib.digit.isprint
+    kind: SHORT_CIRCUIT_CONTROL
+    label: evaluate isprint only if isascii is true
+    source_locators:
+    - R09
+    - R11
+  - id: R-G07
+    from: lib.digit.isprint
+    to: lib.digit.ismask
+    kind: MACRO_EXPANSION
+    label: lookup classification used in isprint
+    source_locators:
+    - R10
+    - R11
+    - R12
+  - id: R-G08
+    from: lib.digit.ismask
+    to: lib.digit.isprint
+    kind: EXPRESSION_DATA
+    label: class bits feed the mask test
+    source_locators:
+    - R10
+    - R11
+    - R12
+  - id: R-G09
+    from: lib.digit.isascii
+    to: lib.digit.ascii_printable_condition
+    kind: PREDICATE_DATA
+    label: left comparison and false short-circuit result
+    source_locators:
+    - R09
+    - R11
+  - id: R-G10
+    from: lib.digit.isprint
+    to: lib.digit.ascii_printable_condition
+    kind: PREDICATE_DATA
+    label: right comparison when evaluated
+    source_locators:
+    - R09
+    - R11
+  - id: R-G11
+    from: lib.digit.ascii_printable_condition
+    to: lib.digit.ascii_selected_value
+    kind: PREDICATE_DATA
+    label: conjunction selects ch or dot
+    source_locators:
+    - R09
+  - id: R-G12
+    from: lib.digit.ascii_value
+    to: lib.digit.ascii_selected_value
+    kind: EXPRESSION_DATA
+    label: ch is the true branch value
+    source_locators:
+    - R09
+  - id: R-G13
+    from: lib.digit.ascii_selected_value
+    to: lib.digit.ascii_assignment
+    kind: EXPRESSION_DATA
+    label: selected character value
+    source_locators:
+    - R09
+  - id: R-G14
+    from: lib.digit.ascii_assignment
+    to: lib.digit.out
+    kind: DATA_WRITE
+    label: helper stores selected character
+    source_locators:
+    - R09
+formal_windows:
+- id: F01
+  purpose: 三个 BE24 位权与按位组合
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 87
+  end_line: 87
+  source_lines: 155
+  bytes: 40
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\treturn p[0] << 16 | p[1] << 8 | p[2];\n"
+  symbol: __get_unaligned_be24
+  definition_start_line: 85
+  definition_end_line: 88
+- id: F02
+  purpose: BE24 外层直接委托及返回
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 92
+  end_line: 92
+  source_lines: 155
+  bytes: 34
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\treturn __get_unaligned_be24(p);\n"
+  symbol: get_unaligned_be24
+  definition_start_line: 90
+  definition_end_line: 93
+- id: F03
+  purpose: 三个 LE24 位权与按位组合
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 97
+  end_line: 97
+  source_lines: 155
+  bytes: 40
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\treturn p[0] | p[1] << 8 | p[2] << 16;\n"
+  symbol: __get_unaligned_le24
+  definition_start_line: 95
+  definition_end_line: 98
+- id: F04
+  purpose: LE24 外层直接委托及返回
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 102
+  end_line: 102
+  source_lines: 155
+  bytes: 34
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\treturn __get_unaligned_le24(p);\n"
+  symbol: get_unaligned_le24
+  definition_start_line: 100
+  definition_end_line: 103
+- id: F05
+  purpose: BE24 的三条赋值和各自后增
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 107
+  end_line: 109
+  source_lines: 155
+  bytes: 53
+  physical_lines: 3
+  lf_count: 3
+  tab_count: 6
+  leading_tab_lines: 3
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\t*p++ = val >> 16;\n\t\t*p++ = val >> 8;\n\t\t*p++ = val;\n"
+  symbol: __put_unaligned_be24
+  definition_start_line: 105
+  definition_end_line: 110
+- id: F06
+  purpose: BE24 写外层委托
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 114
+  end_line: 114
+  source_lines: 155
+  bytes: 32
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\t__put_unaligned_be24(val, p);\n"
+  symbol: put_unaligned_be24
+  definition_start_line: 112
+  definition_end_line: 115
+- id: F07
+  purpose: LE24 的三条赋值和各自后增
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 119
+  end_line: 121
+  source_lines: 155
+  bytes: 53
+  physical_lines: 3
+  lf_count: 3
+  tab_count: 6
+  leading_tab_lines: 3
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\t*p++ = val;\n\t\t*p++ = val >> 8;\n\t\t*p++ = val >> 16;\n"
+  symbol: __put_unaligned_le24
+  definition_start_line: 117
+  definition_end_line: 122
+- id: F08
+  purpose: LE24 写外层委托
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 126
+  end_line: 126
+  source_lines: 155
+  bytes: 32
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\t__put_unaligned_le24(val, p);\n"
+  symbol: put_unaligned_le24
+  definition_start_line: 124
+  definition_end_line: 127
+- id: F09
+  purpose: BE48 写的高三字节
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 131
+  end_line: 133
+  source_lines: 155
+  bytes: 60
+  physical_lines: 3
+  lf_count: 3
+  tab_count: 6
+  leading_tab_lines: 3
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\t*p++ = val >> 40;\n\t\t*p++ = val >> 32;\n\t\t*p++ = val >> 24;\n"
+  symbol: __put_unaligned_be48
+  definition_start_line: 129
+  definition_end_line: 137
+- id: F10
+  purpose: BE48 写的低三字节
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 134
+  end_line: 136
+  source_lines: 155
+  bytes: 53
+  physical_lines: 3
+  lf_count: 3
+  tab_count: 6
+  leading_tab_lines: 3
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\t*p++ = val >> 16;\n\t\t*p++ = val >> 8;\n\t\t*p++ = val;\n"
+  symbol: __put_unaligned_be48
+  definition_start_line: 129
+  definition_end_line: 137
+- id: F11
+  purpose: BE48 写外层委托
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 141
+  end_line: 141
+  source_lines: 155
+  bytes: 32
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\t__put_unaligned_be48(val, p);\n"
+  symbol: put_unaligned_be48
+  definition_start_line: 139
+  definition_end_line: 142
+- id: F12
+  purpose: BE48 的显式 u64 转换、位权与 OR
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 146
+  end_line: 147
+  source_lines: 155
+  bytes: 97
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 5
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\treturn (u64)p[0] << 40 | (u64)p[1] << 32 | (u64)p[2] << 24 |\n\t\t\tp[3] << 16 | p[4] << 8 | p[5];\n"
+  symbol: __get_unaligned_be48
+  definition_start_line: 144
+  definition_end_line: 148
+- id: F13
+  purpose: BE48 外层直接委托及返回
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 152
+  end_line: 152
+  source_lines: 155
+  bytes: 34
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t\treturn __get_unaligned_be48(p);\n"
+  symbol: get_unaligned_be48
+  definition_start_line: 150
+  definition_end_line: 153
+ordinary_locators:
+- id: O01
+  purpose: 原生 packed 读取与写宏背景
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 12
+  end_line: 23
+  source_lines: 155
+  bytes: 459
+  physical_lines: 12
+  lf_count: 12
+  tab_count: 44
+  leading_tab_lines: 10
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#define __get_unaligned_t(type, ptr) ({\t\t\t\t\t\t\\\n\t\tconst struct { type x; } __packed *__pptr = (typeof(__pptr))(ptr);\t\\\n\t\t__pptr->x;\t\t\t\t\t\t\t\t\\\n\t})\n\n\t#define __put_unaligned_t(type,\
+    \ val, ptr) do {\t\t\t\t\t\\\n\t\tstruct { type x; } __packed *__pptr = (typeof(__pptr))(ptr);\t\t\\\n\t\t__pptr->x = (val);\t\t\t\t\t\t\t\\\n\t} while (0)\n\n\t#define get_unaligned(ptr)\t__get_unaligned_t(typeof(*(ptr)),\
+    \ (ptr))\n\t#define put_unaligned(val, ptr) __put_unaligned_t(typeof(*(ptr)), (val), (ptr))\n"
+- id: O02
+  purpose: BE24 内层读签名与开括号
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 85
+  end_line: 86
+  source_lines: 155
+  bytes: 56
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline u32 __get_unaligned_be24(const u8 *p)\n\t{\n"
+- id: O03
+  purpose: BE24 外层读签名与开括号
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 90
+  end_line: 91
+  source_lines: 155
+  bytes: 56
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline u32 get_unaligned_be24(const void *p)\n\t{\n"
+- id: O04
+  purpose: LE24 内层读签名与开括号
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 95
+  end_line: 96
+  source_lines: 155
+  bytes: 56
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline u32 __get_unaligned_le24(const u8 *p)\n\t{\n"
+- id: O05
+  purpose: LE24 外层读签名与开括号
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 100
+  end_line: 101
+  source_lines: 155
+  bytes: 56
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline u32 get_unaligned_le24(const void *p)\n\t{\n"
+- id: O06
+  purpose: BE24 内层写签名与开括号
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 105
+  end_line: 106
+  source_lines: 155
+  bytes: 66
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline void __put_unaligned_be24(const u32 val, u8 *p)\n\t{\n"
+- id: O07
+  purpose: BE24 外层写签名与开括号
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 112
+  end_line: 113
+  source_lines: 155
+  bytes: 66
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline void put_unaligned_be24(const u32 val, void *p)\n\t{\n"
+- id: O08
+  purpose: LE24 内层写签名与开括号
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 117
+  end_line: 118
+  source_lines: 155
+  bytes: 66
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline void __put_unaligned_le24(const u32 val, u8 *p)\n\t{\n"
+- id: O09
+  purpose: LE24 外层写签名与开括号
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 124
+  end_line: 125
+  source_lines: 155
+  bytes: 66
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline void put_unaligned_le24(const u32 val, void *p)\n\t{\n"
+- id: O10
+  purpose: BE48 内层写签名与开括号
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 129
+  end_line: 130
+  source_lines: 155
+  bytes: 66
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline void __put_unaligned_be48(const u64 val, u8 *p)\n\t{\n"
+- id: O11
+  purpose: BE48 外层写签名与开括号
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 139
+  end_line: 140
+  source_lines: 155
+  bytes: 66
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline void put_unaligned_be48(const u64 val, void *p)\n\t{\n"
+- id: O12
+  purpose: BE48 内层读签名与开括号
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 144
+  end_line: 145
+  source_lines: 155
+  bytes: 56
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline u64 __get_unaligned_be48(const u8 *p)\n\t{\n"
+- id: O13
+  purpose: BE48 外层读签名与开括号
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 150
+  end_line: 151
+  source_lines: 155
+  bytes: 56
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstatic inline u64 get_unaligned_be48(const void *p)\n\t{\n"
+- id: O14
+  purpose: 固定头文件尾部空行、endif 和 EOF
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  blob_short12: 7afeb6f4eb15
+  start_line: 154
+  end_line: 155
+  source_lines: 155
+  bytes: 40
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: true
+  quote: "\n#endif /* __ASM_GENERIC_UNALIGNED_H */\n"
+- id: O15
+  purpose: 内核 types 的 UAPI include 文本
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/types.h
+  blob_short12: ef531baa8317
+  start_line: 1
+  end_line: 8
+  source_lines: 241
+  bytes: 170
+  physical_lines: 8
+  lf_count: 8
+  tab_count: 3
+  leading_tab_lines: 3
+  quote_ends_lf: true
+  source_eof_lf: false
+  reaches_source_eof: false
+  quote: "/* SPDX-License-Identifier: GPL-2.0 */\n#ifndef _LINUX_TYPES_H\n#define _LINUX_TYPES_H\n\n\t#define __EXPORTED_HEADERS__\n\t#include <uapi/linux/types.h>\n\n\t#ifndef __ASSEMBLY__\n"
+- id: O16
+  purpose: UAPI types 的同名 int-ll64 include
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/linux/types.h
+  blob_short12: a4b78ee2a072
+  start_line: 1
+  end_line: 8
+  source_lines: 67
+  bytes: 199
+  physical_lines: 8
+  lf_count: 8
+  tab_count: 5
+  leading_tab_lines: 3
+  quote_ends_lf: true
+  source_eof_lf: false
+  reaches_source_eof: false
+  quote: "/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */\n#ifndef _UAPI_LINUX_TYPES_H\n#define _UAPI_LINUX_TYPES_H\n\n\t#include <asm-generic/int-ll64.h>\n\n\t#ifndef __ASSEMBLY__\n\t#\t\
+    ifndef\t__KERNEL__\n"
+- id: O17
+  purpose: u8 / u32 / u64 别名候选链
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  blob_short12: 101d49bbd30f
+  start_line: 8
+  end_line: 21
+  source_lines: 42
+  bytes: 291
+  physical_lines: 14
+  lf_count: 14
+  tab_count: 25
+  leading_tab_lines: 9
+  quote_ends_lf: true
+  source_eof_lf: false
+  reaches_source_eof: false
+  quote: "#ifndef _ASM_GENERIC_INT_LL64_H\n#define _ASM_GENERIC_INT_LL64_H\n\n#include <uapi/asm-generic/int-ll64.h>\n\n\t#ifndef __ASSEMBLY__\n\t\ttypedef __s8\ts8;\n\t\ttypedef __u8\tu8;\n\t\ttypedef\
+    \ __s16\ts16;\n\t\ttypedef __u16\tu16;\n\t\ttypedef __s32\ts32;\n\t\ttypedef __u32\tu32;\n\t\ttypedef __s64\ts64;\n\t\ttypedef __u64\tu64;\n"
+- id: O18
+  purpose: 无符号基础类型 typedef 与条件文本
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/uapi/asm-generic/int-ll64.h
+  blob_short12: 14802a5ae5f4
+  start_line: 20
+  end_line: 35
+  source_lines: 39
+  bytes: 362
+  physical_lines: 16
+  lf_count: 16
+  tab_count: 42
+  leading_tab_lines: 13
+  quote_ends_lf: true
+  source_eof_lf: false
+  reaches_source_eof: false
+  quote: "\t\ttypedef signed char\t\t__s8;\n\t\ttypedef unsigned char\t__u8;\n\n\t\ttypedef signed short\t__s16;\n\t\ttypedef unsigned short\t__u16;\n\n\t\ttypedef signed int\t\t__s32;\n\t\ttypedef unsigned\
+    \ int\t__u32;\n\n\t\t#ifdef __GNUC__\n\t\t\ttypedef signed long long\t__s64;\n\t\t\ttypedef unsigned long long\t__u64;\n\t\t#else\n\t\t\ttypedef signed long long\t__s64;\n\t\t\ttypedef unsigned long\
+    \ long\t__u64;\n\t\t#endif\n"
+- id: O19
+  purpose: 启动自检的规范原句，与 lead 同字节
+  repository_ref: master
+  commit_short12: e8e60cd19540
+  path: agent-workspace/conventions.md
+  blob_short12: ca21465d1319
+  start_line: 6
+  end_line: 6
+  source_lines: 63
+  bytes: 196
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "2. **唯一可写区**：`agent-workspace/results/<你的任务号>/`。只许**新增**文件；不改内核源码、不改 tasks/ 任务书、不碰其他任务号的目录、不改本公约。\n"
+- id: O20
+  purpose: time 构建文本自检的首个金丝雀
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/scripts/options_flags.cmake
+  blob_short12: 6019436417ad
+  start_line: 41
+  end_line: 41
+  source_lines: 85
+  bytes: 42
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: false
+  reaches_source_eof: false
+  quote: "\t-m64 -mcmodel=kernel -fno-pie -fno-pic \\\n"
+- id: O21
+  purpose: time 源码自检的第二个金丝雀
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/debug/panic.c
+  blob_short12: 2e9d5b195559
+  start_line: 79
+  end_line: 79
+  source_lines: 214
+  bytes: 32
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 1
+  leading_tab_lines: 1
+  quote_ends_lf: true
+  source_eof_lf: false
+  reaches_source_eof: false
+  quote: "\tthis_cpu = smp_processor_id();\n"
+- id: O22
+  purpose: 固定配置文本末端及无终末 LF 的原样记录
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/scripts/options_flags.cmake
+  blob_short12: 6019436417ad
+  start_line: 81
+  end_line: 85
+  source_lines: 85
+  bytes: 174
+  physical_lines: 5
+  lf_count: 4
+  tab_count: 4
+  leading_tab_lines: 4
+  quote_ends_lf: false
+  source_eof_lf: false
+  reaches_source_eof: true
+  quote: "\t${PROJECT_SOURCE_DIR}/include/linux/kernel\n\t${PROJECT_SOURCE_DIR}/arch/${ARCH}\n\t${PROJECT_SOURCE_DIR}/arch/${ARCH}/include\n\t${PROJECT_SOURCE_DIR}/arch/${ARCH}/include/uapi\n)"
+correction_source_locators:
+- id: R01
+  purpose: helper 签名、许可长度和整数 lx
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/lib/digit/hexdump.c
+  blob_short12: 44e5a2adf92a
+  start_line: 130
+  end_line: 138
+  source_lines: 295
+  bytes: 219
+  physical_lines: 9
+  lf_count: 9
+  tab_count: 8
+  leading_tab_lines: 7
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "int\nhex_dump_to_buffer(const void *buf, size_t len, int rowsize,\n\t\tint groupsize, char *linebuf, size_t linebuflen, bool ascii) {\n\tconst u8 *ptr = buf;\n\tint ngroups;\n\tu8 ch;\n\tint j,\
+    \ lx = 0;\n\tint ascii_column;\n\tint ret;\n"
+- id: R02
+  purpose: 分组归一、给定输入的标量分流和首个已跳过的分组条件
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/lib/digit/hexdump.c
+  blob_short12: 44e5a2adf92a
+  start_line: 140
+  end_line: 160
+  source_lines: 295
+  bytes: 459
+  physical_lines: 21
+  lf_count: 21
+  tab_count: 26
+  leading_tab_lines: 16
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tif (rowsize != 16 && rowsize != 32)\n\t\trowsize = 16;\n\n\tif (len > rowsize)\t\t/* limit to one line at a time */\n\t\tlen = rowsize;\n\tif (!is_power_of_2(groupsize) || groupsize > 8)\n\t\
+    \tgroupsize = 1;\n\tif ((len % groupsize) != 0)\t/* no mixed size output */\n\t\tgroupsize = 1;\n\n\tngroups = len / groupsize;\n\tascii_column = rowsize * 2 + rowsize / groupsize + 1;\n\n\tif (!linebuflen)\n\
+    \t\tgoto overflow1;\n\n\tif (!len)\n\t\tgoto nil;\n\n\tif (groupsize == 8) {\n\t\tconst u64 *ptr8 = buf;\n"
+- id: R03
+  purpose: 其余两条分组分支及各自 formatter 调用位置
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/lib/digit/hexdump.c
+  blob_short12: 44e5a2adf92a
+  start_line: 170
+  end_line: 186
+  source_lines: 295
+  bytes: 447
+  physical_lines: 17
+  lf_count: 17
+  tab_count: 43
+  leading_tab_lines: 15
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t} else if (groupsize == 4) {\n\t\tconst u32 *ptr4 = buf;\n\n\t\tfor (j = 0; j < ngroups; j++) {\n\t\t\tret = snprintf(linebuf + lx, linebuflen - lx,\n\t\t\t\t\t   \"%s%8.8x\", j ? \" \" : \"\
+    \",\n\t\t\t\t\t   get_unaligned(ptr4 + j));\n\t\t\tif (ret >= linebuflen - lx)\n\t\t\t\tgoto overflow1;\n\t\t\tlx += ret;\n\t\t}\n\t} else if (groupsize == 2) {\n\t\tconst u16 *ptr2 = buf;\n\n\t\tfor\
+    \ (j = 0; j < ngroups; j++) {\n\t\t\tret = snprintf(linebuf + lx, linebuflen - lx,\n\t\t\t\t\t   \"%s%4.4x\", j ? \" \" : \"\",\n"
+- id: R04
+  purpose: 标量门限、高低字符赋值、尾空格与循环后减量
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/lib/digit/hexdump.c
+  blob_short12: 44e5a2adf92a
+  start_line: 192
+  end_line: 207
+  source_lines: 295
+  bytes: 319
+  physical_lines: 16
+  lf_count: 16
+  tab_count: 44
+  leading_tab_lines: 16
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t} else {\n\t\tfor (j = 0; j < len; j++) {\n\t\t\tif (linebuflen < lx + 2)\n\t\t\t\tgoto overflow2;\n\t\t\tch = ptr[j];\n\t\t\tlinebuf[lx++] = hex_asc_hi(ch);\n\t\t\tif (linebuflen < lx + 2)\n\
+    \t\t\t\tgoto overflow2;\n\t\t\tlinebuf[lx++] = hex_asc_lo(ch);\n\t\t\tif (linebuflen < lx + 2)\n\t\t\t\tgoto overflow2;\n\t\t\tlinebuf[lx++] = ' ';\n\t\t}\n\t\tif (j)\n\t\t\tlx--;\n\t}\n"
+- id: R05
+  purpose: overflow2 的 NUL 赋值、整数后增和 overflow1 的返回
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/lib/digit/hexdump.c
+  blob_short12: 44e5a2adf92a
+  start_line: 225
+  end_line: 228
+  source_lines: 295
+  bytes: 117
+  physical_lines: 4
+  lf_count: 4
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "overflow2:\n\tlinebuf[lx++] = '\\0';\noverflow1:\n\treturn ascii ? ascii_column + len : (groupsize * 2 + 1) * ngroups - 1;\n"
+- id: R06
+  purpose: vsnprintf 内部才建立输出许可 end
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/lib/printf/vsprintf.c
+  blob_short12: 7a3786ed49c0
+  start_line: 2651
+  end_line: 2652
+  source_lines: 3612
+  bytes: 31
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tstr = buf;\n\tend = buf + size;\n"
+- id: R07
+  purpose: 高低半字节宏通过表给出字符值
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/hex.h
+  blob_short12: 595df1c69486
+  start_line: 7
+  end_line: 9
+  source_lines: 35
+  bytes: 122
+  physical_lines: 3
+  lf_count: 3
+  tab_count: 2
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "extern const char hex_asc[];\n#define hex_asc_lo(x)\thex_asc[((x) & 0x0f)]\n#define hex_asc_hi(x)\thex_asc[((x) & 0xf0) >> 4]\n"
+- id: R08
+  purpose: 标量路径使用的小写字符表定义
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/lib/digit/hexdump.c
+  blob_short12: 44e5a2adf92a
+  start_line: 17
+  end_line: 18
+  source_lines: 295
+  bytes: 67
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "const char hex_asc[] = \"0123456789abcdef\";\nEXPORT_SYMBOL(hex_asc);\n"
+- id: R09
+  purpose: 读 ch、条件选择及 ASCII helper 赋值
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/lib/digit/hexdump.c
+  blob_short12: 44e5a2adf92a
+  start_line: 216
+  end_line: 224
+  source_lines: 295
+  bytes: 190
+  physical_lines: 9
+  lf_count: 9
+  tab_count: 13
+  leading_tab_lines: 8
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tfor (j = 0; j < len; j++) {\n\t\tif (linebuflen < lx + 2)\n\t\t\tgoto overflow2;\n\t\tch = ptr[j];\n\t\tlinebuf[lx++] = (isascii(ch) && isprint(ch)) ? ch : '.';\n\t}\nnil:\n\tlinebuf[lx] = '\\\
+    0';\n\treturn lx;\n"
+- id: R10
+  purpose: 表、类别位与分类值取法
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/ctype.h
+  blob_short12: 52d748164a42
+  start_line: 12
+  end_line: 23
+  source_lines: 77
+  bytes: 365
+  physical_lines: 12
+  lf_count: 12
+  tab_count: 26
+  leading_tab_lines: 10
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#define _U\t0x01\t/* upper */\n\t#define _L\t0x02\t/* lower */\n\t#define _D\t0x04\t/* digit */\n\t#define _C\t0x08\t/* cntrl */\n\t#define _P\t0x10\t/* punct */\n\t#define _S\t0x20\t/* white\
+    \ space (space/lf/tab) */\n\t#define _X\t0x40\t/* hex digit */\n\t#define _SP\t0x80\t/* hard space (0x20) */\n\n\textern const unsigned char _ctype[];\n\n\t#define __ismask(x) (_ctype[(int)(unsigned\
+    \ char)(x)])\n"
+- id: R11
+  purpose: isprint 和 isascii 的宏定义文本
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/include/linux/kernel/ctype.h
+  blob_short12: 52d748164a42
+  start_line: 29
+  end_line: 37
+  source_lines: 77
+  bytes: 404
+  physical_lines: 9
+  lf_count: 9
+  tab_count: 14
+  leading_tab_lines: 8
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t#define islower(c)\t((__ismask(c)&(_L)) != 0)\n\t#define isprint(c)\t((__ismask(c)&(_P|_U|_L|_D|_SP)) != 0)\n\t#define ispunct(c)\t((__ismask(c)&(_P)) != 0)\n\t/* Note: isspace() must return\
+    \ false for %NUL-terminator */\n\t#define isspace(c)\t((__ismask(c)&(_S)) != 0)\n\t#define isupper(c)\t((__ismask(c)&(_U)) != 0)\n\t#define isxdigit(c)\t((__ismask(c)&(_D|_X)) != 0)\n\n\t#define isascii(c)\
+    \ (((unsigned char)(c))<=0x7f)\n"
+- id: R12
+  purpose: 类别表在 0x47 处的实际值
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/lib/ctype.c
+  blob_short12: cc61818186e2
+  start_line: 20
+  end_line: 20
+  source_lines: 35
+  bytes: 56
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 2
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "_P,_U|_X,_U|_X,_U|_X,_U|_X,_U|_X,_U|_X,_U,\t\t/* 64-71 */\n"
+- id: R13
+  purpose: 解码函数中的 char qualifier
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/lib/printf/vsprintf.c
+  blob_short12: 7a3786ed49c0
+  start_line: 2416
+  end_line: 2421
+  source_lines: 3612
+  bytes: 133
+  physical_lines: 6
+  lf_count: 6
+  tab_count: 2
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "static noinline_for_stack\nint format_decode(const char *fmt, struct printf_spec *spec)\n{\n\tconst char *start = fmt;\n\tchar qualifier;\n\n"
+- id: R14
+  purpose: 含首行空行的数值零初始化与双 l 处理
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/lib/printf/vsprintf.c
+  blob_short12: 7a3786ed49c0
+  start_line: 2500
+  end_line: 2516
+  source_lines: 3612
+  bytes: 340
+  physical_lines: 17
+  lf_count: 17
+  tab_count: 36
+  leading_tab_lines: 15
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\nqualifier:\n\t/* get the conversion qualifier */\n\tqualifier = 0;\n\tif (*fmt == 'h' || _tolower(*fmt) == 'l' ||\n\t    *fmt == 'z' || *fmt == 't') {\n\t\tqualifier = *fmt++;\n\t\tif (unlikely(qualifier\
+    \ == *fmt)) {\n\t\t\tif (qualifier == 'l') {\n\t\t\t\tqualifier = 'L';\n\t\t\t\t++fmt;\n\t\t\t} else if (qualifier == 'h') {\n\t\t\t\tqualifier = 'H';\n\t\t\t\t++fmt;\n\t\t\t}\n\t\t}\n\t}\n"
+- id: R15
+  purpose: 内部 L 的 LONG_LONG 分支
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/lib/printf/vsprintf.c
+  blob_short12: 7a3786ed49c0
+  start_line: 2571
+  end_line: 2572
+  source_lines: 3612
+  bytes: 61
+  physical_lines: 2
+  lf_count: 2
+  tab_count: 3
+  leading_tab_lines: 2
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\tif (qualifier == 'L')\n\t\tspec->type = FORMAT_TYPE_LONG_LONG;\n"
+- id: R16
+  purpose: 默认整数分支对 SIGN 的使用
+  repository_ref: time
+  commit_short12: a039d9803ade
+  path: mykernel/lib/printf/vsprintf.c
+  blob_short12: 7a3786ed49c0
+  start_line: 2586
+  end_line: 2589
+  source_lines: 3612
+  bytes: 129
+  physical_lines: 4
+  lf_count: 4
+  tab_count: 6
+  leading_tab_lines: 4
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "\t} else {\n\t\tBUILD_BUG_ON(FORMAT_TYPE_UINT + SIGN != FORMAT_TYPE_INT);\n\t\tspec->type = FORMAT_TYPE_UINT + (spec->flags & SIGN);\n\t}\n"
+predecessor_locators:
+- id: P01
+  purpose: 169 正文的游标／形成指针列定义
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format.md
+  blob_short12: 4464711bcdd8
+  start_line: 75
+  end_line: 77
+  source_lines: 100
+  bytes: 594
+  physical_lines: 3
+  lf_count: 3
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "所有位置均以 OUT 起点为 0。最大游标为 helper 的 `lx` 和各 formatter 游标的最大值，最大形成位置另含 formatter 的许可 `end`。两项都在给定 131 字节对象内。每个字节写入的顺序、旧值、新值和来源在结构化事实中给出。可见文本按 JSON 字符串写法表示，`\\u0020` 为一个空格，`\\\\` 为一个反斜杠，`\\u0060` 为一个反引号。\n\
+    \n| 案例 | len／row | 组宽输入→有效 | B | ASCII | 组数／ASCII 列 | 格式化次 | 出口 | 返回／NUL／最终 lx | 最大游标／形成位置 | 可见字符串 |\n"
+- id: P02
+  purpose: 169 正文 D169_02 原 18／18 行
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format.md
+  blob_short12: 4464711bcdd8
+  start_line: 90
+  end_line: 90
+  source_lines: 100
+  bytes: 114
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "| D169_02 | 6／16 | 4→1 | 18 | 否 | 6／49 | 0 | overflow2 | 17／17／18 | 18／18 | `\"41 42 43 44 45 46\"` |\n"
+- id: P03
+  purpose: 169 D169_02 旧给定与 formatter 空数组
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+  blob_short12: 667109dead37
+  start_line: 2585
+  end_line: 2604
+  source_lines: 4560
+  bytes: 439
+  physical_lines: 20
+  lf_count: 20
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "- id: D169_02\n  len_input: 6\n  len_effective: 6\n  rowsize_input: 16\n  rowsize_effective: 16\n  group_input: 4\n  group_initial_selection_valid: true\n  group_divides_len: false\n  group_effective:\
+    \ 1\n  ngroups: 6\n  ascii: false\n  ascii_column: 49\n  B: 18\n  real_out_capacity: 131\n  input_size: 6\n  input_hex: 41 42 43 44 45 46\n  GIVEN_min_input_base_alignment_bytes: 8\n  grouped_call_count:\
+    \ 0\n  grouped_calls: []\n  fallback_input_read_count: 6\n"
+- id: P04
+  purpose: 169 D169_02 旧出口、最终像和游标字段
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+  blob_short12: 667109dead37
+  start_line: 2611
+  end_line: 2639
+  source_lines: 4560
+  bytes: 786
+  physical_lines: 29
+  lf_count: 29
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "  - [5, '46', 4, 6, 16, 17]\n  fallback_lx_decrement_executed: false\n  ascii_padding_count: 0\n  ascii_padding_steps: []\n  ascii_read_count: 0\n  ctype_read_count: 0\n  ascii_steps: []\n  exit:\
+    \ overflow2\n  first_failed_gate:\n    kind: scalar_space_gate\n    j: 5\n    lx: 17\n    minimum_capacity: 19\n  final_lx: 18\n  helper_return: 17\n  helper_length_demand: 17\n  nul_index: 17\n  visible_string:\
+    \ 41 42 43 44 45 46\n  out_prefix_through_nul_hex: 34 31 20 34 32 20 34 33 20 34 34 20 34 35 20 34 36 00\n  out_untouched_suffix:\n    start: 18\n    exclusive_end: 131\n    byte_hex: 7e\n  out_untouched_at_or_above_B:\
+    \ true\n  max_out_logical_cursor_offset: 18\n  max_out_pointer_offset_including_end: 18\n  highest_out_physical_store_offset: 17\n  out_offsets_in_live_object: true\n  physical_write_count: 18\n"
+- id: P05
+  purpose: 169 原 scalar_digits 节点
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+  blob_short12: 6fb38eec4c5f
+  start_line: 40
+  end_line: 40
+  source_lines: 139
+  bytes: 77
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "  \"lib.digit.scalar_digits\" [label=\"hex_asc_hi / hex_asc_lo\", kind=\"macro\"];\n"
+- id: P06
+  purpose: 169 原 ASCII 实参、分类和 OUT 节点
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+  blob_short12: 6fb38eec4c5f
+  start_line: 44
+  end_line: 48
+  source_lines: 139
+  bytes: 347
+  physical_lines: 5
+  lf_count: 5
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "  \"lib.digit.ascii_value\" [label=\"Given input character\", kind=\"data\"];\n  \"lib.digit.isascii\" [label=\"isascii\", kind=\"macro\"];\n  \"lib.digit.isprint\" [label=\"isprint\", kind=\"\
+    macro\"];\n  \"lib.digit.ismask\" [label=\"__ismask and _ctype class lookup\", kind=\"macro\"];\n  \"lib.digit.out\" [label=\"OUT[131] initial 7e and ordered byte events\", kind=\"data\"];\n"
+- id: P07
+  purpose: 169 原高低位写边
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+  blob_short12: 6fb38eec4c5f
+  start_line: 118
+  end_line: 118
+  source_lines: 139
+  bytes: 97
+  physical_lines: 1
+  lf_count: 1
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "  \"lib.digit.scalar_digits\" -> \"lib.digit.out\" [label=\"high and low digits\", kind=\"DATA_WRITE\"];\n"
+- id: P08
+  purpose: 169 原 ASCII 计算和写边
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+  blob_short12: 6fb38eec4c5f
+  start_line: 128
+  end_line: 131
+  source_lines: 139
+  bytes: 450
+  physical_lines: 4
+  lf_count: 4
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "  \"lib.digit.ascii_value\" -> \"lib.digit.isascii\" [label=\"byte consumed by ASCII test\", kind=\"EXPRESSION_DATA\"];\n  \"lib.digit.isascii\" -> \"lib.digit.isprint\" [label=\"in range in all\
+    \ modeled ASCII reads\", kind=\"SHORT_CIRCUIT_CONTROL\"];\n  \"lib.digit.isprint\" -> \"lib.digit.ismask\" [label=\"ctype mask and table index\", kind=\"MACRO_EXPANSION\"];\n  \"lib.digit.ismask\" ->\
+    \ \"lib.digit.out\" [label=\"given character printable by table/mask\", kind=\"DATA_WRITE\"];\n"
+- id: P09
+  purpose: 169 原 scalar_digits 事实节点
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+  blob_short12: 667109dead37
+  start_line: 2711
+  end_line: 2713
+  source_lines: 4560
+  bytes: 83
+  physical_lines: 3
+  lf_count: 3
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "  - id: lib.digit.scalar_digits\n    label: hex_asc_hi / hex_asc_lo\n    kind: macro\n"
+- id: P10
+  purpose: 169 原 ASCII 分类和 OUT 事实节点
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+  blob_short12: 667109dead37
+  start_line: 2723
+  end_line: 2737
+  source_lines: 4560
+  bytes: 377
+  physical_lines: 15
+  lf_count: 15
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "  - id: lib.digit.ascii_value\n    label: Given input character\n    kind: data\n  - id: lib.digit.isascii\n    label: isascii\n    kind: macro\n  - id: lib.digit.isprint\n    label: isprint\n\
+    \    kind: macro\n  - id: lib.digit.ismask\n    label: __ismask and _ctype class lookup\n    kind: macro\n  - id: lib.digit.out\n    label: OUT[131] initial 7e and ordered byte events\n    kind: data\n"
+- id: P11
+  purpose: 169 原高低位事实写边
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+  blob_short12: 667109dead37
+  start_line: 2994
+  end_line: 2997
+  source_lines: 4560
+  bytes: 108
+  physical_lines: 4
+  lf_count: 4
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "  - from: lib.digit.scalar_digits\n    to: lib.digit.out\n    kind: DATA_WRITE\n    label: high and low digits\n"
+- id: P12
+  purpose: 169 原 ASCII 计算和事实写边
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+  blob_short12: 667109dead37
+  start_line: 3038
+  end_line: 3049
+  source_lines: 4560
+  bytes: 371
+  physical_lines: 12
+  lf_count: 12
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "  - from: lib.digit.isascii\n    to: lib.digit.isprint\n    kind: SHORT_CIRCUIT_CONTROL\n    label: in range in all modeled ASCII reads\n  - from: lib.digit.isprint\n    to: lib.digit.ismask\n\
+    \    kind: MACRO_EXPANSION\n    label: ctype mask and table index\n  - from: lib.digit.ismask\n    to: lib.digit.out\n    kind: DATA_WRITE\n    label: given character printable by table/mask\n"
+- id: P13
+  purpose: 169 旧 g2 限定符与 UINT 类型
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+  blob_short12: 667109dead37
+  start_line: 165
+  end_line: 170
+  source_lines: 4560
+  bytes: 165
+  physical_lines: 6
+  lf_count: 6
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "      base: 16\n      source_qualifier: 无\n      decoder_qualifier: '0'\n      type: FORMAT_TYPE_UINT\n      source_base_type: unsigned short\n      variadic_type: int\n"
+- id: P14
+  purpose: 169 旧 g4 限定符与 UINT 类型
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+  blob_short12: 667109dead37
+  start_line: 200
+  end_line: 205
+  source_lines: 4560
+  bytes: 172
+  physical_lines: 6
+  lf_count: 6
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "      base: 16\n      source_qualifier: 无\n      decoder_qualifier: '0'\n      type: FORMAT_TYPE_UINT\n      source_base_type: unsigned int\n      variadic_type: unsigned int\n"
+- id: P15
+  purpose: 169 旧 g8 限定符与 LONG_LONG 类型
+  repository_ref: exec
+  commit_short12: aaf492aaacbd
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+  blob_short12: 667109dead37
+  start_line: 235
+  end_line: 240
+  source_lines: 4560
+  bytes: 186
+  physical_lines: 6
+  lf_count: 6
+  tab_count: 0
+  leading_tab_lines: 0
+  quote_ends_lf: true
+  source_eof_lf: true
+  reaches_source_eof: false
+  quote: "      base: 16\n      source_qualifier: ll\n      decoder_qualifier: L\n      type: FORMAT_TYPE_LONG_LONG\n      source_base_type: unsigned long long\n      variadic_type: unsigned long long\n"
+corrections_169:
+  qualified_id: CORE-KERNEL-HEX-GROUPED-FORMAT-169::R169-01
+  old_commit_short12: aaf492aaacbd
+  predecessor_formal_acceptance: RETURN_DOCUMENTATION
+  predecessor_technical_acceptance: PASS_BOUNDED_SOURCE_MODEL
+  predecessor_disposition: OPEN
+  author_correction_material: COMPLETE_FOR_MAINLINE_REVIEW
+  mainline_close: PENDING
+  D169_02:
+    id: D169_02
+    old_report_column_pair:
+    - 18
+    - 18
+    new_report_column_pair:
+    - 18
+    - 17
+    consumption_values:
+      B: 18
+      formatter_call_count: 0
+      max_integer_cursor: 18
+      max_actually_formed_out_pointer_offset: 17
+      highest_out_physical_store_offset: 17
+    formatter_end_pointer_formed: false
+    last_exit_gate:
+      kind: scalar_space_gate
+      j: 5
+      lx: 17
+      minimum_capacity: 19
+    last_formed_pointer_offset_reason: overflow2 的赋值用旧整数下标 17；后增仅将整数 lx 推至 18
+    preserved_case_fields:
+      final_lx: 18
+      helper_return: 17
+      helper_length_demand: 17
+      nul_index: 17
+      visible_string: 41 42 43 44 45 46
+      out_prefix_through_nul_hex: 34 31 20 34 32 20 34 33 20 34 34 20 34 35 20 34 36 00
+      out_untouched_suffix:
+        start: 18
+        exclusive_end: 131
+        byte_hex: 7e
+      real_out_capacity: 131
+      exit_path:
+      - overflow2
+      - overflow1
+      physical_write_count: 18
+      fallback_lx_decrement_executed: false
+      grouped_calls: []
+      out_untouched_at_or_above_B: true
+    supersedes:
+      old_report:
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format.md
+        blob_short12: 4464711bcdd8
+        lines:
+        - 75
+        - 77
+        evidence_locator: P01
+        field_or_graph_id: 汇总列定义
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format.md
+        blob_short12: 4464711bcdd8
+        lines:
+        - 90
+        - 90
+        evidence_locator: P02
+        field_or_graph_id: D169_02 的最大游标／形成位置列
+      facts_fields:
+      - old:
+          commit_short12: aaf492aaacbd
+          path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+          blob_short12: 667109dead37
+          lines:
+          - 2597
+          - 2597
+          evidence_locator: P03
+          field_or_graph_id: cases[id=D169_02].B
+        old_value: 18
+        new_field: B
+        consumption_value: 18
+      - old:
+          commit_short12: aaf492aaacbd
+          path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+          blob_short12: 667109dead37
+          lines:
+          - 2602
+          - 2602
+          evidence_locator: P03
+          field_or_graph_id: cases[id=D169_02].grouped_call_count
+        old_value: 0
+        new_field: formatter_call_count
+        consumption_value: 0
+      - old:
+          commit_short12: aaf492aaacbd
+          path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+          blob_short12: 667109dead37
+          lines:
+          - 2635
+          - 2635
+          evidence_locator: P04
+          field_or_graph_id: cases[id=D169_02].max_out_logical_cursor_offset
+        old_value: 18
+        new_field: max_integer_cursor
+        consumption_value: 18
+      - old:
+          commit_short12: aaf492aaacbd
+          path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+          blob_short12: 667109dead37
+          lines:
+          - 2636
+          - 2636
+          evidence_locator: P04
+          field_or_graph_id: cases[id=D169_02].max_out_pointer_offset_including_end
+        old_value: 18
+        new_field: max_actually_formed_out_pointer_offset
+        consumption_value: 17
+      - old:
+          commit_short12: aaf492aaacbd
+          path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+          blob_short12: 667109dead37
+          lines:
+          - 2637
+          - 2637
+          evidence_locator: P04
+          field_or_graph_id: cases[id=D169_02].highest_out_physical_store_offset
+        old_value: 17
+        new_field: highest_out_physical_store_offset
+        consumption_value: 17
+      scope: D169_02 这一列对及其查询字段
+    source_locators:
+    - R01
+    - R02
+    - R03
+    - R04
+    - R05
+    - R06
+    old_case_locators:
+    - P01
+    - P02
+    - P03
+    - P04
+  graph_replacements:
+    old_nodes:
+    - old_node:
+        id: lib.digit.scalar_digits
+        label: hex_asc_hi / hex_asc_lo
+        kind: macro
+      old_locations:
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+        blob_short12: 6fb38eec4c5f
+        lines:
+        - 40
+        - 40
+        evidence_locator: P05
+        field_or_graph_id: lib.digit.scalar_digits
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+        blob_short12: 667109dead37
+        lines:
+        - 2711
+        - 2713
+        evidence_locator: P09
+        field_or_graph_id: graph.nodes[id=lib.digit.scalar_digits]
+      new_node_id: lib.digit.scalar_digits
+      source_locators:
+      - R07
+      - R08
+    - old_node:
+        id: lib.digit.ascii_value
+        label: Given input character
+        kind: data
+      old_locations:
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+        blob_short12: 6fb38eec4c5f
+        lines:
+        - 44
+        - 44
+        evidence_locator: P06
+        field_or_graph_id: lib.digit.ascii_value
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+        blob_short12: 667109dead37
+        lines:
+        - 2723
+        - 2725
+        evidence_locator: P10
+        field_or_graph_id: graph.nodes[id=lib.digit.ascii_value]
+      new_node_id: lib.digit.ascii_value
+      source_locators:
+      - R09
+    - old_node:
+        id: lib.digit.isascii
+        label: isascii
+        kind: macro
+      old_locations:
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+        blob_short12: 6fb38eec4c5f
+        lines:
+        - 45
+        - 45
+        evidence_locator: P06
+        field_or_graph_id: lib.digit.isascii
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+        blob_short12: 667109dead37
+        lines:
+        - 2726
+        - 2728
+        evidence_locator: P10
+        field_or_graph_id: graph.nodes[id=lib.digit.isascii]
+      new_node_id: lib.digit.isascii
+      source_locators:
+      - R11
+    - old_node:
+        id: lib.digit.isprint
+        label: isprint
+        kind: macro
+      old_locations:
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+        blob_short12: 6fb38eec4c5f
+        lines:
+        - 46
+        - 46
+        evidence_locator: P06
+        field_or_graph_id: lib.digit.isprint
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+        blob_short12: 667109dead37
+        lines:
+        - 2729
+        - 2731
+        evidence_locator: P10
+        field_or_graph_id: graph.nodes[id=lib.digit.isprint]
+      new_node_id: lib.digit.isprint
+      source_locators:
+      - R11
+    - old_node:
+        id: lib.digit.ismask
+        label: __ismask and _ctype class lookup
+        kind: macro
+      old_locations:
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+        blob_short12: 6fb38eec4c5f
+        lines:
+        - 47
+        - 47
+        evidence_locator: P06
+        field_or_graph_id: lib.digit.ismask
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+        blob_short12: 667109dead37
+        lines:
+        - 2732
+        - 2734
+        evidence_locator: P10
+        field_or_graph_id: graph.nodes[id=lib.digit.ismask]
+      new_node_id: lib.digit.ismask
+      source_locators:
+      - R10
+      - R11
+      - R12
+    - old_node:
+        id: lib.digit.out
+        label: OUT[131] initial 7e and ordered byte events
+        kind: data
+      old_locations:
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+        blob_short12: 6fb38eec4c5f
+        lines:
+        - 48
+        - 48
+        evidence_locator: P06
+        field_or_graph_id: lib.digit.out
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+        blob_short12: 667109dead37
+        lines:
+        - 2735
+        - 2737
+        evidence_locator: P10
+        field_or_graph_id: graph.nodes[id=lib.digit.out]
+      new_node_id: lib.digit.out
+      source_locators:
+      - R04
+      - R09
+    mapping:
+    - id: GSCALAR
+      old_edge:
+        from: lib.digit.scalar_digits
+        to: lib.digit.out
+        kind: DATA_WRITE
+        label: high and low digits
+      old_node_ids:
+      - lib.digit.scalar_digits
+      - lib.digit.out
+      supersedes:
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+        blob_short12: 6fb38eec4c5f
+        lines:
+        - 118
+        - 118
+        evidence_locator: P07
+        field_or_graph_id: lib.digit.scalar_digits -> lib.digit.out
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+        blob_short12: 667109dead37
+        lines:
+        - 2994
+        - 2997
+        evidence_locator: P11
+        field_or_graph_id: graph.edges[from=lib.digit.scalar_digits,to=lib.digit.out]
+      new_node_ids:
+      - lib.digit.scalar_hi_assignment
+      - lib.digit.scalar_lo_assignment
+      new_edge_ids:
+      - R-G01
+      - R-G02
+      - R-G03
+      - R-G04
+      source_locators:
+      - R04
+      - R07
+      - R08
+    - id: GASCII
+      old_edge:
+        from: lib.digit.ismask
+        to: lib.digit.out
+        kind: DATA_WRITE
+        label: given character printable by table/mask
+      old_node_ids:
+      - lib.digit.ismask
+      - lib.digit.out
+      - lib.digit.ascii_value
+      - lib.digit.isascii
+      - lib.digit.isprint
+      supersedes:
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot
+        blob_short12: 6fb38eec4c5f
+        lines:
+        - 131
+        - 131
+        evidence_locator: P08
+        field_or_graph_id: lib.digit.ismask -> lib.digit.out
+      - commit_short12: aaf492aaacbd
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+        blob_short12: 667109dead37
+        lines:
+        - 3046
+        - 3049
+        evidence_locator: P12
+        field_or_graph_id: graph.edges[from=lib.digit.ismask,to=lib.digit.out]
+      new_node_ids:
+      - lib.digit.ascii_printable_condition
+      - lib.digit.ascii_selected_value
+      - lib.digit.ascii_assignment
+      new_edge_ids:
+      - R-G05
+      - R-G06
+      - R-G07
+      - R-G08
+      - R-G09
+      - R-G10
+      - R-G11
+      - R-G12
+      - R-G13
+      - R-G14
+      source_locators:
+      - R09
+      - R10
+      - R11
+      - R12
+    ascii_example:
+      input_ch_hex: '47'
+      ctype_class_hex: '01'
+      print_mask_hex: '97'
+      isascii: true
+      isprint: true
+      selected_byte_hex: '47'
+      source_locators:
+      - R09
+      - R10
+      - R11
+      - R12
+    scalar_example:
+      input_ch_hex: '46'
+      high_nibble_index: 4
+      low_nibble_index: 6
+      high_digit_hex: '34'
+      low_digit_hex: '36'
+      source_locators:
+      - R04
+      - R07
+      - R08
+    in_scope_graph: graph 中这两条旧边的替代子图
+  decoder_qualifiers:
+  - id: g2
+    old_yaml_type: str
+    old_value: '0'
+    new_serialized_type: int
+    program_variable_type: char
+    consumption_value: 0
+    program_assignment: qualifier = 0
+    format_type: FORMAT_TYPE_UINT
+    disposition: SUPERSEDE_OLD_FIELD_VALUE
+    supersedes:
+    - commit_short12: aaf492aaacbd
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+      blob_short12: 667109dead37
+      lines:
+      - 167
+      - 167
+      evidence_locator: P13
+      field_or_graph_id: format_profiles.g2.numeric_token.decoder_qualifier
+    reference_locator:
+      commit_short12: aaf492aaacbd
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+      blob_short12: 667109dead37
+      lines:
+      - 167
+      - 167
+      evidence_locator: P13
+      field_or_graph_id: format_profiles.g2.numeric_token.decoder_qualifier
+    source_locators:
+    - R13
+    - R14
+    - R16
+  - id: g4
+    old_yaml_type: str
+    old_value: '0'
+    new_serialized_type: int
+    program_variable_type: char
+    consumption_value: 0
+    program_assignment: qualifier = 0
+    format_type: FORMAT_TYPE_UINT
+    disposition: SUPERSEDE_OLD_FIELD_VALUE
+    supersedes:
+    - commit_short12: aaf492aaacbd
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+      blob_short12: 667109dead37
+      lines:
+      - 202
+      - 202
+      evidence_locator: P14
+      field_or_graph_id: format_profiles.g4.numeric_token.decoder_qualifier
+    reference_locator:
+      commit_short12: aaf492aaacbd
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+      blob_short12: 667109dead37
+      lines:
+      - 202
+      - 202
+      evidence_locator: P14
+      field_or_graph_id: format_profiles.g4.numeric_token.decoder_qualifier
+    source_locators:
+    - R13
+    - R14
+    - R16
+  - id: g8
+    old_yaml_type: str
+    old_value: L
+    new_serialized_type: str
+    program_variable_type: char
+    consumption_value: L
+    program_assignment: qualifier = 'L'
+    format_type: FORMAT_TYPE_LONG_LONG
+    disposition: SEPARATE_UNCHANGED_REFERENCE
+    supersedes: []
+    reference_locator:
+      commit_short12: aaf492aaacbd
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml
+      blob_short12: 667109dead37
+      lines:
+      - 237
+      - 237
+      evidence_locator: P15
+      field_or_graph_id: format_profiles.g8.numeric_token.decoder_qualifier
+    source_locators:
+    - R13
+    - R14
+    - R15
+  source_evidence_category: ORDINARY_ONLY
+  R168-01: CLOSED_IN_169_MAINLINE
+  frozen_predecessor_rounds:
+  - 167
+  - 168
+  - 169
+D00:
+- R169-01
+new_D00: []

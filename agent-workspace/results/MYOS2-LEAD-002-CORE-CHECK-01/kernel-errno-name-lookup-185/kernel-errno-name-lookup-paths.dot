@@ -1,0 +1,528 @@
+/*
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+record_type: two_independent_dot_graph_sections
+evidence_class: 正式发表的固定文本、题给普通值、作者独立复算及实际成品复读
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-45
+author_task_id: 01a26972-8eed-7430-8f08-1902a363ba85
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+publication_status_at_freeze: PENDING
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+phase: 2
+status: final
+open_questions:
+- R184-01、R184-02 已作作者候选补正，分别待独审。
+- 活动翻译单元、实际配置、工具链和 ABI 待证。
+- 实际进入格式化消费点的条件、错误码来源及真实输出待证。
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/254-kernel-tty-positioned-output-contract.md
+- mykernel/drivers/char/myos_tty.c
+- mykernel/klib/font.c
+- agent-workspace/lead/MYOS2-LEAD-002/255-kernel-errno-name-lookup-contract.md
+- mykernel/lib/errname.c
+- mykernel/include/linux/kernel/math.h
+- mykernel/include/linux/kernel/kernel.h
+- mykernel/lib/printf/vsprintf.c
+- mykernel/include/linux/lib/errno.h
+- mykernel/include/uapi/linux/errno.h
+- mykernel/include/uapi/asm-generic/errno.h
+- mykernel/include/uapi/asm-generic/errno-base.h
+- mykernel/include/linux/kernel/stddef.h
+- mykernel/include/linux/debug/build_bug.h
+- mykernel/include/linux/compiler/compiler.h
+- mykernel/include/linux/compiler/compiler_types.h
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/kernel-tty-positioned-output.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/kernel-tty-positioned-output-paths.dot
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/evidence.md
+input_identities:
+  184.I184:
+    path: agent-workspace/lead/MYOS2-LEAD-002/254-kernel-tty-positioned-output-contract.md
+    commit_short12: bb6bf400ba90
+    blob_short12: aa836c756007
+    physical_lines:
+    - - 4
+      - 4
+    - - 232
+      - 250
+    use: 原边证据键首项，T01–T07 题给
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        physical_line: 4
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+      record_type:
+        physical_line: 5
+        value: bounded_source_model_successor_contract
+      authored_by:
+        physical_line: 8
+        value: MYOS2-LEAD-002-CODEX-DESIGN-184
+  184.E11:
+    path: mykernel/drivers/char/myos_tty.c
+    commit_short12: a039d9803ade
+    blob_short12: 439f0c43b10f
+    physical_lines:
+    - - 95
+      - 99
+    use: 原边证据键，逐行行起与位掩码初值
+  184.E12:
+    path: mykernel/drivers/char/myos_tty.c
+    commit_short12: a039d9803ade
+    blob_short12: 439f0c43b10f
+    physical_lines:
+    - - 101
+      - 105
+    use: 原边证据键，按位二选一赋值
+  184.F:
+    path: mykernel/klib/font.c
+    commit_short12: a039d9803ade
+    blob_short12: e3953c261e16
+    physical_lines:
+    - - 44
+      - 44
+    - - 63
+      - 63
+    - - 83
+      - 83
+    use: 原边证据键，空格、1、A 字形
+  I185:
+    path: agent-workspace/lead/MYOS2-LEAD-002/255-kernel-errno-name-lookup-contract.md
+    commit_short12: ac29315d3aa9
+    blob_short12: a41aa07ad79f
+    physical_lines:
+    - - 4
+      - 4
+    - - 239
+      - 342
+    use: 实际发令后重取原题、八窗、补正与验收条件
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        physical_line: 4
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        physical_line: 5
+        value: bounded_source_model_successor_contract
+      authored_by:
+        physical_line: 8
+        value: MYOS2-LEAD-002-CODEX-DESIGN-185
+  T:
+    path: mykernel/drivers/char/myos_tty.c
+    commit_short12: a039d9803ade
+    blob_short12: 439f0c43b10f
+    physical_lines:
+    - - 86
+      - 110
+    - - 174
+      - 234
+    use: 输入消费、坐标和逐元素单色写。
+  F:
+    path: mykernel/klib/font.c
+    commit_short12: a039d9803ade
+    blob_short12: e3953c261e16
+    physical_lines:
+    - - 3
+      - 6
+    - - 44
+      - 45
+    - - 63
+      - 63
+    - - 83
+      - 84
+    use: 00、20、21、31、41、42 的 16 行字形。
+  185.E01:
+    path: mykernel/lib/errname.c
+    commit_short12: a039d9803ade
+    blob_short12: 8734a99a6dfa
+    physical_lines:
+    - - 209
+      - 210
+    use: 低表守卫成立时，返回 names_0[err] 的槽值，即使该槽为空。
+  185.E02:
+    path: mykernel/lib/errname.c
+    commit_short12: a039d9803ade
+    blob_short12: 8734a99a6dfa
+    physical_lines:
+    - - 211
+      - 213
+    use: 低表路径未返回时，先比较 512，才可能求无符号差和高表长度门。两门未命中时返回空指针。
+  185.E03:
+    path: mykernel/lib/errname.c
+    commit_short12: a039d9803ade
+    blob_short12: 8734a99a6dfa
+    physical_lines:
+    - - 222
+      - 224
+    use: 给定绝对值可表示为 int 时，查询使用其非负幅值。查表返回空指针时立即收尾。
+  185.E04:
+    path: mykernel/lib/errname.c
+    commit_short12: a039d9803ade
+    blob_short12: 8734a99a6dfa
+    physical_lines:
+    - - 226
+      - 226
+    use: 有名时以原输入的正负选字面起点。原输入正时跳过一个字符。
+  185.E05:
+    path: mykernel/include/linux/kernel/math.h
+    commit_short12: a039d9803ade
+    blob_short12: a83a89133d87
+    physical_lines:
+    - - 136
+      - 140
+    use: 类型匹配后先以对应有符号局部变量接收输入，只在其为负时取反。本题选 int 且幅值可表示。
+  185.E06:
+    path: mykernel/include/linux/kernel/kernel.h
+    commit_short12: a039d9803ade
+    blob_short12: 427f61c87a95
+    physical_lines:
+    - - 58
+      - 58
+    use: 固定数组的元素数由两项 sizeof 的比值加上类型约束项得出，合法数组约束项按题设为零。
+  185.E07:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    physical_lines:
+    - - 568
+      - 572
+    use: 在 err_ptr 已到达且已有 int err 时，非空名称交 string_nocheck。
+  185.E08:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    physical_lines:
+    - - 579
+      - 581
+    use: 在 err_ptr 已到达且查名返回空时，设置 SIGN、十进制，再传原 err 到 number。
+  N:
+    path: mykernel/lib/errname.c
+    commit_short12: a039d9803ade
+    blob_short12: 8734a99a6dfa
+    physical_lines:
+    - - 1
+      - 227
+    use: 两处 E 宏、指定初始化、查表、空槽与符号视图。
+  I:
+    path: mykernel/include/linux/lib/errno.h
+    commit_short12: a039d9803ade
+    blob_short12: e58cab61b391
+    physical_lines:
+    - - 1
+      - 35
+    use: 头链、高表数字、531 定义。
+  U:
+    path: mykernel/include/uapi/linux/errno.h
+    commit_short12: a039d9803ade
+    blob_short12: 73481623d27e
+    physical_lines:
+    - - 1
+      - 1
+    use: 通用编号头的实际转接。
+  G:
+    path: mykernel/include/uapi/asm-generic/errno.h
+    commit_short12: a039d9803ade
+    blob_short12: 300dd57bc24b
+    physical_lines:
+    - - 1
+      - 123
+    use: 普通编号、同值别名、低表最大候选。
+  B:
+    path: mykernel/include/uapi/asm-generic/errno-base.h
+    commit_short12: a039d9803ade
+    blob_short12: 8705e60aee51
+    physical_lines:
+    - - 1
+      - 42
+    use: 零和基础 errno 定义。
+  AM:
+    path: mykernel/include/linux/kernel/math.h
+    commit_short12: a039d9803ade
+    blob_short12: a83a89133d87
+    physical_lines:
+    - - 119
+      - 140
+    use: int 有限输入的 abs 选择及求值。
+  SZ:
+    path: mykernel/include/linux/kernel/kernel.h
+    commit_short12: a039d9803ade
+    blob_short12: 427f61c87a95
+    physical_lines:
+    - - 54
+      - 58
+    use: 数组元素数。
+  Z:
+    path: mykernel/include/linux/kernel/stddef.h
+    commit_short12: a039d9803ade
+    blob_short12: 73e39f650fb0
+    physical_lines:
+    - - 5
+      - 9
+    use: 空指针宏的固定定义。
+  FMT:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    physical_lines:
+    - - 565
+      - 582
+    - - 2305
+      - 2309
+    - - 2377
+      - 2382
+    - - 2390
+      - 2393
+    use: 唯一邻接消费体和带行注释的调用点。
+  BB:
+    path: mykernel/include/linux/debug/build_bug.h
+    commit_short12: a039d9803ade
+    blob_short12: 869abe227472
+    physical_lines:
+    - - 5
+      - 18
+    use: 编译期常量式候选及题设约束。
+  CC:
+    path: mykernel/include/linux/compiler/compiler.h
+    commit_short12: a039d9803ade
+    blob_short12: 776d8cf51de2
+    physical_lines:
+    - - 231
+      - 231
+    use: 数组类型约束。
+  CT:
+    path: mykernel/include/linux/compiler/compiler_types.h
+    commit_short12: a039d9803ade
+    blob_short12: 77c23bdeda76
+    physical_lines:
+    - - 338
+      - 338
+    use: 固定类型比较候选。
+  B184:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/kernel-tty-positioned-output.md
+    commit_short12: 2c5f2b3a0c4c
+    blob_short12: 0e5d397e4ccf
+    physical_lines:
+    - - 4
+      - 4
+    - - 292
+      - 311
+    - - 313
+      - 326
+    use: 七项冻结主表和 T07 说明。
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        physical_line: 4
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+      record_type:
+        physical_line: 5
+        value: positioned_tty_source_report
+      authored_by:
+        physical_line: 9
+        value: MYOS2-LEAD-002-CODEX-EXEC-44
+  Y184:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/facts-and-boundaries.yaml
+    commit_short12: 2c5f2b3a0c4c
+    blob_short12: 443fe51e9c98
+    physical_lines:
+    - - 3
+      - 3
+    - - 530
+      - 581
+    - - 602
+      - 603
+    - - 1359
+      - 1850
+    - - 1851
+      - 1971
+    - - 2187
+      - 2192
+    - - 2553
+      - 2566
+    use: 两路明细的入口、七案汇总、末写者和原边。
+    original_identity:
+      task_id:
+        physical_line: 1
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002
+      followup_id:
+        physical_line: 3
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+      record_type:
+        physical_line: 4
+        value: bounded_positioned_tty_facts_and_graph
+      authored_by:
+        physical_line: 8
+        value: MYOS2-LEAD-002-CODEX-EXEC-44
+  G184:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/kernel-tty-positioned-output-paths.dot
+    commit_short12: 2c5f2b3a0c4c
+    blob_short12: 5f316ede911c
+    physical_lines:
+    - - 4
+      - 4
+    - - 558
+      - 559
+    - - 595
+      - 596
+    use: 原两端节点与 t07.last_owner。
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        physical_line: 4
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+      record_type:
+        physical_line: 5
+        value: bounded_positioned_tty_graph
+      authored_by:
+        physical_line: 9
+        value: MYOS2-LEAD-002-CODEX-EXEC-44
+  E184:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/evidence.md
+    commit_short12: 2c5f2b3a0c4c
+    blob_short12: 58825efd32d4
+    physical_lines:
+    - - 4
+      - 4
+    - - 744
+      - 764
+    - - 816
+      - 824
+    - - 1098
+      - 1113
+    use: 旧证据件所摘两图原文及定位。
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        physical_line: 4
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+      record_type:
+        physical_line: 5
+        value: fixed_windows_and_frozen_graph_roundtrip
+      authored_by:
+        physical_line: 9
+        value: MYOS2-LEAD-002-CODEX-EXEC-44
+graph_evidence_keys:
+- 184.I184
+- 184.E11
+- 184.E12
+- 184.F
+- I185
+- T
+- F
+- 185.E01
+- 185.E02
+- 185.E03
+- 185.E04
+- 185.E05
+- 185.E06
+- 185.E07
+- 185.E08
+- N
+- I
+- U
+- G
+- B
+- AM
+- SZ
+- Z
+- FMT
+- BB
+- CC
+- CT
+graphviz: NOT_RUN
+---
+*/
+
+digraph r184_02 {
+    "case.t07.same_cell" [label="T07 同一格按 A、空格、1 覆写", kind="case"];
+    "case.t07.last" [label="T07 仅末次字体掩码决定该格最终色值", kind="case"];
+    "case.t07.same_cell" -> "case.t07.last" [id="t07.last_owner", kind="model", condition="T07: A, space, then 1 write the same 128 elements; each glyph bit selects exactly one color", value_expr="384 assignments, 128 different indices, last owner event 3; 19 FG and 109 BG there", evidence_keys="[\"184.I184\", \"184.E11\", \"184.E12\", \"184.F\", \"I185\", \"T\", \"F\"]", correction="{\"case_id\": \"T07\", \"cell\": [6, 2], \"pixel_origin\": [48, 32], \"per_element_rule\": \"each glyph bit selects exactly one of foreground and background\", \"events\": [{\"event\": 1, \"byte_hex\": \"41\", \"font_physical_line\": 83, \"fg_bg_assignments\": [34, 94]}, {\"event\": 2, \"byte_hex\": \"20\", \"font_physical_line\": 44, \"fg_bg_assignments\": [0, 128]}, {\"event\": 3, \"byte_hex\": \"31\", \"font_physical_line\": 63, \"fg_bg_assignments\": [19, 109]}], \"cumulative_fg_bg_assignments\": [53, 331], \"total_writes\": 384, \"distinct_written_elements\": 128, \"final_owner_event\": 3, \"terminal_FG_BG_initial\": [19, 109, 6016], \"witness_by_zero_based_index\": {\"3219\": [\"FG\", \"BG\", \"BG\"], \"3220\": [\"FG\", \"BG\", \"FG\"]}}"];
+}
+
+digraph errno_185 {
+    "errno.designators" [label="两次独立定义 E，数字作指定下标，原拼写作带负号字面", kind="formation"];
+    "errno.table0" [label="names_0 含 134 个元素，守卫编号 0 至 133", kind="table"];
+    "errno.table512" [label="names_512 含 19 个元素，守卫编号 512 至 530", kind="table"];
+    "errno.input" [label="errname(int) 给定整数", kind="input"];
+    "errno.magnitude" [label="int abs 后转换为 __errname 的 unsigned 实参", kind="data"];
+    "errno.low_guard" [label="err < ARRAY_SIZE(names_0)", kind="condition"];
+    "errno.high_left" [label="err >= 512", kind="condition"];
+    "errno.high_right" [label="err - 512 < ARRAY_SIZE(names_512)", kind="condition"];
+    "errno.value" [label="已读槽的 const char * 值", kind="data"];
+    "errno.no_slot" [label="__errname 的通用空出口，读槽次数为零", kind="return"];
+    "errno.null_check" [label="外层查询判空", kind="condition"];
+    "errno.null_return" [label="外层提前返回 NULL", kind="return"];
+    "errno.sign" [label="按原 int 输入正负决定字面起点", kind="condition"];
+    "errno.return_name" [label="带负号字面的字符起点，返回 const char *", kind="return"];
+    "fmt.consumer" [label="已进入 err_ptr 且已有 int err 的条件路径", kind="consumer"];
+    "fmt.name" [label="string_nocheck", kind="consumer"];
+    "fmt.number" [label="设置 SIGN、base=10，再传给 number", kind="consumer"];
+    "case.n01" [label="N01 +EWOULDBLOCK", kind="given_case"];
+    "case.n02" [label="N02 -EWOULDBLOCK", kind="given_case"];
+    "case.n06" [label="N06 +134", kind="given_case"];
+    "case.n07" [label="N07 -511", kind="given_case"];
+    "case.n10" [label="N10 -520", kind="given_case"];
+    "case.n13" [label="N13 +ENOGRACE", kind="given_case"];
+    "errno.designators" -> "errno.table0" [id="errno.make_low", kind="formation", condition="N L16–173; fixed generic definitions and given conditions", value_expr="designator=err; literal='-' + original spelling", evidence_keys="[\"N\", \"I\", \"U\", \"G\", \"B\", \"BB\"]", table="{\"max_designated_index\": 133, \"length\": 134, \"guarded_numbers\": [0, 133], \"macro_allowed_numbers\": [1, 300], \"holes\": [0, 41, 58]}"];
+    "errno.designators" -> "errno.table512" [id="errno.make_high", kind="formation", condition="N L183–205; numbers from the fixed internal header", value_expr="designator=err-512; literal='-' + original spelling", evidence_keys="[\"N\", \"I\", \"BB\"]", table="{\"max_designated_index\": 18, \"length\": 19, \"guarded_numbers\": [512, 530], \"macro_allowed_numbers\": [512, 550], \"holes\": [8]}"];
+    "errno.input" -> "errno.magnitude" [id="errno.abs", kind="data", condition="given representable abs(int)", value_expr="__errname(abs(err)); int becomes non-negative unsigned", evidence_keys="[\"185.E03\", \"185.E05\"]"];
+    "errno.magnitude" -> "errno.low_guard" [id="errno.check_low", kind="control", condition="initial lookup", value_expr="compare with array elements; array differs in type from pointer to element", evidence_keys="[\"185.E01\", \"185.E06\", \"CC\", \"CT\", \"BB\"]"];
+    "errno.low_guard" -> "errno.value" [id="errno.load_low", kind="read", condition="low guard true", value_expr="read names_0[err]; high guard is not evaluated", evidence_keys="[\"185.E01\", \"N\"]"];
+    "errno.low_guard" -> "errno.high_left" [id="errno.next_band", kind="control", condition="low guard false", value_expr="test err >= 512", evidence_keys="[\"185.E01\", \"185.E02\"]"];
+    "errno.high_left" -> "errno.no_slot" [id="errno.short_circuit", kind="control", condition="err < 512", value_expr="right operand not evaluated; no element read", evidence_keys="[\"185.E02\"]"];
+    "errno.high_left" -> "errno.high_right" [id="errno.compare_high", kind="control", condition="err >= 512", value_expr="evaluate err - 512 and compare with high table length", evidence_keys="[\"185.E02\", \"185.E06\"]"];
+    "errno.high_right" -> "errno.value" [id="errno.load_high", kind="read", condition="right operand true", value_expr="read names_512[err-512]", evidence_keys="[\"185.E02\"]"];
+    "errno.high_right" -> "errno.no_slot" [id="errno.too_high", kind="control", condition="right operand false", value_expr="return null pointer without reading any array element", evidence_keys="[\"185.E02\", \"Z\"]"];
+    "errno.value" -> "errno.null_check" [id="errno.zero_slot", kind="data", condition="an in-range slot is consumed", value_expr="designated literal pointer or a zero-initialized null pointer", evidence_keys="[\"N\", \"185.E03\", \"Z\"]"];
+    "errno.no_slot" -> "errno.null_check" [id="errno.outer_from_no_slot", kind="data", condition="lookup fell outside both ranges", value_expr="the no-slot lookup result is NULL", evidence_keys="[\"185.E02\", \"185.E03\", \"Z\"]"];
+    "errno.null_check" -> "errno.null_return" [id="errno.return_null", kind="return", condition="!name", value_expr="return NULL; skip err > 0", evidence_keys="[\"185.E03\", \"Z\"]"];
+    "errno.null_check" -> "errno.sign" [id="errno.have_name", kind="control", condition="name != NULL", value_expr="evaluate original err > 0", evidence_keys="[\"185.E03\", \"185.E04\"]"];
+    "errno.sign" -> "errno.return_name" [id="errno.offset", kind="return", condition="name is non-null; compare the original int with zero", value_expr="positive: name + 1; otherwise: name", evidence_keys="[\"185.E04\", \"N\"]"];
+    "fmt.consumer" -> "errno.input" [id="fmt.check_name", kind="conditional_context", condition="given an existing int err inside err_ptr", value_expr="apply the same query classification inside err_ptr; pointer case e is a comment", evidence_keys="[\"185.E07\", \"FMT\"]"];
+    "fmt.consumer" -> "fmt.name" [id="fmt.named", kind="consumer", condition="sym != NULL", value_expr="pass sym to string_nocheck", evidence_keys="[\"185.E07\"]"];
+    "fmt.consumer" -> "fmt.number" [id="fmt.fallback", kind="consumer", condition="sym == NULL", value_expr="pass original signed err to number with SIGN and decimal base", evidence_keys="[\"185.E08\"]"];
+    "case.n01" -> "errno.return_name" [id="errno.witness_n01", kind="model", condition="N01 at 255 L289", value_expr="route A observed guard order and result", evidence_keys="[\"I185\", \"N\", \"AM\", \"SZ\", \"G\", \"B\", \"185.E01\", \"185.E02\", \"185.E03\", \"185.E04\"]", witness="{\"input_int\": 11, \"abs_int\": 11, \"lookup_unsigned\": 11, \"low_lt_length\": true, \"high_ge_512_left\": \"NOT_EVALUATED\", \"high_offset_lt_length_right\": \"NOT_EVALUATED\", \"unsigned_subtraction_evaluated\": false, \"mathematical_high_offset\": -501, \"actual_table\": \"names_0\", \"actual_index\": 11, \"slot_literal\": \"-EAGAIN\", \"read_count\": 1, \"outer_null_test\": false, \"sign_test_positive\": true, \"literal_offset\": 1, \"return_kind\": \"named_literal_view\", \"null_origin\": null, \"visible_text\": \"EAGAIN\"}"];
+    "case.n02" -> "errno.return_name" [id="errno.witness_n02", kind="model", condition="N02 at 255 L289", value_expr="route A observed guard order and result", evidence_keys="[\"I185\", \"N\", \"AM\", \"SZ\", \"G\", \"B\", \"185.E01\", \"185.E02\", \"185.E03\", \"185.E04\"]", witness="{\"input_int\": -11, \"abs_int\": 11, \"lookup_unsigned\": 11, \"low_lt_length\": true, \"high_ge_512_left\": \"NOT_EVALUATED\", \"high_offset_lt_length_right\": \"NOT_EVALUATED\", \"unsigned_subtraction_evaluated\": false, \"mathematical_high_offset\": -501, \"actual_table\": \"names_0\", \"actual_index\": 11, \"slot_literal\": \"-EAGAIN\", \"read_count\": 1, \"outer_null_test\": false, \"sign_test_positive\": false, \"literal_offset\": 0, \"return_kind\": \"named_literal_view\", \"null_origin\": null, \"visible_text\": \"-EAGAIN\"}"];
+    "case.n06" -> "errno.null_return" [id="errno.witness_n06", kind="model", condition="N06 at 255 L291", value_expr="route A observed guard order and result", evidence_keys="[\"I185\", \"N\", \"AM\", \"SZ\", \"Z\", \"185.E01\", \"185.E02\", \"185.E03\", \"185.E04\"]", witness="{\"input_int\": 134, \"abs_int\": 134, \"lookup_unsigned\": 134, \"low_lt_length\": false, \"high_ge_512_left\": false, \"high_offset_lt_length_right\": \"NOT_EVALUATED\", \"unsigned_subtraction_evaluated\": false, \"mathematical_high_offset\": -378, \"actual_table\": \"NOT_EVALUATED\", \"actual_index\": \"NOT_EVALUATED\", \"slot_literal\": \"NOT_EVALUATED\", \"read_count\": 0, \"outer_null_test\": true, \"sign_test_positive\": \"NOT_EVALUATED\", \"literal_offset\": \"NOT_EVALUATED\", \"return_kind\": \"null_pointer\", \"null_origin\": \"out_of_range\", \"visible_text\": null}"];
+    "case.n07" -> "errno.null_return" [id="errno.witness_n07", kind="model", condition="N07 at 255 L292", value_expr="route A observed guard order and result", evidence_keys="[\"I185\", \"N\", \"AM\", \"SZ\", \"Z\", \"185.E01\", \"185.E02\", \"185.E03\", \"185.E04\"]", witness="{\"input_int\": -511, \"abs_int\": 511, \"lookup_unsigned\": 511, \"low_lt_length\": false, \"high_ge_512_left\": false, \"high_offset_lt_length_right\": \"NOT_EVALUATED\", \"unsigned_subtraction_evaluated\": false, \"mathematical_high_offset\": -1, \"actual_table\": \"NOT_EVALUATED\", \"actual_index\": \"NOT_EVALUATED\", \"slot_literal\": \"NOT_EVALUATED\", \"read_count\": 0, \"outer_null_test\": true, \"sign_test_positive\": \"NOT_EVALUATED\", \"literal_offset\": \"NOT_EVALUATED\", \"return_kind\": \"null_pointer\", \"null_origin\": \"out_of_range\", \"visible_text\": null}"];
+    "case.n10" -> "errno.null_return" [id="errno.witness_n10", kind="model", condition="N10 at 255 L293", value_expr="route A observed guard order and result", evidence_keys="[\"I185\", \"N\", \"AM\", \"SZ\", \"Z\", \"185.E01\", \"185.E02\", \"185.E03\", \"185.E04\"]", witness="{\"input_int\": -520, \"abs_int\": 520, \"lookup_unsigned\": 520, \"low_lt_length\": false, \"high_ge_512_left\": true, \"high_offset_lt_length_right\": true, \"unsigned_subtraction_evaluated\": true, \"mathematical_high_offset\": 8, \"actual_table\": \"names_512\", \"actual_index\": 8, \"slot_literal\": null, \"read_count\": 1, \"outer_null_test\": true, \"sign_test_positive\": \"NOT_EVALUATED\", \"literal_offset\": \"NOT_EVALUATED\", \"return_kind\": \"null_pointer\", \"null_origin\": \"zero_initialized_slot\", \"visible_text\": null}"];
+    "case.n13" -> "errno.null_return" [id="errno.witness_n13", kind="model", condition="N13 at 255 L294", value_expr="route A observed guard order and result", evidence_keys="[\"I185\", \"N\", \"AM\", \"SZ\", \"Z\", \"I\", \"185.E01\", \"185.E02\", \"185.E03\", \"185.E04\"]", witness="{\"input_int\": 531, \"abs_int\": 531, \"lookup_unsigned\": 531, \"low_lt_length\": false, \"high_ge_512_left\": true, \"high_offset_lt_length_right\": false, \"unsigned_subtraction_evaluated\": true, \"mathematical_high_offset\": 19, \"actual_table\": \"NOT_EVALUATED\", \"actual_index\": \"NOT_EVALUATED\", \"slot_literal\": \"NOT_EVALUATED\", \"read_count\": 0, \"outer_null_test\": true, \"sign_test_positive\": \"NOT_EVALUATED\", \"literal_offset\": \"NOT_EVALUATED\", \"return_kind\": \"null_pointer\", \"null_origin\": \"out_of_range\", \"visible_text\": null}"];
+}
