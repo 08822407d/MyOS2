@@ -1,0 +1,738 @@
+{
+  "record_type": "chat_to_codex_local_handoff_state",
+  "date": "2026-12-01",
+  "date_timezone": "Asia/Shanghai",
+  "snapshot_stage": "BEFORE_HANDOFF_PUBLICATION",
+  "track_id": "MYOS2-LEAD-002",
+  "task_id": "MYOS2-LEAD-002-CORE-CHECK-01",
+  "phase": 2,
+  "sender": "MYOS2-A-C13 内核分析主线续建",
+  "receiver": {
+    "display_name": "MYOS2-A-X14 内核分析主线续建",
+    "canonical": "MYOS2-LEAD-002",
+    "prepared": "PREPARED_NOT_RECEIVED",
+    "actual_receipt": "NOT_OBSERVED",
+    "local_task_created": "NOT_OBSERVED"
+  },
+  "roles": {
+    "publisher": "MYOS2-LEAD-002",
+    "author_169": "MYOS2-LEAD-002-CODEX-EXEC-33",
+    "independent_reviewer_169": "MYOS2-LEAD-002-CODEX-REVIEW-169",
+    "old_author_assignment": "MYOS2-LEAD-002-CHAT-EXEC-32",
+    "old_assignment_effective_retirement": "ON_UNIQUE_MIGRATION_COMMENT_PUBLICATION",
+    "old_private_work": "UNKNOWN",
+    "exec31_may_enter_169": false,
+    "authored_by_and_published_by_must_be_separate": true
+  },
+  "prepublication_refs": {
+    "lead": "50367f15c3e1",
+    "exec": "5d08046a99f2",
+    "time": "a039d9803ade",
+    "direct_master": "e8e60cd19540"
+  },
+  "source_pin": "a039d9803ade",
+  "receiving_target": "Resolve actual handoff commit from real PR17 handoff comment, require it is an ancestor of fresh lead, then reconcile all current refs and discussions; do not reset to prepublication refs.",
+  "branches": {
+    "lead": "agent/MYOS2-LEAD-002",
+    "exec": "claude/dazzling-cori-q0dnyt",
+    "source": "time",
+    "comparison": "master"
+  },
+  "pull_requests": {
+    "lead": 16,
+    "exec": 17,
+    "lead_state": "open_ready",
+    "exec_state": "open_draft",
+    "titles_and_bodies": "FROZEN"
+  },
+  "progress": {
+    "167": "ACCEPTED_NO_REPEAT",
+    "168_technical": "PASS_BOUNDED_SOURCE_MODEL",
+    "168_delivery": "RETURN_DOCUMENTATION",
+    "R168-01": "OPEN",
+    "169": "TASK_RELEASED_DELIVERY_NOT_OBSERVED",
+    "169_contract": "238-kernel-hex-grouped-format-contract.md",
+    "169_D00": [
+      "R168-01"
+    ],
+    "169_public_result_directory_exists": false,
+    "169_technical_scope": "PRESERVED_238_SECTIONS_1_TO_5",
+    "full_local_P9": "NOT_RUN",
+    "compile_link_runtime": "NOT_RUN"
+  },
+  "receiver_sync": {
+    "REPO_REFS_SYNCED": "NOT_OBSERVED",
+    "DISCUSSION_SYNCED": "NOT_OBSERVED",
+    "WRITEBACK_VERIFIED": "NOT_OBSERVED",
+    "receipt_path": "agent-workspace/lead/MYOS2-LEAD-002/239-codex-local-migration/receipts/01-X14-reception-and-sync.md"
+  },
+  "counts": {
+    "C12_historical": 9,
+    "C13_historical": 1,
+    "X14_current_new_designs": 0,
+    "X14_after_first_successful_170_release": 1,
+    "C11_historical": 8,
+    "C10_historical": 11,
+    "thresholds": [
+      6,
+      8
+    ],
+    "inherited_169_counts_as_new_design": false
+  },
+  "guidance": {
+    "project_full_files": 16,
+    "work_order": "CURRENT_HANDOFF_COMMIT_FULL_FILE_INCLUDING_ITEM_29",
+    "MA_common": "1.1-r10.359",
+    "MA_release_short12": "016ab9422da4",
+    "MA_archive_short12": "590e4eb16508",
+    "MA_archive_blob_short12": "a61ccf8a58f4",
+    "MA_master_short12": "b234c6c91a2e",
+    "MA_build_short12": "257a1b3052f9",
+    "MA_full_rules": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "16"
+    ],
+    "Mnemosyne_master_short12": "273f02080353",
+    "profiles": {
+      "project_guidance": "required",
+      "meta_agent_guidance": "required",
+      "mnemosyne_guidance": "no",
+      "mnemosyne_receive_format": "task_local_only",
+      "mnemosyne_naming": "required"
+    }
+  },
+  "model_recommendation_project_local": {
+    "mainline_and_review": "gpt-6.2-astra / max if actually supported",
+    "author": "gpt-6.2-sol / high or xhigh; max when justified",
+    "mechanical_checks": "deterministic local text and arithmetic tools",
+    "global_model_registry_modified": false,
+    "actual_backend_model": "UNATTESTED",
+    "actual_reasoning_effort": "UNATTESTED"
+  },
+  "prepublication_audit": {
+    "lead_tree_entries": 2130,
+    "lead_non_tree_entries": 1890,
+    "exec_tree_entries": 2746,
+    "exec_non_tree_entries": 2338,
+    "pr17_issue_comments": 337,
+    "pr16_issue_comments": 5,
+    "pr17_fourfield_fnv1a64": "fce036a7c3d9ea95",
+    "pr16_fourfield_fnv1a64": "fec35f525dd13edd",
+    "pr16_body_chars": 65532,
+    "pr17_body_chars": 65507,
+    "pr16_body_fnv1a64": "3c8e3dd980873053",
+    "pr17_body_fnv1a64": "e242a2cbaab799f2",
+    "pr16_inline_comments": 0,
+    "pr17_inline_comments": 0,
+    "pr16_reviews": 1,
+    "pr17_reviews": 30,
+    "historical_positive_count": 117,
+    "historical_negative_count": 65
+  },
+  "marker_ledger_prepublication": {
+    "positive": [
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-21 / CORE-USER-EXEC-ARGV-ENTRY-VIEW-140 / FORMAL_DELIVERY",
+        "id": 7120006816
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-EXEC-ARGV-ENTRY-VIEW-140 / INDEPENDENT_REVIEW",
+        "id": 7124005105
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-EXEC-ARGV-ENTRY-VIEW-140 / D00_138_139_CLOSED",
+        "id": 7124005105
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-EXEC-AUXV-PAYLOAD-141 / TASK_RELEASE",
+        "id": 7124005105
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-EXEC-AUXV-PAYLOAD-141 / EXECUTOR_REASSIGNED",
+        "id": 7124317436
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / C09a_TO_C10a / OWNER_DIRECTED_RECOVERY_PREPARED",
+        "id": 7124317436
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-22 / CORE-USER-EXEC-AUXV-PAYLOAD-141 / FORMAL_DELIVERY",
+        "id": 7124829269
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-EXEC-AUXV-PAYLOAD-141 / INDEPENDENT_REVIEW",
+        "id": 7125650327
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-EXEC-STACK-PLACEMENT-142 / TASK_RELEASE",
+        "id": 7125650327
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-22 / CORE-USER-EXEC-STACK-PLACEMENT-142 / FORMAL_DELIVERY",
+        "id": 7126024963
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-EXEC-STACK-PLACEMENT-142 / INDEPENDENT_REVIEW",
+        "id": 7127316380
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-EXEC-STACK-PLACEMENT-142 / D00_141_CLOSED",
+        "id": 7127316380
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-EXEC-ARGUMENT-LIMITS-143 / TASK_RELEASE",
+        "id": 7127316380
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-22 / CORE-USER-EXEC-ARGUMENT-LIMITS-143 / FORMAL_DELIVERY",
+        "id": 7129263893
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-EXEC-ARGUMENT-LIMITS-143 / INDEPENDENT_REVIEW",
+        "id": 7130162575
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-BRK-ALLOCATOR-144 / TASK_RELEASE",
+        "id": 7130162575
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-22 / CORE-USER-BRK-ALLOCATOR-144 / FORMAL_DELIVERY",
+        "id": 7130505162
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-BRK-ALLOCATOR-144 / INDEPENDENT_REVIEW",
+        "id": 7131554504
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-MALLOC-SLOT-145 / TASK_RELEASE",
+        "id": 7131554504
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-MALLOC-SLOT-145 / EXECUTOR_REASSIGNED",
+        "id": 7133242891
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / C10a_TO_C10b / OWNER_DIRECTED_RECOVERY_PREPARED",
+        "id": 7133242891
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-23 / CORE-USER-MALLOC-SLOT-145 / FORMAL_DELIVERY",
+        "id": 7134018368
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-MALLOC-SLOT-145 / INDEPENDENT_REVIEW",
+        "id": 7135456076
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-MALLOC-COLORMAP-146 / TASK_RELEASE",
+        "id": 7135456076
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-23 / CORE-USER-MALLOC-COLORMAP-146 / FORMAL_DELIVERY",
+        "id": 7137058632
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-MALLOC-COLORMAP-146 / INDEPENDENT_REVIEW",
+        "id": 7148601262
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-MALLOC-COLORMAP-146 / D00_145_CLOSED",
+        "id": 7148601262
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-FREE-SLOT-147 / TASK_RELEASE",
+        "id": 7148601262
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-23 / CORE-USER-FREE-SLOT-147 / FORMAL_DELIVERY",
+        "id": 7149259180
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-FREE-SLOT-147 / INDEPENDENT_REVIEW",
+        "id": 7149706868
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-FREE-RECLAIM-148 / TASK_RELEASE",
+        "id": 7149706868
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-23 / CORE-USER-FREE-RECLAIM-148 / FORMAL_DELIVERY",
+        "id": 7162962611
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-FREE-RECLAIM-148 / INDEPENDENT_REVIEW",
+        "id": 7164039453
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-MALLOC-REFILL-149 / TASK_RELEASE",
+        "id": 7164039453
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-MALLOC-REFILL-149 / EXECUTOR_REASSIGNED",
+        "id": 7165121897
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / C10b_TO_C10c / OWNER_DIRECTED_RECOVERY_PREPARED",
+        "id": 7165121897
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-USER-MALLOC-REFILL-149 / FORMAL_DELIVERY",
+        "id": 7167216690
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-MALLOC-REFILL-149 / INDEPENDENT_REVIEW",
+        "id": 7167992035
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-UPAGE-LIFECYCLE-150 / TASK_RELEASE",
+        "id": 7167992035
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-USER-UPAGE-LIFECYCLE-150 / FORMAL_DELIVERY",
+        "id": 7179601188
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-UPAGE-LIFECYCLE-150 / INDEPENDENT_REVIEW",
+        "id": 7180585940
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-UPAGE-LIFECYCLE-150 / D00_149_CLOSED",
+        "id": 7180585940
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-MALLOC-STATE-CONSUMPTION-151 / TASK_RELEASE",
+        "id": 7180585940
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-UPAGE-LIFECYCLE-150 / C11_INDEPENDENT_RECHECK",
+        "id": 7182378909
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-MALLOC-STATE-CONSUMPTION-151 / C11_RESUME_ENTRY_RELEASED",
+        "id": 7182378909
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-USER-MALLOC-STATE-CONSUMPTION-151 / FORMAL_DELIVERY",
+        "id": 7184689930
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-MALLOC-STATE-CONSUMPTION-151 / INDEPENDENT_REVIEW",
+        "id": 7185473439
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-MALLOC-REINIT-152 / TASK_RELEASE",
+        "id": 7185473439
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / C10c_TO_C11a / OWNER_DIRECTED_RECOVERY_PREPARED",
+        "id": 7185473439
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-USER-MALLOC-REINIT-152 / FORMAL_DELIVERY",
+        "id": 7185898830
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-MALLOC-REINIT-152 / INDEPENDENT_REVIEW",
+        "id": 7186791511
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-FREE-REINIT-153 / TASK_RELEASE",
+        "id": 7186791511
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-USER-FREE-REINIT-153 / FORMAL_DELIVERY",
+        "id": 7191089498
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-FREE-REINIT-153 / INDEPENDENT_REVIEW",
+        "id": 7192512724
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-FREE-REINIT-153 / D00_152_CLOSED",
+        "id": 7192512724
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-BRK-RANGE-ACCOUNTING-154 / TASK_RELEASE",
+        "id": 7192512724
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-USER-BRK-RANGE-ACCOUNTING-154 / FORMAL_DELIVERY",
+        "id": 7192993361
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-BRK-RANGE-ACCOUNTING-154 / INDEPENDENT_REVIEW",
+        "id": 7194265302
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-RW-POSITION-CONSUMPTION-155 / TASK_RELEASE",
+        "id": 7194265302
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / C11a_TO_C11b / OWNER_DIRECTED_RECOVERY_PREPARED",
+        "id": 7194265302
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-26 / CORE-USER-RW-POSITION-CONSUMPTION-155 / FORMAL_DELIVERY",
+        "id": 7195286787
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-RW-POSITION-CONSUMPTION-155 / INDEPENDENT_REVIEW",
+        "id": 7195763761
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-KERNEL-WRITE-CONSUMPTION-156 / TASK_RELEASE",
+        "id": 7195763761
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-26 / CORE-USER-KERNEL-WRITE-CONSUMPTION-156 / FORMAL_DELIVERY",
+        "id": 7196164949
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-KERNEL-WRITE-CONSUMPTION-156 / INDEPENDENT_REVIEW",
+        "id": 7197587783
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-KERNEL-WRITE-CONSUMPTION-156 / D00_155_CLOSED",
+        "id": 7197587783
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-SIGNAL-CONTROL-CONSUMPTION-157 / TASK_RELEASE",
+        "id": 7197587783
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-26 / CORE-USER-SIGNAL-CONTROL-CONSUMPTION-157 / FORMAL_DELIVERY",
+        "id": 7206572285
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-SIGNAL-CONTROL-CONSUMPTION-157 / INDEPENDENT_REVIEW",
+        "id": 7207878199
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-LIBC-FORMAT-CAPACITY-158 / TASK_RELEASE",
+        "id": 7207878199
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-LIBC-FORMAT-CAPACITY-158 / EXECUTOR_REASSIGNED",
+        "id": 7208211734
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / C11b_TO_C11c / OWNER_DIRECTED_RECOVERY_PREPARED",
+        "id": 7208211734
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-27 / CORE-USER-LIBC-FORMAT-CAPACITY-158 / FORMAL_DELIVERY",
+        "id": 7208914225
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-LIBC-FORMAT-CAPACITY-158 / INDEPENDENT_REVIEW",
+        "id": 7212542733
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-LIBC-FORMAT-ARG-CONSUMPTION-159 / TASK_RELEASE",
+        "id": 7212542733
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-27 / CORE-USER-LIBC-FORMAT-ARG-CONSUMPTION-159 / FORMAL_DELIVERY",
+        "id": 7212991140
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-LIBC-FORMAT-ARG-CONSUMPTION-159 / INDEPENDENT_REVIEW",
+        "id": 7240788133
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-LIBC-BOUNDED-STRING-OBJECT-GATES-160 / TASK_RELEASE",
+        "id": 7240788133
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-27 / CORE-USER-LIBC-BOUNDED-STRING-OBJECT-GATES-160 / FORMAL_DELIVERY",
+        "id": 7241284777
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-LIBC-BOUNDED-STRING-OBJECT-GATES-160 / INDEPENDENT_REVIEW",
+        "id": 7242865720
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-LIBC-BOUNDED-STRING-OBJECT-GATES-160 / D00_159_CLOSED",
+        "id": 7242865720
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-LIBC-COMPARE-READ-ORDER-161 / TASK_RELEASE",
+        "id": 7242865720
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / C11c_TO_C12a / OWNER_DIRECTED_RECOVERY_PREPARED",
+        "id": 7242865720
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-28 / CORE-USER-LIBC-COMPARE-READ-ORDER-161 / FORMAL_DELIVERY",
+        "id": 7249712207
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-USER-LIBC-COMPARE-READ-ORDER-161 / INDEPENDENT_REVIEW",
+        "id": 7253084257
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-STRING-SEARCH-CONSUMPTION-162 / TASK_RELEASE",
+        "id": 7253084257
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-28 / CORE-KERNEL-STRING-SEARCH-CONSUMPTION-162 / FORMAL_DELIVERY",
+        "id": 7254186664
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-STRING-SEARCH-CONSUMPTION-162 / INDEPENDENT_REVIEW",
+        "id": 7254609080
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-STRING-SEARCH-CONSUMPTION-162 / D00_161_CLOSED",
+        "id": 7254609080
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163 / TASK_RELEASE",
+        "id": 7254609080
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-28 / CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163 / FORMAL_DELIVERY",
+        "id": 7255106143
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163 / INDEPENDENT_REVIEW",
+        "id": 7255455899
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-SCANF-NUMERIC-CONVERSION-164 / TASK_RELEASE",
+        "id": 7255455899
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / MYOS2-A-C12b / OWNER_DIRECTED_EXECUTOR_HANDOFF_PREPARED",
+        "id": 7255455899
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-29 / CORE-KERNEL-SCANF-NUMERIC-CONVERSION-164 / FORMAL_DELIVERY",
+        "id": 7255982355
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-SCANF-NUMERIC-CONVERSION-164 / INDEPENDENT_REVIEW",
+        "id": 7256743845
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-KSTRTOX-STRICT-CONVERSION-165 / TASK_RELEASE",
+        "id": 7256743845
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-29 / CORE-KERNEL-KSTRTOX-STRICT-CONVERSION-165 / FORMAL_DELIVERY",
+        "id": 7257691681
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-KSTRTOX-STRICT-CONVERSION-165 / INDEPENDENT_REVIEW",
+        "id": 7258434853
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-KSTRTOX-STRICT-CONVERSION-165 / D00_164_CLOSED",
+        "id": 7258434853
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-BOOL-HEX-CONVERSION-166 / TASK_RELEASE",
+        "id": 7258434853
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-BOOL-HEX-CONVERSION-166 / EXECUTOR_REASSIGNED",
+        "id": 7259320194
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / C12b_TO_C12c / OWNER_DIRECTED_RECOVERY_PREPARED",
+        "id": 7259320194
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-30 / CORE-KERNEL-BOOL-HEX-CONVERSION-166 / FORMAL_DELIVERY",
+        "id": 7265583035
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-BOOL-HEX-CONVERSION-166 / INDEPENDENT_REVIEW",
+        "id": 7267515703
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-HEX-OUTPUT-CAPACITY-167 / TASK_RELEASE",
+        "id": 7267515703
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-30 / CORE-KERNEL-HEX-OUTPUT-CAPACITY-167 / FORMAL_DELIVERY",
+        "id": 7268668219
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-HEX-OUTPUT-CAPACITY-167 / EXECUTOR_REASSIGNED",
+        "id": 7270821640
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / C12c_TO_C12d / OWNER_DIRECTED_RECOVERY_PREPARED",
+        "id": 7270821640
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-31 / CORE-KERNEL-HEX-OUTPUT-CAPACITY-167 / RESUMPTION_VERIFICATION_DELIVERY",
+        "id": 7271441413
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-HEX-OUTPUT-CAPACITY-167 / INDEPENDENT_REVIEW",
+        "id": 7272499843
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168 / TASK_RELEASE",
+        "id": 7272499843
+      },
+      {
+        "marker": "MYOS2-LEAD-002-CHAT-EXEC-31 / CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168 / FORMAL_DELIVERY",
+        "id": 7274909958
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168 / INDEPENDENT_REVIEW",
+        "id": 7277628797
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168 / DOCUMENTATION_RETURN_R168_01",
+        "id": 7277628797
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-HEX-GROUPED-FORMAT-169 / TASK_RELEASE",
+        "id": 7277628797
+      },
+      {
+        "marker": "MYOS2-LEAD-002 / CORE-KERNEL-HEX-GROUPED-FORMAT-169 / EXECUTOR_ASSIGNED",
+        "id": 7277628797
+      }
+    ],
+    "negative": [
+      "MYOS2-LEAD-002-CHAT-EXEC-23 / CORE-USER-MALLOC-REFILL-149 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-22 / CORE-USER-MALLOC-SLOT-145 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-USER-MALLOC-REINIT-152 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-USER-FREE-REINIT-153 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-USER-BRK-RANGE-ACCOUNTING-154 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-USER-RW-POSITION-CONSUMPTION-155 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-USER-RW-POSITION-CONSUMPTION-155 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-26 / CORE-USER-BRK-RANGE-ACCOUNTING-154 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-USER-KERNEL-WRITE-CONSUMPTION-156 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-USER-KERNEL-WRITE-CONSUMPTION-156 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-USER-SIGNAL-CONTROL-CONSUMPTION-157 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-USER-SIGNAL-CONTROL-CONSUMPTION-157 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-USER-LIBC-FORMAT-CAPACITY-158 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-USER-LIBC-FORMAT-CAPACITY-158 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-26 / CORE-USER-LIBC-FORMAT-CAPACITY-158 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-27 / CORE-USER-SIGNAL-CONTROL-CONSUMPTION-157 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-USER-LIBC-FORMAT-ARG-CONSUMPTION-159 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-USER-LIBC-FORMAT-ARG-CONSUMPTION-159 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-26 / CORE-USER-LIBC-FORMAT-ARG-CONSUMPTION-159 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-USER-LIBC-BOUNDED-STRING-OBJECT-GATES-160 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-USER-LIBC-BOUNDED-STRING-OBJECT-GATES-160 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-26 / CORE-USER-LIBC-BOUNDED-STRING-OBJECT-GATES-160 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-USER-LIBC-COMPARE-READ-ORDER-161 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-USER-LIBC-COMPARE-READ-ORDER-161 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-26 / CORE-USER-LIBC-COMPARE-READ-ORDER-161 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-27 / CORE-USER-LIBC-COMPARE-READ-ORDER-161 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-28 / CORE-USER-LIBC-BOUNDED-STRING-OBJECT-GATES-160 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-KERNEL-STRING-SEARCH-CONSUMPTION-162 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-KERNEL-STRING-SEARCH-CONSUMPTION-162 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-26 / CORE-KERNEL-STRING-SEARCH-CONSUMPTION-162 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-27 / CORE-KERNEL-STRING-SEARCH-CONSUMPTION-162 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-26 / CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-27 / CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-KERNEL-SCANF-NUMERIC-CONVERSION-164 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-KERNEL-SCANF-NUMERIC-CONVERSION-164 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-26 / CORE-KERNEL-SCANF-NUMERIC-CONVERSION-164 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-27 / CORE-KERNEL-SCANF-NUMERIC-CONVERSION-164 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-28 / CORE-KERNEL-SCANF-NUMERIC-CONVERSION-164 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-KERNEL-KSTRTOX-STRICT-CONVERSION-165 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-KERNEL-KSTRTOX-STRICT-CONVERSION-165 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-26 / CORE-KERNEL-KSTRTOX-STRICT-CONVERSION-165 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-27 / CORE-KERNEL-KSTRTOX-STRICT-CONVERSION-165 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-28 / CORE-KERNEL-KSTRTOX-STRICT-CONVERSION-165 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-KERNEL-BOOL-HEX-CONVERSION-166 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-KERNEL-BOOL-HEX-CONVERSION-166 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-26 / CORE-KERNEL-BOOL-HEX-CONVERSION-166 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-27 / CORE-KERNEL-BOOL-HEX-CONVERSION-166 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-28 / CORE-KERNEL-BOOL-HEX-CONVERSION-166 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-29 / CORE-KERNEL-BOOL-HEX-CONVERSION-166 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-30 / CORE-KERNEL-KSTRTOX-STRICT-CONVERSION-165 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-24 / CORE-KERNEL-HEX-OUTPUT-CAPACITY-167 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-25 / CORE-KERNEL-HEX-OUTPUT-CAPACITY-167 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-26 / CORE-KERNEL-HEX-OUTPUT-CAPACITY-167 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-27 / CORE-KERNEL-HEX-OUTPUT-CAPACITY-167 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-28 / CORE-KERNEL-HEX-OUTPUT-CAPACITY-167 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-29 / CORE-KERNEL-HEX-OUTPUT-CAPACITY-167 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-31 / CORE-KERNEL-HEX-OUTPUT-CAPACITY-167 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-31 / CORE-KERNEL-BOOL-HEX-CONVERSION-166 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-31 / CORE-KERNEL-HEX-GROUPED-FORMAT-169 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-32 / CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002-CHAT-EXEC-32 / CORE-KERNEL-HEX-GROUPED-FORMAT-169 / FORMAL_DELIVERY",
+      "MYOS2-LEAD-002 / CORE-KERNEL-HEX-GROUPED-FORMAT-169 / INDEPENDENT_REVIEW",
+      "MYOS2-LEAD-002 / CORE-KERNEL-HEX-GROUPED-FORMAT-169 / D00_168_CLOSED"
+    ]
+  },
+  "migration_marker_delta": {
+    "new_positive": [
+      "MYOS2-LEAD-002 / C13_TO_X14 / CODEX_LOCAL_HANDOFF",
+      "MYOS2-LEAD-002 / CORE-KERNEL-HEX-GROUPED-FORMAT-169 / EXECUTOR_REASSIGNED",
+      "MYOS2-LEAD-002 / C13_TO_X14 / CHAT_WRITING_CLOSED"
+    ],
+    "new_negative": [
+      "MYOS2-LEAD-002 / C13_TO_X14 / LOCAL_RECEPTION_AND_SYNC",
+      "MYOS2-LEAD-002-CODEX-EXEC-33 / CORE-KERNEL-HEX-GROUPED-FORMAT-169 / FORMAL_DELIVERY"
+    ],
+    "old_exec32_marker": "MYOS2-LEAD-002-CHAT-EXEC-32 / CORE-KERNEL-HEX-GROUPED-FORMAT-169 / FORMAL_DELIVERY",
+    "old_exec32_after_publish_semantics": "Remain negative; former future-author marker becomes inactive/revoked Chat assignment marker. Do not remove, transfer to EXEC-33, or label the old Chat author as having delivered.",
+    "expected_positive_after_one_pr17_comment": 120,
+    "expected_negative_after_one_pr17_comment": 67,
+    "expected_pr17_comment_count": 338,
+    "new_positive_expected_id": "The same actual newly returned comment ID; never prefilled"
+  },
+  "expected_after_this_publication_only": {
+    "pr17_issue_comments": 338,
+    "pr16_issue_comments": 6,
+    "positive_markers": 120,
+    "negative_markers": 67,
+    "actual_comment_ids": "RESOLVE_FROM_REAL_RESPONSES_AND_FULL_READBACK",
+    "not_a_permanent_receiver_target": true
+  },
+  "planned_commit_scope": {
+    "branch": "agent/MYOS2-LEAD-002",
+    "unique_parent_short12": "50367f15c3e1",
+    "modified": [
+      "agent-workspace/lead/MYOS2-LEAD-002/00-work-order.md"
+    ],
+    "old_work_order_content": "BYTE_IDENTICAL_PREFIX_THEN_APPEND_ITEM_29",
+    "old_work_order_blob_short12": "63a8775b0d74",
+    "all_other_old_lead_non_tree_entries_frozen": 1889,
+    "all_old_exec_non_tree_entries_frozen": 2338,
+    "added": [
+      "agent-workspace/lead/MYOS2-LEAD-002/239-codex-local-migration/00-handoff.md",
+      "agent-workspace/lead/MYOS2-LEAD-002/239-codex-local-migration/01-local-github-sync.md",
+      "agent-workspace/lead/MYOS2-LEAD-002/239-codex-local-migration/02-model-collaboration.md",
+      "agent-workspace/lead/MYOS2-LEAD-002/239-codex-local-migration/03-MYOS2-A-X14-startup.md",
+      "agent-workspace/lead/MYOS2-LEAD-002/239-codex-local-migration/04-state-manifest.json"
+    ]
+  },
+  "publication_snapshot": {
+    "actual_G04": "PENDING_POST_PUBLICATION",
+    "new_formal_P6": [
+      0,
+      0,
+      0
+    ],
+    "owner_decisions_requested_now": [],
+    "chat_normal_writes_after_handoff_readback": "STOP_WRITING",
+    "receiver_execution": "NOT_OBSERVED"
+  }
+}
