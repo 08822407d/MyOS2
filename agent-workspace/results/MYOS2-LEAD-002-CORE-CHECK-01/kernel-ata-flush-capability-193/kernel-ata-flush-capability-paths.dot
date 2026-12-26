@@ -1,0 +1,122 @@
+/*
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-FLUSH-CAPABILITY-193
+role: author
+product: kernel-ata-flush-capability-paths.dot
+record_type: configuration_directed_graph
+evidence_class: 固定源守卫与普通值路径的 DOT 文本
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-53
+author_task_id: 01a26f88-aeea-7cc2-85c2-c59ab2e87268
+produced_by: gpt-6.2-sol
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+model_per_owner: gpt-6.2-sol / max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X15
+coordinator_task_id: 01a26a95-55c4-74d2-9dcc-b5e70c61629d
+date: '2026-12-13'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+status: final
+open_questions:
+- R192-01 与 R192-02 均已补正，交回时保持 OPEN，等待具名独审。
+- MyOS2:193:U193-01 仍需与固定源对应的装入对象及同一设备的配置原字和标志证据。
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md
+- mykernel/drivers/ata/libata-core.c
+- mykernel/include/linux/drivers/libata.h
+- mykernel/include/linux/drivers/ata.h
+full_local_P9: NOT_RUN
+project_runtime: NOT_RUN
+project_programs_and_scripts: NOT_RUN
+preprocess: NOT_RUN
+build: NOT_RUN
+link: NOT_RUN
+graphviz: NOT_RUN
+vm: NOT_RUN
+real_io: NOT_RUN
+security_tests: NOT_RUN
+input_versions:
+  I:
+    path: "agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md"
+    commit_short12: "6187c9b07a86"
+    git_blob_short12: "3f9a4b965f09"
+    sha256_short12: "225b855c0fbb"
+    bytes: 57863
+    source_identity_lines: [2, 4, 7, 8, 12, 13, 14]
+    uses:
+    - {"source": "I", "lines": [581, 592], "data": "十案 W83、W86、W87、V 和列头", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L581-L592"}
+    - {"source": "I", "lines": [579, 579], "data": "到段前提、其他字、旧 flags 和返回取点", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L579"}
+    - {"source": "I", "lines": [617, 617], "data": "配置图的八节点七边、四叶及节点和边字段约束", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L617"}
+  C:
+    path: "mykernel/drivers/ata/libata-core.c"
+    commit_short12: "a039d9803ade"
+    git_blob_short12: "7a887ba536b6"
+    sha256_short12: "024bf7b1c0ed"
+    bytes: 14040
+    source_identity_lines: [1, 3, 5, 6]
+    symbol: "ata_id_n_sectors、ata_dev_configure、ata_dev_config_lba、myos_ata_exec_internal"
+    uses:
+    - {"source": "C", "lines": [66, 73], "data": "LBA 下按 LBA48 条件选 W100–W103 或 W60–W61 容量路径", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L66-L73"}
+    - {"source": "C", "lines": [155, 159], "data": "ata_dev_config_lba。函数先置 LBA 位，LBA48 判据为真时再置 LBA48 位。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L155-L159"}
+    - {"source": "C", "lines": [160, 162], "data": "ata_dev_config_lba。先比较逻辑扇区数与 2²⁸，达到阈值才求扩展支持，两个条件为真才置扩展刷新位。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L160-L162"}
+  H:
+    path: "mykernel/include/linux/drivers/libata.h"
+    commit_short12: "a039d9803ade"
+    git_blob_short12: "5dc4e0c52afc"
+    sha256_short12: "6f97920a0ea2"
+    bytes: 72567
+    source_identity_lines: [1, 2, 3, 4]
+    symbol: "ATA_DFLAG 枚举、ata_dev_s 及既有注释"
+    uses:
+    - {"source": "H", "lines": [84, 94], "data": "LBA 位 0、LBA48 位 1、FLUSH_EXT 位 4 以及低 12 配置位的掩码", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L84-L94"}
+  A:
+    path: "mykernel/include/linux/drivers/ata.h"
+    commit_short12: "a039d9803ade"
+    git_blob_short12: "3914125da6b4"
+    sha256_short12: "5a395f378934"
+    bytes: 35708
+    source_identity_lines: [1, 3, 4, 5]
+    symbol: "ata_id_* 静态内联定义、ATA_ID 枚举和取字宏"
+    uses:
+    - {"source": "A", "lines": [628, 630], "data": "ata_id_has_flush_ext。W83 的 15∶14 不为 01 时返回假。通过后以 W83 位 13 的掩码值为末行返回表达式。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L628-L630"}
+    - {"source": "A", "lines": [687, 691], "data": "ata_id_has_lba48。依次检查 W83 高两位、从容量字聚合的非零值、W83 位 10。前两项任一失败即返回假。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L687-L691"}
+---
+*/
+
+digraph ata_flush_configuration {
+  graph [rankdir="LR"];
+  // evidence_keys_begin
+  // evidence_key INPUT {"evidence_class": "合同模型输入", "source": "I", "lines": [581, 592], "data": "十案 W83、W86、W87、V 和列头", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L581-L592"}
+  // evidence_key PRESET {"evidence_class": "合同模型输入", "source": "I", "lines": [579, 579], "data": "到段前提、其他字、旧 flags 和返回取点", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L579"}
+  // evidence_key CAPACITY {"evidence_class": "固定源普通定位", "source": "C", "lines": [66, 73], "data": "LBA 下按 LBA48 条件选 W100–W103 或 W60–W61 容量路径", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L66-L73"}
+  // evidence_key FLAGS {"evidence_class": "固定源普通定位", "source": "H", "lines": [84, 94], "data": "LBA 位 0、LBA48 位 1、FLUSH_EXT 位 4 以及低 12 配置位的掩码", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L84-L94"}
+  // evidence_key E03 {"evidence_class": "固定源定义体短窗", "source": "A", "lines": [628, 630], "data": "ata_id_has_flush_ext。W83 的 15∶14 不为 01 时返回假。通过后以 W83 位 13 的掩码值为末行返回表达式。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L628-L630"}
+  // evidence_key E06 {"evidence_class": "固定源定义体短窗", "source": "A", "lines": [687, 691], "data": "ata_id_has_lba48。依次检查 W83 高两位、从容量字聚合的非零值、W83 位 10。前两项任一失败即返回假。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L687-L691"}
+  // evidence_key E07 {"evidence_class": "固定源定义体短窗", "source": "C", "lines": [155, 159], "data": "ata_dev_config_lba。函数先置 LBA 位，LBA48 判据为真时再置 LBA48 位。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L155-L159"}
+  // evidence_key E08 {"evidence_class": "固定源定义体短窗", "source": "C", "lines": [160, 162], "data": "ata_dev_config_lba。先比较逻辑扇区数与 2²⁸，达到阈值才求扩展支持，两个条件为真才置扩展刷新位。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L160-L162"}
+  // evidence_keys_end
+  // nodes_begin
+  "drivers.ata.flush_entry" [label="进入 LBA 配置", kind="scenario_entry"];
+  "drivers.ata.flush_lba48" [label="判定 LBA48", kind="source_gate"];
+  "drivers.ata.flush_threshold" [label="比较逻辑扇区容量", kind="source_gate"];
+  "drivers.ata.flush_ext_support" [label="求扩展刷新支持", kind="source_gate"];
+  "drivers.ata.flush_lba48_false" [label="LBA48 不成立", kind="model_leaf"];
+  "drivers.ata.flush_threshold_false" [label="容量低于阈值", kind="model_leaf"];
+  "drivers.ata.flush_support_false" [label="扩展支持为假", kind="model_leaf"];
+  "drivers.ata.flush_ext_set" [label="置扩展刷新配置位", kind="model_leaf"];
+  // nodes_end
+  // edges_begin
+  "drivers.ata.flush_entry" -> "drivers.ata.flush_lba48" [id="cfg.check_lba48", kind="source_assignment", condition="按题设进入 ata_dev_config_lba", value_expr="flags |= 0x0001，再求 ata_id_has_lba48(id)", case_ids="[\"F01\", \"F02\", \"F03\", \"F04\", \"F05\", \"F06\", \"F07\", \"F08\", \"F09\", \"F10\"]", evidence_keys="[\"INPUT\", \"PRESET\", \"E07\"]"];
+  "drivers.ata.flush_lba48" -> "drivers.ata.flush_lba48_false" [id="cfg.lba48_false", kind="model_leaf", condition="ata_id_has_lba48(id) 为假", value_expr="threshold_test 与 cfg_ext_support_test 为 SKIPPED，flags_after 为 3001", case_ids="[\"F01\", \"F09\", \"F10\"]", evidence_keys="[\"INPUT\", \"E06\", \"E07\", \"CAPACITY\"]"];
+  "drivers.ata.flush_lba48" -> "drivers.ata.flush_threshold" [id="cfg.lba48_true", kind="source_assignment", condition="ata_id_has_lba48(id) 为真", value_expr="flags |= 0x0002，进入 n_sectors >= 268435456 比较", case_ids="[\"F02\", \"F03\", \"F04\", \"F05\", \"F06\", \"F07\", \"F08\"]", evidence_keys="[\"INPUT\", \"E06\", \"E07\", \"CAPACITY\"]"];
+  "drivers.ata.flush_threshold" -> "drivers.ata.flush_threshold_false" [id="cfg.below_threshold", kind="model_leaf", condition="n_sectors < 268435456", value_expr="threshold_test 为 false，cfg_ext_support_test 为 SKIPPED，flags_after 为 3003", case_ids="[\"F06\"]", evidence_keys="[\"INPUT\", \"E08\", \"CAPACITY\", \"FLAGS\"]"];
+  "drivers.ata.flush_threshold" -> "drivers.ata.flush_ext_support" [id="cfg.at_or_above_threshold", kind="source_short_circuit", condition="n_sectors >= 268435456", value_expr="threshold_test 为 true，求 ata_id_has_flush_ext(id)", case_ids="[\"F02\", \"F03\", \"F04\", \"F05\", \"F07\", \"F08\"]", evidence_keys="[\"INPUT\", \"E08\", \"CAPACITY\"]"];
+  "drivers.ata.flush_ext_support" -> "drivers.ata.flush_support_false" [id="cfg.support_false", kind="model_leaf", condition="ata_id_has_flush_ext(id) 为假", value_expr="cfg_ext_support_test 为 false，flags_after 为 3003", case_ids="[\"F02\"]", evidence_keys="[\"INPUT\", \"E08\", \"E03\", \"FLAGS\"]"];
+  "drivers.ata.flush_ext_support" -> "drivers.ata.flush_ext_set" [id="cfg.ext_set", kind="source_assignment_and_model_leaf", condition="ata_id_has_flush_ext(id) 为真", value_expr="cfg_ext_support_test 为 true，flags |= 0x0010，flags_after 为 3013", case_ids="[\"F03\", \"F04\", \"F05\", \"F07\", \"F08\"]", evidence_keys="[\"INPUT\", \"E08\", \"E03\", \"FLAGS\"]"];
+  // edges_end
+}

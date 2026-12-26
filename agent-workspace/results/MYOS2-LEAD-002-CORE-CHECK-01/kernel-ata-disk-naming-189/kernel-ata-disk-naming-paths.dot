@@ -1,0 +1,92 @@
+/*
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-DISK-NAMING-189
+record_type: ata_disk_name_path_graph
+evidence_class: 冻结事实 YAML 的节点、边和有序列表
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-49
+author_task_id: 01a26a28-8e2e-7493-beb3-447286623c4c
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+release_lead_short12: 476080339aea
+exec_parent_short12: 40460128d004
+status: final
+inputs_read:
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-disk-naming-189/facts-and-boundaries.yaml
+open_questions:
+- 图格式以文本解析核对。
+input_identities:
+  FY:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-disk-naming-189/facts-and-boundaries.yaml
+    version: 189 冻结原稿（发表提交由作者回执绑定）
+    blob_short12: a5232bb9b3a9
+    sha256_short12: f7890cc008a0
+    bytes: 27700
+    identity:
+    - line: 3
+      text: 'followup_id: CORE-KERNEL-ATA-DISK-NAMING-189'
+    - line: 8
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-EXEC-49'
+    uses:
+      nodes:
+      - 857
+      - 914
+      edges:
+      - 915
+      - 1178
+*/
+
+digraph ata_disk_naming {
+  rankdir=LR;
+  "drivers.ata.format_input" [id="drivers.ata.format_input", label="普通前缀、序号和缓冲输入", kind="model_input"];
+  "drivers.ata.name_terminator" [id="drivers.ata.name_terminator", label="在数组末字节写 00", kind="model_write"];
+  "drivers.ata.name_guard" [id="drivers.ata.name_guard", label="p == begin", kind="model_branch"];
+  "drivers.ata.name_letter" [id="drivers.ata.name_letter", label="倒写余数字母", kind="model_write"];
+  "drivers.ata.name_index" [id="drivers.ata.name_index", label="序号改为商减一", kind="model_branch"];
+  "drivers.ata.name_move" [id="drivers.ata.name_move", label="移后缀与 00", kind="model_copy"];
+  "drivers.ata.name_prefix" [id="drivers.ata.name_prefix", label="复制前缀", kind="model_copy"];
+  "drivers.ata.name_ok" [id="drivers.ata.name_ok", label="返回 0", kind="model_return"];
+  "drivers.ata.name_einval" [id="drivers.ata.name_einval", label="返回 -EINVAL", kind="model_return"];
+  "drivers.ata.probe_loop" [id="drivers.ata.probe_loop", label="两层循环的 i 和 j", kind="source_loop"];
+  "drivers.ata.probe_guard" [id="drivers.ata.probe_guard", label="ata_devchk(ap, ap->port_no)", kind="source_branch"];
+  "drivers.ata.probe_skip" [id="drivers.ata.probe_skip", label="继续循环", kind="source_flow"];
+  "drivers.ata.probe_port" [id="drivers.ata.probe_port", label="myos_ata_port_probe(disk)", kind="source_call"];
+  "drivers.ata.probe_gd" [id="drivers.ata.probe_gd", label="取嵌入 gd 并调用初始化", kind="source_flow"];
+  "drivers.ata.probe_copy" [id="drivers.ata.probe_copy", label="把三个来源字符复制到 gd->disk_name", kind="source_copy"];
+  "drivers.ata.probe_P00" [id="drivers.ata.probe_P00", label="&ide_devs[0][0] · hda", kind="source_object"];
+  "drivers.ata.probe_P01" [id="drivers.ata.probe_P01", label="&ide_devs[0][1] · hdb", kind="source_object"];
+  "drivers.ata.probe_P10" [id="drivers.ata.probe_P10", label="&ide_devs[1][0] · hdc", kind="source_object"];
+  "drivers.ata.probe_P11" [id="drivers.ata.probe_P11", label="&ide_devs[1][1] · hdd", kind="source_object"];
+
+  "drivers.ata.format_input" -> "drivers.ata.name_terminator" [id="name.setup", kind="plain_model", condition="题给有效对象", value_expr="begin = len(prefix), end = buflen, p = end - 1", case_ids="N01, N02, N03, N04, N05, N06", evidence_keys="I259, E01, E02"];
+  "drivers.ata.name_terminator" -> "drivers.ata.name_guard" [id="name.setup_guard", kind="plain_model", condition="末字节已写零", value_expr="buf[end - 1] = 00", case_ids="N01, N02, N03, N04, N05, N06", evidence_keys="E02, E03"];
+  "drivers.ata.name_guard" -> "drivers.ata.name_letter" [id="name.guard_write", kind="model_branch", condition="p != begin", value_expr="buf[--p] = 'a' + index % 26", case_ids="N01, N02, N03, N04, N05, N06", evidence_keys="E03, E04"];
+  "drivers.ata.name_guard" -> "drivers.ata.name_einval" [id="name.guard_einval", kind="model_branch", condition="p == begin", value_expr="return -22", case_ids="N06", evidence_keys="E03, E08"];
+  "drivers.ata.name_letter" -> "drivers.ata.name_index" [id="name.letter_index", kind="plain_model", condition="本轮已写一个字母", value_expr="index = index / 26 - 1", case_ids="N01, N02, N03, N04, N05, N06", evidence_keys="E04"];
+  "drivers.ata.name_index" -> "drivers.ata.name_guard" [id="name.index_loop", kind="model_branch", condition="index >= 0", value_expr="回到下一轮守卫", case_ids="N03, N04, N05, N06", evidence_keys="E03, E04"];
+  "drivers.ata.name_index" -> "drivers.ata.name_move" [id="name.index_move", kind="model_branch", condition="index < 0", value_expr="memmove(begin, p, end - p)", case_ids="N01, N02, N03, N04, N05", evidence_keys="E04, E05"];
+  "drivers.ata.name_move" -> "drivers.ata.name_prefix" [id="name.move_prefix", kind="plain_model", condition="移动含末尾 00", value_expr="memcpy(buf, prefix, strlen(prefix))", case_ids="N01, N02, N03, N04, N05", evidence_keys="E05"];
+  "drivers.ata.name_prefix" -> "drivers.ata.name_ok" [id="name.prefix_ok", kind="plain_model", condition="前缀字符复制完成", value_expr="return 0", case_ids="N01, N02, N03, N04, N05", evidence_keys="E05"];
+  "drivers.ata.probe_loop" -> "drivers.ata.probe_guard" [id="probe.loop_check", kind="source_flow", condition="i、j 在两层循环范围", value_expr="ap = &(ide_ports[i])", case_ids="", evidence_keys="PROBE_SCAN, E06"];
+  "drivers.ata.probe_guard" -> "drivers.ata.probe_skip" [id="probe.skip", kind="source_branch", condition="ata_devchk(ap, ap->port_no) 为假", value_expr="本次 j 走到下一轮循环判断", case_ids="", evidence_keys="PROBE_SCAN, E06"];
+  "drivers.ata.probe_skip" -> "drivers.ata.probe_loop" [id="probe.next_loop", kind="source_flow", condition="循环范围仍有下一项", value_expr="j 递进，内层结束时由外层 i 迭代", case_ids="", evidence_keys="PROBE_SCAN"];
+  "drivers.ata.probe_guard" -> "drivers.ata.probe_P00" [id="probe.select_P00", kind="source_branch", condition="ata_devchk(ap, ap->port_no) 为真且 (i,j)=(0,0)", value_expr="&ide_devs[0][0]", case_ids="", evidence_keys="INIT102, E06"];
+  "drivers.ata.probe_P00" -> "drivers.ata.probe_port" [id="probe.call_P00", kind="source_call", condition="已取该表项的地址", value_expr="myos_ata_port_probe(&ide_devs[0][0])", case_ids="", evidence_keys="INIT102, E06"];
+  "drivers.ata.probe_guard" -> "drivers.ata.probe_P01" [id="probe.select_P01", kind="source_branch", condition="ata_devchk(ap, ap->port_no) 为真且 (i,j)=(0,1)", value_expr="&ide_devs[0][1]", case_ids="", evidence_keys="INIT108, E06"];
+  "drivers.ata.probe_P01" -> "drivers.ata.probe_port" [id="probe.call_P01", kind="source_call", condition="已取该表项的地址", value_expr="myos_ata_port_probe(&ide_devs[0][1])", case_ids="", evidence_keys="INIT108, E06"];
+  "drivers.ata.probe_guard" -> "drivers.ata.probe_P10" [id="probe.select_P10", kind="source_branch", condition="ata_devchk(ap, ap->port_no) 为真且 (i,j)=(1,0)", value_expr="&ide_devs[1][0]", case_ids="", evidence_keys="INIT117, E06"];
+  "drivers.ata.probe_P10" -> "drivers.ata.probe_port" [id="probe.call_P10", kind="source_call", condition="已取该表项的地址", value_expr="myos_ata_port_probe(&ide_devs[1][0])", case_ids="", evidence_keys="INIT117, E06"];
+  "drivers.ata.probe_guard" -> "drivers.ata.probe_P11" [id="probe.select_P11", kind="source_branch", condition="ata_devchk(ap, ap->port_no) 为真且 (i,j)=(1,1)", value_expr="&ide_devs[1][1]", case_ids="", evidence_keys="INIT123, E06"];
+  "drivers.ata.probe_P11" -> "drivers.ata.probe_port" [id="probe.call_P11", kind="source_call", condition="已取该表项的地址", value_expr="myos_ata_port_probe(&ide_devs[1][1])", case_ids="", evidence_keys="INIT123, E06"];
+  "drivers.ata.probe_port" -> "drivers.ata.probe_gd" [id="probe.get_gd", kind="source_flow", condition="控制抵达嵌入对象初始化段", value_expr="gd = &disk->gd，随后 __myos_init_disk(gd, NULL)", case_ids="", evidence_keys="E07"];
+  "drivers.ata.probe_gd" -> "drivers.ata.probe_copy" [id="probe.copy_name", kind="source_copy", condition="初始化调用已返回且执行抵达复制语句", value_expr="memcpy(gd->disk_name, disk->name, strlen(disk->name))，这四个初始化源各复制 3 字节", case_ids="", evidence_keys="E07, INIT102, INIT108, INIT117, INIT123"];
+}

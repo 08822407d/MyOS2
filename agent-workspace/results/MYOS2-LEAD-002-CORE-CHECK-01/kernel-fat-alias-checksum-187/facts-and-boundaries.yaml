@@ -1,0 +1,1545 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-FAT-ALIAS-CHECKSUM-187
+record_type: bounded_checksum_and_slot_model
+evidence_class: 固定源码、已发表原字节、题给普通值和成品读回
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-47
+author_task_id: 01a269ce-f2df-7c91-9468-50acad4075a6
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+publication_status_at_freeze: PENDING
+publication_exec_commit: PENDING_AT_FREEZE
+author_G04: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+release_lead_short12: 0887d2907f15
+exec_parent_short12: a920ec4d1014
+status: final
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/257-kernel-fat-alias-checksum-contract.md
+- mykernel/include/linux/fs/fat.h
+- mykernel/fs/fat/namei_vfat.c
+- mykernel/include/uapi/linux/msdos_fs.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+input_identities:
+  I257:
+    path: agent-workspace/lead/MYOS2-LEAD-002/257-kernel-fat-alias-checksum-contract.md
+    commit_short12: 0887d2907f15
+    blob_short12: bac242a091f9
+    sha256_short12: 9dac460c2c29
+    bytes: 43920
+    identity:
+    - line: 4
+      text: 'followup_id: CORE-KERNEL-FAT-ALIAS-CHECKSUM-187'
+    use: 固定题设、图与汇总要求、证据键绑定
+    use_lines:
+    - - 250
+      - 285
+    - - 289
+      - 307
+  H:
+    path: mykernel/include/linux/fs/fat.h
+    commit_short12: a039d9803ade
+    blob_short12: 2e27019fd65d
+    sha256_short12: 14bde1c6a4a9
+    bytes: 15739
+    identity:
+    - line: 235
+      text: fat_checksum(const u8 *name) {
+    use: 初值、十步和返回
+    use_lines:
+    - - 234
+      - 243
+  V:
+    path: mykernel/fs/fat/namei_vfat.c
+    commit_short12: a039d9803ade
+    blob_short12: ab8f748f3b82
+    sha256_short12: 6542e80090fd
+    bytes: 7966
+    identity:
+    - line: 93
+      text: static int myos_vfat_create_shortname(const char *name, int len, char *name_res)
+    - line: 136
+      text: static int vfat_build_slots(inode_s *dir, const unsigned char *name, int len,
+    use: 短别名来源及从正常返回到短项的消费
+    use_lines:
+    - - 93
+      - 125
+    - - 136
+      - 181
+  M:
+    path: mykernel/include/uapi/linux/msdos_fs.h
+    commit_short12: a039d9803ade
+    blob_short12: bab4f2fcbc97
+    sha256_short12: fb6501783613
+    bytes: 7817
+    identity:
+    - line: 55
+      text: "#define MSDOS_NAME\t\t\t11\t\t\t\t/* maximum name length */"
+    - line: 171
+      text: typedef struct msdos_dir_entry {
+    - line: 197
+      text: typedef struct msdos_dir_slot {
+    use: 别名常量、长短结构字段和类型
+    use_lines:
+    - - 55
+      - 56
+    - - 171
+      - 175
+    - - 196
+      - 214
+  T:
+    path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+    commit_short12: a039d9803ade
+    blob_short12: 101d49bbd30f
+    sha256_short12: e169e4f1c4f8
+    bytes: 906
+    identity:
+    - line: 15
+      text: "typedef __u8\tu8;"
+    use: 可见的 u8 类型链
+    use_lines:
+    - - 11
+      - 16
+  U:
+    path: mykernel/include/uapi/asm-generic/int-ll64.h
+    commit_short12: a039d9803ade
+    blob_short12: 14802a5ae5f4
+    sha256_short12: 99eec9bd74a3
+    bytes: 874
+    identity:
+    - line: 21
+      text: "typedef unsigned char\t__u8;"
+    use: 可见的 __u8 类型链
+    use_lines:
+    - - 16
+      - 24
+open_questions:
+- R186-01 与 R186-02 已补入规定位置，各自 OPEN，待独立审阅判闭。
+- 活动翻译、位宽和实际链接产物，以及运行别名、槽内存字节和盘面观察待证。
+code_paths: 既有固定源码，没有代码交付
+model_boundary:
+  unsigned_char_bits: 8
+  u8_bits: 8
+  int_bits: 32
+  table_encoding: ASCII
+  object_assumption: 对象有效、静止、足长，分配与拷贝成功。槽的物理下标从零起并逐案复位。
+  c01_c02: 直接调用校验函数
+  c03_to_c07: 短名函数返回零且题给 len 和 msdos_name 已就位
+  short_item_limit: de->name 字段写入止
+  max_left_term: 32640
+  max_right_term: 127
+  max_integer_expression: 33022
+  max_low_eight_add: 510
+  width_conversion: 收进无符号 8 位的步骤以 mod 256 模型表示
+a_columns: [index, input, entry_s, left_7, right_1, int_sum, assigned_s, low8_add_carry]
+b_columns: [index, input, rotated_bits_lsb_first, output_bits_lsb_first, assigned_s, low8_add_carry]
+a_initial_carry: 0
+a_initial_carry_note: 索引0直接赋初值，无加法
+b_bits_order: 实际位号 0 至 7
+field_evidence:
+  I257:
+    source: I257
+    lines: [254, 270]
+  V:
+    source: V
+    lines: [136, 181]
+  T:
+    source: T
+    lines: [11, 16]
+  U:
+    source: U
+    lines: [16, 24]
+  E01:
+    source: H
+    symbol: fat_checksum
+    lines: [236, 236]
+  E02:
+    source: H
+    symbol: fat_checksum
+    lines: [237, 240]
+  E03:
+    source: H
+    symbol: fat_checksum
+    lines: [241, 242]
+  E04:
+    source: M
+    symbol: MSDOS_NAME
+    lines: [55, 55]
+  E05:
+    source: V
+    symbol: vfat_build_slots
+    lines: [159, 161]
+  E06:
+    source: V
+    symbol: vfat_build_slots
+    lines: [164, 168]
+  E07:
+    source: V
+    symbol: vfat_build_slots
+    lines: [175, 176]
+  E08:
+    source: V
+    symbol: vfat_build_slots
+    lines: [180, 181]
+cases:
+  C01:
+    contract_line: 258
+    label: 单独校验，全零
+    length: null
+    alias_bytes: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    input_byte_reads: 11
+    initialization_assignments: 1
+    recurrence_assignments: 10
+    checksum_evaluations: 1
+    builder_checksum_calls: 0
+    a_rows:
+    - [0, 0, null, null, null, null, 0, 0]
+    - [1, 0, 0, 0, 0, 0, 0, 0]
+    - [2, 0, 0, 0, 0, 0, 0, 0]
+    - [3, 0, 0, 0, 0, 0, 0, 0]
+    - [4, 0, 0, 0, 0, 0, 0, 0]
+    - [5, 0, 0, 0, 0, 0, 0, 0]
+    - [6, 0, 0, 0, 0, 0, 0, 0]
+    - [7, 0, 0, 0, 0, 0, 0, 0]
+    - [8, 0, 0, 0, 0, 0, 0, 0]
+    - [9, 0, 0, 0, 0, 0, 0, 0]
+    - [10, 0, 0, 0, 0, 0, 0, 0]
+    b_rows:
+    - [0, 0, '00000000', '00000000', 0, 0]
+    - [1, 0, '00000000', '00000000', 0, 0]
+    - [2, 0, '00000000', '00000000', 0, 0]
+    - [3, 0, '00000000', '00000000', 0, 0]
+    - [4, 0, '00000000', '00000000', 0, 0]
+    - [5, 0, '00000000', '00000000', 0, 0]
+    - [6, 0, '00000000', '00000000', 0, 0]
+    - [7, 0, '00000000', '00000000', 0, 0]
+    - [8, 0, '00000000', '00000000', 0, 0]
+    - [9, 0, '00000000', '00000000', 0, 0]
+    - [10, 0, '00000000', '00000000', 0, 0]
+    a_return: 0
+    b_return: 0
+    a_low8_add_carries: 0
+    b_low8_add_carries: 0
+    a_slots: null
+    b_slots: null
+    long_checksum_writes: 0
+    short_name_copies: 0
+    short_name_bytes_copied: 0
+  C02:
+    contract_line: 259
+    label: 单独校验，高位、进位和中间零
+    length: null
+    alias_bytes: [254, 255, 128, 127, 1, 126, 129, 0, 32, 46, 65]
+    input_byte_reads: 11
+    initialization_assignments: 1
+    recurrence_assignments: 10
+    checksum_evaluations: 1
+    builder_checksum_calls: 0
+    a_rows:
+    - [0, 254, null, null, null, null, 254, 0]
+    - [1, 255, 254, 32512, 127, 32894, 126, 1]
+    - [2, 128, 126, 16128, 63, 16319, 191, 0]
+    - [3, 127, 191, 24448, 95, 24670, 94, 1]
+    - [4, 1, 94, 12032, 47, 12080, 48, 0]
+    - [5, 126, 48, 6144, 24, 6294, 150, 0]
+    - [6, 129, 150, 19200, 75, 19404, 204, 0]
+    - [7, 0, 204, 26112, 102, 26214, 102, 0]
+    - [8, 32, 102, 13056, 51, 13139, 83, 0]
+    - [9, 46, 83, 10624, 41, 10711, 215, 0]
+    - [10, 65, 215, 27520, 107, 27692, 44, 1]
+    b_rows:
+    - [0, 254, '00000000', '01111111', 254, 0]
+    - [1, 255, '11111110', '01111110', 126, 1]
+    - [2, 128, '11111100', '11111101', 191, 0]
+    - [3, 127, '11111011', '01111010', 94, 1]
+    - [4, 1, '11110100', '00001100', 48, 0]
+    - [5, 126, '00011000', '01101001', 150, 0]
+    - [6, 129, '11010010', '00110011', 204, 0]
+    - [7, 0, '01100110', '01100110', 102, 0]
+    - [8, 32, '11001100', '11001010', 83, 0]
+    - [9, 46, '10010101', '11101011', 215, 0]
+    - [10, 65, '11010111', '00110100', 44, 1]
+    a_return: 44
+    b_return: 44
+    a_low8_add_carries: 3
+    b_low8_add_carries: 3
+    a_slots: null
+    b_slots: null
+    long_checksum_writes: 0
+    short_name_copies: 0
+    short_name_bytes_copied: 0
+  C03:
+    contract_line: 260
+    label: ab
+    length: 2
+    alias_bytes: [65, 66, 32, 32, 32, 32, 32, 32, 32, 32, 32]
+    input_byte_reads: 11
+    initialization_assignments: 1
+    recurrence_assignments: 10
+    checksum_evaluations: 1
+    builder_checksum_calls: 1
+    a_rows:
+    - [0, 65, null, null, null, null, 65, 0]
+    - [1, 66, 65, 8320, 32, 8418, 226, 0]
+    - [2, 32, 226, 28928, 113, 29073, 145, 0]
+    - [3, 32, 145, 18560, 72, 18664, 232, 0]
+    - [4, 32, 232, 29696, 116, 29844, 148, 0]
+    - [5, 32, 148, 18944, 74, 19050, 106, 0]
+    - [6, 32, 106, 13568, 53, 13653, 85, 0]
+    - [7, 32, 85, 10880, 42, 10954, 202, 0]
+    - [8, 32, 202, 25856, 101, 25989, 133, 0]
+    - [9, 32, 133, 17024, 66, 17122, 226, 0]
+    - [10, 32, 226, 28928, 113, 29073, 145, 0]
+    b_rows:
+    - [0, 65, '00000000', '10000010', 65, 0]
+    - [1, 66, '00000101', '01000111', 226, 0]
+    - [2, 32, '10001110', '10001001', 145, 0]
+    - [3, 32, '00010011', '00010111', 232, 0]
+    - [4, 32, '00101110', '00101001', 148, 0]
+    - [5, 32, '01010010', '01010110', 106, 0]
+    - [6, 32, '10101100', '10101010', 85, 0]
+    - [7, 32, '01010101', '01010011', 202, 0]
+    - [8, 32, '10100110', '10100001', 133, 0]
+    - [9, 32, '01000011', '01000111', 226, 0]
+    - [10, 32, '10001110', '10001001', 145, 0]
+    a_return: 145
+    b_return: 145
+    a_low8_add_carries: 0
+    b_low8_add_carries: 0
+    a_slots:
+      long_slots:
+      - physical: 0
+        initial_id: 1
+        final_id: 65
+        alias_checksum: 145
+        name_source_offset: 0
+      short_slot:
+        physical: 1
+        name_bytes:
+        - 65
+        - 66
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+      total_slots: 2
+    b_slots:
+      long_slots:
+      - physical: 0
+        initial_id: 1
+        final_id: 65
+        alias_checksum: 145
+        name_source_offset: 0
+      short_slot:
+        physical: 1
+        name_bytes:
+        - 65
+        - 66
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+      total_slots: 2
+    long_checksum_writes: 1
+    short_name_copies: 1
+    short_name_bytes_copied: 11
+  C04:
+    contract_line: 261
+    label: ba
+    length: 2
+    alias_bytes: [66, 65, 32, 32, 32, 32, 32, 32, 32, 32, 32]
+    input_byte_reads: 11
+    initialization_assignments: 1
+    recurrence_assignments: 10
+    checksum_evaluations: 1
+    builder_checksum_calls: 1
+    a_rows:
+    - [0, 66, null, null, null, null, 66, 0]
+    - [1, 65, 66, 8448, 33, 8546, 98, 0]
+    - [2, 32, 98, 12544, 49, 12625, 81, 0]
+    - [3, 32, 81, 10368, 40, 10440, 200, 0]
+    - [4, 32, 200, 25600, 100, 25732, 132, 0]
+    - [5, 32, 132, 16896, 66, 16994, 98, 0]
+    - [6, 32, 98, 12544, 49, 12625, 81, 0]
+    - [7, 32, 81, 10368, 40, 10440, 200, 0]
+    - [8, 32, 200, 25600, 100, 25732, 132, 0]
+    - [9, 32, 132, 16896, 66, 16994, 98, 0]
+    - [10, 32, 98, 12544, 49, 12625, 81, 0]
+    b_rows:
+    - [0, 66, '00000000', '01000010', 66, 0]
+    - [1, 65, '10000100', '01000110', 98, 0]
+    - [2, 32, '10001100', '10001010', 81, 0]
+    - [3, 32, '00010101', '00010011', 200, 0]
+    - [4, 32, '00100110', '00100001', 132, 0]
+    - [5, 32, '01000010', '01000110', 98, 0]
+    - [6, 32, '10001100', '10001010', 81, 0]
+    - [7, 32, '00010101', '00010011', 200, 0]
+    - [8, 32, '00100110', '00100001', 132, 0]
+    - [9, 32, '01000010', '01000110', 98, 0]
+    - [10, 32, '10001100', '10001010', 81, 0]
+    a_return: 81
+    b_return: 81
+    a_low8_add_carries: 0
+    b_low8_add_carries: 0
+    a_slots:
+      long_slots:
+      - physical: 0
+        initial_id: 1
+        final_id: 65
+        alias_checksum: 81
+        name_source_offset: 0
+      short_slot:
+        physical: 1
+        name_bytes:
+        - 66
+        - 65
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+      total_slots: 2
+    b_slots:
+      long_slots:
+      - physical: 0
+        initial_id: 1
+        final_id: 65
+        alias_checksum: 81
+        name_source_offset: 0
+      short_slot:
+        physical: 1
+        name_bytes:
+        - 66
+        - 65
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+      total_slots: 2
+    long_checksum_writes: 1
+    short_name_copies: 1
+    short_name_bytes_copied: 11
+  C05:
+    contract_line: 262
+    label: a.b
+    length: 3
+    alias_bytes: [65, 46, 66, 32, 32, 32, 32, 32, 32, 32, 32]
+    input_byte_reads: 11
+    initialization_assignments: 1
+    recurrence_assignments: 10
+    checksum_evaluations: 1
+    builder_checksum_calls: 1
+    a_rows:
+    - [0, 65, null, null, null, null, 65, 0]
+    - [1, 46, 65, 8320, 32, 8398, 206, 0]
+    - [2, 66, 206, 26368, 103, 26537, 169, 0]
+    - [3, 32, 169, 21632, 84, 21748, 244, 0]
+    - [4, 32, 244, 31232, 122, 31386, 154, 0]
+    - [5, 32, 154, 19712, 77, 19821, 109, 0]
+    - [6, 32, 109, 13952, 54, 14038, 214, 0]
+    - [7, 32, 214, 27392, 107, 27531, 139, 0]
+    - [8, 32, 139, 17792, 69, 17893, 229, 0]
+    - [9, 32, 229, 29312, 114, 29458, 18, 1]
+    - [10, 32, 18, 2304, 9, 2345, 41, 0]
+    b_rows:
+    - [0, 65, '00000000', '10000010', 65, 0]
+    - [1, 46, '00000101', '01110011', 206, 0]
+    - [2, 66, '11100110', '10010101', 169, 0]
+    - [3, 32, '00101011', '00101111', 244, 0]
+    - [4, 32, '01011110', '01011001', 154, 0]
+    - [5, 32, '10110010', '10110110', 109, 0]
+    - [6, 32, '01101101', '01101011', 214, 0]
+    - [7, 32, '11010110', '11010001', 139, 0]
+    - [8, 32, '10100011', '10100111', 229, 0]
+    - [9, 32, '01001111', '01001000', 18, 1]
+    - [10, 32, '10010000', '10010100', 41, 0]
+    a_return: 41
+    b_return: 41
+    a_low8_add_carries: 1
+    b_low8_add_carries: 1
+    a_slots:
+      long_slots:
+      - physical: 0
+        initial_id: 1
+        final_id: 65
+        alias_checksum: 41
+        name_source_offset: 0
+      short_slot:
+        physical: 1
+        name_bytes:
+        - 65
+        - 46
+        - 66
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+      total_slots: 2
+    b_slots:
+      long_slots:
+      - physical: 0
+        initial_id: 1
+        final_id: 65
+        alias_checksum: 41
+        name_source_offset: 0
+      short_slot:
+        physical: 1
+        name_bytes:
+        - 65
+        - 46
+        - 66
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+        - 32
+      total_slots: 2
+    long_checksum_writes: 1
+    short_name_copies: 1
+    short_name_bytes_copied: 11
+  C06:
+    contract_line: 263
+    label: kernelabc.txt
+    length: 13
+    alias_bytes: [75, 69, 82, 78, 69, 76, 126, 49, 84, 88, 84]
+    input_byte_reads: 11
+    initialization_assignments: 1
+    recurrence_assignments: 10
+    checksum_evaluations: 1
+    builder_checksum_calls: 1
+    a_rows:
+    - [0, 75, null, null, null, null, 75, 0]
+    - [1, 69, 75, 9600, 37, 9706, 234, 0]
+    - [2, 82, 234, 29952, 117, 30151, 199, 0]
+    - [3, 78, 199, 25472, 99, 25649, 49, 1]
+    - [4, 69, 49, 6272, 24, 6365, 221, 0]
+    - [5, 76, 221, 28288, 110, 28474, 58, 1]
+    - [6, 126, 58, 7424, 29, 7579, 155, 0]
+    - [7, 49, 155, 19840, 77, 19966, 254, 0]
+    - [8, 84, 254, 32512, 127, 32723, 211, 0]
+    - [9, 88, 211, 27008, 105, 27201, 65, 1]
+    - [10, 84, 65, 8320, 32, 8436, 244, 0]
+    b_rows:
+    - [0, 75, '00000000', '11010010', 75, 0]
+    - [1, 69, '10100101', '01010111', 234, 0]
+    - [2, 82, '10101110', '11100011', 199, 0]
+    - [3, 78, '11000111', '10001100', 49, 1]
+    - [4, 69, '00011001', '10111011', 221, 0]
+    - [5, 76, '01110111', '01011100', 58, 1]
+    - [6, 126, '10111000', '11011001', 155, 0]
+    - [7, 49, '10110011', '01111111', 254, 0]
+    - [8, 84, '11111110', '11001011', 211, 0]
+    - [9, 88, '10010111', '10000010', 65, 1]
+    - [10, 84, '00000101', '00101111', 244, 0]
+    a_return: 244
+    b_return: 244
+    a_low8_add_carries: 3
+    b_low8_add_carries: 3
+    a_slots:
+      long_slots:
+      - physical: 0
+        initial_id: 1
+        final_id: 65
+        alias_checksum: 244
+        name_source_offset: 0
+      short_slot:
+        physical: 1
+        name_bytes:
+        - 75
+        - 69
+        - 82
+        - 78
+        - 69
+        - 76
+        - 126
+        - 49
+        - 84
+        - 88
+        - 84
+      total_slots: 2
+    b_slots:
+      long_slots:
+      - physical: 0
+        initial_id: 1
+        final_id: 65
+        alias_checksum: 244
+        name_source_offset: 0
+      short_slot:
+        physical: 1
+        name_bytes:
+        - 75
+        - 69
+        - 82
+        - 78
+        - 69
+        - 76
+        - 126
+        - 49
+        - 84
+        - 88
+        - 84
+      total_slots: 2
+    long_checksum_writes: 1
+    short_name_copies: 1
+    short_name_bytes_copied: 11
+  C07:
+    contract_line: 264
+    label: kernelabcd.txt
+    length: 14
+    alias_bytes: [75, 69, 82, 78, 69, 76, 126, 49, 84, 88, 84]
+    input_byte_reads: 11
+    initialization_assignments: 1
+    recurrence_assignments: 10
+    checksum_evaluations: 1
+    builder_checksum_calls: 1
+    a_rows:
+    - [0, 75, null, null, null, null, 75, 0]
+    - [1, 69, 75, 9600, 37, 9706, 234, 0]
+    - [2, 82, 234, 29952, 117, 30151, 199, 0]
+    - [3, 78, 199, 25472, 99, 25649, 49, 1]
+    - [4, 69, 49, 6272, 24, 6365, 221, 0]
+    - [5, 76, 221, 28288, 110, 28474, 58, 1]
+    - [6, 126, 58, 7424, 29, 7579, 155, 0]
+    - [7, 49, 155, 19840, 77, 19966, 254, 0]
+    - [8, 84, 254, 32512, 127, 32723, 211, 0]
+    - [9, 88, 211, 27008, 105, 27201, 65, 1]
+    - [10, 84, 65, 8320, 32, 8436, 244, 0]
+    b_rows:
+    - [0, 75, '00000000', '11010010', 75, 0]
+    - [1, 69, '10100101', '01010111', 234, 0]
+    - [2, 82, '10101110', '11100011', 199, 0]
+    - [3, 78, '11000111', '10001100', 49, 1]
+    - [4, 69, '00011001', '10111011', 221, 0]
+    - [5, 76, '01110111', '01011100', 58, 1]
+    - [6, 126, '10111000', '11011001', 155, 0]
+    - [7, 49, '10110011', '01111111', 254, 0]
+    - [8, 84, '11111110', '11001011', 211, 0]
+    - [9, 88, '10010111', '10000010', 65, 1]
+    - [10, 84, '00000101', '00101111', 244, 0]
+    a_return: 244
+    b_return: 244
+    a_low8_add_carries: 3
+    b_low8_add_carries: 3
+    a_slots:
+      long_slots:
+      - physical: 0
+        initial_id: 2
+        final_id: 66
+        alias_checksum: 244
+        name_source_offset: 13
+      - physical: 1
+        initial_id: 1
+        final_id: 1
+        alias_checksum: 244
+        name_source_offset: 0
+      short_slot:
+        physical: 2
+        name_bytes:
+        - 75
+        - 69
+        - 82
+        - 78
+        - 69
+        - 76
+        - 126
+        - 49
+        - 84
+        - 88
+        - 84
+      total_slots: 3
+    b_slots:
+      long_slots:
+      - physical: 0
+        initial_id: 2
+        final_id: 66
+        alias_checksum: 244
+        name_source_offset: 13
+      - physical: 1
+        initial_id: 1
+        final_id: 1
+        alias_checksum: 244
+        name_source_offset: 0
+      short_slot:
+        physical: 2
+        name_bytes:
+        - 75
+        - 69
+        - 82
+        - 78
+        - 69
+        - 76
+        - 126
+        - 49
+        - 84
+        - 88
+        - 84
+      total_slots: 3
+    long_checksum_writes: 2
+    short_name_copies: 1
+    short_name_bytes_copied: 11
+totals:
+  cases: 7
+  checksum_evaluations: 7
+  builder_checksum_calls: 5
+  input_byte_reads: 77
+  initialization_assignments: 7
+  recurrence_assignments: 70
+  a_low8_add_carries: 10
+  b_low8_add_carries: 10
+  long_checksum_writes: 6
+  short_name_copies: 5
+  short_name_bytes_copied: 55
+  slots_total: 11
+comparisons:
+  C03_C04:
+    alias_byte_sum: 419
+    first_state_difference: 0
+    first_states:
+    - 65
+    - 66
+    returns:
+    - 145
+    - 81
+  C06_C07:
+    equal_alias_positions: 11
+    equal_a_states: 11
+    equal_b_states: 11
+    return_byte: 244
+    long_slot_counts:
+    - 1
+    - 2
+graph:
+  nodes:
+  - id: fs.fat.alias_input
+    label: 11 字节短别名
+    kind: input
+  - id: fs.fat.alias_initial
+    label: 第零字节直接赋 s
+    kind: source
+  - id: fs.fat.alias_update
+    label: 提升后的左右移及整数加法
+    kind: source
+  - id: fs.fat.alias_retained
+    label: 收回 8 位 s
+    kind: source
+  - id: fs.fat.alias_checksum_return
+    label: 返回 s 字节
+    kind: source
+  - id: fs.fat.alias_dispatch
+    label: 构槽调用处的 cksum
+    kind: source
+  - id: fs.fat.alias_long_slots
+    label: 按物理下标排列的长槽
+    kind: output
+  - id: fs.fat.alias_short_name
+    label: 尾随短项 de->name
+    kind: output
+  edges:
+  - id: checksum.init
+    source: fs.fat.alias_input
+    target: fs.fat.alias_initial
+    kind: source
+    condition: 索引 0
+    value_expr: s = name[0]
+    evidence_keys:
+    - E01
+    - E04
+    - I257
+  - id: checksum.first_update
+    source: fs.fat.alias_initial
+    target: fs.fat.alias_update
+    kind: source
+    condition: 索引 1
+    value_expr: 以索引 0 的赋值为入口 s
+    evidence_keys:
+    - E01
+    - E02
+  - id: checksum.narrow.01
+    source: fs.fat.alias_update
+    target: fs.fat.alias_retained
+    kind: source_model
+    condition: 索引 1
+    value_expr: ((s << 7) + (s >> 1) + name[1]) mod 256
+    evidence_keys:
+    - E02
+    - T
+    - U
+    - I257
+    byte_index: 1
+    cases:
+      C01:
+        s_entry: 0
+        integer: 0
+        s_out: 0
+        low8_add_carry: 0
+      C02:
+        s_entry: 254
+        integer: 32894
+        s_out: 126
+        low8_add_carry: 1
+      C03:
+        s_entry: 65
+        integer: 8418
+        s_out: 226
+        low8_add_carry: 0
+      C04:
+        s_entry: 66
+        integer: 8546
+        s_out: 98
+        low8_add_carry: 0
+      C05:
+        s_entry: 65
+        integer: 8398
+        s_out: 206
+        low8_add_carry: 0
+      C06:
+        s_entry: 75
+        integer: 9706
+        s_out: 234
+        low8_add_carry: 0
+      C07:
+        s_entry: 75
+        integer: 9706
+        s_out: 234
+        low8_add_carry: 0
+  - id: checksum.narrow.02
+    source: fs.fat.alias_update
+    target: fs.fat.alias_retained
+    kind: source_model
+    condition: 索引 2
+    value_expr: ((s << 7) + (s >> 1) + name[2]) mod 256
+    evidence_keys:
+    - E02
+    - T
+    - U
+    - I257
+    byte_index: 2
+    cases:
+      C01:
+        s_entry: 0
+        integer: 0
+        s_out: 0
+        low8_add_carry: 0
+      C02:
+        s_entry: 126
+        integer: 16319
+        s_out: 191
+        low8_add_carry: 0
+      C03:
+        s_entry: 226
+        integer: 29073
+        s_out: 145
+        low8_add_carry: 0
+      C04:
+        s_entry: 98
+        integer: 12625
+        s_out: 81
+        low8_add_carry: 0
+      C05:
+        s_entry: 206
+        integer: 26537
+        s_out: 169
+        low8_add_carry: 0
+      C06:
+        s_entry: 234
+        integer: 30151
+        s_out: 199
+        low8_add_carry: 0
+      C07:
+        s_entry: 234
+        integer: 30151
+        s_out: 199
+        low8_add_carry: 0
+  - id: checksum.narrow.03
+    source: fs.fat.alias_update
+    target: fs.fat.alias_retained
+    kind: source_model
+    condition: 索引 3
+    value_expr: ((s << 7) + (s >> 1) + name[3]) mod 256
+    evidence_keys:
+    - E02
+    - T
+    - U
+    - I257
+    byte_index: 3
+    cases:
+      C01:
+        s_entry: 0
+        integer: 0
+        s_out: 0
+        low8_add_carry: 0
+      C02:
+        s_entry: 191
+        integer: 24670
+        s_out: 94
+        low8_add_carry: 1
+      C03:
+        s_entry: 145
+        integer: 18664
+        s_out: 232
+        low8_add_carry: 0
+      C04:
+        s_entry: 81
+        integer: 10440
+        s_out: 200
+        low8_add_carry: 0
+      C05:
+        s_entry: 169
+        integer: 21748
+        s_out: 244
+        low8_add_carry: 0
+      C06:
+        s_entry: 199
+        integer: 25649
+        s_out: 49
+        low8_add_carry: 1
+      C07:
+        s_entry: 199
+        integer: 25649
+        s_out: 49
+        low8_add_carry: 1
+  - id: checksum.narrow.04
+    source: fs.fat.alias_update
+    target: fs.fat.alias_retained
+    kind: source_model
+    condition: 索引 4
+    value_expr: ((s << 7) + (s >> 1) + name[4]) mod 256
+    evidence_keys:
+    - E02
+    - T
+    - U
+    - I257
+    byte_index: 4
+    cases:
+      C01:
+        s_entry: 0
+        integer: 0
+        s_out: 0
+        low8_add_carry: 0
+      C02:
+        s_entry: 94
+        integer: 12080
+        s_out: 48
+        low8_add_carry: 0
+      C03:
+        s_entry: 232
+        integer: 29844
+        s_out: 148
+        low8_add_carry: 0
+      C04:
+        s_entry: 200
+        integer: 25732
+        s_out: 132
+        low8_add_carry: 0
+      C05:
+        s_entry: 244
+        integer: 31386
+        s_out: 154
+        low8_add_carry: 0
+      C06:
+        s_entry: 49
+        integer: 6365
+        s_out: 221
+        low8_add_carry: 0
+      C07:
+        s_entry: 49
+        integer: 6365
+        s_out: 221
+        low8_add_carry: 0
+  - id: checksum.narrow.05
+    source: fs.fat.alias_update
+    target: fs.fat.alias_retained
+    kind: source_model
+    condition: 索引 5
+    value_expr: ((s << 7) + (s >> 1) + name[5]) mod 256
+    evidence_keys:
+    - E02
+    - T
+    - U
+    - I257
+    byte_index: 5
+    cases:
+      C01:
+        s_entry: 0
+        integer: 0
+        s_out: 0
+        low8_add_carry: 0
+      C02:
+        s_entry: 48
+        integer: 6294
+        s_out: 150
+        low8_add_carry: 0
+      C03:
+        s_entry: 148
+        integer: 19050
+        s_out: 106
+        low8_add_carry: 0
+      C04:
+        s_entry: 132
+        integer: 16994
+        s_out: 98
+        low8_add_carry: 0
+      C05:
+        s_entry: 154
+        integer: 19821
+        s_out: 109
+        low8_add_carry: 0
+      C06:
+        s_entry: 221
+        integer: 28474
+        s_out: 58
+        low8_add_carry: 1
+      C07:
+        s_entry: 221
+        integer: 28474
+        s_out: 58
+        low8_add_carry: 1
+  - id: checksum.narrow.06
+    source: fs.fat.alias_update
+    target: fs.fat.alias_retained
+    kind: source_model
+    condition: 索引 6
+    value_expr: ((s << 7) + (s >> 1) + name[6]) mod 256
+    evidence_keys:
+    - E02
+    - T
+    - U
+    - I257
+    byte_index: 6
+    cases:
+      C01:
+        s_entry: 0
+        integer: 0
+        s_out: 0
+        low8_add_carry: 0
+      C02:
+        s_entry: 150
+        integer: 19404
+        s_out: 204
+        low8_add_carry: 0
+      C03:
+        s_entry: 106
+        integer: 13653
+        s_out: 85
+        low8_add_carry: 0
+      C04:
+        s_entry: 98
+        integer: 12625
+        s_out: 81
+        low8_add_carry: 0
+      C05:
+        s_entry: 109
+        integer: 14038
+        s_out: 214
+        low8_add_carry: 0
+      C06:
+        s_entry: 58
+        integer: 7579
+        s_out: 155
+        low8_add_carry: 0
+      C07:
+        s_entry: 58
+        integer: 7579
+        s_out: 155
+        low8_add_carry: 0
+  - id: checksum.narrow.07
+    source: fs.fat.alias_update
+    target: fs.fat.alias_retained
+    kind: source_model
+    condition: 索引 7
+    value_expr: ((s << 7) + (s >> 1) + name[7]) mod 256
+    evidence_keys:
+    - E02
+    - T
+    - U
+    - I257
+    byte_index: 7
+    cases:
+      C01:
+        s_entry: 0
+        integer: 0
+        s_out: 0
+        low8_add_carry: 0
+      C02:
+        s_entry: 204
+        integer: 26214
+        s_out: 102
+        low8_add_carry: 0
+      C03:
+        s_entry: 85
+        integer: 10954
+        s_out: 202
+        low8_add_carry: 0
+      C04:
+        s_entry: 81
+        integer: 10440
+        s_out: 200
+        low8_add_carry: 0
+      C05:
+        s_entry: 214
+        integer: 27531
+        s_out: 139
+        low8_add_carry: 0
+      C06:
+        s_entry: 155
+        integer: 19966
+        s_out: 254
+        low8_add_carry: 0
+      C07:
+        s_entry: 155
+        integer: 19966
+        s_out: 254
+        low8_add_carry: 0
+  - id: checksum.narrow.08
+    source: fs.fat.alias_update
+    target: fs.fat.alias_retained
+    kind: source_model
+    condition: 索引 8
+    value_expr: ((s << 7) + (s >> 1) + name[8]) mod 256
+    evidence_keys:
+    - E02
+    - T
+    - U
+    - I257
+    byte_index: 8
+    cases:
+      C01:
+        s_entry: 0
+        integer: 0
+        s_out: 0
+        low8_add_carry: 0
+      C02:
+        s_entry: 102
+        integer: 13139
+        s_out: 83
+        low8_add_carry: 0
+      C03:
+        s_entry: 202
+        integer: 25989
+        s_out: 133
+        low8_add_carry: 0
+      C04:
+        s_entry: 200
+        integer: 25732
+        s_out: 132
+        low8_add_carry: 0
+      C05:
+        s_entry: 139
+        integer: 17893
+        s_out: 229
+        low8_add_carry: 0
+      C06:
+        s_entry: 254
+        integer: 32723
+        s_out: 211
+        low8_add_carry: 0
+      C07:
+        s_entry: 254
+        integer: 32723
+        s_out: 211
+        low8_add_carry: 0
+  - id: checksum.narrow.09
+    source: fs.fat.alias_update
+    target: fs.fat.alias_retained
+    kind: source_model
+    condition: 索引 9
+    value_expr: ((s << 7) + (s >> 1) + name[9]) mod 256
+    evidence_keys:
+    - E03
+    - T
+    - U
+    - I257
+    byte_index: 9
+    cases:
+      C01:
+        s_entry: 0
+        integer: 0
+        s_out: 0
+        low8_add_carry: 0
+      C02:
+        s_entry: 83
+        integer: 10711
+        s_out: 215
+        low8_add_carry: 0
+      C03:
+        s_entry: 133
+        integer: 17122
+        s_out: 226
+        low8_add_carry: 0
+      C04:
+        s_entry: 132
+        integer: 16994
+        s_out: 98
+        low8_add_carry: 0
+      C05:
+        s_entry: 229
+        integer: 29458
+        s_out: 18
+        low8_add_carry: 1
+      C06:
+        s_entry: 211
+        integer: 27201
+        s_out: 65
+        low8_add_carry: 1
+      C07:
+        s_entry: 211
+        integer: 27201
+        s_out: 65
+        low8_add_carry: 1
+  - id: checksum.narrow.10
+    source: fs.fat.alias_update
+    target: fs.fat.alias_retained
+    kind: source_model
+    condition: 索引 10
+    value_expr: ((s << 7) + (s >> 1) + name[10]) mod 256
+    evidence_keys:
+    - E03
+    - T
+    - U
+    - I257
+    byte_index: 10
+    cases:
+      C01:
+        s_entry: 0
+        integer: 0
+        s_out: 0
+        low8_add_carry: 0
+      C02:
+        s_entry: 215
+        integer: 27692
+        s_out: 44
+        low8_add_carry: 1
+      C03:
+        s_entry: 226
+        integer: 29073
+        s_out: 145
+        low8_add_carry: 0
+      C04:
+        s_entry: 98
+        integer: 12625
+        s_out: 81
+        low8_add_carry: 0
+      C05:
+        s_entry: 18
+        integer: 2345
+        s_out: 41
+        low8_add_carry: 0
+      C06:
+        s_entry: 65
+        integer: 8436
+        s_out: 244
+        low8_add_carry: 0
+      C07:
+        s_entry: 65
+        integer: 8436
+        s_out: 244
+        low8_add_carry: 0
+  - id: checksum.next_update
+    source: fs.fat.alias_retained
+    target: fs.fat.alias_update
+    kind: source
+    condition: 1 ≤ 刚处理索引 < 10
+    value_expr: 已窄化的 s 进入下一条赋值
+    evidence_keys:
+    - E02
+    - E03
+  - id: checksum.done
+    source: fs.fat.alias_retained
+    target: fs.fat.alias_checksum_return
+    kind: source
+    condition: 刚处理的位置为 10
+    value_expr: return s
+    evidence_keys:
+    - E03
+  - id: checksum.slot_dispatch
+    source: fs.fat.alias_checksum_return
+    target: fs.fat.alias_dispatch
+    kind: source
+    condition: 仅 C03–C07，helper 正常返回 0
+    value_expr: cksum = fat_checksum(msdos_name)
+    evidence_keys:
+    - I257
+    - V
+    - E05
+  - id: c03.long
+    source: fs.fat.alias_dispatch
+    target: fs.fat.alias_long_slots
+    kind: source_model
+    condition: C03，len=2
+    value_expr: ps 递增，id 初值递减，alias_checksum = cksum，首物理槽 id 加位 0x40
+    evidence_keys:
+    - I257
+    - E05
+    - E06
+    - E07
+    case: C03
+    checksum: 145
+    writes:
+    - physical: 0
+      initial_id: 1
+      final_id: 65
+      alias_checksum: 145
+      name_source_offset: 0
+  - id: c03.short
+    source: fs.fat.alias_long_slots
+    target: fs.fat.alias_short_name
+    kind: source_model
+    condition: C03，长槽循环毕
+    value_expr: de 指向当前 ps，计数加一，复制 11 个别名字节
+    evidence_keys:
+    - I257
+    - E04
+    - E07
+    - E08
+    case: C03
+    short:
+      physical: 1
+      name_bytes:
+      - 65
+      - 66
+      - 32
+      - 32
+      - 32
+      - 32
+      - 32
+      - 32
+      - 32
+      - 32
+      - 32
+    total_slots: 2
+  - id: c04.long
+    source: fs.fat.alias_dispatch
+    target: fs.fat.alias_long_slots
+    kind: source_model
+    condition: C04，len=2
+    value_expr: ps 递增，id 初值递减，alias_checksum = cksum，首物理槽 id 加位 0x40
+    evidence_keys:
+    - I257
+    - E05
+    - E06
+    - E07
+    case: C04
+    checksum: 81
+    writes:
+    - physical: 0
+      initial_id: 1
+      final_id: 65
+      alias_checksum: 81
+      name_source_offset: 0
+  - id: c04.short
+    source: fs.fat.alias_long_slots
+    target: fs.fat.alias_short_name
+    kind: source_model
+    condition: C04，长槽循环毕
+    value_expr: de 指向当前 ps，计数加一，复制 11 个别名字节
+    evidence_keys:
+    - I257
+    - E04
+    - E07
+    - E08
+    case: C04
+    short:
+      physical: 1
+      name_bytes:
+      - 66
+      - 65
+      - 32
+      - 32
+      - 32
+      - 32
+      - 32
+      - 32
+      - 32
+      - 32
+      - 32
+    total_slots: 2
+  - id: c05.long
+    source: fs.fat.alias_dispatch
+    target: fs.fat.alias_long_slots
+    kind: source_model
+    condition: C05，len=3
+    value_expr: ps 递增，id 初值递减，alias_checksum = cksum，首物理槽 id 加位 0x40
+    evidence_keys:
+    - I257
+    - E05
+    - E06
+    - E07
+    case: C05
+    checksum: 41
+    writes:
+    - physical: 0
+      initial_id: 1
+      final_id: 65
+      alias_checksum: 41
+      name_source_offset: 0
+  - id: c05.short
+    source: fs.fat.alias_long_slots
+    target: fs.fat.alias_short_name
+    kind: source_model
+    condition: C05，长槽循环毕
+    value_expr: de 指向当前 ps，计数加一，复制 11 个别名字节
+    evidence_keys:
+    - I257
+    - E04
+    - E07
+    - E08
+    case: C05
+    short:
+      physical: 1
+      name_bytes:
+      - 65
+      - 46
+      - 66
+      - 32
+      - 32
+      - 32
+      - 32
+      - 32
+      - 32
+      - 32
+      - 32
+    total_slots: 2
+  - id: c06.long
+    source: fs.fat.alias_dispatch
+    target: fs.fat.alias_long_slots
+    kind: source_model
+    condition: C06，len=13
+    value_expr: ps 递增，id 初值递减，alias_checksum = cksum，首物理槽 id 加位 0x40
+    evidence_keys:
+    - I257
+    - E05
+    - E06
+    - E07
+    case: C06
+    checksum: 244
+    writes:
+    - physical: 0
+      initial_id: 1
+      final_id: 65
+      alias_checksum: 244
+      name_source_offset: 0
+  - id: c06.short
+    source: fs.fat.alias_long_slots
+    target: fs.fat.alias_short_name
+    kind: source_model
+    condition: C06，长槽循环毕
+    value_expr: de 指向当前 ps，计数加一，复制 11 个别名字节
+    evidence_keys:
+    - I257
+    - E04
+    - E07
+    - E08
+    case: C06
+    short:
+      physical: 1
+      name_bytes:
+      - 75
+      - 69
+      - 82
+      - 78
+      - 69
+      - 76
+      - 126
+      - 49
+      - 84
+      - 88
+      - 84
+    total_slots: 2
+  - id: c07.long
+    source: fs.fat.alias_dispatch
+    target: fs.fat.alias_long_slots
+    kind: source_model
+    condition: C07，len=14
+    value_expr: ps 递增，id 初值递减，alias_checksum = cksum，首物理槽 id 加位 0x40
+    evidence_keys:
+    - I257
+    - E05
+    - E06
+    - E07
+    case: C07
+    checksum: 244
+    writes:
+    - physical: 0
+      initial_id: 2
+      final_id: 66
+      alias_checksum: 244
+      name_source_offset: 13
+    - physical: 1
+      initial_id: 1
+      final_id: 1
+      alias_checksum: 244
+      name_source_offset: 0
+  - id: c07.short
+    source: fs.fat.alias_long_slots
+    target: fs.fat.alias_short_name
+    kind: source_model
+    condition: C07，长槽循环毕
+    value_expr: de 指向当前 ps，计数加一，复制 11 个别名字节
+    evidence_keys:
+    - I257
+    - E04
+    - E07
+    - E08
+    case: C07
+    short:
+      physical: 2
+      name_bytes:
+      - 75
+      - 69
+      - 82
+      - 78
+      - 69
+      - 76
+      - 126
+      - 49
+      - 84
+      - 88
+      - 84
+    total_slots: 3
+stage2:
+  preprocessing: NOT_RUN
+  project_scripts: NOT_RUN
+  project_programs: NOT_RUN
+  compile_link: NOT_RUN
+  Graphviz: NOT_RUN
+  VM: NOT_RUN
+  bare_metal: NOT_RUN
+  real_io: NOT_RUN
+  project_runtime: NOT_RUN
+  full_local_P9: NOT_RUN

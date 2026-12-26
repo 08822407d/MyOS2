@@ -1,0 +1,3022 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-PCI-CLASS-DISPATCH-182
+record_type: structured_bounded_pci_model
+evidence_class: 固定源码、合同输入、纯整数复算及 C04 旧件
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-42
+author_task_id: 01a268e0-ba91-7372-9b1c-cea516557d67
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+publication_status: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+phase: 2
+read_channel: 专用检出中的固定 Git 对象与本机作者原记录。远端基线取 GitHub GET 留存。
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/252-kernel-pci-class-dispatch-contract.md
+- mykernel/init/main.c
+- mykernel/arch/x86_64/myos/MineOS_PCI.c
+- mykernel/arch/x86_64/myos/MineOS_PCI.h
+- mykernel/include/linux/device/pci_ids.h
+- mykernel/drivers/pci/pci_ids.c
+- mykernel/include/uapi/asm-generic/pci_regs.h
+- mykernel/drivers/pci/probe.c
+- mykernel/include/linux/device/pci.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- agent-workspace/lead/MYOS2-LEAD-002/251-kernel-device-number-fields-contract.md
+- mykernel/block/genhd.c
+- mykernel/include/linux/block/genhd.h
+- mykernel/include/linux/kernel/kdev_t.h
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-device-number-fields-181/kernel-device-number-fields.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-device-number-fields-181/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-device-number-fields-181/evidence.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-DEVICE-NUMBER-FIELDS-181-review.md
+input_identities:
+  G01:
+    path: agent-workspace/lead/MYOS2-LEAD-002/252-kernel-pci-class-dispatch-contract.md
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 09e2f34ac907
+    blob_short12: c52b3fdee126
+    physical_lines:
+    - - 278
+      - 297
+    symbols_or_role: 八例固定输入、两路及图关系
+  G02:
+    path: agent-workspace/lead/MYOS2-LEAD-002/252-kernel-pci-class-dispatch-contract.md
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 09e2f34ac907
+    blob_short12: c52b3fdee126
+    physical_lines:
+    - - 230
+      - 258
+    - - 299
+      - 367
+    symbols_or_role: 前轮裁定与补正、证据窗、继承、发表约定
+  J:
+    path: mykernel/init/main.c
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 06a900f8d509
+    physical_lines:
+    - - 261
+      - 261
+    - - 270
+      - 289
+    symbols_or_role: kernel_init；scan_PCI_devices 声明、调用及相邻顺序
+  M:
+    path: mykernel/arch/x86_64/myos/MineOS_PCI.c
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 94adb94f7e6f
+    physical_lines:
+    - - 39
+      - 46
+    - - 57
+      - 85
+    - - 176
+      - 179
+    - - 183
+      - 219
+    symbols_or_role: Read_PCI_Config、analysis_PCI_Config、scan_PCI_devices
+  H:
+    path: mykernel/arch/x86_64/myos/MineOS_PCI.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 2196214e9d7c
+    physical_lines:
+    - - 16
+      - 35
+    - - 69
+      - 73
+    symbols_or_role: PCI_Header_00；Read_PCI_Config 与 analysis_PCI_Config
+  I:
+    path: mykernel/include/linux/device/pci_ids.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 337d6cd98111
+    physical_lines:
+    - - 10
+      - 161
+    symbols_or_role: pci_ids_s、pci_idnames 声明及表中全部常量
+  T:
+    path: mykernel/drivers/pci/pci_ids.c
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 49bf00cecb6a
+    physical_lines:
+    - - 1
+      - 141
+    symbols_or_role: PCI_ID_NAME；pci_idnames 全初始化
+  R:
+    path: mykernel/include/uapi/asm-generic/pci_regs.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: c94ea649681d
+    physical_lines:
+    - - 38
+      - 39
+    - - 71
+      - 74
+    symbols_or_role: PCI_VENDOR_ID、PCI_DEVICE_ID、PCI_CLASS_REVISION 偏移
+  G:
+    path: mykernel/drivers/pci/probe.c
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: e808a2e9aa98
+    physical_lines:
+    - - 80
+      - 85
+    - - 111
+      - 115
+    - - 147
+      - 150
+    symbols_or_role: pci_class、pci_setup_device
+  D:
+    path: mykernel/include/linux/device/pci.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: ea7f708f9879
+    physical_lines:
+    - - 500
+      - 516
+    symbols_or_role: pci_dev::class、pci_dev::revision
+  Y:
+    path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 101d49bbd30f
+    physical_lines:
+    - - 11
+      - 11
+    - - 13
+      - 19
+    symbols_or_role: u8、u16、u32 候选别名
+  N:
+    path: mykernel/include/uapi/asm-generic/int-ll64.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 14802a5ae5f4
+    physical_lines:
+    - - 14
+      - 14
+    - - 20
+      - 27
+    symbols_or_role: __u8、__u16、__u32 候选底层类型
+  C251:
+    path: agent-workspace/lead/MYOS2-LEAD-002/251-kernel-device-number-fields-contract.md
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 19b18b7871fe
+    blob_short12: 09d94413b4d8
+    physical_lines:
+    - - 273
+      - 287
+    symbols_or_role: 第 181 批显式磁盘五例及两路要求
+  C04D:
+    path: mykernel/block/genhd.c
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 605a982b099a
+    physical_lines:
+    - - 72
+      - 74
+    - - 84
+      - 94
+    - - 106
+      - 109
+    symbols_or_role: myos_device_add_disk；对象已取、零守卫、后续范围与调用
+  C04G:
+    path: mykernel/include/linux/block/genhd.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 6d9b3ba5295b
+    physical_lines:
+    - - 24
+      - 24
+    - - 94
+      - 96
+    - - 151
+      - 151
+    - - 159
+      - 161
+    symbols_or_role: DISK_MAX_PARTS、gendisk 成员、disk_to_dev、disk_devt
+  C04K:
+    path: mykernel/include/linux/kernel/kdev_t.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: bf05dd06471e
+    physical_lines:
+    - - 7
+      - 12
+    symbols_or_role: MINORBITS、MINORMASK、主次号算式
+  MAIN181:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-device-number-fields-181/kernel-device-number-fields.md
+    branch: claude/dazzling-cori-q0dnyt
+    commit_short12: f604678d9ef1
+    blob_short12: e6a81cadd00f
+    physical_lines:
+    - - 174
+      - 225
+    - - 232
+      - 282
+    - - 324
+      - 350
+    symbols_or_role: 历史来源表、消费映射、C04 与三项原定位
+  FACT181:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-device-number-fields-181/facts-and-boundaries.yaml
+    branch: claude/dazzling-cori-q0dnyt
+    commit_short12: f604678d9ef1
+    blob_short12: d27f8feacdc4
+    physical_lines:
+    - - 939
+      - 977
+    symbols_or_role: C04 原字段、源序、数值和可达性
+  EVID181:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-device-number-fields-181/evidence.md
+    branch: claude/dazzling-cori-q0dnyt
+    commit_short12: f604678d9ef1
+    blob_short12: 630578d66c02
+    physical_lines:
+    - - 449
+      - 459
+    symbols_or_role: C04 两路原证据与表注
+  REV181:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-DEVICE-NUMBER-FIELDS-181-review.md
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 09e2f34ac907
+    blob_short12: 35ba6a779da5
+    physical_lines:
+    - - 56
+      - 86
+    - - 186
+      - 200
+    - - 218
+      - 230
+    - - 267
+      - 295
+    symbols_or_role: 主线采纳前言，具名原件两处补正与 C04
+status: final
+open_questions:
+- R181-01 与 R181-02 已分别补正，待本批独审逐项裁定。
+- 实际活动翻译单元、工具链、候选类型及 ABI 待证。
+- 实际配置读值、名称表状态、入口执行与后续设备效果待证。
+full_local_P9: NOT_RUN
+project_runtime: NOT_RUN
+scope_and_evaluation:
+  premises: 固定类别表、题给 BDF 与无符号 32/16/8 位数，头对象有效，不透明调用正常返回，Gword 是独立给定的输出。
+  source_route: 按 M 的位移和掩码再逐项过 while 守卫。通用路按 G 的赋值式另核同一给定整数。
+  independent_route: 用商余和 256 权重分解重合，从 I 定义和 T 实际初始化另建保持次序的多值表。
+  delta_rule: 源序减独立路。布尔按 0/1；序列与状态用 equal；两路未达填写 NOT_EVALUATED。
+  S_minus_H_rule: 先用各自读取还原类值和低字节，再分别取差。这里可非零；它反映输入差异。
+  bound: 到固定循环里的名称赋值和入口调用点，及通用字段赋值。
+  runtime:
+    preprocessing: NOT_RUN
+    project_programs: NOT_RUN
+    project_scripts: NOT_RUN
+    compilation: NOT_RUN
+    link: NOT_RUN
+    Graphviz: NOT_RUN
+    device_io: NOT_RUN
+    virtual_machine: NOT_RUN
+    bare_metal: NOT_RUN
+    project_runtime: NOT_RUN
+    full_local_P9: NOT_RUN
+ordinary_evidence_keys:
+  G01:
+    input_key: G01
+    consumption: 给定 BDF、V/VH/Hword/S，Gword 同 Hword 数值及条件
+    physical_lines:
+    - - 278
+      - 297
+  G02:
+    input_key: G02
+    consumption: 两项文档补正及双图复取
+    physical_lines:
+    - - 234
+      - 258
+    - - 334
+      - 358
+  O01:
+    input_key: J
+    consumption: 启动路径与声明位置
+    physical_lines:
+    - - 261
+      - 261
+    - - 270
+      - 289
+  O02:
+    input_key: M
+    consumption: 读取接口范围，头分析返回、候选循环及未展开部分
+    physical_lines:
+    - - 39
+      - 46
+    - - 57
+      - 85
+    - - 176
+      - 179
+    - - 183
+      - 219
+  O03:
+    input_key: H
+    consumption: 头 ID 类型、四个字节成员及写名指针
+    physical_lines:
+    - - 21
+      - 21
+    - - 26
+      - 35
+    - - 69
+      - 73
+  O04:
+    input_key: I
+    consumption: 表元素声明及全量常量；同值组、特判值与附近键
+    physical_lines:
+    - - 14
+      - 18
+    - - 23
+      - 161
+  O05:
+    input_key: T
+    consumption: 有序名字初始化、两处同值组及终止项
+    physical_lines:
+    - - 5
+      - 141
+  O06:
+    input_key: R
+    consumption: ID 与类别字段的偏移宏
+    physical_lines:
+    - - 38
+      - 39
+    - - 71
+      - 74
+  O07:
+    input_key: D
+    consumption: 通用对象的 class 与 revision 类型
+    physical_lines:
+    - - 500
+      - 516
+  O08:
+    input_key: Y
+    consumption: u8/u32 候选别名
+    physical_lines:
+    - - 11
+      - 11
+    - - 13
+      - 19
+  O09:
+    input_key: N
+    consumption: 底层候选无符号类型
+    physical_lines:
+    - - 14
+      - 14
+    - - 20
+      - 27
+  O10:
+    input_key: G
+    consumption: 通用 helper 函数与上层定义，用题给输出字条件化
+    physical_lines:
+    - - 80
+      - 85
+    - - 111
+      - 115
+    - - 147
+      - 150
+formal_evidence_index:
+  E01:
+    input_key: J
+    symbol: kernel_init
+    physical_lines:
+    - 288
+    - 288
+    bytes: 21
+    TAB: 1
+    LF: 1
+    sha256_short12: f90b6db8a834
+    claim: 启动链在给定函数中出现扫描调用点。
+  E02:
+    input_key: M
+    symbol: scan_PCI_devices
+    physical_lines:
+    - 193
+    - 195
+    bytes: 141
+    TAB: 14
+    LF: 3
+    sha256_short12: d8abfe0a0f04
+    claim: 初次读取 ID，低十六位全一时继续枚举。
+  E03:
+    input_key: M
+    symbol: scan_PCI_devices
+    physical_lines:
+    - 197
+    - 200
+    bytes: 228
+    TAB: 12
+    LF: 4
+    sha256_short12: c4444908cd4e
+    claim: 取得对象并调用头分析，返回后另读类别键。
+  E04:
+    input_key: M
+    symbol: analysis_PCI_Config
+    physical_lines:
+    - 70
+    - 72
+    bytes: 134
+    TAB: 3
+    LF: 3
+    sha256_short12: 0985bb374d6b
+    claim: 另读 ID 并分别赋高低两个半字。
+  E05:
+    input_key: M
+    symbol: analysis_PCI_Config
+    physical_lines:
+    - 80
+    - 84
+    bytes: 216
+    TAB: 5
+    LF: 5
+    sha256_short12: 96160b3cffcc
+    claim: 头字段按位移和掩码分得四个数值字节。
+  E06:
+    input_key: G
+    symbol: pci_class
+    physical_lines:
+    - 82
+    - 84
+    bytes: 84
+    TAB: 3
+    LF: 3
+    sha256_short12: 9693d15586e8
+    claim: 通用帮助函数把输出实参接得的完整字返回。
+  E07:
+    input_key: G
+    symbol: pci_setup_device
+    physical_lines:
+    - 147
+    - 150
+    bytes: 108
+    TAB: 5
+    LF: 4
+    sha256_short12: 12ab2ca6dfb1
+    claim: 调用帮助函数，给通用对象保存 revision 及三字节 class。
+  E08:
+    input_key: T
+    symbol: PCI_ID_NAME
+    physical_lines:
+    - 3
+    - 3
+    bytes: 60
+    TAB: 0
+    LF: 1
+    sha256_short12: 8dc4fb4a0bfb
+    claim: 宏展开分别初始化类值和名字。
+  E09:
+    input_key: M
+    symbol: scan_PCI_devices
+    physical_lines:
+    - 203
+    - 206
+    bytes: 132
+    TAB: 17
+    LF: 4
+    sha256_short12: b9f061ac0660
+    claim: 零基索引先检查终止值，普通条目再精确比较。
+  E10:
+    input_key: M
+    symbol: scan_PCI_devices
+    physical_lines:
+    - 208
+    - 211
+    bytes: 119
+    TAB: 19
+    LF: 4
+    sha256_short12: 41a329426f17
+    claim: 匹配时写名。NVM I/O 精确相等进入 NVMe 调用点。
+  E11:
+    input_key: M
+    symbol: scan_PCI_devices
+    physical_lines:
+    - 213
+    - 217
+    bytes: 102
+    TAB: 23
+    LF: 5
+    sha256_short12: 0269aa037592
+    claim: XHCI 精确相等进入对应调用点。普通条目之后索引继续增长。
+  E12:
+    input_key: R
+    symbol: PCI_CLASS_REVISION
+    physical_lines:
+    - 71
+    - 71
+    bytes: 80
+    TAB: 5
+    LF: 1
+    sha256_short12: 1d8fb238d7a4
+    claim: 共用类别／修订字偏移为 0x08。
+class_name_table:
+  ordinary_entry_count: 97
+  distinct_ordinary_values: 95
+  guard_evaluations_per_completed_search: 98
+  terminal:
+    index_zero_based: 97
+    table_line: 140
+    constant: '0xFFFFFF'
+    resolved_value: '0xffffff'
+    name: Undefined
+    constant_line: null
+  unresolved_identifiers: []
+  unresolved_count: 0
+  duplicate_value_groups:
+    '0x0c0300':
+    - index_zero_based: 73
+      table_line: 102
+      constant: PCI_CLASS_SERIAL_USB
+      resolved_value: '0x0c0300'
+      name: USB
+      constant_line: 128
+    - index_zero_based: 74
+      table_line: 103
+      constant: PCI_CLASS_SERIAL_USB_UHCI
+      resolved_value: '0x0c0300'
+      name: USB UHCI
+      constant_line: 129
+    '0x0c0700':
+    - index_zero_based: 81
+      table_line: 110
+      constant: PCI_CLASS_SERIAL_IPMI
+      resolved_value: '0x0c0700'
+      name: IPMI
+      constant_line: 136
+    - index_zero_based: 82
+      table_line: 111
+      constant: PCI_CLASS_SERIAL_IPMI_SMIC
+      resolved_value: '0x0c0700'
+      name: IPMI SMIC
+      constant_line: 137
+  ordinary_rows_by_ascending_zero_based_index:
+  - index_zero_based: 0
+    table_line: 7
+    constant: PCI_CLASS_STORAGE_SCSI
+    resolved_value: '0x010000'
+    name: SCSI
+    constant_line: 27
+  - index_zero_based: 1
+    table_line: 8
+    constant: PCI_CLASS_STORAGE_IDE
+    resolved_value: '0x010100'
+    name: IDE
+    constant_line: 28
+  - index_zero_based: 2
+    table_line: 9
+    constant: PCI_CLASS_STORAGE_FLOPPY
+    resolved_value: '0x010200'
+    name: FLOPPY
+    constant_line: 29
+  - index_zero_based: 3
+    table_line: 10
+    constant: PCI_CLASS_STORAGE_IPI
+    resolved_value: '0x010300'
+    name: IPI
+    constant_line: 30
+  - index_zero_based: 4
+    table_line: 11
+    constant: PCI_CLASS_STORAGE_RAID
+    resolved_value: '0x010400'
+    name: RAID
+    constant_line: 31
+  - index_zero_based: 5
+    table_line: 12
+    constant: PCI_CLASS_STORAGE_SATA
+    resolved_value: '0x010600'
+    name: SATA
+    constant_line: 32
+  - index_zero_based: 6
+    table_line: 13
+    constant: PCI_CLASS_STORAGE_SATA_AHCI
+    resolved_value: '0x010601'
+    name: SATA_AHCI
+    constant_line: 33
+  - index_zero_based: 7
+    table_line: 14
+    constant: PCI_CLASS_STORAGE_SAS
+    resolved_value: '0x010700'
+    name: SAS
+    constant_line: 34
+  - index_zero_based: 8
+    table_line: 15
+    constant: PCI_CLASS_STORAGE_NVM_IO
+    resolved_value: '0x010802'
+    name: NVM IO
+    constant_line: 35
+  - index_zero_based: 9
+    table_line: 16
+    constant: PCI_CLASS_STORAGE_NVM_ADMIN
+    resolved_value: '0x010803'
+    name: NVM Admin
+    constant_line: 36
+  - index_zero_based: 10
+    table_line: 17
+    constant: PCI_CLASS_STORAGE_OTHER
+    resolved_value: '0x018000'
+    name: Other Storage
+    constant_line: 37
+  - index_zero_based: 11
+    table_line: 20
+    constant: PCI_CLASS_NETWORK_ETHERNET
+    resolved_value: '0x020000'
+    name: Ethernet
+    constant_line: 41
+  - index_zero_based: 12
+    table_line: 21
+    constant: PCI_CLASS_NETWORK_TOKEN_RING
+    resolved_value: '0x020100'
+    name: Token Ring
+    constant_line: 42
+  - index_zero_based: 13
+    table_line: 22
+    constant: PCI_CLASS_NETWORK_FDDI
+    resolved_value: '0x020200'
+    name: FDDI
+    constant_line: 43
+  - index_zero_based: 14
+    table_line: 23
+    constant: PCI_CLASS_NETWORK_ATM
+    resolved_value: '0x020300'
+    name: ATM
+    constant_line: 44
+  - index_zero_based: 15
+    table_line: 24
+    constant: PCI_CLASS_NETWORK_OTHER
+    resolved_value: '0x028000'
+    name: Other Network
+    constant_line: 45
+  - index_zero_based: 16
+    table_line: 27
+    constant: PCI_CLASS_DISPLAY_VGA
+    resolved_value: '0x030000'
+    name: VGA
+    constant_line: 48
+  - index_zero_based: 17
+    table_line: 28
+    constant: PCI_CLASS_DISPLAY_XGA
+    resolved_value: '0x030100'
+    name: XGA
+    constant_line: 49
+  - index_zero_based: 18
+    table_line: 29
+    constant: PCI_CLASS_DISPLAY_3D
+    resolved_value: '0x030200'
+    name: 3D
+    constant_line: 50
+  - index_zero_based: 19
+    table_line: 30
+    constant: PCI_CLASS_DISPLAY_OTHER
+    resolved_value: '0x038000'
+    name: Other Display
+    constant_line: 51
+  - index_zero_based: 20
+    table_line: 33
+    constant: PCI_CLASS_MULTIMEDIA_VIDEO
+    resolved_value: '0x040000'
+    name: Video
+    constant_line: 54
+  - index_zero_based: 21
+    table_line: 34
+    constant: PCI_CLASS_MULTIMEDIA_AUDIO
+    resolved_value: '0x040100'
+    name: Audio
+    constant_line: 55
+  - index_zero_based: 22
+    table_line: 35
+    constant: PCI_CLASS_MULTIMEDIA_PHONE
+    resolved_value: '0x040200'
+    name: Phone
+    constant_line: 56
+  - index_zero_based: 23
+    table_line: 36
+    constant: PCI_CLASS_MULTIMEDIA_HD_AUDIO
+    resolved_value: '0x040300'
+    name: HD Audio
+    constant_line: 57
+  - index_zero_based: 24
+    table_line: 37
+    constant: PCI_CLASS_MULTIMEDIA_OTHER
+    resolved_value: '0x048000'
+    name: Other Multimedia
+    constant_line: 58
+  - index_zero_based: 25
+    table_line: 40
+    constant: PCI_CLASS_MEMORY_RAM
+    resolved_value: '0x050000'
+    name: RAM
+    constant_line: 61
+  - index_zero_based: 26
+    table_line: 41
+    constant: PCI_CLASS_MEMORY_FLASH
+    resolved_value: '0x050100'
+    name: Flash
+    constant_line: 62
+  - index_zero_based: 27
+    table_line: 42
+    constant: PCI_CLASS_MEMORY_CXL
+    resolved_value: '0x050200'
+    name: CXL
+    constant_line: 63
+  - index_zero_based: 28
+    table_line: 43
+    constant: PCI_CLASS_MEMORY_OTHER
+    resolved_value: '0x058000'
+    name: Other Memory
+    constant_line: 64
+  - index_zero_based: 29
+    table_line: 46
+    constant: PCI_CLASS_BRIDGE_HOST
+    resolved_value: '0x060000'
+    name: Host
+    constant_line: 67
+  - index_zero_based: 30
+    table_line: 47
+    constant: PCI_CLASS_BRIDGE_ISA
+    resolved_value: '0x060100'
+    name: ISA
+    constant_line: 68
+  - index_zero_based: 31
+    table_line: 48
+    constant: PCI_CLASS_BRIDGE_EISA
+    resolved_value: '0x060200'
+    name: EISA
+    constant_line: 69
+  - index_zero_based: 32
+    table_line: 49
+    constant: PCI_CLASS_BRIDGE_MC
+    resolved_value: '0x060300'
+    name: MC
+    constant_line: 70
+  - index_zero_based: 33
+    table_line: 50
+    constant: PCI_CLASS_BRIDGE_PCI
+    resolved_value: '0x060400'
+    name: PCI
+    constant_line: 71
+  - index_zero_based: 34
+    table_line: 51
+    constant: PCI_CLASS_BRIDGE_PCMCIA
+    resolved_value: '0x060500'
+    name: PCMCIA
+    constant_line: 74
+  - index_zero_based: 35
+    table_line: 52
+    constant: PCI_CLASS_BRIDGE_NUBUS
+    resolved_value: '0x060600'
+    name: NUBUS
+    constant_line: 75
+  - index_zero_based: 36
+    table_line: 53
+    constant: PCI_CLASS_BRIDGE_CARDBUS
+    resolved_value: '0x060700'
+    name: CARDBUS
+    constant_line: 76
+  - index_zero_based: 37
+    table_line: 54
+    constant: PCI_CLASS_BRIDGE_RACEWAY
+    resolved_value: '0x060800'
+    name: RACEWAY
+    constant_line: 77
+  - index_zero_based: 38
+    table_line: 55
+    constant: PCI_CLASS_BRIDGE_OTHER
+    resolved_value: '0x068000'
+    name: Other Bridge
+    constant_line: 78
+  - index_zero_based: 39
+    table_line: 58
+    constant: PCI_CLASS_COMMUNICATION_SERIAL
+    resolved_value: '0x070000'
+    name: Serial
+    constant_line: 81
+  - index_zero_based: 40
+    table_line: 59
+    constant: PCI_CLASS_COMMUNICATION_PARALLEL
+    resolved_value: '0x070100'
+    name: Parallel
+    constant_line: 82
+  - index_zero_based: 41
+    table_line: 60
+    constant: PCI_CLASS_COMMUNICATION_MULTISERIAL
+    resolved_value: '0x070200'
+    name: Multi-Serial
+    constant_line: 83
+  - index_zero_based: 42
+    table_line: 61
+    constant: PCI_CLASS_COMMUNICATION_MODEM
+    resolved_value: '0x070300'
+    name: Modem
+    constant_line: 84
+  - index_zero_based: 43
+    table_line: 62
+    constant: PCI_CLASS_COMMUNICATION_OTHER
+    resolved_value: '0x078000'
+    name: Other Communication
+    constant_line: 85
+  - index_zero_based: 44
+    table_line: 65
+    constant: PCI_CLASS_SYSTEM_PIC
+    resolved_value: '0x080000'
+    name: PIC
+    constant_line: 91
+  - index_zero_based: 45
+    table_line: 66
+    constant: PCI_CLASS_SYSTEM_PIC_IOAPIC
+    resolved_value: '0x080010'
+    name: IOAPIC
+    constant_line: 92
+  - index_zero_based: 46
+    table_line: 67
+    constant: PCI_CLASS_SYSTEM_PIC_IOXAPIC
+    resolved_value: '0x080020'
+    name: IOXAPIC
+    constant_line: 93
+  - index_zero_based: 47
+    table_line: 68
+    constant: PCI_CLASS_SYSTEM_DMA
+    resolved_value: '0x080100'
+    name: DMA
+    constant_line: 94
+  - index_zero_based: 48
+    table_line: 69
+    constant: PCI_CLASS_SYSTEM_TIMER
+    resolved_value: '0x080200'
+    name: Timer
+    constant_line: 95
+  - index_zero_based: 49
+    table_line: 70
+    constant: PCI_CLASS_SYSTEM_RTC
+    resolved_value: '0x080300'
+    name: RTC
+    constant_line: 96
+  - index_zero_based: 50
+    table_line: 71
+    constant: PCI_CLASS_SYSTEM_PCI_HOTPLUG
+    resolved_value: '0x080400'
+    name: PCI Hot-Plug
+    constant_line: 97
+  - index_zero_based: 51
+    table_line: 72
+    constant: PCI_CLASS_SYSTEM_SDHCI
+    resolved_value: '0x080500'
+    name: SDHCI
+    constant_line: 98
+  - index_zero_based: 52
+    table_line: 73
+    constant: PCI_CLASS_SYSTEM_RCEC
+    resolved_value: '0x080700'
+    name: RCEC
+    constant_line: 99
+  - index_zero_based: 53
+    table_line: 74
+    constant: PCI_CLASS_SYSTEM_OTHER
+    resolved_value: '0x088000'
+    name: Other System
+    constant_line: 100
+  - index_zero_based: 54
+    table_line: 77
+    constant: PCI_CLASS_INPUT_KEYBOARD
+    resolved_value: '0x090000'
+    name: Keyboard
+    constant_line: 103
+  - index_zero_based: 55
+    table_line: 78
+    constant: PCI_CLASS_INPUT_PEN
+    resolved_value: '0x090100'
+    name: Pen
+    constant_line: 104
+  - index_zero_based: 56
+    table_line: 79
+    constant: PCI_CLASS_INPUT_MOUSE
+    resolved_value: '0x090200'
+    name: Mouse
+    constant_line: 105
+  - index_zero_based: 57
+    table_line: 80
+    constant: PCI_CLASS_INPUT_SCANNER
+    resolved_value: '0x090300'
+    name: Scanner
+    constant_line: 106
+  - index_zero_based: 58
+    table_line: 81
+    constant: PCI_CLASS_INPUT_GAMEPORT
+    resolved_value: '0x090400'
+    name: Gameport
+    constant_line: 107
+  - index_zero_based: 59
+    table_line: 82
+    constant: PCI_CLASS_INPUT_OTHER
+    resolved_value: '0x098000'
+    name: Other Input
+    constant_line: 108
+  - index_zero_based: 60
+    table_line: 85
+    constant: PCI_CLASS_DOCKING_GENERIC
+    resolved_value: '0x0a0000'
+    name: Generic
+    constant_line: 111
+  - index_zero_based: 61
+    table_line: 86
+    constant: PCI_CLASS_DOCKING_OTHER
+    resolved_value: '0x0a8000'
+    name: Other Docking
+    constant_line: 112
+  - index_zero_based: 62
+    table_line: 89
+    constant: PCI_CLASS_PROCESSOR_386
+    resolved_value: '0x0b0000'
+    name: '386'
+    constant_line: 115
+  - index_zero_based: 63
+    table_line: 90
+    constant: PCI_CLASS_PROCESSOR_486
+    resolved_value: '0x0b0100'
+    name: '486'
+    constant_line: 116
+  - index_zero_based: 64
+    table_line: 91
+    constant: PCI_CLASS_PROCESSOR_PENTIUM
+    resolved_value: '0x0b0200'
+    name: Pentium
+    constant_line: 117
+  - index_zero_based: 65
+    table_line: 92
+    constant: PCI_CLASS_PROCESSOR_ALPHA
+    resolved_value: '0x0b1000'
+    name: Alpha
+    constant_line: 118
+  - index_zero_based: 66
+    table_line: 93
+    constant: PCI_CLASS_PROCESSOR_POWERPC
+    resolved_value: '0x0b2000'
+    name: PowerPC
+    constant_line: 119
+  - index_zero_based: 67
+    table_line: 94
+    constant: PCI_CLASS_PROCESSOR_MIPS
+    resolved_value: '0x0b3000'
+    name: MIPS
+    constant_line: 120
+  - index_zero_based: 68
+    table_line: 95
+    constant: PCI_CLASS_PROCESSOR_CO
+    resolved_value: '0x0b4000'
+    name: Co-Processor
+    constant_line: 121
+  - index_zero_based: 69
+    table_line: 98
+    constant: PCI_CLASS_SERIAL_FIREWIRE
+    resolved_value: '0x0c0000'
+    name: FireWire
+    constant_line: 124
+  - index_zero_based: 70
+    table_line: 99
+    constant: PCI_CLASS_SERIAL_FIREWIRE_OHCI
+    resolved_value: '0x0c0010'
+    name: FireWire OHCI
+    constant_line: 125
+  - index_zero_based: 71
+    table_line: 100
+    constant: PCI_CLASS_SERIAL_ACCESS
+    resolved_value: '0x0c0100'
+    name: Access
+    constant_line: 126
+  - index_zero_based: 72
+    table_line: 101
+    constant: PCI_CLASS_SERIAL_SSA
+    resolved_value: '0x0c0200'
+    name: SSA
+    constant_line: 127
+  - index_zero_based: 73
+    table_line: 102
+    constant: PCI_CLASS_SERIAL_USB
+    resolved_value: '0x0c0300'
+    name: USB
+    constant_line: 128
+  - index_zero_based: 74
+    table_line: 103
+    constant: PCI_CLASS_SERIAL_USB_UHCI
+    resolved_value: '0x0c0300'
+    name: USB UHCI
+    constant_line: 129
+  - index_zero_based: 75
+    table_line: 104
+    constant: PCI_CLASS_SERIAL_USB_OHCI
+    resolved_value: '0x0c0310'
+    name: USB OHCI
+    constant_line: 130
+  - index_zero_based: 76
+    table_line: 105
+    constant: PCI_CLASS_SERIAL_USB_EHCI
+    resolved_value: '0x0c0320'
+    name: USB EHCI
+    constant_line: 131
+  - index_zero_based: 77
+    table_line: 106
+    constant: PCI_CLASS_SERIAL_USB_XHCI
+    resolved_value: '0x0c0330'
+    name: USB XHCI
+    constant_line: 132
+  - index_zero_based: 78
+    table_line: 107
+    constant: PCI_CLASS_SERIAL_USB_DEVICE
+    resolved_value: '0x0c03fe'
+    name: USB Device
+    constant_line: 133
+  - index_zero_based: 79
+    table_line: 108
+    constant: PCI_CLASS_SERIAL_FIBER
+    resolved_value: '0x0c0400'
+    name: Fiber
+    constant_line: 134
+  - index_zero_based: 80
+    table_line: 109
+    constant: PCI_CLASS_SERIAL_SMBUS
+    resolved_value: '0x0c0500'
+    name: SMBus
+    constant_line: 135
+  - index_zero_based: 81
+    table_line: 110
+    constant: PCI_CLASS_SERIAL_IPMI
+    resolved_value: '0x0c0700'
+    name: IPMI
+    constant_line: 136
+  - index_zero_based: 82
+    table_line: 111
+    constant: PCI_CLASS_SERIAL_IPMI_SMIC
+    resolved_value: '0x0c0700'
+    name: IPMI SMIC
+    constant_line: 137
+  - index_zero_based: 83
+    table_line: 112
+    constant: PCI_CLASS_SERIAL_IPMI_KCS
+    resolved_value: '0x0c0701'
+    name: IPMI KCS
+    constant_line: 138
+  - index_zero_based: 84
+    table_line: 113
+    constant: PCI_CLASS_SERIAL_IPMI_BT
+    resolved_value: '0x0c0702'
+    name: IPMI BT
+    constant_line: 139
+  - index_zero_based: 85
+    table_line: 116
+    constant: PCI_CLASS_WIRELESS_RF_CONTROLLER
+    resolved_value: '0x0d1000'
+    name: RF Controller
+    constant_line: 142
+  - index_zero_based: 86
+    table_line: 117
+    constant: PCI_CLASS_WIRELESS_WHCI
+    resolved_value: '0x0d1010'
+    name: WLAN
+    constant_line: 143
+  - index_zero_based: 87
+    table_line: 120
+    constant: PCI_CLASS_INTELLIGENT_I2O
+    resolved_value: '0x0e0000'
+    name: I2O
+    constant_line: 146
+  - index_zero_based: 88
+    table_line: 123
+    constant: PCI_CLASS_SATELLITE_TV
+    resolved_value: '0x0f0000'
+    name: TV
+    constant_line: 149
+  - index_zero_based: 89
+    table_line: 124
+    constant: PCI_CLASS_SATELLITE_AUDIO
+    resolved_value: '0x0f0100'
+    name: Audio
+    constant_line: 150
+  - index_zero_based: 90
+    table_line: 125
+    constant: PCI_CLASS_SATELLITE_VOICE
+    resolved_value: '0x0f0300'
+    name: Voice
+    constant_line: 151
+  - index_zero_based: 91
+    table_line: 126
+    constant: PCI_CLASS_SATELLITE_DATA
+    resolved_value: '0x0f0400'
+    name: Data
+    constant_line: 152
+  - index_zero_based: 92
+    table_line: 129
+    constant: PCI_CLASS_CRYPT_NETWORK
+    resolved_value: '0x100000'
+    name: Network
+    constant_line: 155
+  - index_zero_based: 93
+    table_line: 130
+    constant: PCI_CLASS_CRYPT_ENTERTAINMENT
+    resolved_value: '0x100100'
+    name: Entertainment
+    constant_line: 156
+  - index_zero_based: 94
+    table_line: 131
+    constant: PCI_CLASS_CRYPT_OTHER
+    resolved_value: '0x108000'
+    name: Other Cryptographic
+    constant_line: 157
+  - index_zero_based: 95
+    table_line: 134
+    constant: PCI_CLASS_SP_DPIO
+    resolved_value: '0x110000'
+    name: DPIO
+    constant_line: 160
+  - index_zero_based: 96
+    table_line: 135
+    constant: PCI_CLASS_SP_OTHER
+    resolved_value: '0x118000'
+    name: Other Signal Processing
+    constant_line: 161
+cases:
+  P01:
+    contract_line: 284
+    inputs:
+      V: '0x5678ffff'
+      VH: NOT_GIVEN
+      Hword: NOT_GIVEN
+      S: NOT_GIVEN
+      Gword: NOT_GIVEN
+    source_order:
+      initial_vendor_half: '0xffff'
+      continue_candidate: true
+      VendorID: NOT_REACHED
+      DeviceID: NOT_REACHED
+      RevisionID: NOT_REACHED
+      ProgIF: NOT_REACHED
+      SubClass: NOT_REACHED
+      ClassCode: NOT_REACHED
+      header_class: NOT_REACHED
+      class_key: NOT_REACHED
+      discarded_S_revision: NOT_REACHED
+      VH_recomposed: NOT_REACHED
+      Hword_recomposed: NOT_REACHED
+      S_recomposed: NOT_REACHED
+      ordinary_rows_compared: NOT_REACHED
+      terminal_guard_reads: NOT_REACHED
+      sentinel_class_equals_S_key: NOT_REACHED
+      sentinel_body_reached: NOT_REACHED
+      matched_rows: NOT_REACHED
+      name_writes_in_order: NOT_REACHED
+      last_name_write: NOT_REACHED
+      name_state_on_no_write: NOT_REACHED
+      NVMe_conditions_tested: NOT_REACHED
+      XHCI_conditions_tested: NOT_REACHED
+      NVMe_condition_true: NOT_REACHED
+      XHCI_condition_true: NOT_REACHED
+      NVMe_call_reached: NOT_REACHED
+      XHCI_call_reached: NOT_REACHED
+    independent_arithmetic:
+      initial_vendor_half: '0xffff'
+      continue_candidate: true
+      VendorID: NOT_REACHED
+      DeviceID: NOT_REACHED
+      RevisionID: NOT_REACHED
+      ProgIF: NOT_REACHED
+      SubClass: NOT_REACHED
+      ClassCode: NOT_REACHED
+      header_class: NOT_REACHED
+      class_key: NOT_REACHED
+      discarded_S_revision: NOT_REACHED
+      VH_recomposed: NOT_REACHED
+      Hword_recomposed: NOT_REACHED
+      S_recomposed: NOT_REACHED
+      ordinary_rows_compared: NOT_REACHED
+      terminal_guard_reads: NOT_REACHED
+      sentinel_class_equals_S_key: NOT_REACHED
+      sentinel_body_reached: NOT_REACHED
+      matched_rows: NOT_REACHED
+      name_writes_in_order: NOT_REACHED
+      last_name_write: NOT_REACHED
+      name_state_on_no_write: NOT_REACHED
+      NVMe_conditions_tested: NOT_REACHED
+      XHCI_conditions_tested: NOT_REACHED
+      NVMe_condition_true: NOT_REACHED
+      XHCI_condition_true: NOT_REACHED
+      NVMe_call_reached: NOT_REACHED
+      XHCI_call_reached: NOT_REACHED
+    generic_independent:
+      revision: NOT_REACHED
+      class: NOT_REACHED
+      H_class_bytes_weighted: NOT_REACHED
+      H_revision_delta: NOT_REACHED
+      H_class_delta: NOT_REACHED
+      Gword_recomposed: NOT_REACHED
+      Gword_delta: NOT_REACHED
+    generic_source_mask_shift:
+      revision: NOT_REACHED
+      class: NOT_REACHED
+    field_count_and_sequence_deltas:
+      initial_vendor_half: 0
+      continue_candidate: 0
+      VendorID: NOT_EVALUATED
+      DeviceID: NOT_EVALUATED
+      RevisionID: NOT_EVALUATED
+      ProgIF: NOT_EVALUATED
+      SubClass: NOT_EVALUATED
+      ClassCode: NOT_EVALUATED
+      header_class: NOT_EVALUATED
+      class_key: NOT_EVALUATED
+      discarded_S_revision: NOT_EVALUATED
+      VH_recomposed: NOT_EVALUATED
+      Hword_recomposed: NOT_EVALUATED
+      S_recomposed: NOT_EVALUATED
+      ordinary_rows_compared: NOT_EVALUATED
+      terminal_guard_reads: NOT_EVALUATED
+      sentinel_class_equals_S_key: NOT_EVALUATED
+      sentinel_body_reached: NOT_EVALUATED
+      matched_rows: NOT_EVALUATED
+      name_writes_in_order: NOT_EVALUATED
+      last_name_write: NOT_EVALUATED
+      name_state_on_no_write: NOT_EVALUATED
+      NVMe_conditions_tested: NOT_EVALUATED
+      XHCI_conditions_tested: NOT_EVALUATED
+      NVMe_condition_true: NOT_EVALUATED
+      XHCI_condition_true: NOT_EVALUATED
+      NVMe_call_reached: NOT_EVALUATED
+      XHCI_call_reached: NOT_EVALUATED
+    S_minus_H_class_and_revision: NOT_EVALUATED
+    evidence_keys:
+    - G01
+    - E02
+  P02:
+    contract_line: 285
+    inputs:
+      V: '0x56781234'
+      VH: '0x56781234'
+      Hword: '0x01080221'
+      S: '0x01080221'
+      Gword: '0x01080221'
+    source_order:
+      initial_vendor_half: '0x1234'
+      continue_candidate: false
+      VendorID: '0x1234'
+      DeviceID: '0x5678'
+      RevisionID: '0x21'
+      ProgIF: '0x02'
+      SubClass: '0x08'
+      ClassCode: '0x01'
+      header_class: '0x010802'
+      class_key: '0x010802'
+      discarded_S_revision: '0x21'
+      VH_recomposed: '0x56781234'
+      Hword_recomposed: '0x01080221'
+      S_recomposed: '0x01080221'
+      ordinary_rows_compared: 97
+      terminal_guard_reads: 98
+      sentinel_class_equals_S_key: false
+      sentinel_body_reached: false
+      matched_rows:
+      - index_zero_based: 8
+        table_line: 15
+        constant: PCI_CLASS_STORAGE_NVM_IO
+        resolved_value: '0x010802'
+        name: NVM IO
+        constant_line: 35
+      name_writes_in_order:
+      - NVM IO
+      last_name_write: NVM IO
+      name_state_on_no_write: NOT_APPLICABLE
+      NVMe_conditions_tested: 1
+      XHCI_conditions_tested: 1
+      NVMe_condition_true: 1
+      XHCI_condition_true: 0
+      NVMe_call_reached: 1
+      XHCI_call_reached: 0
+    independent_arithmetic:
+      initial_vendor_half: '0x1234'
+      continue_candidate: false
+      VendorID: '0x1234'
+      DeviceID: '0x5678'
+      RevisionID: '0x21'
+      ProgIF: '0x02'
+      SubClass: '0x08'
+      ClassCode: '0x01'
+      header_class: '0x010802'
+      class_key: '0x010802'
+      discarded_S_revision: '0x21'
+      VH_recomposed: '0x56781234'
+      Hword_recomposed: '0x01080221'
+      S_recomposed: '0x01080221'
+      ordinary_rows_compared: 97
+      terminal_guard_reads: 98
+      sentinel_class_equals_S_key: false
+      sentinel_body_reached: false
+      matched_rows:
+      - index_zero_based: 8
+        table_line: 15
+        constant: PCI_CLASS_STORAGE_NVM_IO
+        resolved_value: '0x010802'
+        name: NVM IO
+        constant_line: 35
+      name_writes_in_order:
+      - NVM IO
+      last_name_write: NVM IO
+      name_state_on_no_write: NOT_APPLICABLE
+      NVMe_conditions_tested: 1
+      XHCI_conditions_tested: 1
+      NVMe_condition_true: 1
+      XHCI_condition_true: 0
+      NVMe_call_reached: 1
+      XHCI_call_reached: 0
+    generic_independent:
+      revision: '0x21'
+      class: '0x010802'
+      H_class_bytes_weighted: '0x010802'
+      H_revision_delta: 0
+      H_class_delta: 0
+      Gword_recomposed: '0x01080221'
+      Gword_delta: 0
+    generic_source_mask_shift:
+      revision: '0x21'
+      class: '0x010802'
+    field_count_and_sequence_deltas:
+      initial_vendor_half: 0
+      continue_candidate: 0
+      VendorID: 0
+      DeviceID: 0
+      RevisionID: 0
+      ProgIF: 0
+      SubClass: 0
+      ClassCode: 0
+      header_class: 0
+      class_key: 0
+      discarded_S_revision: 0
+      VH_recomposed: 0
+      Hword_recomposed: 0
+      S_recomposed: 0
+      ordinary_rows_compared: 0
+      terminal_guard_reads: 0
+      sentinel_class_equals_S_key: 0
+      sentinel_body_reached: 0
+      matched_rows:
+        equal: true
+      name_writes_in_order:
+        equal: true
+      last_name_write:
+        equal: true
+      name_state_on_no_write:
+        equal: true
+      NVMe_conditions_tested: 0
+      XHCI_conditions_tested: 0
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    S_minus_H_class_and_revision:
+    - 0
+    - 0
+    evidence_keys:
+    - G01
+    - E02
+    - E03
+    - E04
+    - E05
+    - E06
+    - E07
+    - E08
+    - E09
+    - E10
+    - E11
+    - E12
+    - O04
+    - O05
+    - O07
+  P03:
+    contract_line: 286
+    inputs:
+      V: '0x56781234'
+      VH: '0x56781234'
+      Hword: '0x01080301'
+      S: '0x010803fe'
+      Gword: '0x01080301'
+    source_order:
+      initial_vendor_half: '0x1234'
+      continue_candidate: false
+      VendorID: '0x1234'
+      DeviceID: '0x5678'
+      RevisionID: '0x01'
+      ProgIF: '0x03'
+      SubClass: '0x08'
+      ClassCode: '0x01'
+      header_class: '0x010803'
+      class_key: '0x010803'
+      discarded_S_revision: '0xfe'
+      VH_recomposed: '0x56781234'
+      Hword_recomposed: '0x01080301'
+      S_recomposed: '0x010803fe'
+      ordinary_rows_compared: 97
+      terminal_guard_reads: 98
+      sentinel_class_equals_S_key: false
+      sentinel_body_reached: false
+      matched_rows:
+      - index_zero_based: 9
+        table_line: 16
+        constant: PCI_CLASS_STORAGE_NVM_ADMIN
+        resolved_value: '0x010803'
+        name: NVM Admin
+        constant_line: 36
+      name_writes_in_order:
+      - NVM Admin
+      last_name_write: NVM Admin
+      name_state_on_no_write: NOT_APPLICABLE
+      NVMe_conditions_tested: 1
+      XHCI_conditions_tested: 1
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    independent_arithmetic:
+      initial_vendor_half: '0x1234'
+      continue_candidate: false
+      VendorID: '0x1234'
+      DeviceID: '0x5678'
+      RevisionID: '0x01'
+      ProgIF: '0x03'
+      SubClass: '0x08'
+      ClassCode: '0x01'
+      header_class: '0x010803'
+      class_key: '0x010803'
+      discarded_S_revision: '0xfe'
+      VH_recomposed: '0x56781234'
+      Hword_recomposed: '0x01080301'
+      S_recomposed: '0x010803fe'
+      ordinary_rows_compared: 97
+      terminal_guard_reads: 98
+      sentinel_class_equals_S_key: false
+      sentinel_body_reached: false
+      matched_rows:
+      - index_zero_based: 9
+        table_line: 16
+        constant: PCI_CLASS_STORAGE_NVM_ADMIN
+        resolved_value: '0x010803'
+        name: NVM Admin
+        constant_line: 36
+      name_writes_in_order:
+      - NVM Admin
+      last_name_write: NVM Admin
+      name_state_on_no_write: NOT_APPLICABLE
+      NVMe_conditions_tested: 1
+      XHCI_conditions_tested: 1
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    generic_independent:
+      revision: '0x01'
+      class: '0x010803'
+      H_class_bytes_weighted: '0x010803'
+      H_revision_delta: 0
+      H_class_delta: 0
+      Gword_recomposed: '0x01080301'
+      Gword_delta: 0
+    generic_source_mask_shift:
+      revision: '0x01'
+      class: '0x010803'
+    field_count_and_sequence_deltas:
+      initial_vendor_half: 0
+      continue_candidate: 0
+      VendorID: 0
+      DeviceID: 0
+      RevisionID: 0
+      ProgIF: 0
+      SubClass: 0
+      ClassCode: 0
+      header_class: 0
+      class_key: 0
+      discarded_S_revision: 0
+      VH_recomposed: 0
+      Hword_recomposed: 0
+      S_recomposed: 0
+      ordinary_rows_compared: 0
+      terminal_guard_reads: 0
+      sentinel_class_equals_S_key: 0
+      sentinel_body_reached: 0
+      matched_rows:
+        equal: true
+      name_writes_in_order:
+        equal: true
+      last_name_write:
+        equal: true
+      name_state_on_no_write:
+        equal: true
+      NVMe_conditions_tested: 0
+      XHCI_conditions_tested: 0
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    S_minus_H_class_and_revision:
+    - 0
+    - 253
+    evidence_keys:
+    - G01
+    - E02
+    - E03
+    - E04
+    - E05
+    - E06
+    - E07
+    - E08
+    - E09
+    - E10
+    - E11
+    - E12
+    - O04
+    - O05
+    - O07
+  P04:
+    contract_line: 287
+    inputs:
+      V: '0xffff1234'
+      VH: '0x4321abcd'
+      Hword: '0x01080211'
+      S: '0x0c033022'
+      Gword: '0x01080211'
+    source_order:
+      initial_vendor_half: '0x1234'
+      continue_candidate: false
+      VendorID: '0xabcd'
+      DeviceID: '0x4321'
+      RevisionID: '0x11'
+      ProgIF: '0x02'
+      SubClass: '0x08'
+      ClassCode: '0x01'
+      header_class: '0x010802'
+      class_key: '0x0c0330'
+      discarded_S_revision: '0x22'
+      VH_recomposed: '0x4321abcd'
+      Hword_recomposed: '0x01080211'
+      S_recomposed: '0x0c033022'
+      ordinary_rows_compared: 97
+      terminal_guard_reads: 98
+      sentinel_class_equals_S_key: false
+      sentinel_body_reached: false
+      matched_rows:
+      - index_zero_based: 77
+        table_line: 106
+        constant: PCI_CLASS_SERIAL_USB_XHCI
+        resolved_value: '0x0c0330'
+        name: USB XHCI
+        constant_line: 132
+      name_writes_in_order:
+      - USB XHCI
+      last_name_write: USB XHCI
+      name_state_on_no_write: NOT_APPLICABLE
+      NVMe_conditions_tested: 1
+      XHCI_conditions_tested: 1
+      NVMe_condition_true: 0
+      XHCI_condition_true: 1
+      NVMe_call_reached: 0
+      XHCI_call_reached: 1
+    independent_arithmetic:
+      initial_vendor_half: '0x1234'
+      continue_candidate: false
+      VendorID: '0xabcd'
+      DeviceID: '0x4321'
+      RevisionID: '0x11'
+      ProgIF: '0x02'
+      SubClass: '0x08'
+      ClassCode: '0x01'
+      header_class: '0x010802'
+      class_key: '0x0c0330'
+      discarded_S_revision: '0x22'
+      VH_recomposed: '0x4321abcd'
+      Hword_recomposed: '0x01080211'
+      S_recomposed: '0x0c033022'
+      ordinary_rows_compared: 97
+      terminal_guard_reads: 98
+      sentinel_class_equals_S_key: false
+      sentinel_body_reached: false
+      matched_rows:
+      - index_zero_based: 77
+        table_line: 106
+        constant: PCI_CLASS_SERIAL_USB_XHCI
+        resolved_value: '0x0c0330'
+        name: USB XHCI
+        constant_line: 132
+      name_writes_in_order:
+      - USB XHCI
+      last_name_write: USB XHCI
+      name_state_on_no_write: NOT_APPLICABLE
+      NVMe_conditions_tested: 1
+      XHCI_conditions_tested: 1
+      NVMe_condition_true: 0
+      XHCI_condition_true: 1
+      NVMe_call_reached: 0
+      XHCI_call_reached: 1
+    generic_independent:
+      revision: '0x11'
+      class: '0x010802'
+      H_class_bytes_weighted: '0x010802'
+      H_revision_delta: 0
+      H_class_delta: 0
+      Gword_recomposed: '0x01080211'
+      Gword_delta: 0
+    generic_source_mask_shift:
+      revision: '0x11'
+      class: '0x010802'
+    field_count_and_sequence_deltas:
+      initial_vendor_half: 0
+      continue_candidate: 0
+      VendorID: 0
+      DeviceID: 0
+      RevisionID: 0
+      ProgIF: 0
+      SubClass: 0
+      ClassCode: 0
+      header_class: 0
+      class_key: 0
+      discarded_S_revision: 0
+      VH_recomposed: 0
+      Hword_recomposed: 0
+      S_recomposed: 0
+      ordinary_rows_compared: 0
+      terminal_guard_reads: 0
+      sentinel_class_equals_S_key: 0
+      sentinel_body_reached: 0
+      matched_rows:
+        equal: true
+      name_writes_in_order:
+        equal: true
+      last_name_write:
+        equal: true
+      name_state_on_no_write:
+        equal: true
+      NVMe_conditions_tested: 0
+      XHCI_conditions_tested: 0
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    S_minus_H_class_and_revision:
+    - 719662
+    - 17
+    evidence_keys:
+    - G01
+    - E02
+    - E03
+    - E04
+    - E05
+    - E06
+    - E07
+    - E08
+    - E09
+    - E10
+    - E11
+    - E12
+    - O04
+    - O05
+    - O07
+  P05:
+    contract_line: 288
+    inputs:
+      V: '0x12340001'
+      VH: '0x12340001'
+      Hword: '0x0c0300ab'
+      S: '0x0c0300ab'
+      Gword: '0x0c0300ab'
+    source_order:
+      initial_vendor_half: '0x0001'
+      continue_candidate: false
+      VendorID: '0x0001'
+      DeviceID: '0x1234'
+      RevisionID: '0xab'
+      ProgIF: '0x00'
+      SubClass: '0x03'
+      ClassCode: '0x0c'
+      header_class: '0x0c0300'
+      class_key: '0x0c0300'
+      discarded_S_revision: '0xab'
+      VH_recomposed: '0x12340001'
+      Hword_recomposed: '0x0c0300ab'
+      S_recomposed: '0x0c0300ab'
+      ordinary_rows_compared: 97
+      terminal_guard_reads: 98
+      sentinel_class_equals_S_key: false
+      sentinel_body_reached: false
+      matched_rows:
+      - index_zero_based: 73
+        table_line: 102
+        constant: PCI_CLASS_SERIAL_USB
+        resolved_value: '0x0c0300'
+        name: USB
+        constant_line: 128
+      - index_zero_based: 74
+        table_line: 103
+        constant: PCI_CLASS_SERIAL_USB_UHCI
+        resolved_value: '0x0c0300'
+        name: USB UHCI
+        constant_line: 129
+      name_writes_in_order:
+      - USB
+      - USB UHCI
+      last_name_write: USB UHCI
+      name_state_on_no_write: NOT_APPLICABLE
+      NVMe_conditions_tested: 2
+      XHCI_conditions_tested: 2
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    independent_arithmetic:
+      initial_vendor_half: '0x0001'
+      continue_candidate: false
+      VendorID: '0x0001'
+      DeviceID: '0x1234'
+      RevisionID: '0xab'
+      ProgIF: '0x00'
+      SubClass: '0x03'
+      ClassCode: '0x0c'
+      header_class: '0x0c0300'
+      class_key: '0x0c0300'
+      discarded_S_revision: '0xab'
+      VH_recomposed: '0x12340001'
+      Hword_recomposed: '0x0c0300ab'
+      S_recomposed: '0x0c0300ab'
+      ordinary_rows_compared: 97
+      terminal_guard_reads: 98
+      sentinel_class_equals_S_key: false
+      sentinel_body_reached: false
+      matched_rows:
+      - index_zero_based: 73
+        table_line: 102
+        constant: PCI_CLASS_SERIAL_USB
+        resolved_value: '0x0c0300'
+        name: USB
+        constant_line: 128
+      - index_zero_based: 74
+        table_line: 103
+        constant: PCI_CLASS_SERIAL_USB_UHCI
+        resolved_value: '0x0c0300'
+        name: USB UHCI
+        constant_line: 129
+      name_writes_in_order:
+      - USB
+      - USB UHCI
+      last_name_write: USB UHCI
+      name_state_on_no_write: NOT_APPLICABLE
+      NVMe_conditions_tested: 2
+      XHCI_conditions_tested: 2
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    generic_independent:
+      revision: '0xab'
+      class: '0x0c0300'
+      H_class_bytes_weighted: '0x0c0300'
+      H_revision_delta: 0
+      H_class_delta: 0
+      Gword_recomposed: '0x0c0300ab'
+      Gword_delta: 0
+    generic_source_mask_shift:
+      revision: '0xab'
+      class: '0x0c0300'
+    field_count_and_sequence_deltas:
+      initial_vendor_half: 0
+      continue_candidate: 0
+      VendorID: 0
+      DeviceID: 0
+      RevisionID: 0
+      ProgIF: 0
+      SubClass: 0
+      ClassCode: 0
+      header_class: 0
+      class_key: 0
+      discarded_S_revision: 0
+      VH_recomposed: 0
+      Hword_recomposed: 0
+      S_recomposed: 0
+      ordinary_rows_compared: 0
+      terminal_guard_reads: 0
+      sentinel_class_equals_S_key: 0
+      sentinel_body_reached: 0
+      matched_rows:
+        equal: true
+      name_writes_in_order:
+        equal: true
+      last_name_write:
+        equal: true
+      name_state_on_no_write:
+        equal: true
+      NVMe_conditions_tested: 0
+      XHCI_conditions_tested: 0
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    S_minus_H_class_and_revision:
+    - 0
+    - 0
+    evidence_keys:
+    - G01
+    - E02
+    - E03
+    - E04
+    - E05
+    - E06
+    - E07
+    - E08
+    - E09
+    - E10
+    - E11
+    - E12
+    - O04
+    - O05
+    - O07
+  P06:
+    contract_line: 289
+    inputs:
+      V: '0x12340001'
+      VH: '0x12340001'
+      Hword: '0x0c070010'
+      S: '0x0c070010'
+      Gword: '0x0c070010'
+    source_order:
+      initial_vendor_half: '0x0001'
+      continue_candidate: false
+      VendorID: '0x0001'
+      DeviceID: '0x1234'
+      RevisionID: '0x10'
+      ProgIF: '0x00'
+      SubClass: '0x07'
+      ClassCode: '0x0c'
+      header_class: '0x0c0700'
+      class_key: '0x0c0700'
+      discarded_S_revision: '0x10'
+      VH_recomposed: '0x12340001'
+      Hword_recomposed: '0x0c070010'
+      S_recomposed: '0x0c070010'
+      ordinary_rows_compared: 97
+      terminal_guard_reads: 98
+      sentinel_class_equals_S_key: false
+      sentinel_body_reached: false
+      matched_rows:
+      - index_zero_based: 81
+        table_line: 110
+        constant: PCI_CLASS_SERIAL_IPMI
+        resolved_value: '0x0c0700'
+        name: IPMI
+        constant_line: 136
+      - index_zero_based: 82
+        table_line: 111
+        constant: PCI_CLASS_SERIAL_IPMI_SMIC
+        resolved_value: '0x0c0700'
+        name: IPMI SMIC
+        constant_line: 137
+      name_writes_in_order:
+      - IPMI
+      - IPMI SMIC
+      last_name_write: IPMI SMIC
+      name_state_on_no_write: NOT_APPLICABLE
+      NVMe_conditions_tested: 2
+      XHCI_conditions_tested: 2
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    independent_arithmetic:
+      initial_vendor_half: '0x0001'
+      continue_candidate: false
+      VendorID: '0x0001'
+      DeviceID: '0x1234'
+      RevisionID: '0x10'
+      ProgIF: '0x00'
+      SubClass: '0x07'
+      ClassCode: '0x0c'
+      header_class: '0x0c0700'
+      class_key: '0x0c0700'
+      discarded_S_revision: '0x10'
+      VH_recomposed: '0x12340001'
+      Hword_recomposed: '0x0c070010'
+      S_recomposed: '0x0c070010'
+      ordinary_rows_compared: 97
+      terminal_guard_reads: 98
+      sentinel_class_equals_S_key: false
+      sentinel_body_reached: false
+      matched_rows:
+      - index_zero_based: 81
+        table_line: 110
+        constant: PCI_CLASS_SERIAL_IPMI
+        resolved_value: '0x0c0700'
+        name: IPMI
+        constant_line: 136
+      - index_zero_based: 82
+        table_line: 111
+        constant: PCI_CLASS_SERIAL_IPMI_SMIC
+        resolved_value: '0x0c0700'
+        name: IPMI SMIC
+        constant_line: 137
+      name_writes_in_order:
+      - IPMI
+      - IPMI SMIC
+      last_name_write: IPMI SMIC
+      name_state_on_no_write: NOT_APPLICABLE
+      NVMe_conditions_tested: 2
+      XHCI_conditions_tested: 2
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    generic_independent:
+      revision: '0x10'
+      class: '0x0c0700'
+      H_class_bytes_weighted: '0x0c0700'
+      H_revision_delta: 0
+      H_class_delta: 0
+      Gword_recomposed: '0x0c070010'
+      Gword_delta: 0
+    generic_source_mask_shift:
+      revision: '0x10'
+      class: '0x0c0700'
+    field_count_and_sequence_deltas:
+      initial_vendor_half: 0
+      continue_candidate: 0
+      VendorID: 0
+      DeviceID: 0
+      RevisionID: 0
+      ProgIF: 0
+      SubClass: 0
+      ClassCode: 0
+      header_class: 0
+      class_key: 0
+      discarded_S_revision: 0
+      VH_recomposed: 0
+      Hword_recomposed: 0
+      S_recomposed: 0
+      ordinary_rows_compared: 0
+      terminal_guard_reads: 0
+      sentinel_class_equals_S_key: 0
+      sentinel_body_reached: 0
+      matched_rows:
+        equal: true
+      name_writes_in_order:
+        equal: true
+      last_name_write:
+        equal: true
+      name_state_on_no_write:
+        equal: true
+      NVMe_conditions_tested: 0
+      XHCI_conditions_tested: 0
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    S_minus_H_class_and_revision:
+    - 0
+    - 0
+    evidence_keys:
+    - G01
+    - E02
+    - E03
+    - E04
+    - E05
+    - E06
+    - E07
+    - E08
+    - E09
+    - E10
+    - E11
+    - E12
+    - O04
+    - O05
+    - O07
+  P07:
+    contract_line: 290
+    inputs:
+      V: '0x12340001'
+      VH: '0x12340001'
+      Hword: '0x0c0331a5'
+      S: '0x0c0331a5'
+      Gword: '0x0c0331a5'
+    source_order:
+      initial_vendor_half: '0x0001'
+      continue_candidate: false
+      VendorID: '0x0001'
+      DeviceID: '0x1234'
+      RevisionID: '0xa5'
+      ProgIF: '0x31'
+      SubClass: '0x03'
+      ClassCode: '0x0c'
+      header_class: '0x0c0331'
+      class_key: '0x0c0331'
+      discarded_S_revision: '0xa5'
+      VH_recomposed: '0x12340001'
+      Hword_recomposed: '0x0c0331a5'
+      S_recomposed: '0x0c0331a5'
+      ordinary_rows_compared: 97
+      terminal_guard_reads: 98
+      sentinel_class_equals_S_key: false
+      sentinel_body_reached: false
+      matched_rows: []
+      name_writes_in_order: []
+      last_name_write: NO_WRITE_IN_LOOP
+      name_state_on_no_write: NOT_GIVEN
+      NVMe_conditions_tested: 0
+      XHCI_conditions_tested: 0
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    independent_arithmetic:
+      initial_vendor_half: '0x0001'
+      continue_candidate: false
+      VendorID: '0x0001'
+      DeviceID: '0x1234'
+      RevisionID: '0xa5'
+      ProgIF: '0x31'
+      SubClass: '0x03'
+      ClassCode: '0x0c'
+      header_class: '0x0c0331'
+      class_key: '0x0c0331'
+      discarded_S_revision: '0xa5'
+      VH_recomposed: '0x12340001'
+      Hword_recomposed: '0x0c0331a5'
+      S_recomposed: '0x0c0331a5'
+      ordinary_rows_compared: 97
+      terminal_guard_reads: 98
+      sentinel_class_equals_S_key: false
+      sentinel_body_reached: false
+      matched_rows: []
+      name_writes_in_order: []
+      last_name_write: NO_WRITE_IN_LOOP
+      name_state_on_no_write: NOT_GIVEN
+      NVMe_conditions_tested: 0
+      XHCI_conditions_tested: 0
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    generic_independent:
+      revision: '0xa5'
+      class: '0x0c0331'
+      H_class_bytes_weighted: '0x0c0331'
+      H_revision_delta: 0
+      H_class_delta: 0
+      Gword_recomposed: '0x0c0331a5'
+      Gword_delta: 0
+    generic_source_mask_shift:
+      revision: '0xa5'
+      class: '0x0c0331'
+    field_count_and_sequence_deltas:
+      initial_vendor_half: 0
+      continue_candidate: 0
+      VendorID: 0
+      DeviceID: 0
+      RevisionID: 0
+      ProgIF: 0
+      SubClass: 0
+      ClassCode: 0
+      header_class: 0
+      class_key: 0
+      discarded_S_revision: 0
+      VH_recomposed: 0
+      Hword_recomposed: 0
+      S_recomposed: 0
+      ordinary_rows_compared: 0
+      terminal_guard_reads: 0
+      sentinel_class_equals_S_key: 0
+      sentinel_body_reached: 0
+      matched_rows:
+        equal: true
+      name_writes_in_order:
+        equal: true
+      last_name_write:
+        equal: true
+      name_state_on_no_write:
+        equal: true
+      NVMe_conditions_tested: 0
+      XHCI_conditions_tested: 0
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    S_minus_H_class_and_revision:
+    - 0
+    - 0
+    evidence_keys:
+    - G01
+    - E02
+    - E03
+    - E04
+    - E05
+    - E06
+    - E07
+    - E08
+    - E09
+    - E10
+    - E11
+    - E12
+    - O04
+    - O05
+    - O07
+  P08:
+    contract_line: 291
+    inputs:
+      V: '0x12340001'
+      VH: '0x12340001'
+      Hword: '0xffffff37'
+      S: '0xffffff37'
+      Gword: '0xffffff37'
+    source_order:
+      initial_vendor_half: '0x0001'
+      continue_candidate: false
+      VendorID: '0x0001'
+      DeviceID: '0x1234'
+      RevisionID: '0x37'
+      ProgIF: '0xff'
+      SubClass: '0xff'
+      ClassCode: '0xff'
+      header_class: '0xffffff'
+      class_key: '0xffffff'
+      discarded_S_revision: '0x37'
+      VH_recomposed: '0x12340001'
+      Hword_recomposed: '0xffffff37'
+      S_recomposed: '0xffffff37'
+      ordinary_rows_compared: 97
+      terminal_guard_reads: 98
+      sentinel_class_equals_S_key: true
+      sentinel_body_reached: false
+      matched_rows: []
+      name_writes_in_order: []
+      last_name_write: NO_WRITE_IN_LOOP
+      name_state_on_no_write: NOT_GIVEN
+      NVMe_conditions_tested: 0
+      XHCI_conditions_tested: 0
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    independent_arithmetic:
+      initial_vendor_half: '0x0001'
+      continue_candidate: false
+      VendorID: '0x0001'
+      DeviceID: '0x1234'
+      RevisionID: '0x37'
+      ProgIF: '0xff'
+      SubClass: '0xff'
+      ClassCode: '0xff'
+      header_class: '0xffffff'
+      class_key: '0xffffff'
+      discarded_S_revision: '0x37'
+      VH_recomposed: '0x12340001'
+      Hword_recomposed: '0xffffff37'
+      S_recomposed: '0xffffff37'
+      ordinary_rows_compared: 97
+      terminal_guard_reads: 98
+      sentinel_class_equals_S_key: true
+      sentinel_body_reached: false
+      matched_rows: []
+      name_writes_in_order: []
+      last_name_write: NO_WRITE_IN_LOOP
+      name_state_on_no_write: NOT_GIVEN
+      NVMe_conditions_tested: 0
+      XHCI_conditions_tested: 0
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    generic_independent:
+      revision: '0x37'
+      class: '0xffffff'
+      H_class_bytes_weighted: '0xffffff'
+      H_revision_delta: 0
+      H_class_delta: 0
+      Gword_recomposed: '0xffffff37'
+      Gword_delta: 0
+    generic_source_mask_shift:
+      revision: '0x37'
+      class: '0xffffff'
+    field_count_and_sequence_deltas:
+      initial_vendor_half: 0
+      continue_candidate: 0
+      VendorID: 0
+      DeviceID: 0
+      RevisionID: 0
+      ProgIF: 0
+      SubClass: 0
+      ClassCode: 0
+      header_class: 0
+      class_key: 0
+      discarded_S_revision: 0
+      VH_recomposed: 0
+      Hword_recomposed: 0
+      S_recomposed: 0
+      ordinary_rows_compared: 0
+      terminal_guard_reads: 0
+      sentinel_class_equals_S_key: 0
+      sentinel_body_reached: 0
+      matched_rows:
+        equal: true
+      name_writes_in_order:
+        equal: true
+      last_name_write:
+        equal: true
+      name_state_on_no_write:
+        equal: true
+      NVMe_conditions_tested: 0
+      XHCI_conditions_tested: 0
+      NVMe_condition_true: 0
+      XHCI_condition_true: 0
+      NVMe_call_reached: 0
+      XHCI_call_reached: 0
+    S_minus_H_class_and_revision:
+    - 0
+    - 0
+    evidence_keys:
+    - G01
+    - E02
+    - E03
+    - E04
+    - E05
+    - E06
+    - E07
+    - E08
+    - E09
+    - E10
+    - E11
+    - E12
+    - O04
+    - O05
+    - O07
+R181_01_C04_correction:
+  qualified_id: CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-01
+  case: C04
+  status: OPEN
+  author_disposition: PENDING_INDEPENDENT_REVIEW
+  input:
+    major: 8
+    first_minor: 1048560
+    minors: 0
+  field_types:
+    major: int
+    first_minor: int
+    minors: int
+  mathematics:
+    origin: C251 题给值的数学运算与 C04K 独占容量。两路的实际控制流求值见各自记录。
+    input_sum: 1048560
+    capacity: 1048576
+    capacity_minus_input_first: 16
+  source_order:
+    physical_order:
+    - 74
+    - 84
+    - 85
+    - 86
+    object_obtained: true
+    explicit_major_guard_taken: true
+    zero_count_guard_taken: true
+    early_return: -EINVAL
+    return_line: 86
+    count_writeback: false
+    minors_field_after_path: 0
+    effective_count: NOT_EVALUATED
+    remaining_capacity: NOT_EVALUATED
+    quantity_within_remaining: NOT_EVALUATED
+    source_sum: NOT_EVALUATED
+    c_addition_type: NOT_EVALUATED
+    c_comparison_types: NOT_EVALUATED
+    comparison_upper_bound: NOT_EVALUATED
+    comparison_relation: NOT_EVALUATED
+    reached_devt_assignment: false
+    reached_device_add_call: false
+    assigned_number: NOT_EVALUATED
+    helper_comparison: NOT_EVALUATED
+    kernel_decode: NOT_EVALUATED
+  independent_interval:
+    first_step: 先判数量非零
+    nonzero_guard_passed: false
+    early_reject: ZERO_COUNT
+    effective_count: NOT_EVALUATED
+    remaining_capacity: NOT_EVALUATED
+    quantity_within_remaining: NOT_EVALUATED
+    reached_devt_assignment: false
+  field_deltas:
+    assignment_reach_source_minus_independent: 0
+    effective_count: NOT_EVALUATED
+    remaining_capacity: NOT_EVALUATED
+    quantity_within_remaining: NOT_EVALUATED
+    source_sum: NOT_EVALUATED
+    assigned_number: NOT_EVALUATED
+    helper_comparison: NOT_EVALUATED
+  evidence_keys:
+    contract:
+      G02:
+      - - 234
+        - 246
+      C251:
+      - - 273
+        - 287
+    source:
+      C04D:
+      - - 72
+        - 74
+      - - 84
+        - 94
+      - - 106
+        - 109
+      C04G:
+      - - 24
+        - 24
+      - - 94
+        - 96
+      - - 151
+        - 151
+      - - 159
+        - 161
+      C04K:
+      - - 7
+        - 12
+    prior_files:
+      MAIN181:
+      - - 329
+        - 329
+      - - 332
+        - 332
+      - - 340
+        - 340
+      FACT181:
+      - - 939
+        - 977
+      EVID181:
+      - - 449
+        - 459
+    published_review:
+      REV181:
+      - - 76
+        - 86
+      - - 188
+        - 192
+      - - 220
+        - 230
+graph:
+  nodes:
+  - id: j.init
+    label: kernel_init
+    kind: function
+  - id: m.scan
+    label: scan_PCI_devices
+    kind: function
+  - id: m.read_cfg
+    label: Read_PCI_Config
+    kind: function
+  - id: m.v
+    label: V：枚举首次 ID 字
+    kind: input
+  - id: m.guard
+    label: V 的低半字筛选
+    kind: guard
+  - id: m.next
+    label: 继续下一候选
+    kind: control
+  - id: m.object
+    label: 候选头对象
+    kind: object
+  - id: m.analysis
+    label: analysis_PCI_Config
+    kind: function
+  - id: m.vh
+    label: VH：头的另一次 ID 字
+    kind: input
+  - id: m.id_fields
+    label: VendorID 与 DeviceID
+    kind: assignment
+  - id: m.h
+    label: Hword：头的类别字
+    kind: input
+  - id: m.h_fields
+    label: RevisionID、ProgIF、SubClass、ClassCode
+    kind: assignment
+  - id: m.return
+    label: 头分析正常返回
+    kind: boundary
+  - id: m.s
+    label: S：扫描器另读类别字
+    kind: input
+  - id: m.key
+    label: CCSCPIF 查表键
+    kind: value
+  - id: m.revdropped
+    label: 丢弃的 S 低八位
+    kind: value
+  - id: t.constants
+    label: PCI 类别常量
+    kind: definition
+  - id: t.table
+    label: pci_idnames 有序表
+    kind: table
+  - id: t.index
+    label: 零基索引与步进
+    kind: control
+  - id: t.end_guard
+    label: 表项 class != 0xFFFFFF
+    kind: guard
+  - id: t.equal
+    label: CCSCPIF == idname->class
+    kind: guard
+  - id: t.stop
+    label: 结束本次查表
+    kind: boundary
+  - id: m.name
+    label: devtype_name 写入
+    kind: assignment
+  - id: m.nv_pred
+    label: 完整 NVM I/O 相等条件
+    kind: guard
+  - id: m.nv_call
+    label: NVMe_init(PCI_HDR)
+    kind: call_site
+  - id: m.xh_pred
+    label: 完整 XHCI 相等条件
+    kind: guard
+  - id: m.xh_call
+    label: XHCI_init(PCI_HDR)
+    kind: call_site
+  - id: g.setup
+    label: pci_setup_device
+    kind: function
+  - id: g.helper
+    label: pci_class
+    kind: function
+  - id: g.read
+    label: pci_read_config_dword
+    kind: call_site
+  - id: g.word
+    label: Gword：通用路径题给输出字
+    kind: input
+  - id: g.fields
+    label: pci_dev 的 revision 与 class
+    kind: assignment
+  - id: p04.same
+    label: P04：Gword 取与 Hword 相同的给定值
+    kind: comparison
+  - id: p05.first
+    label: P05 第一次写名 USB
+    kind: case_assignment
+  - id: p05.second
+    label: P05 第二次写名 USB UHCI
+    kind: case_assignment
+  - id: p06.first
+    label: P06 第一次写名 IPMI
+    kind: case_assignment
+  - id: p06.second
+    label: P06 第二次写名 IPMI SMIC
+    kind: case_assignment
+  - id: p08.sentinel
+    label: P08：类别键等于终止行
+    kind: case_guard
+  edges:
+  - id: launch.scan
+    source: j.init
+    target: m.scan
+    kind: call
+    condition: kernel_init 走到 J L288
+    value_expr: scan_PCI_devices()
+    evidence_keys:
+    - E01
+    - O01
+  - id: read.V
+    source: m.scan
+    target: m.read_cfg
+    kind: call
+    condition: 到达候选枚举 M L193
+    value_expr: 以 PCI_VENDOR_ID = 0x00 读取同一 BDF
+    evidence_keys:
+    - E02
+    - O02
+    - O06
+  - id: return.V
+    source: m.read_cfg
+    target: m.v
+    kind: data
+    condition: 候选首次 ID 读取
+    value_expr: 返回题给 V
+    evidence_keys:
+    - G01
+    - E02
+    - O02
+  - id: id.guard
+    source: m.v
+    target: m.guard
+    kind: data
+    condition: 本候选取得 V
+    value_expr: V & 0xffff
+    evidence_keys:
+    - E02
+  - id: id.reject
+    source: m.guard
+    target: m.next
+    kind: control
+    condition: (V & 0xffff) == 0xffff
+    value_expr: continue；P01 在此停止
+    evidence_keys:
+    - G01
+    - E02
+  - id: id.accept
+    source: m.guard
+    target: m.object
+    kind: control
+    condition: (V & 0xffff) != 0xffff
+    value_expr: M L197 取得有效头对象，继续本候选
+    evidence_keys:
+    - G01
+    - E02
+    - E03
+  - id: analysis.call
+    source: m.object
+    target: m.analysis
+    kind: call
+    condition: 候选通过 V 首筛选
+    value_expr: analysis_PCI_Config(PCI_HDR, bus, device, function)
+    evidence_keys:
+    - E02
+    - E03
+    - O02
+    - O03
+  - id: read.VH
+    source: m.analysis
+    target: m.read_cfg
+    kind: call
+    condition: 头分析读取独立 ID 字
+    value_expr: offset 0x00（M L70）
+    evidence_keys:
+    - E04
+    - O02
+    - O06
+  - id: return.VH
+    source: m.read_cfg
+    target: m.vh
+    kind: data
+    condition: 头分析的 ID 读取
+    value_expr: 返回题给 VH
+    evidence_keys:
+    - G01
+    - E04
+    - O02
+  - id: analysis.id_fields
+    source: m.vh
+    target: m.id_fields
+    kind: data
+    condition: M L71–72
+    value_expr: VendorID=VH & 0xffff；DeviceID=(VH >> 16) & 0xffff
+    evidence_keys:
+    - E04
+    - O03
+  - id: analysis.next_class_read
+    source: m.id_fields
+    target: m.h
+    kind: control
+    condition: 头分析继续，期间经过其他读取
+    value_expr: 所选 ID 赋值在所选 Hword 读取之前
+    evidence_keys:
+    - E04
+    - E05
+    - O02
+  - id: read.H
+    source: m.analysis
+    target: m.read_cfg
+    kind: call
+    condition: 头分析读取类别字
+    value_expr: offset 0x08（M L80）
+    evidence_keys:
+    - E05
+    - O02
+    - O06
+  - id: return.H
+    source: m.read_cfg
+    target: m.h
+    kind: data
+    condition: 头分析的类别字读取
+    value_expr: 返回题给 Hword
+    evidence_keys:
+    - G01
+    - E05
+    - O02
+  - id: analysis.class_fields
+    source: m.h
+    target: m.h_fields
+    kind: data
+    condition: M L81–84
+    value_expr: 将 Hword 的低到高四个数值字节分别存入头成员
+    evidence_keys:
+    - E05
+    - O03
+    - O08
+    - O09
+  - id: analysis.exit
+    source: m.h_fields
+    target: m.return
+    kind: control
+    condition: 其余操作依模型前提正常经过
+    value_expr: 分析返回，头字段来源保留为 Hword
+    evidence_keys:
+    - G01
+    - E05
+    - O02
+  - id: read.S
+    source: m.return
+    target: m.read_cfg
+    kind: call
+    condition: 头分析已正常返回
+    value_expr: offset PCI_CLASS_REVISION（M L200）
+    evidence_keys:
+    - G01
+    - E03
+    - E12
+  - id: return.S
+    source: m.read_cfg
+    target: m.s
+    kind: data
+    condition: 扫描器的独立类别字读取
+    value_expr: 返回题给 S
+    evidence_keys:
+    - G01
+    - E03
+    - E12
+  - id: decode.S
+    source: m.s
+    target: m.key
+    kind: data
+    condition: M L200
+    value_expr: CCSCPIF=S >> 8
+    evidence_keys:
+    - E03
+    - E12
+  - id: discard.S
+    source: m.s
+    target: m.revdropped
+    kind: data
+    condition: M L200 的右移舍弃低八位
+    value_expr: 按题给数值记录 S % 256
+    evidence_keys:
+    - G01
+    - E03
+    - E12
+  - id: table.define
+    source: t.constants
+    target: t.table
+    kind: data
+    condition: 固定 I 的类值与 T 的初始项逐项配对
+    value_expr: PCI_ID_NAME(class, name)
+    evidence_keys:
+    - E08
+    - O04
+    - O05
+  - id: table.begin
+    source: m.key
+    target: t.index
+    kind: control
+    condition: 键已生成
+    value_expr: idname_idx=0
+    evidence_keys:
+    - E03
+    - E09
+  - id: table.index_guard
+    source: t.index
+    target: t.end_guard
+    kind: control
+    condition: 每轮先读取并检查当前表项的类别
+    value_expr: idname=&pci_idnames[idname_idx]
+    evidence_keys:
+    - E09
+    - O05
+  - id: table.guard_class
+    source: t.table
+    target: t.end_guard
+    kind: data
+    condition: 按当前索引
+    value_expr: idname->class 供先行终止检查
+    evidence_keys:
+    - E09
+    - O05
+  - id: table.stop
+    source: t.end_guard
+    target: t.stop
+    kind: control
+    condition: idname->class == 0xFFFFFF
+    value_expr: 跳出 while，终止行不进入普通比较
+    evidence_keys:
+    - E09
+    - O05
+  - id: table.body
+    source: t.end_guard
+    target: t.equal
+    kind: control
+    condition: idname->class != 0xFFFFFF
+    value_expr: 进入普通等值比较
+    evidence_keys:
+    - E09
+  - id: table.key
+    source: m.key
+    target: t.equal
+    kind: data
+    condition: 已进入普通体
+    value_expr: 将 CCSCPIF 与本项完整值比较
+    evidence_keys:
+    - E09
+  - id: table.miss
+    source: t.equal
+    target: t.index
+    kind: control
+    condition: 普通表项且 CCSCPIF != idname->class
+    value_expr: 没有赋名，执行 idname_idx++
+    evidence_keys:
+    - E09
+    - E11
+  - id: table.write
+    source: t.equal
+    target: m.name
+    kind: control
+    condition: 普通表项且 CCSCPIF == idname->class
+    value_expr: PCI_HDR->devtype_name=idname->name
+    evidence_keys:
+    - E09
+    - E10
+    - O03
+  - id: table.name_value
+    source: t.table
+    target: m.name
+    kind: data
+    condition: 普通命中
+    value_expr: 取本条目的 name
+    evidence_keys:
+    - E08
+    - E10
+    - O05
+  - id: dispatch.nv_test
+    source: m.name
+    target: m.nv_pred
+    kind: control
+    condition: 普通命中且写名执行后
+    value_expr: CCSCPIF == PCI_CLASS_STORAGE_NVM_IO (0x010802)
+    evidence_keys:
+    - E10
+    - O04
+  - id: dispatch.nv_call
+    source: m.nv_pred
+    target: m.nv_call
+    kind: call
+    condition: 普通命中且 CCSCPIF == 0x010802
+    value_expr: NVMe_init(PCI_HDR)
+    evidence_keys:
+    - E09
+    - E10
+    - O04
+  - id: dispatch.nv_skip
+    source: m.nv_pred
+    target: m.xh_pred
+    kind: control
+    condition: 普通命中且 CCSCPIF != 0x010802
+    value_expr: 继续判断 XHCI 条件
+    evidence_keys:
+    - E10
+    - E11
+    - O04
+  - id: dispatch.xh_after_nv
+    source: m.nv_call
+    target: m.xh_pred
+    kind: control
+    condition: NVMe 入口按题设正常返回
+    value_expr: 继续判断第二个独立 if
+    evidence_keys:
+    - G01
+    - E10
+    - E11
+  - id: dispatch.xh_call
+    source: m.xh_pred
+    target: m.xh_call
+    kind: call
+    condition: 普通命中且 CCSCPIF == 0x0c0330
+    value_expr: XHCI_init(PCI_HDR)
+    evidence_keys:
+    - E09
+    - E11
+    - O04
+  - id: dispatch.xh_skip
+    source: m.xh_pred
+    target: t.index
+    kind: control
+    condition: 普通命中且 CCSCPIF != 0x0c0330
+    value_expr: idname_idx++
+    evidence_keys:
+    - E11
+    - O04
+  - id: dispatch.xh_step
+    source: m.xh_call
+    target: t.index
+    kind: control
+    condition: XHCI 入口按题设正常返回
+    value_expr: idname_idx++
+    evidence_keys:
+    - G01
+    - E11
+  - id: generic.call
+    source: g.setup
+    target: g.helper
+    kind: call
+    condition: pci_setup_device 执行到 G L147
+    value_expr: pci_class(dev)
+    evidence_keys:
+    - E07
+    - O10
+  - id: generic.read
+    source: g.helper
+    target: g.read
+    kind: call
+    condition: pci_class 执行到 G L83
+    value_expr: pci_read_config_dword(dev, PCI_CLASS_REVISION, &class)
+    evidence_keys:
+    - E06
+    - E12
+  - id: generic.output
+    source: g.read
+    target: g.word
+    kind: data
+    condition: 题设输出实参被写为 Gword
+    value_expr: helper 读得并返回完整字
+    evidence_keys:
+    - G01
+    - E06
+  - id: generic.assign
+    source: g.word
+    target: g.fields
+    kind: data
+    condition: G L147 返回后
+    value_expr: dev->revision=Gword & 0xff；dev->class=Gword >> 8
+    evidence_keys:
+    - E06
+    - E07
+    - O07
+    - O08
+    - O09
+  - id: compare.g_h
+    source: m.h_fields
+    target: g.fields
+    kind: model_comparison
+    condition: 给定 Hword 与独立 Gword 数值相同
+    value_expr: G revision 对 M RevisionID；G class 对 M 三高字节加权
+    evidence_keys:
+    - G01
+    - E05
+    - E07
+    - O07
+  - id: p04.same_word
+    source: m.h
+    target: p04.same
+    kind: model_comparison
+    condition: P04 使用同一给定值
+    value_expr: Hword=Gword=0x01080211
+    evidence_keys:
+    - G01
+    - E05
+    - E06
+    - E07
+  - id: p04.to_generic
+    source: p04.same
+    target: g.word
+    kind: model_comparison
+    condition: P04 独立 G 路的输出条件
+    value_expr: Gword=0x01080211；G class=0x010802，revision=0x11
+    evidence_keys:
+    - G01
+    - E06
+    - E07
+    - O07
+  - id: p04.separate_read
+    source: m.s
+    target: m.key
+    kind: data
+    condition: P04；头分析已返回且 S=0x0c033022
+    value_expr: S >> 8 = 0x0c0330；舍弃 0x22
+    evidence_keys:
+    - G01
+    - E03
+    - E12
+  - id: p04.xh_call
+    source: m.xh_pred
+    target: m.xh_call
+    kind: call
+    condition: P04；S 的键匹配 T L106 且等于 0x0c0330
+    value_expr: M L214 到达 XHCI_init 一次；NVMe 入口零次
+    evidence_keys:
+    - G01
+    - E09
+    - E10
+    - E11
+    - O04
+    - O05
+  - id: p05.first_write
+    source: m.name
+    target: p05.first
+    kind: data
+    condition: P05；键 0x0c0300，索引 73，T L102
+    value_expr: devtype_name=USB
+    evidence_keys:
+    - G01
+    - E09
+    - E10
+    - O04
+    - O05
+  - id: p05.step
+    source: p05.first
+    target: p05.second
+    kind: control
+    condition: P05；首写结束，L217 从 73 增到 74，T L103 同值
+    value_expr: 第二次进入名称赋值
+    evidence_keys:
+    - G01
+    - E09
+    - E10
+    - E11
+    - O04
+    - O05
+  - id: p05.second_write
+    source: m.name
+    target: p05.second
+    kind: data
+    condition: P05；键 0x0c0300，索引 74，T L103
+    value_expr: devtype_name=USB UHCI；循环内最后一次写名
+    evidence_keys:
+    - G01
+    - E09
+    - E10
+    - E11
+    - O04
+    - O05
+  - id: p06.first_write
+    source: m.name
+    target: p06.first
+    kind: data
+    condition: P06；键 0x0c0700，索引 81，T L110
+    value_expr: devtype_name=IPMI
+    evidence_keys:
+    - G01
+    - E09
+    - E10
+    - O04
+    - O05
+  - id: p06.step
+    source: p06.first
+    target: p06.second
+    kind: control
+    condition: P06；首写后索引从 81 增到 82，T L111 同值
+    value_expr: 第二次进入名称赋值
+    evidence_keys:
+    - G01
+    - E09
+    - E10
+    - E11
+    - O04
+    - O05
+  - id: p06.second_write
+    source: m.name
+    target: p06.second
+    kind: data
+    condition: P06；键 0x0c0700，索引 82，T L111
+    value_expr: devtype_name=IPMI SMIC；循环内最后一次写名
+    evidence_keys:
+    - G01
+    - E09
+    - E10
+    - E11
+    - O04
+    - O05
+  - id: p08.sentinel_guard
+    source: t.end_guard
+    target: p08.sentinel
+    kind: control
+    condition: P08；索引 97，T L140，idname->class == 0xFFFFFF
+    value_expr: CCSCPIF=0xffffff；while 条件为假，跳过普通比较和名称写入
+    evidence_keys:
+    - G01
+    - E03
+    - E09
+    - O05
+  - id: p08.exit
+    source: p08.sentinel
+    target: t.stop
+    kind: control
+    condition: P08 终止行守卫为假
+    value_expr: 本候选没有写 Undefined，两个入口次数为 0
+    evidence_keys:
+    - G01
+    - E09
+    - E10
+    - E11
+    - O05

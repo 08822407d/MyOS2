@@ -1,0 +1,315 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-PROTOCOL-CLASSIFICATION-194
+role: author
+product: deferred-findings.yaml
+record_type: deferred_findings_and_correction_ledger
+evidence_class: 具名已采纳旧审、固定延期记录和技术待证
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-54
+author_task_id: 01a26fb9-7420-7490-866e-7b90cf8c630b
+produced_by: gpt-6.2-sol
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+model_per_owner: gpt-6.2-sol / max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X15
+coordinator_task_id: 01a26a95-55c4-74d2-9dcc-b5e70c61629d
+coordinator_model_per_owner: gpt-6.3-astra / ultra
+date: '2026-12-13'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+historical_master_short12: e8e60cd19540
+direct_master_short12: 265f8a5a04cd
+lead_short12: 9fd9d54f51f3
+exec_parent_short12: 6d5a42f56122
+read_channel: mixed
+read_channel_detail: 固定本机 Git 原字节与普通值。本人首次 G00 和固定入参另以 GitHub GET 核回。
+status: final
+author_state: FROZEN_CANDIDATE
+publication_status: PENDING_X15_PUBLICATION
+mainline_acceptance: PENDING
+actual_G04: PENDING_X15_PUBLICATION
+full_local_P9: NOT_RUN
+project_runtime: NOT_RUN
+project_programs_and_scripts: NOT_RUN
+preprocess: NOT_RUN
+build: NOT_RUN
+link: NOT_RUN
+graphviz: NOT_RUN
+vm: NOT_RUN
+real_io: NOT_RUN
+security_tests: NOT_RUN
+open_questions:
+- CORE-KERNEL-ATA-FLUSH-CAPABILITY-193::R193-01 已补正，待具名独审。
+- MyOS2:194:U194-01 待能对应固定源的装入对象，以及同一命令的分支输入和去向记录。
+- 延期件保留 43 个既有技术待证的完整 ID 和原重开条件。
+inputs_read:
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/18-deferred-findings-and-resume.md
+- mykernel/drivers/ata/libata-core.c
+input_versions:
+  D193:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml
+    commit_short12: 6d5a42f56122
+    git_blob_short12: f88a0a4333ba
+    sha256_short12: 63c4238d7a8d
+    bytes: 82024
+    source_identity: MYOS2-LEAD-002-CODEX-EXEC-53 / 01a26f88-aeea-7cc2-85c2-c59ab2e87268 / gpt-6.2-sol / max
+    source_identity_lines:
+    - 8
+    - 15
+    uses:
+    - lines:
+      - 174
+      - 188
+      data: 193 作者冻结 D00 和原有账目。
+      url: https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L174-L188
+    - lines:
+      - 190
+      - 215
+      data: 25 个文档签闭的原全 ID、状态和保留依据。
+      url: https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L190-L215
+    - lines:
+      - 217
+      - 219
+      data: 两条 R192 在 193 作者冻结时的历史 OPEN 记录。
+      url: https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L217-L219
+    - lines:
+      - 221
+      - 263
+      data: 42 条继承技术待证的各自原状态与重开条件。
+      url: https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L221-L263
+    - lines:
+      - 265
+      - 266
+      data: U193-01 原条目、状态和重开条件。
+      url: https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L265-L266
+  R:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md
+    commit_short12: 9fd9d54f51f3
+    git_blob_short12: ad3a61f8b018
+    sha256_short12: e45b0c7f9ca5
+    bytes: 30168
+    source_identity: 发表采纳人 MYOS2-A-X15 / 01a26a95-55c4-74d2-9dcc-b5e70c61629d / gpt-6.3-astra / ultra，内嵌独审 MYOS2-LEAD-002-CODEX-REVIEW-193 / 01a26f9d-59ae-7452-b80a-e823c05e2214 / gpt-6.2-astra / max
+    source_identity_lines:
+    - 28
+    - 46
+    uses:
+    - lines:
+      - 78
+      - 78
+      data: X15 采纳 193 独审并分别签闭 R192。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md#L78
+    - lines:
+      - 92
+      - 99
+      data: 内嵌独审原署名、实例、客户端配置和发表责任。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md#L92-L99
+    - lines:
+      - 254
+      - 256
+      data: R192-01 独审签闭段。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md#L254-L256
+    - lines:
+      - 258
+      - 258
+      data: R192-02 独审签闭段。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md#L258
+    - lines:
+      - 260
+      - 260
+      data: 独审签闭后的旧账与待证。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md#L260
+    - lines:
+      - 264
+      - 266
+      data: R193-01 的旧 OPEN 报告及判闭条件。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md#L264-L266
+  I:
+    path: agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md
+    commit_short12: 9fd9d54f51f3
+    git_blob_short12: 80dd0d797328
+    sha256_short12: d21473c50737
+    bytes: 58588
+    source_identity: 264 设计者 MYOS2-LEAD-002-CODEX-DESIGN-194 / 01a26fa9-f977-7bf1-9d3b-65731e08617c / gpt-6.2-astra / max，及协调发表人
+    source_identity_lines:
+    - 7
+    - 16
+    uses:
+    - lines:
+      - 608
+      - 620
+      data: R193-01 补正与具名判闭。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L608-L620
+    - lines:
+      - 676
+      - 676
+      data: 194 继承账，新技术条目及重开条件。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L676
+  DEF:
+    path: agent-workspace/lead/MYOS2-LEAD-002/18-deferred-findings-and-resume.md
+    commit_short12: 9fd9d54f51f3
+    git_blob_short12: 4d22d565ab9e
+    sha256_short12: 87611ad53e68
+    bytes: 9294
+    source_identity: 原标头署名
+    source_identity_lines:
+    - 5
+    - 8
+    uses:
+    - lines:
+      - 47
+      - 62
+      data: 全 ID、出处、状态和重开条件的登记方法。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/18-deferred-findings-and-resume.md#L47-L62
+  C:
+    path: mykernel/drivers/ata/libata-core.c
+    commit_short12: a039d9803ade
+    git_blob_short12: 7a887ba536b6
+    sha256_short12: 024bf7b1c0ed
+    bytes: 14040
+    source_identity: 文件名、许可与版权
+    source_identity_lines:
+    - 1
+    - 6
+    uses:
+    - lines:
+      - 507
+      - 515
+      data: 新技术待证对应源码分支。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L507-L515
+      symbol: myos_ata_qc_issue
+candidate_inputs:
+  facts-and-boundaries.yaml:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-protocol-classification-194/facts-and-boundaries.yaml
+    version: 194 冻结候选原字节
+    git_blob_short12: 6867534cb8d1
+    sha256_short12: cc4f43bfa990
+    bytes: 44503
+    uses:
+    - lines:
+      - 575
+      - 575
+      data: Y193-reg 补正位点
+    - lines:
+      - 576
+      - 576
+      data: Y193-key 补正位点
+  kernel-ata-protocol-classification-paths.dot:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-protocol-classification-194/kernel-ata-protocol-classification-paths.dot
+    version: 194 冻结候选原字节
+    git_blob_short12: bb84080d0c9a
+    sha256_short12: a82ef07118c8
+    bytes: 17680
+    uses:
+    - lines:
+      - 227
+      - 227
+      data: G193-reg 补正位点
+    - lines:
+      - 228
+      - 228
+      data: G193-key 补正位点
+  evidence.md:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-protocol-classification-194/evidence.md
+    version: 194 冻结候选原字节
+    git_blob_short12: 3f66351ffd66
+    sha256_short12: 53cf7c5e9eca
+    bytes: 59001
+    uses:
+    - lines:
+      - 1196
+      - 1196
+      data: E193-reg 补正位点
+    - lines:
+      - 1198
+      - 1198
+      data: E193-f06 补正位点
+
+D00: [R193-01]
+D00_qualified: ["CORE-KERNEL-ATA-FLUSH-CAPABILITY-193::R193-01"]
+history_counts: {"inherited_document_closures_at_193_freeze": 25, "document_closures_adopted_from_193_review": 2, "all_document_closures": 27, "open_document_corrections": 1, "inherited_technical_items": 43, "newly_deferred_technical_items": 1, "all_deferred_technical_items": 44}
+previous_author_freeze_counts: {"values": [25, 2, 43], "order": ["文档签闭", "待独审文档", "技术待证"]}
+document_closures:
+- {"qualified_id": "CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-01", "kind": "文档补正", "status": "CLOSED", "reopen_when": "有与这项文档补正的原出处、内容或覆盖范围冲突的可信新证据时另记。", "previous_record": {"key": "document_closures/CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [191, 191], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L191"}}
+- {"qualified_id": "CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-02", "kind": "文档补正", "status": "CLOSED", "reopen_when": "有与这项文档补正的原出处、内容或覆盖范围冲突的可信新证据时另记。", "previous_record": {"key": "document_closures/CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [192, 192], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L192"}}
+- {"qualified_id": "CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01", "kind": "历史文档补正", "status": "INHERITED_CLOSED", "reopen_when": "有改变原适用范围或裁定的新证据时按项目延期约定另登记。", "previous_record": {"key": "document_closures/CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [193, 193], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L193"}}
+- {"qualified_id": "CORE-KERNEL-PACKED-BCD-174::R174-01", "kind": "历史文档补正", "status": "CLOSED_BY_ADOPTED_175_REVIEW", "reopen_when": "有改变原适用范围或裁定的新证据时按项目延期约定另登记。", "previous_record": {"key": "document_closures/CORE-KERNEL-PACKED-BCD-174::R174-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [194, 194], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L194"}}
+- {"qualified_id": "CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01", "kind": "历史文档补正", "status": "CLOSED_BY_ADOPTED_176_REVIEW", "reopen_when": "有改变原适用范围或裁定的新证据时按项目延期约定另登记。", "previous_record": {"key": "document_closures/CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [195, 195], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L195"}}
+- {"qualified_id": "CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02", "kind": "历史文档补正", "status": "CLOSED_BY_ADOPTED_176_REVIEW", "reopen_when": "有改变原适用范围或裁定的新证据时按项目延期约定另登记。", "previous_record": {"key": "document_closures/CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [196, 196], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L196"}}
+- {"qualified_id": "CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-01", "kind": "历史文档补正", "status": "CLOSED_BY_ADOPTED_177_REVIEW", "reopen_when": "有改变原适用范围或裁定的新证据时按项目延期约定另登记。", "previous_record": {"key": "document_closures/CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [197, 197], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L197"}}
+- {"qualified_id": "CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-02", "kind": "历史文档补正", "status": "CLOSED_BY_ADOPTED_177_REVIEW", "reopen_when": "有改变原适用范围或裁定的新证据时按项目延期约定另登记。", "previous_record": {"key": "document_closures/CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [198, 198], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L198"}}
+- {"qualified_id": "CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-01", "kind": "历史文档补正", "status": "CLOSED_BY_ADOPTED_180_REVIEW", "reopen_when": "有与对应文档补正的来源或范围冲突的可信新证据时重新登记。历史技术待证继续沿各自记录。", "previous_record": {"key": "document_closures/CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [199, 199], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L199"}}
+- {"qualified_id": "CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-02", "kind": "历史文档补正", "status": "CLOSED_BY_ADOPTED_180_REVIEW", "reopen_when": "有与对应文档补正的来源或范围冲突的可信新证据时重新登记。历史技术待证继续沿各自记录。", "previous_record": {"key": "document_closures/CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [200, 200], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L200"}}
+- {"qualified_id": "CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183::R183-01", "kind": "图字段语义及原定位补正", "status": "CLOSED", "reopen_when": "出现可定位的新版本或原字节证据，与所签的三个原边、第六次见证或语义相矛盾。", "previous_record": {"key": "document_closures/CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183::R183-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [201, 201], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L201"}}
+- {"qualified_id": "CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-01", "kind": "历史文档补正", "status": "CLOSED", "reopen_when": "有新固定明细、题设或末色计数使某个具名案例与签署的末色或计数关系冲突。", "previous_record": {"key": "document_closures/CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [202, 202], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L202"}}
+- {"qualified_id": "CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-02", "kind": "历史文档补正", "status": "CLOSED", "reopen_when": "有新定点证据改变三笔任一次的次序、格位或两色赋值，足以改变已签的覆盖结论。", "previous_record": {"key": "document_closures/CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [203, 203], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L203"}}
+- {"qualified_id": "CORE-KERNEL-ERRNO-NAME-LOOKUP-185::R185-01", "kind": "文档补正", "status": "CLOSED", "reopen_when": "与已签署的原处证据、适用范围或取数有冲突的新固定证据", "previous_record": {"key": "document_closures/CORE-KERNEL-ERRNO-NAME-LOOKUP-185::R185-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [204, 204], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L204"}}
+- {"qualified_id": "CORE-KERNEL-BITMAP-COMPLEMENT-186::R186-01", "kind": "文档补正", "status": "CLOSED", "reopen_when": "出现与对应具名签署中所定原对象、行段或消费约束冲突的可信固定证据。", "previous_record": {"key": "document_closures/CORE-KERNEL-BITMAP-COMPLEMENT-186::R186-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [205, 205], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L205"}}
+- {"qualified_id": "CORE-KERNEL-BITMAP-COMPLEMENT-186::R186-02", "kind": "文档补正", "status": "CLOSED", "reopen_when": "出现与对应具名签署中所定原对象、行段或消费约束冲突的可信固定证据。", "previous_record": {"key": "document_closures/CORE-KERNEL-BITMAP-COMPLEMENT-186::R186-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [206, 206], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L206"}}
+- {"qualified_id": "CORE-KERNEL-FAT-ALIAS-CHECKSUM-187::R187-01", "kind": "文档补正", "status": "CLOSED", "reopen_when": "出现与已签文档的来源、六件范围或具名案例核对对象冲突的新固定证据。", "previous_record": {"key": "document_closures/CORE-KERNEL-FAT-ALIAS-CHECKSUM-187::R187-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [207, 207], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L207"}}
+- {"qualified_id": "CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188::R188-01", "kind": "文档补正", "status": "CLOSED", "reopen_when": "有可信固定新证据改变两个消费者的键定义或边取数、实际 13/76/25/0、E09 缺项或受影响边。", "previous_record": {"key": "document_closures/CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188::R188-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [208, 208], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L208"}}
+- {"qualified_id": "CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188::R188-02", "kind": "文档补正", "status": "CLOSED", "reopen_when": "有可信固定新证据改变任一版本原登记或复用记录、原身份行、六类字段或原引用计数。", "previous_record": {"key": "document_closures/CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188::R188-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [209, 209], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L209"}}
+- {"qualified_id": "CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188::R188-03", "kind": "文档补正", "status": "CLOSED", "reopen_when": "有可信固定新证据改变任一历史裁定的原字段、原签署对象或判闭结果，或使其原证据超出签署的适用范围。", "previous_record": {"key": "document_closures/CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188::R188-03", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [210, 210], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L210"}}
+- {"qualified_id": "CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-01", "kind": "文档补正", "status": "CLOSED", "reopen_when": "后续具名独审签闭后，遇与固定证据、消费行段、类型或适用范围相冲突的新证据，按原 ID 重开。", "previous_record": {"key": "document_closures/CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [211, 211], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L211"}}
+- {"qualified_id": "CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-02", "kind": "文档补正", "status": "CLOSED", "reopen_when": "后续具名独审签闭后，遇与固定证据、消费行段、类型或适用范围相冲突的新证据，按原 ID 重开。", "previous_record": {"key": "document_closures/CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [212, 212], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L212"}}
+- {"qualified_id": "CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-03", "kind": "文档补正", "status": "CLOSED", "reopen_when": "后续具名独审签闭后，遇与固定证据、消费行段、类型或适用范围相冲突的新证据，按原 ID 重开。", "previous_record": {"key": "document_closures/CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-03", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [213, 213], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L213"}}
+- {"qualified_id": "CORE-KERNEL-ATA-MULTIPLE-COUNT-191::R191-01", "kind": "文档补正", "status": "CLOSED", "reopen_when": "签闭后如有可信新证据与原出处、用途或范围冲突，依原 ID 重开。", "previous_record": {"key": "document_closures/CORE-KERNEL-ATA-MULTIPLE-COUNT-191::R191-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [214, 214], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L214"}}
+- {"qualified_id": "CORE-KERNEL-ATA-MULTIPLE-COUNT-191::R191-02", "kind": "文档补正", "status": "CLOSED", "reopen_when": "签闭后如有可信新证据与原出处、用途或范围冲突，依原 ID 重开。", "previous_record": {"key": "document_closures/CORE-KERNEL-ATA-MULTIPLE-COUNT-191::R191-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [215, 215], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L215"}}
+- {"qualified_id": "CORE-KERNEL-ATA-TASKFILE-ADDRESS-192::R192-01", "kind": "文档补正", "status": "CLOSED", "reopen_when": "具名签闭后，如有可信新证据表明补正的原件、区间、计数或覆盖范围有异，沿原全 ID 重开。", "previous_record": {"key": "open_document_corrections/CORE-KERNEL-ATA-TASKFILE-ADDRESS-192::R192-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [218, 218], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L218"}, "prior_author_status": "OPEN", "closed_by": "MYOS2-LEAD-002-CODEX-REVIEW-193", "reviewer_task_id": "01a26f9d-59ae-7452-b80a-e823c05e2214", "signature": {"source": "R", "path": "agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md", "commit_short12": "9fd9d54f51f3", "lines": [254, 256], "data": "R192-01 独审签闭段", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md#L254-L256", "original_review_lines": [169, 171], "original_review_sha256_short12": "0769a9790356", "range_sha256_short12": "ecc3bb922be4"}, "adoption": {"source": "R", "path": "agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md", "commit_short12": "9fd9d54f51f3", "lines": [78, 78], "data": "X15 采纳并分别关闭 R192-01 和 R192-02。", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md#L78"}}
+- {"qualified_id": "CORE-KERNEL-ATA-TASKFILE-ADDRESS-192::R192-02", "kind": "文档补正", "status": "CLOSED", "reopen_when": "具名签闭后，如有可信新证据表明补正的原件、区间、计数或覆盖范围有异，沿原全 ID 重开。", "previous_record": {"key": "open_document_corrections/CORE-KERNEL-ATA-TASKFILE-ADDRESS-192::R192-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [219, 219], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L219"}, "prior_author_status": "OPEN", "closed_by": "MYOS2-LEAD-002-CODEX-REVIEW-193", "reviewer_task_id": "01a26f9d-59ae-7452-b80a-e823c05e2214", "signature": {"source": "R", "path": "agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md", "commit_short12": "9fd9d54f51f3", "lines": [258, 258], "data": "R192-02 独审签闭段", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md#L258", "original_review_lines": [173, 173], "original_review_sha256_short12": "0769a9790356", "range_sha256_short12": "ab9486abf189"}, "adoption": {"source": "R", "path": "agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md", "commit_short12": "9fd9d54f51f3", "lines": [78, 78], "data": "X15 采纳并分别关闭 R192-01 和 R192-02。", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md#L78"}}
+
+open_document_corrections:
+- {"qualified_id": "CORE-KERNEL-ATA-FLUSH-CAPABILITY-193::R193-01", "kind": "文档补正", "status": "OPEN", "author_disposition": "CORRECTED_AWAITING_INDEPENDENT_REVIEW", "closed_by": null, "reported_by": "MYOS2-LEAD-002-CODEX-REVIEW-193", "reporter_task_id": "01a26f9d-59ae-7452-b80a-e823c05e2214", "prior_report": {"source": "R", "path": "agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md", "commit_short12": "9fd9d54f51f3", "lines": [264, 266], "data": "具名原退回及核实要求", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md#L264-L266"}, "signed_adoption": {"source": "R", "path": "agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md", "commit_short12": "9fd9d54f51f3", "lines": [78, 78], "data": "X15 采纳 193 两层裁定", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md#L78"}, "contract": {"source": "I", "path": "agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md", "commit_short12": "9fd9d54f51f3", "lines": [608, 620], "data": "本轮补正位置及判闭条件", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L608-L620"}, "correction_locations": [{"id": "Y193-reg", "candidate_path": "facts-and-boundaries.yaml", "lines": [575, 575]}, {"id": "Y193-key", "candidate_path": "facts-and-boundaries.yaml", "lines": [576, 576]}, {"id": "G193-reg", "candidate_path": "kernel-ata-protocol-classification-paths.dot", "lines": [227, 227]}, {"id": "G193-key", "candidate_path": "kernel-ata-protocol-classification-paths.dot", "lines": [228, 228]}, {"id": "E193-reg", "candidate_path": "evidence.md", "lines": [1196, 1196]}, {"id": "E193-f06", "candidate_path": "evidence.md", "lines": [1198, 1198]}], "closure_condition": "具名独审从六处分别取回原用途、旧窗所给内容和新增出处，重得六字及其位移。独立解析固定旧 YAML 与 DOT 四条 CAPACITY 边，比较端点、案序、键序及键的位置。单独从旧证据 L437–438 核回 F06 边与每个键，并复测旧两图版本和字节数，与旧证据表相合后才签闭全 ID。", "reopen_when": "具名签闭后，固定新证据与六处取数、双图的原边或样例键序冲突时，沿原全 ID 重开。"}
+
+inherited_technical_items:
+- {"qualified_id": "CORE-KERNEL-PACKED-BCD-174::U174-01", "kind": "证据缺口", "status": "needs_evidence", "reopen_when": "获得单独授权且有可信固定工具链与产物证据", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/CORE-KERNEL-PACKED-BCD-174::U174-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [222, 222], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L222"}}
+- {"qualified_id": "CORE-KERNEL-PACKED-BCD-174::U174-02", "kind": "分析边界", "status": "needs_evidence", "reopen_when": "另有授权与相应设备、调用场景或扩展域证据", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/CORE-KERNEL-PACKED-BCD-174::U174-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [223, 223], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L223"}}
+- {"qualified_id": "CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01", "kind": "证据缺口", "status": "needs_evidence", "reopen_when": "另有授权且取得可核的固定编译器、选项、诊断和产物。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [224, 224], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L224"}}
+- {"qualified_id": "CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02", "kind": "分析边界", "status": "needs_evidence", "reopen_when": "另获相应范围授权，并给出所涉输入、时区／设备状态或独立证据。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [225, 225], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L225"}}
+- {"qualified_id": "CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-01", "kind": "证据缺口", "status": "needs_evidence", "reopen_when": "获得相应授权及固定工具链、实际构建输入、布局和产物证据。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [226, 226], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L226"}}
+- {"qualified_id": "CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-02", "kind": "分析边界", "status": "needs_evidence", "reopen_when": "另获题外输入或运行研究授权，并提供确切调用、输入范围及相应的工具链或设备证据。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [227, 227], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L227"}}
+- {"qualified_id": "CORE-KERNEL-INTEGER-ROUNDING-177::U177-01", "kind": "证据缺口", "status": "needs_evidence", "reopen_when": "另获相应授权，取得固定编译器、目标、活动选项和可核对的产物。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/CORE-KERNEL-INTEGER-ROUNDING-177::U177-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [228, 228], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L228"}}
+- {"qualified_id": "CORE-KERNEL-INTEGER-ROUNDING-177::U177-02", "kind": "分析边界", "status": "needs_evidence", "reopen_when": "另获明确题外范围或运行授权，并有精确输入、调用场景及相应工具链或设备证据。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/CORE-KERNEL-INTEGER-ROUNDING-177::U177-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [229, 229], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L229"}}
+- {"qualified_id": "MyOS2:178:U178-01", "kind": "证据缺口", "status": "needs_evidence", "reopen_when": "另获具备对应范围的授权，并取得固定编译器/目标/命令行、可追的活动头与宏、ABI 或代码产物记录。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:178:U178-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [230, 230], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L230"}}
+- {"qualified_id": "MyOS2:178:U178-02", "kind": "带符号转换的实现条件", "status": "needs_evidence", "reopen_when": "另获相应核查授权，取得与 U178-01 对应的目标和语言模式，且有明确转换语义或可核的产物及观察记录。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:178:U178-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [231, 231], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L231"}}
+- {"qualified_id": "MyOS2:178:U178-03", "kind": "负有符号右移的实现条件", "status": "needs_evidence", "reopen_when": "另获相应核查授权，并取得固定语言模式/工具链的右移语义或用精确输入得到的可核产物与观察。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:178:U178-03", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [232, 232], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L232"}}
+- {"qualified_id": "MyOS2:178:U178-04", "kind": "分析范围", "status": "needs_evidence", "reopen_when": "另获扩大静态范围或运行的明确授权，并提供实际调用点、输入范围和相应工具链/产物或运行证据。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:178:U178-04", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [233, 233], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L233"}}
+- {"qualified_id": "MyOS2:179:U179-01", "kind": "工具链与 ABI 证据缺口", "status": "needs_evidence", "reopen_when": "取得覆盖相应目标与构建的授权、固定翻译单元／配置／编译器和可核实的活动定义、诊断或产物布局记录。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:179:U179-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [234, 234], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L234"}}
+- {"qualified_id": "MyOS2:179:U179-02", "kind": "题外实参与实际调用边界", "status": "needs_evidence", "reopen_when": "另获覆盖确切调用及输入域的分析许可，或另有运行授权和可核实的调用、镜像／设备及观察记录。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:179:U179-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [235, 235], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L235"}}
+- {"qualified_id": "MyOS2:180:U180-01", "kind": "编译环境与 ABI 证据缺口", "status": "needs_evidence", "reopen_when": "对应授权到位并取得固定目标、活动输入及工具链参数、定义和诊断或产物记录。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:180:U180-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [236, 236], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L236"}}
+- {"qualified_id": "MyOS2:180:U180-02", "kind": "题外值与实际 ELF 处理", "status": "needs_evidence", "reopen_when": "另有分析或运行授权，并取得确定的真实调用、输入对象与处理记录。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:180:U180-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [237, 237], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L237"}}
+- {"qualified_id": "MyOS2:181:U181-01", "kind": "实际翻译、活动头与工具链证据缺口", "status": "needs_evidence", "reopen_when": "取得相应授权以及固定翻译单元、构建配置、编译器和目标标识、实际活动定义，并取得诊断或产物记录。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:181:U181-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [238, 238], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L238"}}
+- {"qualified_id": "MyOS2:181:U181-02", "kind": "真实设备活动与题外输入边界", "status": "needs_evidence", "reopen_when": "另获相应分析或运行范围授权，并得到固定源码与配置、确切调用和实参、对象或设备标识及相应登记、I/O 或受控运行记录。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:181:U181-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [239, 239], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L239"}}
+- {"qualified_id": "MyOS2:182:U182-01", "kind": "实际翻译与 ABI 证据缺口", "status": "needs_evidence", "reopen_when": "取得相应授权与固定翻译单元、实际工具链和选项、预处理活动定义、可核目标 ABI 或产物。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:182:U182-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [240, 240], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L240"}}
+- {"qualified_id": "MyOS2:182:U182-02", "kind": "真实配置读值与入口效果", "status": "needs_evidence", "reopen_when": "另获相应分析或运行许可，并取得指向固定源码和配置的设备身份、各次读数、表状态与确切调用或设备观测。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:182:U182-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [241, 241], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L241"}}
+- {"qualified_id": "MyOS2:183:U183-01", "kind": "活动翻译与 ABI 的技术证据缺口", "status": "needs_evidence", "reopen_when": "另有相应授权，且提供固定翻译单元、实际活动头、工具链与参数、目标字符集和 ABI 的证据或可核产物。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:183:U183-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [242, 242], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L242"}}
+- {"qualified_id": "MyOS2:183:U183-02", "kind": "取码可用性、并发、设备及实际复制效果", "status": "needs_evidence", "reopen_when": "另获相应分析或运行授权，取得固定配置与设备身份、各次取码及可用性、并发时序、实际注册与用户端复制／可观察字节记录。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:183:U183-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [243, 243], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L243"}}
+- {"qualified_id": "MyOS2:184:U184-01", "kind": "活动翻译及 ABI 证据缺口", "status": "needs_evidence", "reopen_when": "取得另行授权与固定本地编译配置、实际选用头、工具链和产物证据。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:184:U184-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [244, 244], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L244"}}
+- {"qualified_id": "MyOS2:184:U184-02", "kind": "实际诊断入口、输入与可见性证据缺口", "status": "needs_evidence", "reopen_when": "另获权限并取得固定构建下的调用入口、分支条件和缓冲内容的可追溯记录。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:184:U184-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [245, 245], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L245"}}
+- {"qualified_id": "MyOS2:184:U184-03", "kind": "映射、显示及并发证据缺口", "status": "needs_evidence", "reopen_when": "另获授权，取得固定对象和设备配置、显示布局、并发调用与观察证据。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:184:U184-03", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [246, 246], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L246"}}
+- {"qualified_id": "MyOS2:185:U185-01", "kind": "活动翻译、配置和 ABI", "status": "needs_evidence", "reopen_when": "另获授权并取得固定构建配置、实际头和宏、编译及 ABI/链接证据。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:185:U185-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [247, 247], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L247"}}
+- {"qualified_id": "MyOS2:185:U185-02", "kind": "调用来源、格式化消费和实际输出", "status": "needs_evidence", "reopen_when": "另获授权后，取得固定活动产物、可追溯调用实参、格式规格、输出边界和真实观察。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:185:U185-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [248, 248], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L248"}}
+- {"qualified_id": "MyOS2:186:U186-01", "kind": "活动翻译、配置和整数类型", "status": "needs_evidence", "reopen_when": "另获授权并拿到已固定工具链、活动宏、预处理和链接证据。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:186:U186-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [249, 249], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L249"}}
+- {"qualified_id": "MyOS2:186:U186-02", "kind": "调用、常量传播和实际路径", "status": "needs_evidence", "reopen_when": "另获授权并取得活动宏、编译器结果、调用条件及产物证据。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:186:U186-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [250, 250], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L250"}}
+- {"qualified_id": "MyOS2:186:U186-03", "kind": "位操作实现及集合运行结果", "status": "needs_evidence", "reopen_when": "另获授权并取得活动位操作实现与可追溯输入、机器观察及输出。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:186:U186-03", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [251, 251], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L251"}}
+- {"qualified_id": "MyOS2:187:U187-01", "kind": "活动翻译、位宽、配置和链接", "status": "needs_evidence", "reopen_when": "另获授权并取得可固定的具体编译配置、预处理和编译链接证据。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:187:U187-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [252, 252], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L252"}}
+- {"qualified_id": "MyOS2:187:U187-02", "kind": "实参别名、槽内存与盘面记录", "status": "needs_evidence", "reopen_when": "另获授权、取得调用前 len 与实际别名，写后逐槽原始字节及可溯盘面观测。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:187:U187-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [253, 253], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L253"}}
+- {"qualified_id": "MyOS2:188:U188-01", "kind": "活动翻译、整数环境和链接产物", "status": "needs_evidence", "reopen_when": "另获授权后取得固定工具链和配置的翻译单元预处理、有效类型与宏、编译诊断、对象与链接符号的对应证据。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:188:U188-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [254, 254], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L254"}}
+- {"qualified_id": "MyOS2:188:U188-02", "kind": "实参识别字及设备容量字段观测", "status": "needs_evidence", "reopen_when": "另获授权后用可追溯运行记录把实际解码的 256 字及对应设备与同一调用的写前、清零写后、回填写后字段值绑定。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:188:U188-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [255, 255], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L255"}}
+- {"qualified_id": "MyOS2:189:U189-01", "kind": "活动配置、活动头、翻译及链接产物", "status": "needs_evidence", "reopen_when": "另获授权且取得同一固定版本和工具链的有效配置、活动头与宏、翻译诊断、对象及链接符号对应证据。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:189:U189-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [256, 256], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L256"}}
+- {"qualified_id": "MyOS2:189:U189-02", "kind": "真实探测路径、源名与目标字节", "status": "needs_evidence", "reopen_when": "另获授权且有可追溯的同次探测条件、实际 i/j 与被选对象、源名称及其长度、目的字段在初始化和复制前后的完整字节，必要时附可见名称。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:189:U189-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [257, 257], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L257"}}
+- {"qualified_id": "MyOS2:190:U190-01", "kind": "活动配置、头文件选择、翻译和链接产物", "status": "needs_evidence", "reopen_when": "另获授权后取得同一源码与工具链的有效可追溯配置、实际编译命令、活动头和宏、翻译诊断、对象与最终链接映射或符号，把它们对应到各具名定义和调用者。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:190:U190-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [258, 258], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L258"}}
+- {"qualified_id": "MyOS2:190:U190-02", "kind": "设备标识、活动调用、命令字段和观测时点", "status": "needs_evidence", "reopen_when": "另获授权后拿到同一设备和调用的标识原字（含 106/117/118/209）、实际选择的 qc 和生效长度，并带关联调用点、重置前／后、写 nbytes 后和提交点的字段值及观测时间，使时序、赋值与设备结果可逐项回对。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:190:U190-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [259, 259], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L259"}}
+- {"qualified_id": "MyOS2:191:U191-01", "kind": "生效构建及装入对象证据", "status": "needs_evidence", "reopen_when": "取得同一固定源与该次构建的可追查配置、编译使用的头和宏、对象与链接或装入身份，足以从对象对回双方具名定义、内联来源和计数赋值位置。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:191:U191-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [260, 260], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L260"}}
+- {"qualified_id": "MyOS2:191:U191-02", "kind": "同一设备的原字、字段变化与消费证据", "status": "needs_evidence", "reopen_when": "取得同一设备标识和观测时间关联的 W47、W59 原字，配置进入和退出的字段值与该次实际写入记录，再对回真实命令和同次传输实际消费者、字段读取时点及扇区数量。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:191:U191-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [261, 261], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L261"}}
+- {"qualified_id": "MyOS2:192:U192-01", "kind": "构建与实际装入对象待证", "status": "needs_evidence", "reopen_when": "取得与固定源对应的一次构建的实际配置、编译所选头与宏、对象及链接或装入证据，能把使用的解码与字段逐项对回。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:192:U192-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [262, 262], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L262"}}
+- {"qualified_id": "MyOS2:192:U192-02", "kind": "同一命令和设备的任务文件及消费者待证", "status": "needs_evidence", "reopen_when": "取得带同一设备、命令 ID 与时间关联的任务文件原输入、入段 HOB 旧值、高位条件与样本，以及此次解码的真实消费者、时点和关联结果。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "inherited_technical_items/MyOS2:192:U192-02", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [263, 263], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L263"}}
+- {"qualified_id": "MyOS2:193:U193-01", "kind": "固定配置路径与实际装入对象待证", "status": "needs_evidence", "reopen_when": "可取得与固定源对应的装入对象，以及同一设备同次配置的 IDENTIFY 字和前后 flags 的既有证据，足以判断该设备经过哪一条配置路径。", "blocks_static_work": false, "blocks_runtime_claims": true, "previous_record": {"key": "new_technical_gaps/MyOS2:193:U193-01", "source": "D193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml", "commit_short12": "6d5a42f56122", "lines": [266, 266], "data": "原全 ID、状态、出处和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/deferred-findings.yaml#L266"}}
+
+new_technical_gaps:
+- {"qualified_id": "MyOS2:194:U194-01", "kind": "实际分支输入和源码被调者待证", "status": "needs_evidence", "premises": "固定源码的字段读法、分类条件与分支。", "known": "八个合同普通值及源码具名赋值链可以追到两个被调名。", "unknown": "一次实际到达 myos_ata_qc_issue 的 qc->tf.protocol 与所选被调者。", "impact": "只有装入对象、同次协议值及去向关联齐备才能确认一次实际分派。", "blocks_static_work": false, "blocks_runtime_claims": true, "reopen_when": "取得能与固定源码相对应的装入对象，以及同一命令在 myos_ata_qc_issue 分支处的协议值和分支去向的既有关联记录。", "source_refs": [{"source": "I", "path": "agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md", "commit_short12": "9fd9d54f51f3", "lines": [676, 676], "data": "新技术待证全 ID 和重开条件", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L676"}, {"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [507, 515], "data": "所指源码分支和被调名", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L507-L515"}]}

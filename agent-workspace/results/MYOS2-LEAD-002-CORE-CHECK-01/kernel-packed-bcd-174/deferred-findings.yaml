@@ -1,0 +1,84 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-PACKED-BCD-174
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-02'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+status: final
+open_questions: []
+phase: 2
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-34
+author_instance_id: 01a23590-9951-73b0-94e8-20bd5c556891
+author_role: 第174批后台作者
+publisher_designated: MYOS2-A-X14
+client_selected_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+record_type: kernel_packed_bcd_deferred_findings
+evidence_class: 本批补正状态与证据边界
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/244-kernel-packed-bcd-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173-review.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+- mykernel/include/linux/kernel/bcd.h
+- mykernel/lib/bcd.c
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+D00:
+- R173-01
+new_D00: []
+closed_by_author: []
+owner_decisions_requested_now: []
+predecessor_items:
+- qualified_id: CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01
+  source_ref:
+    commit_short12: 9f88faad1f52
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173-review.md
+    physical_lines:
+    - 244
+    - 269
+  status: CORRECTION_SUBMITTED_PENDING_INDEPENDENT_REVIEW
+  scope: 双图十五处类型及两处局部守卫
+  supersedes:
+  - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+  - agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+  blocks_ordinary_bcd_topics: false
+  formal_resolution: PENDING_INDEPENDENT_REVIEW_AND_MAINLINE
+evidence_boundaries:
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-01
+  kind: 证据缺口
+  status: needs_evidence
+  source_ref:
+    commit_short12: a039d9803ade
+    path: mykernel/include/linux/kernel/bcd.h
+    locators_174:
+    - E01
+    - E02
+    - O05
+    - O06
+  premises: 固定文本和 244 给定的普通类型、位宽与稳定值
+  unknown: 实际活动头、编译器常量探针选择、诊断、产物符号与链接行为
+  impact: 两候选与有界数值仍可从源码分别消费
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 获得单独授权且有可信固定工具链与产物证据
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-02
+  kind: 分析边界
+  status: needs_evidence
+  source_ref:
+    commit_short12: cdd563294349
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+    physical_lines:
+    - 55
+    - 61
+  premises: BCD 字节合法与值域只按本批模型判定；三个非法样例只供谓词
+  unknown: 实际 RTC 采样、模式、时间及日历字段有效性；越域与副作用输入行为
+  impact: BCD 数值结论不授权对设备或有副作用的实参外推
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另有授权与相应设备、调用场景或扩展域证据
+full_local_P9: NOT_RUN
+runtime: NOT_RUN

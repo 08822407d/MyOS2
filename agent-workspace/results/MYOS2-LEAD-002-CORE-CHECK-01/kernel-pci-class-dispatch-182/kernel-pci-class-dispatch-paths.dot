@@ -1,0 +1,268 @@
+/*
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-PCI-CLASS-DISPATCH-182
+record_type: bounded_pci_directed_paths
+evidence_class: 源定义、给定数据、控制顺序与独立数值对照
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-42
+author_task_id: 01a268e0-ba91-7372-9b1c-cea516557d67
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+publication_status: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+phase: 2
+read_channel: 专用检出中的固定 Git 对象与本机作者原记录。远端基线取 GitHub GET 留存。
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/252-kernel-pci-class-dispatch-contract.md
+- mykernel/init/main.c
+- mykernel/arch/x86_64/myos/MineOS_PCI.c
+- mykernel/arch/x86_64/myos/MineOS_PCI.h
+- mykernel/include/linux/device/pci_ids.h
+- mykernel/drivers/pci/pci_ids.c
+- mykernel/include/uapi/asm-generic/pci_regs.h
+- mykernel/drivers/pci/probe.c
+- mykernel/include/linux/device/pci.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+input_identities:
+  G01:
+    path: agent-workspace/lead/MYOS2-LEAD-002/252-kernel-pci-class-dispatch-contract.md
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 09e2f34ac907
+    blob_short12: c52b3fdee126
+    physical_lines:
+    - - 278
+      - 297
+    symbols_or_role: 八例固定输入、两路及图关系
+  J:
+    path: mykernel/init/main.c
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 06a900f8d509
+    physical_lines:
+    - - 261
+      - 261
+    - - 270
+      - 289
+    symbols_or_role: kernel_init；scan_PCI_devices 声明、调用及相邻顺序
+  M:
+    path: mykernel/arch/x86_64/myos/MineOS_PCI.c
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 94adb94f7e6f
+    physical_lines:
+    - - 39
+      - 46
+    - - 57
+      - 85
+    - - 176
+      - 179
+    - - 183
+      - 219
+    symbols_or_role: Read_PCI_Config、analysis_PCI_Config、scan_PCI_devices
+  H:
+    path: mykernel/arch/x86_64/myos/MineOS_PCI.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 2196214e9d7c
+    physical_lines:
+    - - 16
+      - 35
+    - - 69
+      - 73
+    symbols_or_role: PCI_Header_00；Read_PCI_Config 与 analysis_PCI_Config
+  I:
+    path: mykernel/include/linux/device/pci_ids.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 337d6cd98111
+    physical_lines:
+    - - 10
+      - 161
+    symbols_or_role: pci_ids_s、pci_idnames 声明及表中全部常量
+  T:
+    path: mykernel/drivers/pci/pci_ids.c
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 49bf00cecb6a
+    physical_lines:
+    - - 1
+      - 141
+    symbols_or_role: PCI_ID_NAME；pci_idnames 全初始化
+  R:
+    path: mykernel/include/uapi/asm-generic/pci_regs.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: c94ea649681d
+    physical_lines:
+    - - 38
+      - 39
+    - - 71
+      - 74
+    symbols_or_role: PCI_VENDOR_ID、PCI_DEVICE_ID、PCI_CLASS_REVISION 偏移
+  G:
+    path: mykernel/drivers/pci/probe.c
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: e808a2e9aa98
+    physical_lines:
+    - - 80
+      - 85
+    - - 111
+      - 115
+    - - 147
+      - 150
+    symbols_or_role: pci_class、pci_setup_device
+  D:
+    path: mykernel/include/linux/device/pci.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: ea7f708f9879
+    physical_lines:
+    - - 500
+      - 516
+    symbols_or_role: pci_dev::class、pci_dev::revision
+  Y:
+    path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 101d49bbd30f
+    physical_lines:
+    - - 11
+      - 11
+    - - 13
+      - 19
+    symbols_or_role: u8、u16、u32 候选别名
+  N:
+    path: mykernel/include/uapi/asm-generic/int-ll64.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 14802a5ae5f4
+    physical_lines:
+    - - 14
+      - 14
+    - - 20
+      - 27
+    symbols_or_role: __u8、__u16、__u32 候选底层类型
+status: final
+open_questions:
+- 真实设备、活动翻译单元及调用效果待证，图止于指定赋值和调用点。
+full_local_P9: NOT_RUN
+project_runtime: NOT_RUN
+runtime:
+  preprocessing: NOT_RUN
+  project_programs: NOT_RUN
+  project_scripts: NOT_RUN
+  compilation: NOT_RUN
+  link: NOT_RUN
+  Graphviz: NOT_RUN
+  device_io: NOT_RUN
+  virtual_machine: NOT_RUN
+  bare_metal: NOT_RUN
+  project_runtime: NOT_RUN
+  full_local_P9: NOT_RUN
+*/
+digraph pci_class_dispatch {
+  rankdir=LR;
+  // NODES
+  "j.init" [label="kernel_init", kind="function"];
+  "m.scan" [label="scan_PCI_devices", kind="function"];
+  "m.read_cfg" [label="Read_PCI_Config", kind="function"];
+  "m.v" [label="V：枚举首次 ID 字", kind="input"];
+  "m.guard" [label="V 的低半字筛选", kind="guard"];
+  "m.next" [label="继续下一候选", kind="control"];
+  "m.object" [label="候选头对象", kind="object"];
+  "m.analysis" [label="analysis_PCI_Config", kind="function"];
+  "m.vh" [label="VH：头的另一次 ID 字", kind="input"];
+  "m.id_fields" [label="VendorID 与 DeviceID", kind="assignment"];
+  "m.h" [label="Hword：头的类别字", kind="input"];
+  "m.h_fields" [label="RevisionID、ProgIF、SubClass、ClassCode", kind="assignment"];
+  "m.return" [label="头分析正常返回", kind="boundary"];
+  "m.s" [label="S：扫描器另读类别字", kind="input"];
+  "m.key" [label="CCSCPIF 查表键", kind="value"];
+  "m.revdropped" [label="丢弃的 S 低八位", kind="value"];
+  "t.constants" [label="PCI 类别常量", kind="definition"];
+  "t.table" [label="pci_idnames 有序表", kind="table"];
+  "t.index" [label="零基索引与步进", kind="control"];
+  "t.end_guard" [label="表项 class != 0xFFFFFF", kind="guard"];
+  "t.equal" [label="CCSCPIF == idname->class", kind="guard"];
+  "t.stop" [label="结束本次查表", kind="boundary"];
+  "m.name" [label="devtype_name 写入", kind="assignment"];
+  "m.nv_pred" [label="完整 NVM I/O 相等条件", kind="guard"];
+  "m.nv_call" [label="NVMe_init(PCI_HDR)", kind="call_site"];
+  "m.xh_pred" [label="完整 XHCI 相等条件", kind="guard"];
+  "m.xh_call" [label="XHCI_init(PCI_HDR)", kind="call_site"];
+  "g.setup" [label="pci_setup_device", kind="function"];
+  "g.helper" [label="pci_class", kind="function"];
+  "g.read" [label="pci_read_config_dword", kind="call_site"];
+  "g.word" [label="Gword：通用路径题给输出字", kind="input"];
+  "g.fields" [label="pci_dev 的 revision 与 class", kind="assignment"];
+  "p04.same" [label="P04：Gword 取与 Hword 相同的给定值", kind="comparison"];
+  "p05.first" [label="P05 第一次写名 USB", kind="case_assignment"];
+  "p05.second" [label="P05 第二次写名 USB UHCI", kind="case_assignment"];
+  "p06.first" [label="P06 第一次写名 IPMI", kind="case_assignment"];
+  "p06.second" [label="P06 第二次写名 IPMI SMIC", kind="case_assignment"];
+  "p08.sentinel" [label="P08：类别键等于终止行", kind="case_guard"];
+  // EDGES
+  "j.init" -> "m.scan" [id="launch.scan", kind="call", condition="kernel_init 走到 J L288", value_expr="scan_PCI_devices()", evidence_keys="E01 O01"];
+  "m.scan" -> "m.read_cfg" [id="read.V", kind="call", condition="到达候选枚举 M L193", value_expr="以 PCI_VENDOR_ID = 0x00 读取同一 BDF", evidence_keys="E02 O02 O06"];
+  "m.read_cfg" -> "m.v" [id="return.V", kind="data", condition="候选首次 ID 读取", value_expr="返回题给 V", evidence_keys="G01 E02 O02"];
+  "m.v" -> "m.guard" [id="id.guard", kind="data", condition="本候选取得 V", value_expr="V & 0xffff", evidence_keys="E02"];
+  "m.guard" -> "m.next" [id="id.reject", kind="control", condition="(V & 0xffff) == 0xffff", value_expr="continue；P01 在此停止", evidence_keys="G01 E02"];
+  "m.guard" -> "m.object" [id="id.accept", kind="control", condition="(V & 0xffff) != 0xffff", value_expr="M L197 取得有效头对象，继续本候选", evidence_keys="G01 E02 E03"];
+  "m.object" -> "m.analysis" [id="analysis.call", kind="call", condition="候选通过 V 首筛选", value_expr="analysis_PCI_Config(PCI_HDR, bus, device, function)", evidence_keys="E02 E03 O02 O03"];
+  "m.analysis" -> "m.read_cfg" [id="read.VH", kind="call", condition="头分析读取独立 ID 字", value_expr="offset 0x00（M L70）", evidence_keys="E04 O02 O06"];
+  "m.read_cfg" -> "m.vh" [id="return.VH", kind="data", condition="头分析的 ID 读取", value_expr="返回题给 VH", evidence_keys="G01 E04 O02"];
+  "m.vh" -> "m.id_fields" [id="analysis.id_fields", kind="data", condition="M L71–72", value_expr="VendorID=VH & 0xffff；DeviceID=(VH >> 16) & 0xffff", evidence_keys="E04 O03"];
+  "m.id_fields" -> "m.h" [id="analysis.next_class_read", kind="control", condition="头分析继续，期间经过其他读取", value_expr="所选 ID 赋值在所选 Hword 读取之前", evidence_keys="E04 E05 O02"];
+  "m.analysis" -> "m.read_cfg" [id="read.H", kind="call", condition="头分析读取类别字", value_expr="offset 0x08（M L80）", evidence_keys="E05 O02 O06"];
+  "m.read_cfg" -> "m.h" [id="return.H", kind="data", condition="头分析的类别字读取", value_expr="返回题给 Hword", evidence_keys="G01 E05 O02"];
+  "m.h" -> "m.h_fields" [id="analysis.class_fields", kind="data", condition="M L81–84", value_expr="将 Hword 的低到高四个数值字节分别存入头成员", evidence_keys="E05 O03 O08 O09"];
+  "m.h_fields" -> "m.return" [id="analysis.exit", kind="control", condition="其余操作依模型前提正常经过", value_expr="分析返回，头字段来源保留为 Hword", evidence_keys="G01 E05 O02"];
+  "m.return" -> "m.read_cfg" [id="read.S", kind="call", condition="头分析已正常返回", value_expr="offset PCI_CLASS_REVISION（M L200）", evidence_keys="G01 E03 E12"];
+  "m.read_cfg" -> "m.s" [id="return.S", kind="data", condition="扫描器的独立类别字读取", value_expr="返回题给 S", evidence_keys="G01 E03 E12"];
+  "m.s" -> "m.key" [id="decode.S", kind="data", condition="M L200", value_expr="CCSCPIF=S >> 8", evidence_keys="E03 E12"];
+  "m.s" -> "m.revdropped" [id="discard.S", kind="data", condition="M L200 的右移舍弃低八位", value_expr="按题给数值记录 S % 256", evidence_keys="G01 E03 E12"];
+  "t.constants" -> "t.table" [id="table.define", kind="data", condition="固定 I 的类值与 T 的初始项逐项配对", value_expr="PCI_ID_NAME(class, name)", evidence_keys="E08 O04 O05"];
+  "m.key" -> "t.index" [id="table.begin", kind="control", condition="键已生成", value_expr="idname_idx=0", evidence_keys="E03 E09"];
+  "t.index" -> "t.end_guard" [id="table.index_guard", kind="control", condition="每轮先读取并检查当前表项的类别", value_expr="idname=&pci_idnames[idname_idx]", evidence_keys="E09 O05"];
+  "t.table" -> "t.end_guard" [id="table.guard_class", kind="data", condition="按当前索引", value_expr="idname->class 供先行终止检查", evidence_keys="E09 O05"];
+  "t.end_guard" -> "t.stop" [id="table.stop", kind="control", condition="idname->class == 0xFFFFFF", value_expr="跳出 while，终止行不进入普通比较", evidence_keys="E09 O05"];
+  "t.end_guard" -> "t.equal" [id="table.body", kind="control", condition="idname->class != 0xFFFFFF", value_expr="进入普通等值比较", evidence_keys="E09"];
+  "m.key" -> "t.equal" [id="table.key", kind="data", condition="已进入普通体", value_expr="将 CCSCPIF 与本项完整值比较", evidence_keys="E09"];
+  "t.equal" -> "t.index" [id="table.miss", kind="control", condition="普通表项且 CCSCPIF != idname->class", value_expr="没有赋名，执行 idname_idx++", evidence_keys="E09 E11"];
+  "t.equal" -> "m.name" [id="table.write", kind="control", condition="普通表项且 CCSCPIF == idname->class", value_expr="PCI_HDR->devtype_name=idname->name", evidence_keys="E09 E10 O03"];
+  "t.table" -> "m.name" [id="table.name_value", kind="data", condition="普通命中", value_expr="取本条目的 name", evidence_keys="E08 E10 O05"];
+  "m.name" -> "m.nv_pred" [id="dispatch.nv_test", kind="control", condition="普通命中且写名执行后", value_expr="CCSCPIF == PCI_CLASS_STORAGE_NVM_IO (0x010802)", evidence_keys="E10 O04"];
+  "m.nv_pred" -> "m.nv_call" [id="dispatch.nv_call", kind="call", condition="普通命中且 CCSCPIF == 0x010802", value_expr="NVMe_init(PCI_HDR)", evidence_keys="E09 E10 O04"];
+  "m.nv_pred" -> "m.xh_pred" [id="dispatch.nv_skip", kind="control", condition="普通命中且 CCSCPIF != 0x010802", value_expr="继续判断 XHCI 条件", evidence_keys="E10 E11 O04"];
+  "m.nv_call" -> "m.xh_pred" [id="dispatch.xh_after_nv", kind="control", condition="NVMe 入口按题设正常返回", value_expr="继续判断第二个独立 if", evidence_keys="G01 E10 E11"];
+  "m.xh_pred" -> "m.xh_call" [id="dispatch.xh_call", kind="call", condition="普通命中且 CCSCPIF == 0x0c0330", value_expr="XHCI_init(PCI_HDR)", evidence_keys="E09 E11 O04"];
+  "m.xh_pred" -> "t.index" [id="dispatch.xh_skip", kind="control", condition="普通命中且 CCSCPIF != 0x0c0330", value_expr="idname_idx++", evidence_keys="E11 O04"];
+  "m.xh_call" -> "t.index" [id="dispatch.xh_step", kind="control", condition="XHCI 入口按题设正常返回", value_expr="idname_idx++", evidence_keys="G01 E11"];
+  "g.setup" -> "g.helper" [id="generic.call", kind="call", condition="pci_setup_device 执行到 G L147", value_expr="pci_class(dev)", evidence_keys="E07 O10"];
+  "g.helper" -> "g.read" [id="generic.read", kind="call", condition="pci_class 执行到 G L83", value_expr="pci_read_config_dword(dev, PCI_CLASS_REVISION, &class)", evidence_keys="E06 E12"];
+  "g.read" -> "g.word" [id="generic.output", kind="data", condition="题设输出实参被写为 Gword", value_expr="helper 读得并返回完整字", evidence_keys="G01 E06"];
+  "g.word" -> "g.fields" [id="generic.assign", kind="data", condition="G L147 返回后", value_expr="dev->revision=Gword & 0xff；dev->class=Gword >> 8", evidence_keys="E06 E07 O07 O08 O09"];
+  "m.h_fields" -> "g.fields" [id="compare.g_h", kind="model_comparison", condition="给定 Hword 与独立 Gword 数值相同", value_expr="G revision 对 M RevisionID；G class 对 M 三高字节加权", evidence_keys="G01 E05 E07 O07"];
+  "m.h" -> "p04.same" [id="p04.same_word", kind="model_comparison", condition="P04 使用同一给定值", value_expr="Hword=Gword=0x01080211", evidence_keys="G01 E05 E06 E07"];
+  "p04.same" -> "g.word" [id="p04.to_generic", kind="model_comparison", condition="P04 独立 G 路的输出条件", value_expr="Gword=0x01080211；G class=0x010802，revision=0x11", evidence_keys="G01 E06 E07 O07"];
+  "m.s" -> "m.key" [id="p04.separate_read", kind="data", condition="P04；头分析已返回且 S=0x0c033022", value_expr="S >> 8 = 0x0c0330；舍弃 0x22", evidence_keys="G01 E03 E12"];
+  "m.xh_pred" -> "m.xh_call" [id="p04.xh_call", kind="call", condition="P04；S 的键匹配 T L106 且等于 0x0c0330", value_expr="M L214 到达 XHCI_init 一次；NVMe 入口零次", evidence_keys="G01 E09 E10 E11 O04 O05"];
+  "m.name" -> "p05.first" [id="p05.first_write", kind="data", condition="P05；键 0x0c0300，索引 73，T L102", value_expr="devtype_name=USB", evidence_keys="G01 E09 E10 O04 O05"];
+  "p05.first" -> "p05.second" [id="p05.step", kind="control", condition="P05；首写结束，L217 从 73 增到 74，T L103 同值", value_expr="第二次进入名称赋值", evidence_keys="G01 E09 E10 E11 O04 O05"];
+  "m.name" -> "p05.second" [id="p05.second_write", kind="data", condition="P05；键 0x0c0300，索引 74，T L103", value_expr="devtype_name=USB UHCI；循环内最后一次写名", evidence_keys="G01 E09 E10 E11 O04 O05"];
+  "m.name" -> "p06.first" [id="p06.first_write", kind="data", condition="P06；键 0x0c0700，索引 81，T L110", value_expr="devtype_name=IPMI", evidence_keys="G01 E09 E10 O04 O05"];
+  "p06.first" -> "p06.second" [id="p06.step", kind="control", condition="P06；首写后索引从 81 增到 82，T L111 同值", value_expr="第二次进入名称赋值", evidence_keys="G01 E09 E10 E11 O04 O05"];
+  "m.name" -> "p06.second" [id="p06.second_write", kind="data", condition="P06；键 0x0c0700，索引 82，T L111", value_expr="devtype_name=IPMI SMIC；循环内最后一次写名", evidence_keys="G01 E09 E10 E11 O04 O05"];
+  "t.end_guard" -> "p08.sentinel" [id="p08.sentinel_guard", kind="control", condition="P08；索引 97，T L140，idname->class == 0xFFFFFF", value_expr="CCSCPIF=0xffffff；while 条件为假，跳过普通比较和名称写入", evidence_keys="G01 E03 E09 O05"];
+  "p08.sentinel" -> "t.stop" [id="p08.exit", kind="control", condition="P08 终止行守卫为假", value_expr="本候选没有写 Undefined，两个入口次数为 0", evidence_keys="G01 E09 E10 E11 O05"];
+}

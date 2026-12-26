@@ -1,0 +1,562 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175
+record_type: rtc_calendar_fields_deferred_findings
+evidence_class: 174 固定原件的补录与 175 分析边界
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-02'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+phase: 2
+source_pin_short12: a039d9803ade
+lead_release_short12: 1f892c961e2c
+exec_parent_short12: b1399c949365
+direct_master_short12: e8e60cd19540
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-35
+author_instance_id: 01a235ba-0fb1-7d93-a5eb-d3a5dfae9a76
+author_agent_path: /root/author_175
+publisher_designated: MYOS2-A-X14
+client_selected_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+backend_attestation: UNATTESTED
+read_channel: 隔离副本的固定本地 Git 对象。本人采集的 Git/GitHub CLI 只读 API 原页及 174 留存 API 原件
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/245-kernel-rtc-calendar-fields-contract.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PACKED-BCD-174-review.md
+- mykernel/debug/panic.c
+- mykernel/drivers/rtc/lib.c
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/linux/kernel/bcd.h
+- mykernel/include/linux/kernel/math64.h
+- mykernel/include/linux/kernel/rtc.h
+- mykernel/include/linux/kernel/time_type_declaration.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- mykernel/include/uapi/linux/rtc.h
+- mykernel/lib/bcd.c
+- mykernel/scripts/options_flags.cmake
+- mykernel/time/time_type_declaration.h
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/MANIFEST.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/deferred-findings.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/evidence.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/facts-and-boundaries.yaml
+- agent-workspace/lead/MYOS2-LEAD-002/244-kernel-packed-bcd-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+input_identities:
+- path: agent-workspace/lead/MYOS2-LEAD-002/245-kernel-rtc-calendar-fields-contract.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 1f892c961e2c
+  blob_short12: 84a88ebb67ff
+  source_eof_lines: 255
+- path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: 1cd9d0d67812
+  blob_short12: 67436182e088
+  source_eof_lines: 6482
+- path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: 1cd9d0d67812
+  blob_short12: eccc04d24dc0
+  source_eof_lines: 398
+- path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PACKED-BCD-174-review.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 1f892c961e2c
+  blob_short12: 0adca1c82aec
+  source_eof_lines: 413
+- path: mykernel/debug/panic.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 2e9d5b195559
+  source_eof_lines: 214
+- path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+- path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 101d49bbd30f
+  source_eof_lines: 42
+- path: mykernel/include/linux/kernel/bcd.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: bd6628b4b74c
+  source_eof_lines: 26
+- path: mykernel/include/linux/kernel/math64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 597ff38492e5
+  source_eof_lines: 319
+- path: mykernel/include/linux/kernel/rtc.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 3a509442e3e7
+  source_eof_lines: 264
+- path: mykernel/include/linux/kernel/time_type_declaration.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: d00774717c6c
+  source_eof_lines: 1
+- path: mykernel/include/uapi/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 14802a5ae5f4
+  source_eof_lines: 39
+- path: mykernel/include/uapi/linux/rtc.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 193dee902701
+  source_eof_lines: 152
+- path: mykernel/lib/bcd.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 34d7c90a9361
+  source_eof_lines: 11
+- path: mykernel/scripts/options_flags.cmake
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 6019436417ad
+  source_eof_lines: 85
+- path: mykernel/time/time_type_declaration.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 6e3f96d148ec
+  source_eof_lines: 41
+- path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/MANIFEST.md
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: b1399c949365
+  blob_short12: 9b070f41adbf
+  source_eof_lines: 271
+- path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/deferred-findings.yaml
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: b1399c949365
+  blob_short12: c81b9a45724b
+  source_eof_lines: 84
+- path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/evidence.md
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: b1399c949365
+  blob_short12: f72e71770127
+  source_eof_lines: 481
+- path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/facts-and-boundaries.yaml
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: b1399c949365
+  blob_short12: f5d096a1b3f5
+  source_eof_lines: 3084
+- path: agent-workspace/lead/MYOS2-LEAD-002/244-kernel-packed-bcd-contract.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: cdd563294349
+  blob_short12: 9b289dcf8025
+  source_eof_lines: 70
+- path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173-review.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: cdd563294349
+  blob_short12: a4396779acd4
+  source_eof_lines: 287
+- path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: cdd563294349
+  blob_short12: f50c9a10ec95
+  source_eof_lines: 155
+- path: mykernel/debug/panic.c
+  branch: master
+  commit_short12: e8e60cd19540
+  blob_short12: a66882bf491d
+  source_eof_lines: 214
+- path: mykernel/scripts/options_flags.cmake
+  branch: master
+  commit_short12: e8e60cd19540
+  blob_short12: 69f129d529fe
+  source_eof_lines: 79
+branch_canary_ref:
+  O15: MyOS2:175:O15
+  O16: MyOS2:175:O16
+  O17: MyOS2:175:O17
+  O18: MyOS2:175:O18
+status: final
+open_questions:
+- R174-01 补录由 175 独审判定、X14 采纳。
+- 实际 C 工具链对余数指针形参的诊断、接受状态和产物待证。
+- 真实 RTC、时区、负秒和全域年代映射在此包模型之外。
+full_local_P9: NOT_RUN
+runtime: NOT_RUN
+corrections_174:
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::R174-01
+  kind: 报告勘误／逐件来源补录
+  status: CORRECTION_SUBMITTED_PENDING_INDEPENDENT_REVIEW
+  disposition: 补录源头。175 独审判定并交 X14 采纳
+  supersedes: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/deferred-findings.yaml
+  supersedes_ref:
+    source_domain: MyOS2
+    batch: 174
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/deferred-findings.yaml
+    branch: claude/dazzling-cori-q0dnyt
+    commit_short12: b1399c949365
+    blob_short12: c81b9a45724b
+    source_eof_lines: 84
+    bytes: 3411
+    lf_count: 84
+    tab_count: 0
+    leading_tab_lines: 0
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: 398b6196d06c
+    original_inputs_read_lines:
+    - 22
+    - 29
+    original_locator_use_lines:
+    - 54
+    - 61
+    original_U174_01_lines:
+    - 51
+    - 67
+  inherited_scope: 仅补旧待证件的输入路径及定位表。U174-01/02 文本和证据范围沿用，数值与图依 174 既有有界裁定消费。
+  inherited_evidence_boundaries:
+  - qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-01
+    kind: 证据缺口
+    status: needs_evidence
+    source_ref:
+      commit_short12: a039d9803ade
+      path: mykernel/include/linux/kernel/bcd.h
+      locators_174:
+      - E01
+      - E02
+      - O05
+      - O06
+    premises: 固定文本和 244 给定的普通类型、位宽与稳定值
+    unknown: 实际活动头、编译器常量探针选择、诊断、产物符号与链接行为
+    impact: 两候选与有界数值仍可从源码分别消费
+    blocks_static_work: false
+    blocks_runtime_claims: true
+    reopen_when: 获得单独授权且有可信固定工具链与产物证据
+  - qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-02
+    kind: 分析边界
+    status: needs_evidence
+    source_ref:
+      commit_short12: cdd563294349
+      path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+      physical_lines:
+      - 55
+      - 61
+    premises: BCD 字节合法与值域只按本批模型判定；三个非法样例只供谓词
+    unknown: 实际 RTC 采样、模式、时间及日历字段有效性；越域与副作用输入行为
+    impact: BCD 数值结论不授权对设备或有副作用的实参外推
+    blocks_static_work: false
+    blocks_runtime_claims: true
+    reopen_when: 另有授权与相应设备、调用场景或扩展域证据
+  effective_inputs_read_174:
+  - path: agent-workspace/lead/MYOS2-LEAD-002/244-kernel-packed-bcd-contract.md
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: cdd563294349
+    blob_short12: 9b289dcf8025
+    source_eof_lines: 70
+    source_domain: MyOS2
+    scope_batch: 174
+    original_header_line: 23
+  - path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173-review.md
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: cdd563294349
+    blob_short12: a4396779acd4
+    source_eof_lines: 287
+    source_domain: MyOS2
+    scope_batch: 174
+    original_header_line: 24
+  - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/facts-and-boundaries.yaml
+    branch: claude/dazzling-cori-q0dnyt
+    commit_short12: 1cd9d0d67812
+    blob_short12: 67436182e088
+    source_eof_lines: 6482
+    source_domain: MyOS2
+    scope_batch: 174
+    original_header_line: 25
+  - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-endian-arith-arrays-173/kernel-endian-arith-arrays-paths.dot
+    branch: claude/dazzling-cori-q0dnyt
+    commit_short12: 1cd9d0d67812
+    blob_short12: eccc04d24dc0
+    source_eof_lines: 398
+    source_domain: MyOS2
+    scope_batch: 174
+    original_header_line: 26
+  - path: mykernel/include/linux/kernel/bcd.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: bd6628b4b74c
+    source_eof_lines: 26
+    source_domain: MyOS2
+    scope_batch: 174
+    original_header_line: 27
+  - path: mykernel/lib/bcd.c
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 34d7c90a9361
+    source_eof_lines: 11
+    source_domain: MyOS2
+    scope_batch: 174
+    original_header_line: 28
+  - path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: cdd563294349
+    blob_short12: f50c9a10ec95
+    source_eof_lines: 155
+    source_domain: MyOS2
+    scope_batch: 174
+    original_header_line: 29
+  - path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 101d49bbd30f
+    source_eof_lines: 42
+    source_domain: MyOS2
+    scope_batch: 174
+    added_for_locator: O05
+  - path: mykernel/include/uapi/asm-generic/int-ll64.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 14802a5ae5f4
+    source_eof_lines: 39
+    source_domain: MyOS2
+    scope_batch: 174
+    added_for_locator: O06
+  locator_map_174:
+  - source_domain: MyOS2
+    batch: 174
+    id: E01
+    qualified_id: MyOS2:174:E01
+    evidence_kind: P2_DEFINITION_WINDOW
+    path: mykernel/include/linux/kernel/bcd.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: bd6628b4b74c
+    source_eof_lines: 26
+    symbol: bcd2bin
+    physical_lines:
+    - 8
+    - 9
+    supports: 解码入口以 u8 转型作常量探针。候选是常量解码与函数解码。
+    bytes: 77
+    lf_count: 2
+    tab_count: 11
+    leading_tab_lines: 2
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: 1de36e738a08
+    facts_entry_line: 2428
+    evidence_quote_lines:
+    - 58
+    - 59
+    facts_consumer_lines:
+    - 3055
+    - 3062
+    deferred_use_lines:
+    - 54
+    - 61
+    definition_lines:
+    - 7
+    - 10
+  - source_domain: MyOS2
+    batch: 174
+    id: E02
+    qualified_id: MyOS2:174:E02
+    evidence_kind: P2_DEFINITION_WINDOW
+    path: mykernel/include/linux/kernel/bcd.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: bd6628b4b74c
+    source_eof_lines: 26
+    symbol: bin2bcd
+    physical_lines:
+    - 13
+    - 14
+    supports: 编码入口以 u8 转型作常量探针。候选是常量编码与函数编码。
+    bytes: 77
+    lf_count: 2
+    tab_count: 11
+    leading_tab_lines: 2
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: 9c56406cee7d
+    facts_entry_line: 2448
+    evidence_quote_lines:
+    - 70
+    - 71
+    facts_consumer_lines:
+    - 3055
+    - 3062
+    deferred_use_lines:
+    - 54
+    - 61
+    definition_lines:
+    - 12
+    - 15
+  - source_domain: MyOS2
+    batch: 174
+    id: O05
+    qualified_id: MyOS2:174:O05
+    evidence_kind: ORDINARY_LOCATION
+    path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 101d49bbd30f
+    source_eof_lines: 42
+    symbol: u8
+    physical_lines:
+    - 11
+    - 15
+    supports: 内核 L15 将 u8 定义为 __u8。
+    bytes: 100
+    lf_count: 5
+    tab_count: 7
+    leading_tab_lines: 3
+    starts_with_lf: false
+    ends_with_lf: true
+    sha256_short12: 317eb3f03553
+    facts_entry_line: 2641
+    evidence_quote_lines:
+    - 181
+    - 185
+    facts_consumer_lines:
+    - 3055
+    - 3062
+    deferred_use_lines:
+    - 54
+    - 61
+    manifest_input_line: 259
+  - source_domain: MyOS2
+    batch: 174
+    id: O06
+    qualified_id: MyOS2:174:O06
+    evidence_kind: ORDINARY_LOCATION
+    path: mykernel/include/uapi/asm-generic/int-ll64.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 14802a5ae5f4
+    source_eof_lines: 39
+    symbol: __u8
+    physical_lines:
+    - 19
+    - 21
+    supports: UAPI L21 将 __u8 定义为 unsigned char。
+    bytes: 60
+    lf_count: 3
+    tab_count: 7
+    leading_tab_lines: 2
+    starts_with_lf: true
+    ends_with_lf: true
+    sha256_short12: a451f9783f12
+    facts_entry_line: 2658
+    evidence_quote_lines:
+    - 195
+    - 197
+    facts_consumer_lines:
+    - 3055
+    - 3062
+    deferred_use_lines:
+    - 54
+    - 61
+    manifest_input_line: 260
+  actual_readback:
+    original_independent_review:
+      path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PACKED-BCD-174-review.md
+      branch: agent/MYOS2-LEAD-002
+      commit_short12: 1f892c961e2c
+      blob_short12: 0adca1c82aec
+      source_eof_lines: 413
+    cross_read_old_files:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/facts-and-boundaries.yaml
+      branch: claude/dazzling-cori-q0dnyt
+      commit_short12: b1399c949365
+      blob_short12: f5d096a1b3f5
+      source_eof_lines: 3084
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/evidence.md
+      branch: claude/dazzling-cori-q0dnyt
+      commit_short12: b1399c949365
+      blob_short12: f72e71770127
+      source_eof_lines: 481
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/MANIFEST.md
+      branch: claude/dazzling-cori-q0dnyt
+      commit_short12: b1399c949365
+      blob_short12: 9b070f41adbf
+      source_eof_lines: 271
+    old_publication_api:
+    - channel: fixed_commit_contents
+      api_record: snapshots/window-174-178/round-174/after-exec/objects/fixed-4.json
+      api_record_sha256_short12: aa879e4a5bb4
+      byte_comparison: MATCH
+    - channel: active_exec_contents_at_174
+      api_record: snapshots/window-174-178/round-174/after-exec/objects/active-4.json
+      api_record_sha256_short12: 32c41c1dadbd
+      byte_comparison: MATCH
+    - channel: git_blob_api
+      api_record: snapshots/window-174-178/round-174/after-exec/objects/blob-4.json
+      api_record_sha256_short12: 32bc53b1a149
+      byte_comparison: MATCH
+    preserved_in_order_count: 7
+    additions:
+    - mykernel/include/linux/kernel/asm-generic/int-ll64.h
+    - mykernel/include/uapi/asm-generic/int-ll64.h
+    four_locators_fixed_git_facts_evidence_equal: 4
+    manifest_old_type_head_lines:
+    - 259
+    - 260
+    original_evidence_boundary_fields_equal: 2
+    old_quotes_current_p6_contribution: 0
+D00:
+- R174-01
+inherited_closed_items:
+- R173-01
+closed_by_author: []
+new_D00: []
+owner_decisions_requested_now: []
+predecessor_adoption:
+  source_ref:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PACKED-BCD-174-review.md
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 1f892c961e2c
+    blob_short12: 0adca1c82aec
+    source_eof_lines: 413
+  technical_acceptance: PASS_BOUNDED_SOURCE_MODEL
+  formal_acceptance: RETURN_DOCUMENTATION
+  item: R174-01
+  state: OPEN_AT_RELEASE
+  new_disposition: CORRECTION_SUBMITTED_PENDING_INDEPENDENT_REVIEW
+evidence_boundaries:
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01
+  kind: 证据缺口
+  status: needs_evidence
+  source_ref:
+  - MyOS2:175:O01
+  - MyOS2:175:O02
+  - MyOS2:175:O05
+  - MyOS2:175:O07
+  - MyOS2:175:O08
+  - MyOS2:175:O09
+  - MyOS2:175:O10
+  - MyOS2:175:E01
+  - MyOS2:175:E02
+  premises: 245 的十个正常正秒、32 位 int 和 unsigned int、非负数学余数可写进模型。
+  observed: 调用方传 unsigned int *。被调形参为 s32 *（signed int *），返回 s64。
+  unknown: 编译器的诊断、接受状态、预处理的活动声明和生成代码。
+  impact: 十例数学字段可按给定余数核算。工具链与实际结果对象表现待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另有授权且取得可核的固定编译器、选项、诊断和产物。
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02
+  kind: 分析边界
+  status: needs_evidence
+  source_ref:
+  - MyOS2:175:O06
+  - MyOS2:175:O13
+  - MyOS2:175:E02
+  - MyOS2:175:E14
+  - MyOS2:175:E15
+  - MyOS2:175:O20
+  premises: 稳定正常值、普通输出对象、公历、日为 86400 秒、零偏移分解，值域仅限 T01–T10。
+  unknown: 负秒、全域年代映射、时区、设备采样和外部状态变化。
+  impact: 星期／时刻／日期／双方年内日只支持十例的源码模型。tm_isdst=0 是字段赋值。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应范围授权，并给出所涉输入、时区／设备状态或独立证据。

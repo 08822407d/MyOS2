@@ -1,0 +1,952 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-BIT-ROTATION-SIGN-EXTENSION-178
+record_type: kernel_bit_rotation_sign_extension_deferred_findings
+evidence_class: 历史采纳与原待证指针、当前条件性证据缺口
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-02'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+direct_master_short12: e8e60cd19540
+lead_release_short12: 6022f68d8a25
+exec_parent_short12: b96fa017a84c
+phase: 2
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-38
+author_instance_id: 01a23639-a227-7320-9459-f05642214ed4
+author_agent_path: /root/author_178
+conversation_display_name: MYOS2-A-X14-author178 内核位旋转与字段符号扩展
+client_selected_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+backend_attestation: UNATTESTED
+publisher_designated: MYOS2-A-X14
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/248-kernel-bit-rotation-sign-extension-contract.md
+- mykernel/include/linux/kernel/bitops.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- mykernel/include/linux/kernel/bits.h
+- mykernel/include/uapi/linux/kernel.h
+- mykernel/arch/x86_64/insns/bitops_arch.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/uapi/linux/types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/linux/debug/build_bug.h
+- mykernel/include/linux/compiler/compiler.h
+- mykernel/include/linux/compiler/compiler_types.h
+- mykernel/include/linux/compiler/compiler_attributes.h
+- mykernel/include/uapi/linux/stddef.h
+- mykernel/CMakeLists.txt
+- mykernel/scripts/target_kernel.cmake
+- mykernel/scripts/options_flags.cmake
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-INTEGER-ROUNDING-177-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-12-02-integer-rounding177-reviewed-rotation178.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-integer-rounding-177/deferred-findings.yaml
+- agent-workspace/lead/MYOS2-LEAD-002/18-deferred-findings-and-resume.md
+input_identities:
+- key: contract178
+  path: agent-workspace/lead/MYOS2-LEAD-002/248-kernel-bit-rotation-sign-extension-contract.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 6022f68d8a25
+  blob_short12: afef52b50ef5
+  read_lines:
+  - - 1
+    - 244
+- key: bitops
+  path: mykernel/include/linux/kernel/bitops.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 4b867c99cee0
+  read_lines:
+  - - 5
+    - 6
+  - - 21
+    - 21
+  - - 53
+    - 71
+  - - 113
+    - 155
+- key: aliases
+  path: mykernel/include/uapi/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 14802a5ae5f4
+  read_lines:
+  - - 14
+    - 21
+  - - 26
+    - 35
+- key: bits_header
+  path: mykernel/include/linux/kernel/bits.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: cd48aca4a178
+  read_lines:
+  - - 5
+    - 6
+  - - 13
+    - 13
+  - - 21
+    - 21
+- key: uapi_kernel
+  path: mykernel/include/uapi/linux/kernel.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7f15a2e29baf
+  read_lines:
+  - - 5
+    - 6
+- key: bitops_arch
+  path: mykernel/arch/x86_64/insns/bitops_arch.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 87ae81db82d1
+  read_lines:
+  - - 14
+    - 19
+- key: types
+  path: mykernel/include/linux/kernel/types.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: ef531baa8317
+  read_lines:
+  - - 5
+    - 8
+- key: uapi_types
+  path: mykernel/include/uapi/linux/types.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: a4b78ee2a072
+  read_lines:
+  - - 5
+    - 7
+- key: kernel_aliases
+  path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 101d49bbd30f
+  read_lines:
+  - - 11
+    - 13
+- key: build_bug
+  path: mykernel/include/linux/debug/build_bug.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 869abe227472
+  read_lines:
+  - - 5
+    - 5
+- key: compiler
+  path: mykernel/include/linux/compiler/compiler.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 776d8cf51de2
+  read_lines:
+  - - 5
+    - 9
+- key: compiler_types
+  path: mykernel/include/linux/compiler/compiler_types.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 77c23bdeda76
+  read_lines:
+  - - 5
+    - 5
+  - - 77
+    - 80
+- key: compiler_attributes
+  path: mykernel/include/linux/compiler/compiler_attributes.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 84864767a56a
+  read_lines:
+  - - 51
+    - 55
+- key: uapi_stddef
+  path: mykernel/include/uapi/linux/stddef.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: c183d8b445e6
+  read_lines:
+  - - 18
+    - 20
+- key: cmake_top
+  path: mykernel/CMakeLists.txt
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: eedd78316d7b
+  read_lines:
+  - - 10
+    - 13
+  - - 30
+    - 35
+- key: cmake_kernel
+  path: mykernel/scripts/target_kernel.cmake
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7374ea803bf3
+  read_lines:
+  - - 1
+    - 5
+- key: config_time
+  path: mykernel/scripts/options_flags.cmake
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 6019436417ad
+  read_lines:
+  - - 7
+    - 10
+  - - 38
+    - 51
+  - - 57
+    - 63
+  - - 78
+    - 85
+- key: review177
+  path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-INTEGER-ROUNDING-177-review.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 6022f68d8a25
+  blob_short12: 8db17ee71930
+  read_lines:
+  - - 1
+    - 388
+- key: checkpoint177
+  path: agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-12-02-integer-rounding177-reviewed-rotation178.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 6022f68d8a25
+  blob_short12: e33577b31fa2
+  read_lines:
+  - - 1
+    - 114
+- key: deferred177
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-integer-rounding-177/deferred-findings.yaml
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: b96fa017a84c
+  blob_short12: 49c4f06742a6
+  read_lines:
+  - - 281
+    - 901
+- key: project_rule_05
+  path: agent-workspace/lead/MYOS2-LEAD-002/18-deferred-findings-and-resume.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 6022f68d8a25
+  blob_short12: 4d22d565ab9e
+  read_lines:
+  - - 1
+    - 108
+status: final
+open_questions:
+- U178-01 至 U178-03 涉及活动头、类型宽度、目标工具链及符号转换与负右移的实际规则。
+- U178-04 保留题外实参、真实调用与运行待证。
+D00: []
+prior_D00:
+  round: 177
+  open_items_after_adoption: []
+  formal_acceptance: PASS_PENDING_LOCAL
+  technical_acceptance: PASS_BOUNDED_SOURCE_MODEL
+  adopted_review_sha256_short12: 5fafc12648d1
+  sources:
+  - object: review177
+    physical_lines:
+    - - 58
+      - 84
+    - - 335
+      - 359
+  - object: checkpoint177
+    physical_lines:
+    - - 59
+      - 83
+  source_note: 177 原执行待证件 L281–393 保存提交给独审的两个补正。最终判闭取同次已发表的主审。
+inherited_closed_items:
+- qualified_id: CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01
+  status: INHERITED_CLOSED
+  scope: 旧状态仍按 177 的历史继承判定。历史上用于定位此项的缺段已由 R176-02 判闭。
+  source_ref:
+  - object: deferred177
+    physical_lines:
+    - - 395
+      - 417
+  - object: review177
+    physical_lines:
+    - - 199
+      - 205
+    - - 353
+      - 359
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::R174-01
+  status: CLOSED_BY_ADOPTED_175_REVIEW
+  scope: 沿 175 主审判闭的原适用范围。
+  source_ref:
+  - object: deferred177
+    physical_lines:
+    - - 418
+      - 433
+  - object: review177
+    physical_lines:
+    - - 202
+      - 205
+    - - 353
+      - 359
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01
+  status: CLOSED_BY_ADOPTED_176_REVIEW
+  scope: 两条闰年值边的守卫与模四等零判别。
+  source_ref:
+  - object: deferred177
+    physical_lines:
+    - - 434
+      - 445
+  - object: review177
+    physical_lines:
+    - - 202
+      - 205
+    - - 353
+      - 359
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02
+  status: CLOSED_BY_ADOPTED_176_REVIEW
+  scope: 年份布尔量沿无条件数值边作加数。
+  source_ref:
+  - object: deferred177
+    physical_lines:
+    - - 446
+      - 457
+  - object: review177
+    physical_lines:
+    - - 202
+      - 205
+    - - 353
+      - 359
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-01
+  status: CLOSED_BY_ADOPTED_177_REVIEW
+  scope: 177 从两个冻结载体分别取证并闭合五条旧边的字段记录。
+  source_ref:
+  - object: deferred177
+    physical_lines:
+    - - 281
+      - 306
+  - object: review177
+    physical_lines:
+    - - 58
+      - 70
+    - - 74
+      - 84
+    - - 335
+      - 347
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-02
+  status: CLOSED_BY_ADOPTED_177_REVIEW
+  scope: 177 闭合旧来源索引漏掉的三段，175 证据窗口保留旧编号。
+  source_ref:
+  - object: deferred177
+    physical_lines:
+    - - 307
+      - 393
+  - object: review177
+    physical_lines:
+    - - 58
+      - 70
+    - - 74
+      - 84
+    - - 349
+      - 359
+inherited_evidence_boundaries:
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 固定文本和 244 给定的普通类型、位宽与稳定值
+  known: 174 的固定文本和给定普通值域支持分别消费两个候选转换。
+  unknown: 实际活动头、编译器常量探针选择、诊断、产物符号与链接行为
+  impact: 两候选与有界数值仍可从源码分别消费
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 获得单独授权且有可信固定工具链与产物证据
+  source_ref:
+    object: deferred177
+    physical_lines:
+    - - 459
+      - 493
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-02
+  kind: 分析边界
+  status: needs_evidence
+  premises: BCD 字节合法与值域只按本批模型判定；三个非法样例只供谓词
+  known: 174 原件仅在其 BCD 模型内判定合法性，三条非法样例只消费谓词。
+  unknown: 实际 RTC 采样、模式、时间及日历字段有效性；越域与副作用输入行为
+  impact: BCD 数值结论不授权对设备或有副作用的实参外推
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另有授权与相应设备、调用场景或扩展域证据
+  source_ref:
+    object: deferred177
+    physical_lines:
+    - - 494
+      - 526
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 245 的十个正常正秒、32 位 int 和 unsigned int、非负数学余数可写进模型。
+  known: 175 固定调用用 unsigned int *，对应形参 s32 *，有符号整日商的类型为 s64。模型按给定非负数学余数取值。
+  unknown: 编译器的诊断、接受状态、预处理的活动声明和生成代码。
+  impact: 十例数学字段可按给定余数核算。工具链与实际结果对象表现待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另有授权且取得可核的固定编译器、选项、诊断和产物。
+  source_ref:
+    object: deferred177
+    physical_lines:
+    - - 527
+      - 606
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02
+  kind: 分析边界
+  status: needs_evidence
+  premises: 稳定正常值、普通输出对象、公历、日为 86400 秒、零偏移分解，值域仅限 T01–T10。
+  known: 175 的十个给定正秒按零偏移分解。rtc_time64_to_tm 写 0 到 tm_isdst，rtc_year_days 以其独立闰年函数选月前缀。
+  unknown: 负秒、全域年代映射、时区、设备采样和外部状态变化。
+  impact: 星期／时刻／日期／双方年内日只支持十例的源码模型。tm_isdst=0 是字段赋值。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应范围授权，并给出所涉输入、时区／设备状态或独立证据。
+  source_ref:
+    object: deferred177
+    physical_lines:
+    - - 607
+      - 699
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 固定定义及所需类型、GNU 语义与数值高低字对应的题设。
+  known: 176 固定文本及选定条件给出宽乘积两路和具名高低字条款，11 例经采纳的独审按有界模型复算。
+  unknown: 当前工具链活动覆盖门／宏与预处理选路、实际 ABI 的联合体布局、接受、诊断和生成指令。
+  impact: 本批可按固定源码和有限算术消费；真实程序及布局性质需额外证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 获得相应授权及固定工具链、实际构建输入、布局和产物证据。
+  source_ref:
+    object: deferred177
+    physical_lines:
+    - - 700
+      - 784
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-02
+  kind: 分析边界
+  status: needs_evidence
+  premises: 11 个稳定算例，位移 0–127。B 的幅值与缩放结果可由非负 s64 表示；C 正除数且最终商可表示。
+  known: 176 独审的 11 例在各自前提内相合，分别覆盖位移、符号恢复和两步商余。
+  unknown: 题外位移、s64 最小值、过宽商、零除数及带副作用实参；设备或外界状态无观察。
+  impact: 数值表的结论限于合同样例和明确前提。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获题外输入或运行研究授权，并提供确切调用、输入范围及相应的工具链或设备证据。
+  source_ref:
+    object: deferred177
+    physical_lines:
+    - - 785
+      - 839
+- qualified_id: CORE-KERNEL-INTEGER-ROUNDING-177::U177-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 固定宏和类型文本，题设 int、unsigned int 32 位，unsigned long long 为无符号 64 位。使用题设 GNU 语义。
+  known: 固定文本足以追类型链、三项短路条件和通用 do_div 的两条输出。
+  unknown: 各构建实际活动宏、头文件选路、真实编译诊断、ABI、机器指令及生成产物。
+  impact: 可按固定源码和给定十例理解返回值。工具链性质或真实输出需单独证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应授权，取得固定编译器、目标、活动选项和可核对的产物。
+  source_ref:
+    object: deferred177
+    physical_lines:
+    - - 841
+      - 875
+- qualified_id: CORE-KERNEL-INTEGER-ROUNDING-177::U177-02
+  kind: 分析边界
+  status: needs_evidence
+  premises: 十个稳定普通输入，中间计算可表示。A 正步长，B 的混合有符号实参非负，C 正 32 位除数。
+  known: A、B、C 的给定中间值和结果可按整数恒等式重算。
+  unknown: 负数倍数域、零步长或除数、溢出、不同混合符号、窄类型提升、非 32 位除数及带副作用调用的题外行为。真实运行和设备效果待证。
+  impact: 输出支持本合同值域。扩大调用范围需给出相应类型、调用点、中间量容量和证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获明确题外范围或运行授权，并有精确输入、调用场景及相应工具链或设备证据。
+  source_ref:
+    object: deferred177
+    physical_lines:
+    - - 876
+      - 898
+evidence_boundaries:
+- qualified_id: MyOS2:178:U178-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 所列固定头、typedef、包含表达式与 CMake 配置文本，加 M01 的普通值和位宽。
+  known: bitops.h 的直接包含、候选 x86_64 类型链与编译器属性路径可按 O01/O02/O05/O06/O07/O08 追读。六个静态函数的参数和返回别名有固定定义。
+  unknown: 实际活动翻译单元、包含搜索路径与顺序、活动 typedef / 宏、编译器及版本/语言模式、实际位宽、ABI、诊断、内联和机器代码。
+  impact: 固定数表可按假设复算。实际构建采用相同别名、签名、ABI 或生成某条指令的结论待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获具备对应范围的授权，并取得固定编译器/目标/命令行、可追的活动头与宏、ABI 或代码产物记录。
+  anchors:
+  - MyOS2:178:O01
+  - MyOS2:178:O02
+  - MyOS2:178:O05
+  - MyOS2:178:O06
+  - MyOS2:178:O07
+  - MyOS2:178:O08
+  - MyOS2:178:M01
+  source_ref:
+  - object: contract178
+    physical_lines:
+    - - 170
+      - 174
+    - - 234
+      - 240
+  - object: bitops
+    physical_lines:
+    - - 5
+      - 6
+    - - 21
+      - 21
+    - - 53
+      - 71
+    - - 113
+      - 155
+- qualified_id: MyOS2:178:U178-02
+  kind: 带符号转换的实现条件
+  status: needs_evidence
+  premises: C01、C03 的无符号左移位型超出同宽有符号正值域。M02 规定二补数按同一位型解释。
+  known: 源表达式完成无符号左移后才强制转换为 __s32 或 __s64。C02、C04 的左移结果都在有符号范围内。
+  unknown: 活动语言模式与目标编译器对超范围无符号值到同宽有符号值的实际约定、可能的其他结果/诊断，以及实际代码。
+  impact: C01、C03 转换后的负数依赖 M02。C02、C04 的数值转换由可表示性决定。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应核查授权，取得与 U178-01 对应的目标和语言模式，且有明确转换语义或可核的产物及观察记录。
+  anchors:
+  - MyOS2:178:E05
+  - MyOS2:178:E06
+  - MyOS2:178:M01
+  - MyOS2:178:M02
+  - MyOS2:178:C01
+  - MyOS2:178:C02
+  - MyOS2:178:C03
+  - MyOS2:178:C04
+  source_ref:
+  - object: contract178
+    physical_lines:
+    - - 189
+      - 198
+  - object: bitops
+    physical_lines:
+    - - 140
+      - 144
+    - - 151
+      - 155
+  - object: aliases
+    physical_lines:
+    - - 26
+      - 35
+- qualified_id: MyOS2:178:U178-03
+  kind: 负有符号右移的实现条件
+  status: needs_evidence
+  premises: C01、C03 在 M02 的转换后为负。M03 在负值右移时要求补符号位。
+  known: 源式将有符号转换的结果右移同一个计数。C01 为 24，C03 为 31，C02 为正值右移，C04 为正值的零位移。
+  unknown: 活动语言模式和目标对负有符号右移的规则以及实际产物中的移位行为。
+  impact: 负值算例的算术右移结果依赖补符号位。正值算例不需要这项条件。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应核查授权，并取得固定语言模式/工具链的右移语义或用精确输入得到的可核产物与观察。
+  anchors:
+  - MyOS2:178:E05
+  - MyOS2:178:E06
+  - MyOS2:178:M03
+  - MyOS2:178:C01
+  - MyOS2:178:C02
+  - MyOS2:178:C03
+  - MyOS2:178:C04
+  source_ref:
+  - object: contract178
+    physical_lines:
+    - - 189
+      - 198
+  - object: bitops
+    physical_lines:
+    - - 140
+      - 144
+    - - 151
+      - 155
+- qualified_id: MyOS2:178:U178-04
+  kind: 分析范围
+  status: needs_evidence
+  premises: 十个普通稳定整数，且 C 的索引满足相应源码注释的范围。
+  known: 四个旋转和两个符号扩展各自形成一个标量结果。A01 与 C01 的字节相等出自题设。
+  unknown: 题外类型或实参、越界下标及副作用情形的具体行为、真实调用点/输入来源/活跃路径、软件实际运行与外部状态。设备或真实 I/O 没有观察。
+  impact: 结果仅供固定十例和明列的模型前提分析。真实调用覆盖与运行效果需要实证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获扩大静态范围或运行的明确授权，并提供实际调用点、输入范围和相应工具链/产物或运行证据。
+  anchors:
+  - MyOS2:178:E01
+  - MyOS2:178:E02
+  - MyOS2:178:E03
+  - MyOS2:178:E04
+  - MyOS2:178:E05
+  - MyOS2:178:E06
+  - MyOS2:178:O04
+  - MyOS2:178:M01
+  - MyOS2:178:M06
+  source_ref:
+  - object: contract178
+    physical_lines:
+    - - 170
+      - 198
+    - - 232
+      - 240
+  - object: bitops
+    physical_lines:
+    - - 53
+      - 71
+    - - 113
+      - 155
+locators:
+  MyOS2:178:E01:
+    kind: P2_SOURCE_WINDOW
+    symbol: rol8
+    definition:
+      object: bitops
+      physical_lines:
+      - - 118
+        - 121
+    source:
+      object: bitops
+      physical_lines:
+      - - 120
+        - 120
+    definition_sha256_short12: 1cb7998f496b
+    quote_sha256_short12: 5a2f910ff0d3
+  MyOS2:178:E02:
+    kind: P2_SOURCE_WINDOW
+    symbol: ror8
+    definition:
+      object: bitops
+      physical_lines:
+      - - 128
+        - 131
+    source:
+      object: bitops
+      physical_lines:
+      - - 130
+        - 130
+    definition_sha256_short12: 7e456d8ba37c
+    quote_sha256_short12: c2ca631b755c
+  MyOS2:178:E03:
+    kind: P2_SOURCE_WINDOW
+    symbol: rol64
+    definition:
+      object: bitops
+      physical_lines:
+      - - 58
+        - 61
+    source:
+      object: bitops
+      physical_lines:
+      - - 60
+        - 60
+    definition_sha256_short12: 027361616863
+    quote_sha256_short12: 21a6c4450fb0
+  MyOS2:178:E04:
+    kind: P2_SOURCE_WINDOW
+    symbol: ror64
+    definition:
+      object: bitops
+      physical_lines:
+      - - 68
+        - 71
+    source:
+      object: bitops
+      physical_lines:
+      - - 70
+        - 70
+    definition_sha256_short12: d8cc76ce1566
+    quote_sha256_short12: 00b2e75cb298
+  MyOS2:178:E05:
+    kind: P2_SOURCE_WINDOW
+    symbol: sign_extend32
+    definition:
+      object: bitops
+      physical_lines:
+      - - 140
+        - 144
+    source:
+      object: bitops
+      physical_lines:
+      - - 142
+        - 143
+    definition_sha256_short12: 0b37ed9900e3
+    quote_sha256_short12: 4b3a56c1d6c9
+  MyOS2:178:E06:
+    kind: P2_SOURCE_WINDOW
+    symbol: sign_extend64
+    definition:
+      object: bitops
+      physical_lines:
+      - - 151
+        - 155
+    source:
+      object: bitops
+      physical_lines:
+      - - 153
+        - 154
+    definition_sha256_short12: 006732679917
+    quote_sha256_short12: dc2530eb50c2
+  MyOS2:178:O02:
+    kind: SOURCE_LOCATION
+    description: 非汇编区的 __u8、__s32/__u32 与两支 __s64/__u64 typedef。
+    sources:
+    - object: aliases
+      physical_lines:
+      - - 14
+        - 21
+      - - 26
+        - 35
+  MyOS2:178:O04:
+    kind: SOURCE_LOCATION
+    description: 两个 sign_extend 入口的零基下标约束和完整函数定义。
+    sources:
+    - object: bitops
+      physical_lines:
+      - - 133
+        - 155
+  MyOS2:178:M01:
+    kind: GIVEN_MODEL
+    description: 8 位字节、32 位 int/unsigned int、64 位 signed/unsigned long long，稳定普通实参。
+    sources:
+    - object: contract178
+      physical_lines:
+      - - 170
+        - 174
+  MyOS2:178:M02:
+    kind: GIVEN_IMPLEMENTATION_CONDITION
+    description: 二补数位型。无符号左移位型若超出目标有符号范围，条件模型按同宽相同位型解释。
+    sources:
+    - object: contract178
+      physical_lines:
+      - - 189
+        - 196
+  MyOS2:178:M03:
+    kind: GIVEN_IMPLEMENTATION_CONDITION
+    description: 负有符号右移补符号位，数学模型为除以 2^shift 向下取整。非负值右移的数值为除以 2^shift 的整数商。
+    sources:
+    - object: contract178
+      physical_lines:
+      - - 189
+        - 196
+  MyOS2:178:M04:
+    kind: INDEPENDENT_REFERENCE
+    description: 从置位源位号 j 直接取 (j+shift) mod w 或 (j-shift) mod w 为目的位号，再重建整数。
+    sources:
+    - object: contract178
+      physical_lines:
+      - - 174
+        - 187
+  MyOS2:178:M05:
+    kind: INDEPENDENT_REFERENCE
+    description: m = value mod 2^(index+1)。m 的字段符号位为 1 时 m-2^(index+1)，否则 m。任意精度数学整数。
+    sources:
+    - object: contract178
+      physical_lines:
+      - - 189
+        - 198
+  MyOS2:178:M06:
+    kind: GIVEN_SAMPLE_RELATION
+    description: A01/02 与 B01/02 为逆向配对。A01 返回值与 C01 的输入低字节相等，B03 另用两半复合。
+    sources:
+    - object: contract178
+      physical_lines:
+      - - 178
+        - 198
+  MyOS2:178:O01:
+    description: 两个指定的直接包含路径。
+    sources:
+    - object: bitops
+      physical_lines:
+      - - 5
+        - 6
+  MyOS2:178:O03:
+    description: 四个旋转入口的签名、word/shift 参数说明及完整定义。
+    sources:
+    - object: bitops
+      physical_lines:
+      - - 53
+        - 71
+      - - 113
+        - 131
+  MyOS2:178:O05:
+    description: 架构头经 types.h 到 UAPI 定宽基础类型的文本包含链。
+    sources:
+    - object: bitops
+      physical_lines:
+      - - 21
+        - 21
+    - object: bitops_arch
+      physical_lines:
+      - - 19
+        - 19
+    - object: types
+      physical_lines:
+      - - 5
+        - 8
+    - object: uapi_types
+      physical_lines:
+      - - 5
+        - 7
+    - object: kernel_aliases
+      physical_lines:
+      - - 11
+        - 13
+    - object: aliases
+      physical_lines:
+      - - 14
+        - 21
+      - - 26
+        - 35
+  MyOS2:178:O06:
+    description: 两条 compiler.h 文本入口、内核下的 compiler_attributes.h 定义及 UAPI 后备写法。
+    sources:
+    - object: bitops
+      physical_lines:
+      - - 5
+        - 5
+      - - 21
+        - 21
+    - object: bits_header
+      physical_lines:
+      - - 21
+        - 21
+    - object: build_bug
+      physical_lines:
+      - - 5
+        - 5
+    - object: bitops_arch
+      physical_lines:
+      - - 15
+        - 15
+    - object: compiler
+      physical_lines:
+      - - 5
+        - 9
+    - object: compiler_types
+      physical_lines:
+      - - 5
+        - 5
+      - - 77
+        - 80
+    - object: compiler_attributes
+      physical_lines:
+      - - 55
+        - 55
+    - object: uapi_stddef
+      physical_lines:
+      - - 18
+        - 20
+  MyOS2:178:O07:
+    description: CMake 文字中的 ARCH 默认表达、C 标志、头搜索目录列表及 target_include_directories。
+    sources:
+    - object: cmake_top
+      physical_lines:
+      - - 10
+        - 13
+      - - 30
+        - 35
+    - object: config_time
+      physical_lines:
+      - - 7
+        - 10
+      - - 38
+        - 51
+      - - 57
+        - 63
+      - - 78
+        - 85
+    - object: cmake_kernel
+      physical_lines:
+      - - 1
+        - 5
+  MyOS2:178:O08:
+    description: 与两个指定包含的下层文本关系及字节位数宏。
+    sources:
+    - object: bits_header
+      physical_lines:
+      - - 5
+        - 6
+      - - 13
+        - 13
+    - object: uapi_kernel
+      physical_lines:
+      - - 5
+        - 6
+  MyOS2:178:A01:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 180
+        - 180
+  MyOS2:178:A02:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 181
+        - 181
+  MyOS2:178:A03:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 182
+        - 182
+  MyOS2:178:B01:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 183
+        - 183
+  MyOS2:178:B02:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 184
+        - 184
+  MyOS2:178:B03:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 185
+        - 185
+  MyOS2:178:C01:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 193
+        - 193
+  MyOS2:178:C02:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 194
+        - 194
+  MyOS2:178:C03:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 195
+        - 195
+  MyOS2:178:C04:
+    kind: GIVEN_CASE
+    source:
+      object: contract178
+      physical_lines:
+      - - 196
+        - 196
+full_local_P9: NOT_RUN
+runtime: NOT_RUN
+owner_decisions_requested_now: []

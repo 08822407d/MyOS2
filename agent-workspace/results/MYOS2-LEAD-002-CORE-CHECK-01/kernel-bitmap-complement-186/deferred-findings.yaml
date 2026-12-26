@@ -1,0 +1,3794 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-BITMAP-COMPLEMENT-186
+record_type: deferred_findings_and_source_corrections
+evidence_class: 固定源码、已发表原件、题给普通值的双路演算及冻结成品复读
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-46
+author_task_id: 01a2699f-4b9a-7160-97bd-4e844db6f53a
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: 01a22f30-ddbe-7641-aeca-413102bb53f7
+publication_status_at_freeze: PENDING
+actual_G04: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+exec_parent_short12: 3e453ef865ee
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/256-kernel-bitmap-complement-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ERRNO-NAME-LOOKUP-185-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-12-12-errno185-reviewed-bitmap186.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/MANIFEST.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/kernel-errno-name-lookup.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/kernel-errno-name-lookup-paths.dot
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/evidence.md
+- agent-workspace/lead/MYOS2-LEAD-002/255-kernel-errno-name-lookup-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-TTY-POSITIONED-OUTPUT-184-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-12-12-positioned-tty184-reviewed-errno185.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PCI-CLASS-DISPATCH-182-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PACKED-BCD-174-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-WIDE-PRODUCT-SCALING-176-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-INTEGER-ROUNDING-177-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ELF-INFO-FIELDS-180-review.md
+- mykernel/include/linux/lib/bitmap.h
+- mykernel/lib/bitmap.c
+- mykernel/include/linux/kernel/asm-generic/bitsperlong.h
+- mykernel/include/linux/kernel/bitops.h
+- mykernel/include/uapi/linux/const.h
+- mykernel/include/linux/kernel/bits.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/lib/printf/vsprintf.c
+- mykernel/arch/x86_64/insns/bitops_arch.h
+- mykernel/include/linux/kernel/const.h
+- mykernel/include/uapi/linux/kernel.h
+- mykernel/scripts/options_flags.cmake
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-bitmap-complement-186/kernel-bitmap-complement.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-bitmap-complement-186/evidence.md
+input_identities:
+  I186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/256-kernel-bitmap-complement-contract.md
+    commit_short12: 8a9405be31cf
+    blob_short12: 790d14586500
+    sha256_short12: 26d0f35d4d14
+    bytes: 40909
+    physical_lines: 349
+    use_lines:
+    - - 4
+      - 4
+    - - 237
+      - 349
+    use: 实际发布合同的题给输入、原窗口和验收条款。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 4
+        value: CORE-KERNEL-BITMAP-COMPLEMENT-186
+      record_type:
+        line: 5
+        value: bounded_source_model_successor_contract
+      authored_by:
+        line: 8
+        value: MYOS2-LEAD-002-CODEX-DESIGN-186
+  A185:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ERRNO-NAME-LOOKUP-185-review.md
+    commit_short12: 8a9405be31cf
+    blob_short12: acac50c0ae36
+    sha256_short12: d9548bce1d82
+    bytes: 26236
+    physical_lines: 278
+    use_lines:
+    - - 28
+      - 28
+    - - 42
+      - 47
+    - - 58
+      - 69
+    - - 75
+      - 102
+    - - 204
+      - 238
+    - - 258
+      - 278
+    use: 核本轮实际发表的采纳、原件入口、两项旧判闭和 R185-01 开放。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        line: 4
+        value: adopted_independent_review
+      followup_id:
+        line: 28
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      independent_review_by:
+        line: 55
+        value: MYOS2-LEAD-002-CODEX-REVIEW-185
+  C185:
+    path: agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-12-12-errno185-reviewed-bitmap186.md
+    commit_short12: 8a9405be31cf
+    blob_short12: 75e72cb0c14c
+    sha256_short12: 83dbfc427f05
+    bytes: 7100
+    physical_lines: 133
+    use_lines:
+    - - 28
+      - 28
+    - - 59
+      - 80
+    - - 84
+      - 133
+    use: 核同轮检查点所载作者回读、发令与当时的讨论边界。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        line: 4
+        value: publication_checkpoint
+      followup_id:
+        line: 30
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      independent_review_by:
+        line: 57
+        value: MYOS2-LEAD-002-CODEX-REVIEW-185
+  M185:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/MANIFEST.md
+    commit_short12: 3e453ef865ee
+    blob_short12: 2cff7ad450b3
+    sha256_short12: 94128674cc5c
+    bytes: 36734
+    physical_lines: 1211
+    use_lines:
+    - - 4
+      - 4
+    - - 1200
+      - 1211
+    use: 核发表六件的路径、Blob、字节和原工单身份。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 4
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        line: 5
+        value: errno_name_lookup_author_manifest
+      authored_by:
+        line: 9
+        value: MYOS2-LEAD-002-CODEX-EXEC-45
+  B185:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/kernel-errno-name-lookup.md
+    commit_short12: 3e453ef865ee
+    blob_short12: 342949f418a7
+    sha256_short12: 2a922aecd6c1
+    bytes: 23917
+    physical_lines: 572
+    use_lines:
+    - - 4
+      - 4
+    - - 506
+      - 514
+    - - 516
+      - 531
+    - - 539
+      - 544
+    - - 550
+      - 566
+    use: 回读七案、三笔、两表及十三项，并恢复实际消费端点。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 4
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        line: 5
+        value: maintainer_source_report
+      authored_by:
+        line: 9
+        value: MYOS2-LEAD-002-CODEX-EXEC-45
+  Y185:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/facts-and-boundaries.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: f2acca16726a
+    sha256_short12: b20148754341
+    bytes: 110185
+    physical_lines: 4414
+    use_lines:
+    - - 3
+      - 3
+    - - 640
+      - 654
+    - - 655
+      - 697
+    - - 1333
+      - 1466
+    - - 3115
+      - 3734
+    - - 3880
+      - 3940
+    use: 回读七案事实数据、错误码表以及 t07.last_owner 事实边。
+    original_identity:
+      task_id:
+        line: 1
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 2
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 3
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        line: 4
+        value: source_model_facts_and_graph
+      authored_by:
+        line: 8
+        value: MYOS2-LEAD-002-CODEX-EXEC-45
+  G185:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/kernel-errno-name-lookup-paths.dot
+    commit_short12: 3e453ef865ee
+    blob_short12: '934038238562'
+    sha256_short12: c1cc61b7d54a
+    bytes: 25597
+    physical_lines: 528
+    use_lines:
+    - - 5
+      - 5
+    - - 473
+      - 477
+    use: 回读 t07.last_owner 的独立 DOT 边。
+    original_identity:
+      task_id:
+        line: 3
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 4
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 5
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        line: 6
+        value: two_independent_dot_graph_sections
+      authored_by:
+        line: 10
+        value: MYOS2-LEAD-002-CODEX-EXEC-45
+  D185:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    sha256_short12: ac18921c7d91
+    bytes: 62106
+    physical_lines: 1921
+    use_lines:
+    - - 3
+      - 3
+    - - 637
+      - 663
+    - - 737
+      - 751
+    - - 752
+      - 1235
+    - - 1236
+      - 1865
+    - - 1866
+      - 1921
+    use: 回读两个旧自检消费位置及历史判闭、27 项待证原记录。
+    original_identity:
+      task_id:
+        line: 1
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 2
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 3
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        line: 4
+        value: deferred_findings_and_independent_closure_conditions
+      authored_by:
+        line: 8
+        value: MYOS2-LEAD-002-CODEX-EXEC-45
+  E185:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/evidence.md
+    commit_short12: 3e453ef865ee
+    blob_short12: c0ff9ca7c722
+    sha256_short12: f7e03abc5ef4
+    bytes: 34307
+    physical_lines: 1051
+    use_lines:
+    - - 4
+      - 4
+    - - 612
+      - 667
+    - - 704
+      - 714
+    - - 718
+      - 746
+    - - 747
+      - 756
+    - - 777
+      - 862
+    - - 864
+      - 951
+    use: 回读证据的真实消费位置、逐项读数及冻结图摘录。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 4
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        line: 5
+        value: fixed_windows_and_final_artifact_readback
+      authored_by:
+        line: 9
+        value: MYOS2-LEAD-002-CODEX-EXEC-45
+  I185:
+    path: agent-workspace/lead/MYOS2-LEAD-002/255-kernel-errno-name-lookup-contract.md
+    commit_short12: ac29315d3aa9
+    blob_short12: a41aa07ad79f
+    sha256_short12: df857739e763
+    bytes: 40722
+    physical_lines: 345
+    use_lines:
+    - - 4
+      - 4
+    - - 239
+      - 248
+    - - 289
+      - 294
+    - - 300
+      - 330
+    use: 核 185 原合同的旧题、逐件出处要求及原身份。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 4
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        line: 5
+        value: bounded_source_model_successor_contract
+      authored_by:
+        line: 8
+        value: MYOS2-LEAD-002-CODEX-DESIGN-185
+  A184:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-TTY-POSITIONED-OUTPUT-184-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 241be1c4ed04
+    sha256_short12: 53768d6af8fa
+    bytes: 36099
+    physical_lines: 311
+    use_lines:
+    - - 29
+      - 29
+    - - 76
+      - 91
+    - - 189
+      - 194
+    - - 204
+      - 258
+    use: 核 R183-01 的 184 具名判闭与 R184-01/02 历史退回。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        line: 4
+        value: adopted_independent_review
+      followup_id:
+        line: 29
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+      independent_review_by:
+        line: 56
+        value: MYOS2-LEAD-002-CODEX-REVIEW-184
+  C184:
+    path: agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-12-12-positioned-tty184-reviewed-errno185.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 330cf34298d2
+    sha256_short12: cf7ee8c0ef21
+    bytes: 7370
+    physical_lines: 135
+    use_lines:
+    - - 31
+      - 31
+    - - 79
+      - 108
+    - - 117
+      - 135
+    use: 核 255、184 裁定同轮发表及历史状态。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        line: 4
+        value: publication_checkpoint
+      followup_id:
+        line: 31
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+      independent_review_by:
+        line: 58
+        value: MYOS2-LEAD-002-CODEX-REVIEW-184
+  A182:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PCI-CLASS-DISPATCH-182-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 580234df9b10
+    sha256_short12: 0a76bc7348e0
+    bytes: 29393
+    physical_lines: 312
+    use_lines:
+    - - 28
+      - 28
+    - - 55
+      - 68
+    - - 204
+      - 217
+    - - 219
+      - 229
+    use: 核两个 181 文档项的主线采纳、独审身份和判闭。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        line: 4
+        value: adopted_independent_review
+      followup_id:
+        line: 28
+        value: CORE-KERNEL-PCI-CLASS-DISPATCH-182
+      independent_review_by:
+        line: 55
+        value: MYOS2-LEAD-002-CODEX-REVIEW-182
+  H174R:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PACKED-BCD-174-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 0adca1c82aec
+    sha256_short12: 2d037927e598
+    bytes: 37947
+    physical_lines: 413
+    use_lines:
+    - - 28
+      - 28
+    - - 67
+      - 78
+    - - 252
+      - 279
+    - - 298
+      - 298
+    use: 核 R173-01 的原具名审查和关闭定位。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        line: 4
+        value: adopted_independent_review
+      followup_id:
+        line: 28
+        value: CORE-KERNEL-PACKED-BCD-174
+      independent_review_by:
+        line: 55
+        value: MYOS2-LEAD-002-CODEX-REVIEW-174
+  H175R:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: a4b8ad10abdf
+    sha256_short12: 1dd07f6f2578
+    bytes: 32604
+    physical_lines: 354
+    use_lines:
+    - - 30
+      - 30
+    - - 70
+      - 81
+    use: 核 R174-01 的原具名审查和关闭定位。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        line: 4
+        value: adopted_independent_review
+      followup_id:
+        line: 30
+        value: CORE-KERNEL-RTC-CALENDAR-FIELDS-175
+      independent_review_by:
+        line: 57
+        value: MYOS2-LEAD-002-CODEX-REVIEW-175
+  H176R:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-WIDE-PRODUCT-SCALING-176-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: faa7e197ef6c
+    sha256_short12: 7b714d1d926b
+    bytes: 29021
+    physical_lines: 316
+    use_lines:
+    - - 29
+      - 29
+    - - 69
+      - 81
+    - - 238
+      - 238
+    - - 247
+      - 247
+    use: 核 R175-01/02 的原具名审查和关闭定位。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        line: 4
+        value: adopted_independent_review
+      followup_id:
+        line: 29
+        value: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+      independent_review_by:
+        line: 56
+        value: MYOS2-LEAD-002-CODEX-REVIEW-176
+  H177R:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-INTEGER-ROUNDING-177-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 8db17ee71930
+    sha256_short12: 1e8a3fde0a6b
+    bytes: 38843
+    physical_lines: 388
+    use_lines:
+    - - 28
+      - 28
+    - - 66
+      - 78
+    - - 335
+      - 347
+    - - 349
+      - 359
+    use: 核 R176-01/02 的原具名审查和关闭定位。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        line: 4
+        value: adopted_independent_review
+      followup_id:
+        line: 28
+        value: CORE-KERNEL-INTEGER-ROUNDING-177
+      independent_review_by:
+        line: 55
+        value: MYOS2-LEAD-002-CODEX-REVIEW-177
+  A180:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ELF-INFO-FIELDS-180-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 64aa3e623e0a
+    sha256_short12: db8203893c88
+    bytes: 29690
+    physical_lines: 312
+    use_lines:
+    - - 28
+      - 28
+    - - 207
+      - 215
+    - - 217
+      - 226
+    use: 核 R179-01/02 的原具名审查和关闭定位。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        line: 4
+        value: adopted_independent_review
+      followup_id:
+        line: 28
+        value: CORE-KERNEL-ELF-INFO-FIELDS-180
+      independent_review_by:
+        line: 55
+        value: MYOS2-LEAD-002-CODEX-REVIEW-180
+  H:
+    path: mykernel/include/linux/lib/bitmap.h
+    commit_short12: a039d9803ade
+    blob_short12: 1a6df8f6c9e4
+    sha256_short12: d4436783adab
+    bytes: 24516
+    physical_lines: 604
+    use_lines:
+    - - 5
+      - 12
+    - - 144
+      - 145
+    - - 237
+      - 239
+    - - 352
+      - 359
+    use: 核包装定义、两种整字赋值路径、注释中的末字掩码和声明。
+  B:
+    path: mykernel/lib/bitmap.c
+    commit_short12: a039d9803ade
+    blob_short12: c702f5858fa5
+    sha256_short12: f840a412b885
+    bytes: 51447
+    physical_lines: 1550
+    use_lines:
+    - - 7
+      - 22
+    - - 24
+      - 39
+    - - 83
+      - 89
+    use: 核辅助定义、升序读取与整字赋值、导出及注释范围。
+  K:
+    path: mykernel/include/linux/kernel/asm-generic/bitsperlong.h
+    commit_short12: a039d9803ade
+    blob_short12: 56f71a53ad49
+    sha256_short12: f52d1af17721
+    bytes: 1172
+    physical_lines: 33
+    use_lines:
+    - - 5
+      - 7
+    - - 21
+      - 31
+    - - 30
+      - 31
+    use: 核 64 位边界和常量性、上界、正数的短路。
+  O:
+    path: mykernel/include/linux/kernel/bitops.h
+    commit_short12: a039d9803ade
+    blob_short12: 4b867c99cee0
+    sha256_short12: 32c38d217ce8
+    bytes: 8259
+    physical_lines: 314
+    use_lines:
+    - - 5
+      - 6
+    - - 15
+      - 16
+    - - 21
+      - 21
+    use: 核 sizeof 乘积、按字上取整和 include 路径。
+  U:
+    path: mykernel/include/uapi/linux/const.h
+    commit_short12: a039d9803ade
+    blob_short12: d8bcaf7e3151
+    sha256_short12: 1865860ade90
+    bytes: 1091
+    physical_lines: 39
+    use_lines:
+    - - 30
+      - 33
+    use: 核向上取整展开中的加、减、除。
+  P:
+    path: mykernel/include/linux/kernel/bits.h
+    commit_short12: a039d9803ade
+    blob_short12: cd48aca4a178
+    sha256_short12: 789a0156b9f9
+    bytes: 1706
+    physical_lines: 53
+    use_lines:
+    - - 5
+      - 13
+    use: 核 8 位字节和位号所在字。
+  T:
+    path: mykernel/include/linux/kernel/types.h
+    commit_short12: a039d9803ade
+    blob_short12: ef531baa8317
+    sha256_short12: 455ddf978d1c
+    bytes: 6524
+    physical_lines: 241
+    use_lines:
+    - - 12
+      - 19
+    - - 26
+      - 27
+    use: 核声明宏使用 unsigned long 数组与长度。
+  C:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    sha256_short12: 606edffe22ef
+    bytes: 92585
+    physical_lines: 3612
+    use_lines:
+    - - 3322
+      - 3327
+    - - 3457
+      - 3469
+    - - 3471
+      - 3492
+    use: 核 vsscanf 集合准备、负集合支路与后续调用边界。
+  A:
+    path: mykernel/arch/x86_64/insns/bitops_arch.h
+    commit_short12: a039d9803ade
+    blob_short12: 87ae81db82d1
+    sha256_short12: 40b7d0f4a43e
+    bytes: 12416
+    physical_lines: 492
+    use_lines:
+    - - 14
+      - 26
+    - - 35
+      - 35
+    - - 53
+      - 65
+    - - 108
+      - 108
+    - - 110
+      - 110
+    - - 313
+      - 322
+    use: 核 DEBUG 分支、位操作别名、候选定义及机器层待证。
+  CH:
+    path: mykernel/include/linux/kernel/const.h
+    commit_short12: a039d9803ade
+    blob_short12: 814d13b85528
+    sha256_short12: 0c0dc303a105
+    bytes: 469
+    physical_lines: 17
+    use_lines:
+    - - 1
+      - 5
+    use: 核 linux/kernel/const.h 到 UAPI const.h 的路径。
+  UH:
+    path: mykernel/include/uapi/linux/kernel.h
+    commit_short12: a039d9803ade
+    blob_short12: 7f15a2e29baf
+    sha256_short12: 15c46b081067
+    bytes: 227
+    physical_lines: 8
+    use_lines:
+    - - 3
+      - 8
+    use: 核 uapi/linux/kernel.h 中通往 const.h 的 include。
+  F:
+    path: mykernel/scripts/options_flags.cmake
+    commit_short12: a039d9803ade
+    blob_short12: 6019436417ad
+    sha256_short12: 67d64e8ae02f
+    bytes: 2658
+    physical_lines: 85
+    use_lines:
+    - - 7
+      - 10
+    - - 16
+      - 23
+    - - 38
+      - 51
+    - - 57
+      - 75
+    use: 核固定配置文字与 time flags 金丝雀。
+  B186:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-bitmap-complement-186/kernel-bitmap-complement.md
+    version: FROZEN_AUTHOR_BYTES_BEFORE_PUBLICATION
+    blob_short12: 1b9eac4cf2ee
+    sha256_short12: be7bb96aa731
+    bytes: 28356
+    physical_lines: 717
+    original_identity:
+      followup_id: CORE-KERNEL-BITMAP-COMPLEMENT-186
+      physical_line: 4
+    consumes: 历史补正导读与本批待证范围相关实值
+    use_lines:
+    - - 651
+      - 660
+    - - 661
+      - 677
+    - - 678
+      - 683
+    - - 684
+      - 702
+    - - 703
+      - 712
+    use: 从主件读取三处导航、八案汇总、两案的末字余位和三态大小。
+  E186:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-bitmap-complement-186/evidence.md
+    version: FROZEN_AUTHOR_BYTES_BEFORE_PUBLICATION
+    blob_short12: 6c56535d70d2
+    sha256_short12: cbbc6866b5a5
+    bytes: 36274
+    physical_lines: 1250
+    original_identity:
+      followup_id: CORE-KERNEL-BITMAP-COMPLEMENT-186
+      physical_line: 4
+    consumes: 第一项原位记录和当前读数
+    use_lines:
+    - - 765
+      - 805
+    - - 806
+      - 835
+    - - 703
+      - 734
+    use: 回读本批证据的第一项两个端点、历史结果和本批当前成品核对位置。
+status: final
+open_questions:
+- CORE-KERNEL-ERRNO-NAME-LOOKUP-185::R185-01 已补正三处，待独立判闭。
+- 真实活动翻译、常量传播、编译及链接、调用和位操作实现及运转结果待证。
+- 继承的 27 项技术待证沿用历史范围与重开条件。
+D00:
+- R185-01
+new_document_closures: []
+R185_01:
+  qualified_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185::R185-01
+  status: OPEN / 已补正，待独审
+  part_1_evidence:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-bitmap-complement-186/evidence.md
+    version: FROZEN_AUTHOR_BYTES_BEFORE_PUBLICATION
+    blob_short12: 6c56535d70d2
+    sha256_short12: cbbc6866b5a5
+    bytes: 36274
+    physical_lines: 1250
+    original_identity:
+      followup_id: CORE-KERNEL-BITMAP-COMPLEMENT-186
+      physical_line: 4
+    consumes: 第一项原位记录和当前读数
+    use_lines:
+    - - 765
+      - 805
+    - - 806
+      - 835
+    - - 703
+      - 734
+    use: 回读本批证据的第一项两个端点、历史结果和本批当前成品核对位置。
+  parts_2_and_3:
+    R185-01.2:
+      consumer:
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+        commit_short12: 3e453ef865ee
+        blob_short12: b0868cf01fcd
+        sha256_short12: ac18921c7d91
+        bytes: 62106
+        followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+        identity_line: 3
+        physical_lines:
+        - - 656
+          - 656
+        - - 660
+          - 660
+        - - 748
+          - 748
+        - - 750
+          - 750
+      input:
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/kernel-errno-name-lookup.md
+        commit_short12: 3e453ef865ee
+        blob_short12: 342949f418a7
+        sha256_short12: 2a922aecd6c1
+        bytes: 23917
+        followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+        identity_line: 4
+        physical_lines:
+        - - 508
+          - 514
+        - - 516
+          - 531
+      actual_use: 延期件第一次自检取七案末色，第二次取 T07 三笔、累计／去重／末写事件和两位置写入序列。
+      status: OPEN / 已补正，待独审
+      required_location: deferred-findings.yaml
+      seven_case_rows:
+        T01:
+          main_line: 508
+          evidence_line: 706
+          facts_lines:
+          - 655
+          - 697
+          old_facts_color_key_lines: 1859–1860
+          written:
+          - 0
+          - 0
+          old_integer_total:
+          - 0
+          - 0
+          - 6144
+          main_colors:
+          - 0
+          - 0
+          - 6144
+          facts_colors:
+          - 0
+          - 0
+          - 6144
+          independent_replay_colors:
+          - 0
+          - 0
+          - 6144
+          final_owner_pixel_sha256_short12: 4fbdf64b5f4f
+          differences: 0
+        T02:
+          main_line: 509
+          evidence_line: 707
+          facts_lines:
+          - 698
+          - 831
+          old_facts_color_key_lines: 1873–1876
+          written:
+          - 384
+          - 384
+          old_integer_total:
+          - 30
+          - 354
+          - 5760
+          main_colors:
+          - 30
+          - 354
+          - 5760
+          facts_colors:
+          - 30
+          - 354
+          - 5760
+          independent_replay_colors:
+          - 30
+          - 354
+          - 5760
+          final_owner_pixel_sha256_short12: 9b26d62c67b9
+          differences: 0
+        T03:
+          main_line: 510
+          evidence_line: 708
+          facts_lines:
+          - 832
+          - 935
+          old_facts_color_key_lines: 1891–1894
+          written:
+          - 256
+          - 256
+          old_integer_total:
+          - 34
+          - 222
+          - 5888
+          main_colors:
+          - 34
+          - 222
+          - 5888
+          facts_colors:
+          - 34
+          - 222
+          - 5888
+          independent_replay_colors:
+          - 34
+          - 222
+          - 5888
+          final_owner_pixel_sha256_short12: ec33123d1237
+          differences: 0
+        T04:
+          main_line: 511
+          evidence_line: 709
+          facts_lines:
+          - 936
+          - 1039
+          old_facts_color_key_lines: 1909–1912
+          written:
+          - 256
+          - 256
+          old_integer_total:
+          - 67
+          - 189
+          - 5888
+          main_colors:
+          - 67
+          - 189
+          - 5888
+          facts_colors:
+          - 67
+          - 189
+          - 5888
+          independent_replay_colors:
+          - 67
+          - 189
+          - 5888
+          final_owner_pixel_sha256_short12: b28c38fba169
+          differences: 0
+        T05:
+          main_line: 512
+          evidence_line: 710
+          facts_lines:
+          - 1040
+          - 1257
+          old_facts_color_key_lines: 1927–1929
+          written:
+          - 768
+          - 768
+          old_integer_total:
+          - 0
+          - 768
+          - 5376
+          main_colors:
+          - 0
+          - 768
+          - 5376
+          facts_colors:
+          - 0
+          - 768
+          - 5376
+          independent_replay_colors:
+          - 0
+          - 768
+          - 5376
+          final_owner_pixel_sha256_short12: 7d6360e95741
+          differences: 0
+        T06:
+          main_line: 513
+          evidence_line: 711
+          facts_lines:
+          - 1258
+          - 1332
+          old_facts_color_key_lines: 1943–1946
+          written:
+          - 128
+          - 128
+          old_integer_total:
+          - 34
+          - 94
+          - 6016
+          main_colors:
+          - 34
+          - 94
+          - 6016
+          facts_colors:
+          - 34
+          - 94
+          - 6016
+          independent_replay_colors:
+          - 34
+          - 94
+          - 6016
+          final_owner_pixel_sha256_short12: 9893b5e05e51
+          differences: 0
+        T07:
+          main_line: 514
+          evidence_line: 712
+          facts_lines:
+          - 1333
+          - 1466
+          old_facts_color_key_lines: 1961–1964
+          written:
+          - 384
+          - 128
+          old_integer_total:
+          - 19
+          - 109
+          - 6016
+          main_colors:
+          - 19
+          - 109
+          - 6016
+          facts_colors:
+          - 19
+          - 109
+          - 6016
+          independent_replay_colors:
+          - 19
+          - 109
+          - 6016
+          final_owner_pixel_sha256_short12: 3b929ea64e44
+          differences: 0
+      T07_from_185_main:
+        events:
+        - event: 1
+          byte_hex: '41'
+          font_physical_line: 83
+          fg_bg_assignments:
+          - 34
+          - 94
+        - event: 2
+          byte_hex: '20'
+          font_physical_line: 44
+          fg_bg_assignments:
+          - 0
+          - 128
+        - event: 3
+          byte_hex: '31'
+          font_physical_line: 63
+          fg_bg_assignments:
+          - 19
+          - 109
+        counts:
+        - 384
+        - 128
+        - 3
+        cell:
+        - 6
+        - 2
+        pixel_origin:
+        - 48
+        - 32
+        fg_bg_cumulative:
+        - 53
+        - 331
+        final_colors:
+        - 19
+        - 109
+        - 6016
+        position_writes:
+          '3219':
+          - FG
+          - BG
+          - BG
+          '3220':
+          - FG
+          - BG
+          - FG
+        differences: 0
+    R185-01.3:
+      consumer:
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+        commit_short12: 3e453ef865ee
+        blob_short12: b0868cf01fcd
+        sha256_short12: ac18921c7d91
+        bytes: 62106
+        followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+        identity_line: 3
+        physical_lines:
+        - - 659
+          - 660
+        - - 749
+          - 750
+      input:
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/evidence.md
+        commit_short12: 3e453ef865ee
+        blob_short12: c0ff9ca7c722
+        sha256_short12: f7e03abc5ef4
+        bytes: 34307
+        followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+        identity_line: 4
+        physical_lines:
+        - - 704
+          - 714
+        - - 747
+          - 756
+        - - 777
+          - 862
+        - - 864
+          - 951
+      actual_use: 延期件第一次取七例复核摘录，第二次取两图的版本与各自物理行和两段边字段摘录。
+      status: OPEN / 已补正，待独审
+      required_location: deferred-findings.yaml
+      seven_case_excerpt:
+        T01:
+          main_line: 508
+          evidence_line: 706
+          facts_lines:
+          - 655
+          - 697
+          old_facts_color_key_lines: 1859–1860
+          written:
+          - 0
+          - 0
+          old_integer_total:
+          - 0
+          - 0
+          - 6144
+          main_colors:
+          - 0
+          - 0
+          - 6144
+          facts_colors:
+          - 0
+          - 0
+          - 6144
+          independent_replay_colors:
+          - 0
+          - 0
+          - 6144
+          final_owner_pixel_sha256_short12: 4fbdf64b5f4f
+          differences: 0
+        T02:
+          main_line: 509
+          evidence_line: 707
+          facts_lines:
+          - 698
+          - 831
+          old_facts_color_key_lines: 1873–1876
+          written:
+          - 384
+          - 384
+          old_integer_total:
+          - 30
+          - 354
+          - 5760
+          main_colors:
+          - 30
+          - 354
+          - 5760
+          facts_colors:
+          - 30
+          - 354
+          - 5760
+          independent_replay_colors:
+          - 30
+          - 354
+          - 5760
+          final_owner_pixel_sha256_short12: 9b26d62c67b9
+          differences: 0
+        T03:
+          main_line: 510
+          evidence_line: 708
+          facts_lines:
+          - 832
+          - 935
+          old_facts_color_key_lines: 1891–1894
+          written:
+          - 256
+          - 256
+          old_integer_total:
+          - 34
+          - 222
+          - 5888
+          main_colors:
+          - 34
+          - 222
+          - 5888
+          facts_colors:
+          - 34
+          - 222
+          - 5888
+          independent_replay_colors:
+          - 34
+          - 222
+          - 5888
+          final_owner_pixel_sha256_short12: ec33123d1237
+          differences: 0
+        T04:
+          main_line: 511
+          evidence_line: 709
+          facts_lines:
+          - 936
+          - 1039
+          old_facts_color_key_lines: 1909–1912
+          written:
+          - 256
+          - 256
+          old_integer_total:
+          - 67
+          - 189
+          - 5888
+          main_colors:
+          - 67
+          - 189
+          - 5888
+          facts_colors:
+          - 67
+          - 189
+          - 5888
+          independent_replay_colors:
+          - 67
+          - 189
+          - 5888
+          final_owner_pixel_sha256_short12: b28c38fba169
+          differences: 0
+        T05:
+          main_line: 512
+          evidence_line: 710
+          facts_lines:
+          - 1040
+          - 1257
+          old_facts_color_key_lines: 1927–1929
+          written:
+          - 768
+          - 768
+          old_integer_total:
+          - 0
+          - 768
+          - 5376
+          main_colors:
+          - 0
+          - 768
+          - 5376
+          facts_colors:
+          - 0
+          - 768
+          - 5376
+          independent_replay_colors:
+          - 0
+          - 768
+          - 5376
+          final_owner_pixel_sha256_short12: 7d6360e95741
+          differences: 0
+        T06:
+          main_line: 513
+          evidence_line: 711
+          facts_lines:
+          - 1258
+          - 1332
+          old_facts_color_key_lines: 1943–1946
+          written:
+          - 128
+          - 128
+          old_integer_total:
+          - 34
+          - 94
+          - 6016
+          main_colors:
+          - 34
+          - 94
+          - 6016
+          facts_colors:
+          - 34
+          - 94
+          - 6016
+          independent_replay_colors:
+          - 34
+          - 94
+          - 6016
+          final_owner_pixel_sha256_short12: 9893b5e05e51
+          differences: 0
+        T07:
+          main_line: 514
+          evidence_line: 712
+          facts_lines:
+          - 1333
+          - 1466
+          old_facts_color_key_lines: 1961–1964
+          written:
+          - 384
+          - 128
+          old_integer_total:
+          - 19
+          - 109
+          - 6016
+          main_colors:
+          - 19
+          - 109
+          - 6016
+          facts_colors:
+          - 19
+          - 109
+          - 6016
+          independent_replay_colors:
+          - 19
+          - 109
+          - 6016
+          final_owner_pixel_sha256_short12: 3b929ea64e44
+          differences: 0
+      two_graph_extracts:
+        YAML:
+          source:
+            path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/facts-and-boundaries.yaml
+            commit_short12: 3e453ef865ee
+            blob_short12: f2acca16726a
+            sha256_short12: b20148754341
+            bytes: 110185
+            followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+            identity_line: 3
+            physical_lines:
+            - - 3880
+              - 3940
+          recorded_in_evidence_lines:
+          - 777
+          - 862
+          fields_from_evidence_json:
+            id: t07.last_owner
+            source: case.t07.same_cell
+            target: case.t07.last
+            kind: model
+            condition: 'T07: A, space, then 1 write the same 128 elements; each glyph bit selects exactly one color'
+            value_expr: 384 assignments, 128 different indices, last owner event 3; 19 FG and 109 BG there
+            evidence_keys:
+            - 184.I184
+            - 184.E11
+            - 184.E12
+            - 184.F
+            - I185
+            - T
+            - F
+            correction:
+              case_id: T07
+              cell:
+              - 6
+              - 2
+              pixel_origin:
+              - 48
+              - 32
+              per_element_rule: each glyph bit selects exactly one of foreground and background
+              events:
+              - event: 1
+                byte_hex: '41'
+                font_physical_line: 83
+                fg_bg_assignments:
+                - 34
+                - 94
+              - event: 2
+                byte_hex: '20'
+                font_physical_line: 44
+                fg_bg_assignments:
+                - 0
+                - 128
+              - event: 3
+                byte_hex: '31'
+                font_physical_line: 63
+                fg_bg_assignments:
+                - 19
+                - 109
+              cumulative_fg_bg_assignments:
+              - 53
+              - 331
+              total_writes: 384
+              distinct_written_elements: 128
+              final_owner_event: 3
+              terminal_FG_BG_initial:
+              - 19
+              - 109
+              - 6016
+              witness_by_zero_based_index:
+                '3219':
+                - FG
+                - BG
+                - BG
+                '3220':
+                - FG
+                - BG
+                - FG
+          differences: 0
+          old_frozen_graph_index:
+            path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/facts-and-boundaries.yaml
+            blob_short12: f2acca16726a
+            sha256_short12: b20148754341
+            physical_lines:
+              r184_02:
+                nodes:
+                - 3804
+                - 3809
+                edges:
+                - 3880
+                - 3940
+              errno_185:
+                nodes:
+                - 3810
+                - 3878
+                edges:
+                - 3941
+                - 4345
+            nodes: 25
+            edges: 25
+            repeat_ids: 0
+            dangling_endpoints: 0
+            unresolved_evidence_keys: 0
+            repeated_evidence_keys_within_edge: 0
+        DOT:
+          source:
+            path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/kernel-errno-name-lookup-paths.dot
+            commit_short12: 3e453ef865ee
+            blob_short12: '934038238562'
+            sha256_short12: c1cc61b7d54a
+            bytes: 25597
+            followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+            identity_line: 5
+            physical_lines:
+            - - 477
+              - 477
+          recorded_in_evidence_lines:
+          - 864
+          - 951
+          fields_from_evidence_json:
+            id: t07.last_owner
+            kind: model
+            condition: 'T07: A, space, then 1 write the same 128 elements; each glyph bit selects exactly one color'
+            value_expr: 384 assignments, 128 different indices, last owner event 3; 19 FG and 109 BG there
+            evidence_keys:
+            - 184.I184
+            - 184.E11
+            - 184.E12
+            - 184.F
+            - I185
+            - T
+            - F
+            correction:
+              case_id: T07
+              cell:
+              - 6
+              - 2
+              pixel_origin:
+              - 48
+              - 32
+              per_element_rule: each glyph bit selects exactly one of foreground and background
+              events:
+              - event: 1
+                byte_hex: '41'
+                font_physical_line: 83
+                fg_bg_assignments:
+                - 34
+                - 94
+              - event: 2
+                byte_hex: '20'
+                font_physical_line: 44
+                fg_bg_assignments:
+                - 0
+                - 128
+              - event: 3
+                byte_hex: '31'
+                font_physical_line: 63
+                fg_bg_assignments:
+                - 19
+                - 109
+              cumulative_fg_bg_assignments:
+              - 53
+              - 331
+              total_writes: 384
+              distinct_written_elements: 128
+              final_owner_event: 3
+              terminal_FG_BG_initial:
+              - 19
+              - 109
+              - 6016
+              witness_by_zero_based_index:
+                '3219':
+                - FG
+                - BG
+                - BG
+                '3220':
+                - FG
+                - BG
+                - FG
+            source: case.t07.same_cell
+            target: case.t07.last
+          differences: 0
+          old_frozen_graph_index:
+            path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/kernel-errno-name-lookup-paths.dot
+            blob_short12: '934038238562'
+            sha256_short12: c1cc61b7d54a
+            physical_lines:
+              r184_02:
+                nodes:
+                - 475
+                - 476
+                edges:
+                - 477
+                - 477
+                digraph_lines:
+                - 474
+                - 478
+              errno_185:
+                nodes:
+                - 481
+                - 503
+                edges:
+                - 504
+                - 527
+                digraph_lines:
+                - 480
+                - 528
+            nodes: 25
+            edges: 25
+            repeat_ids: 0
+            dangling_endpoints: 0
+            unresolved_evidence_keys: 0
+            repeated_evidence_keys_within_edge: 0
+      graph_index_in_E185:
+      - 612
+      - 667
+      matched_id: t07.last_owner
+      ordered_keys_match: true
+      detailed_T07:
+        events:
+        - event: 1
+          byte_hex: '41'
+          font_physical_line: 83
+          fg_bg_assignments:
+          - 34
+          - 94
+        - event: 2
+          byte_hex: '20'
+          font_physical_line: 44
+          fg_bg_assignments:
+          - 0
+          - 128
+        - event: 3
+          byte_hex: '31'
+          font_physical_line: 63
+          fg_bg_assignments:
+          - 19
+          - 109
+        counts:
+        - 384
+        - 128
+        - 3
+        cell:
+        - 6
+        - 2
+        pixel_origin:
+        - 48
+        - 32
+        fg_bg_cumulative:
+        - 53
+        - 331
+        final_colors:
+        - 19
+        - 109
+        - 6016
+        position_writes:
+          '3219':
+          - FG
+          - BG
+          - BG
+          '3220':
+          - FG
+          - BG
+          - FG
+        differences: 0
+  author_reread:
+    missing_endpoints: 0
+    relation_count: 3
+    seven_rows: 7
+    old_queries: 13
+    old_table_lengths:
+      names_0: 134
+      names_512: 19
+    two_old_graph_edges: 2
+    difference_count: 0
+  current_main_readback:
+    case_totals:
+      cases: 8
+      direct: 3
+      helper: 5
+      helper_iterations: 10
+      source_word_reads: 13
+      destination_word_assignments: 13
+      logical_bits: 641
+      written_word_bits: 832
+      written_tail_bits: 191
+      caller_clear_requests_separate: 1
+    B06_B07_boundary_witnesses:
+      B06:
+        '64':
+          word: 1
+          bit_in_word: 0
+          role: logical
+          source_at_entry: 1
+          destination_at_entry: 0
+          destination_after: 0
+        '65':
+          word: 1
+          bit_in_word: 1
+          role: tail
+          source_at_entry: 1
+          destination_at_entry: 1
+          destination_after: 0
+        '127':
+          word: 1
+          bit_in_word: 63
+          role: tail
+          source_at_entry: 0
+          destination_at_entry: 0
+          destination_after: 1
+        '128':
+          word: 2
+          bit_in_word: 0
+          role: first_unwritten
+          source_at_entry: 0
+          destination_at_entry: 1
+          destination_after: 1
+      B07:
+        '128':
+          word: 2
+          bit_in_word: 0
+          role: logical
+          source_at_entry: 0
+          destination_at_entry: 0
+          destination_after: 1
+        '129':
+          word: 2
+          bit_in_word: 1
+          role: tail
+          source_at_entry: 1
+          destination_at_entry: 1
+          destination_after: 0
+        '191':
+          word: 2
+          bit_in_word: 63
+          role: tail
+          source_at_entry: 1
+          destination_at_entry: 1
+          destination_after: 0
+        '192':
+          word: 3
+          bit_in_word: 0
+          role: first_unwritten
+          source_at_entry: 0
+          destination_at_entry: 0
+          destination_after: 0
+    B08_stage_cardinalities:
+      entry: 5
+      after_complement: 251
+      after_clear_zero: 250
+  independent_close_when:
+  - 从 exec 固定提交逐个取回 B185、E185、D185 的原字节，核路径、身份、提交、Blob、摘要、字节数和每个消费关系两端。
+  - ① 核 7 行三色及写／去重、13 条查名槽和返回、两表 134/19 及分类汇总。
+  - ② 核 7 组末色和 T07 三笔、384/128/3、3219 和 3220 的写入顺序。
+  - ③ 核第一项的七行复读摘录、两图版本和准确行段，分别解析两段 JSON，按同一 ID 解回冻结的事实边与 DOT 边，逐字段核有序证据键、三笔与两位置。
+  - 三项实际内容均匹配后由独立审阅者裁定。
+inherited_document_closures:
+- qualified_id: CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-01
+  kind: 文档补正
+  status: CLOSED
+  historical_author_status: OPEN
+  scope: C04 数学余量与源提前返回后未求值字段各记，182 两件同键。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 268
+      - 283
+  adjudicated_by: MYOS2-LEAD-002-CODEX-REVIEW-182
+  adopted_by: MYOS2-A-X14
+  original_182_review:
+    input_key: A182
+    physical_lines:
+    - - 28
+      - 28
+    - - 55
+      - 68
+    - - 204
+      - 217
+  reopen_when: 有与这项文档补正的原出处、内容或覆盖范围冲突的可信新证据时另记。
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 194
+    - 215
+  signed_review_identity:
+    value: CORE-KERNEL-PCI-CLASS-DISPATCH-182
+    physical_line: 28
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 452
+    - 475
+  signed_review_185:
+    input_key: A182
+    followup_id: CORE-KERNEL-PCI-CLASS-DISPATCH-182
+    identity_physical_line: 28
+    physical_lines:
+    - - 28
+      - 28
+    - - 55
+      - 68
+    - - 204
+      - 217
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 753
+    - 798
+    raw_entry_id: CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-01
+  signed_review_186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PCI-CLASS-DISPATCH-182-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 580234df9b10
+    sha256_short12: 0a76bc7348e0
+    bytes: 29393
+    physical_lines: 312
+    use_lines:
+    - - 28
+      - 28
+    - - 55
+      - 55
+    - - 57
+      - 57
+    - - 100
+      - 100
+    - - 66
+      - 68
+    - - 28
+      - 28
+    - - 55
+      - 68
+    - - 204
+      - 217
+    use: 按采纳件、独审实例及具名判闭原处续接历史记录。
+    reviewed_followup_id: CORE-KERNEL-PCI-CLASS-DISPATCH-182
+    identity_line: 28
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-182
+    reviewer_identity_line: 55
+    reviewer_task_id: 01a268f4-fade-7e93-abca-a3a2501d7eb0
+    reviewer_task_line: 100
+    publisher: MYOS2-A-X14
+    publisher_line: 57
+    closed_items_lines:
+    - 66
+    - 68
+- qualified_id: CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-02
+  kind: 文档补正
+  status: CLOSED
+  historical_author_status: OPEN
+  scope: 07、95、115 的原标识行与原正文、182 主件自己消费点分别定位。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 284
+      - 298
+  adjudicated_by: MYOS2-LEAD-002-CODEX-REVIEW-182
+  adopted_by: MYOS2-A-X14
+  original_182_review:
+    input_key: A182
+    physical_lines:
+    - - 28
+      - 28
+    - - 55
+      - 68
+    - - 219
+      - 229
+  reopen_when: 有与这项文档补正的原出处、内容或覆盖范围冲突的可信新证据时另记。
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 216
+    - 237
+  signed_review_identity:
+    value: CORE-KERNEL-PCI-CLASS-DISPATCH-182
+    physical_line: 28
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 476
+    - 499
+  signed_review_185:
+    input_key: A182
+    followup_id: CORE-KERNEL-PCI-CLASS-DISPATCH-182
+    identity_physical_line: 28
+    physical_lines:
+    - - 28
+      - 28
+    - - 55
+      - 68
+    - - 219
+      - 229
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 799
+    - 844
+    raw_entry_id: CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-02
+  signed_review_186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PCI-CLASS-DISPATCH-182-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 580234df9b10
+    sha256_short12: 0a76bc7348e0
+    bytes: 29393
+    physical_lines: 312
+    use_lines:
+    - - 28
+      - 28
+    - - 55
+      - 55
+    - - 57
+      - 57
+    - - 100
+      - 100
+    - - 66
+      - 68
+    - - 28
+      - 28
+    - - 55
+      - 68
+    - - 219
+      - 229
+    use: 按采纳件、独审实例及具名判闭原处续接历史记录。
+    reviewed_followup_id: CORE-KERNEL-PCI-CLASS-DISPATCH-182
+    identity_line: 28
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-182
+    reviewer_identity_line: 55
+    reviewer_task_id: 01a268f4-fade-7e93-abca-a3a2501d7eb0
+    reviewer_task_line: 100
+    publisher: MYOS2-A-X14
+    publisher_line: 57
+    closed_items_lines:
+    - 66
+    - 68
+- qualified_id: CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01
+  status: INHERITED_CLOSED
+  closed_in_round: 174
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-174
+  original_adjudication: CLOSED
+  scope: 第 174 批裁定闭合了 173 双图十七条记录的字段补正。177 对后续的定位遗漏另判 R176-02。
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  kind: 历史文档补正
+  later_locator_closure:
+    input_key: H177R
+    physical_lines:
+    - - 349
+      - 359
+  adopted_adjudication_source:
+    input_key: H174R
+    physical_lines:
+    - - 67
+      - 78
+    - - 252
+      - 279
+    - - 298
+      - 298
+    original_followup_id: CORE-KERNEL-PACKED-BCD-174
+    original_followup_line: 28
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - - 300
+      - 327
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 239
+    - 267
+  signed_review_identity:
+    value: CORE-KERNEL-PACKED-BCD-174
+    physical_line: 28
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 500
+    - 529
+  signed_review_185:
+    input_key: H174R
+    followup_id: CORE-KERNEL-PACKED-BCD-174
+    identity_physical_line: 28
+    physical_lines:
+    - - 67
+      - 78
+    - - 252
+      - 279
+    - - 298
+      - 298
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 845
+    - 897
+    raw_entry_id: CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01
+  signed_review_186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PACKED-BCD-174-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 0adca1c82aec
+    sha256_short12: 2d037927e598
+    bytes: 37947
+    physical_lines: 413
+    use_lines:
+    - - 28
+      - 28
+    - - 55
+      - 55
+    - - 57
+      - 57
+    - - 95
+      - 95
+    - - 67
+      - 68
+    - - 67
+      - 78
+    - - 252
+      - 279
+    - - 298
+      - 298
+    use: 按采纳件、独审实例及具名判闭原处续接历史记录。
+    reviewed_followup_id: CORE-KERNEL-PACKED-BCD-174
+    identity_line: 28
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-174
+    reviewer_identity_line: 55
+    reviewer_task_id: 01a2359d-6fe3-7010-aea0-b180af5f1488
+    reviewer_task_line: 95
+    publisher: MYOS2-A-X14
+    publisher_line: 57
+    closed_items_lines:
+    - 67
+    - 68
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::R174-01
+  status: CLOSED_BY_ADOPTED_175_REVIEW
+  closed_in_round: 175
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-175
+  original_adjudication: CLOSED
+  scope: 沿 175 主审判闭的原适用范围。
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  kind: 历史文档补正
+  adopted_adjudication_source:
+    input_key: H175R
+    physical_lines:
+    - - 70
+      - 81
+    original_followup_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175
+    original_followup_line: 30
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - - 328
+      - 346
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 268
+    - 287
+  signed_review_identity:
+    value: CORE-KERNEL-RTC-CALENDAR-FIELDS-175
+    physical_line: 30
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 530
+    - 553
+  signed_review_185:
+    input_key: H175R
+    followup_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175
+    identity_physical_line: 30
+    physical_lines:
+    - - 70
+      - 81
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 898
+    - 937
+    raw_entry_id: CORE-KERNEL-PACKED-BCD-174::R174-01
+  signed_review_186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: a4b8ad10abdf
+    sha256_short12: 1dd07f6f2578
+    bytes: 32604
+    physical_lines: 354
+    use_lines:
+    - - 30
+      - 30
+    - - 57
+      - 57
+    - - 59
+      - 59
+    - - 97
+      - 97
+    - - 70
+      - 71
+    - - 70
+      - 81
+    use: 按采纳件、独审实例及具名判闭原处续接历史记录。
+    reviewed_followup_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175
+    identity_line: 30
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-175
+    reviewer_identity_line: 57
+    reviewer_task_id: 01a235c7-23ca-79f1-bce1-39ef7a7256e7
+    reviewer_task_line: 97
+    publisher: MYOS2-A-X14
+    publisher_line: 59
+    closed_items_lines:
+    - 70
+    - 71
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01
+  status: CLOSED_BY_ADOPTED_176_REVIEW
+  closed_in_round: 176
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-176
+  original_adjudication: CLOSED
+  scope: 两条闰年值边的守卫与模四等零判别。
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  kind: 历史文档补正
+  adopted_adjudication_source:
+    input_key: H176R
+    physical_lines:
+    - - 69
+      - 81
+    - - 238
+      - 238
+    original_followup_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+    original_followup_line: 29
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - - 347
+      - 367
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 288
+    - 309
+  signed_review_identity:
+    value: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+    physical_line: 29
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 554
+    - 578
+  signed_review_185:
+    input_key: H176R
+    followup_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+    identity_physical_line: 29
+    physical_lines:
+    - - 69
+      - 81
+    - - 238
+      - 238
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 938
+    - 981
+    raw_entry_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01
+  signed_review_186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-WIDE-PRODUCT-SCALING-176-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: faa7e197ef6c
+    sha256_short12: 7b714d1d926b
+    bytes: 29021
+    physical_lines: 316
+    use_lines:
+    - - 29
+      - 29
+    - - 56
+      - 56
+    - - 58
+      - 58
+    - - 98
+      - 98
+    - - 69
+      - 71
+    - - 69
+      - 81
+    - - 238
+      - 238
+    use: 按采纳件、独审实例及具名判闭原处续接历史记录。
+    reviewed_followup_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+    identity_line: 29
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-176
+    reviewer_identity_line: 56
+    reviewer_task_id: 01a235f6-0bec-7360-90d9-df73018d2eab
+    reviewer_task_line: 98
+    publisher: MYOS2-A-X14
+    publisher_line: 58
+    closed_items_lines:
+    - 69
+    - 71
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02
+  status: CLOSED_BY_ADOPTED_176_REVIEW
+  closed_in_round: 176
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-176
+  original_adjudication: CLOSED
+  scope: 年份布尔量沿无条件数值边作加数。
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  kind: 历史文档补正
+  adopted_adjudication_source:
+    input_key: H176R
+    physical_lines:
+    - - 69
+      - 81
+    - - 247
+      - 247
+    original_followup_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+    original_followup_line: 29
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - - 368
+      - 388
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 310
+    - 331
+  signed_review_identity:
+    value: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+    physical_line: 29
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 579
+    - 603
+  signed_review_185:
+    input_key: H176R
+    followup_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+    identity_physical_line: 29
+    physical_lines:
+    - - 69
+      - 81
+    - - 247
+      - 247
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 982
+    - 1025
+    raw_entry_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02
+  signed_review_186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-WIDE-PRODUCT-SCALING-176-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: faa7e197ef6c
+    sha256_short12: 7b714d1d926b
+    bytes: 29021
+    physical_lines: 316
+    use_lines:
+    - - 29
+      - 29
+    - - 56
+      - 56
+    - - 58
+      - 58
+    - - 98
+      - 98
+    - - 69
+      - 71
+    - - 69
+      - 81
+    - - 247
+      - 247
+    use: 按采纳件、独审实例及具名判闭原处续接历史记录。
+    reviewed_followup_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+    identity_line: 29
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-176
+    reviewer_identity_line: 56
+    reviewer_task_id: 01a235f6-0bec-7360-90d9-df73018d2eab
+    reviewer_task_line: 98
+    publisher: MYOS2-A-X14
+    publisher_line: 58
+    closed_items_lines:
+    - 69
+    - 71
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-01
+  status: CLOSED_BY_ADOPTED_177_REVIEW
+  closed_in_round: 177
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-177
+  original_adjudication: CLOSED
+  scope: 177 从两个冻结载体分别取证并闭合五条旧边的字段记录。
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  kind: 历史文档补正
+  adopted_adjudication_source:
+    input_key: H177R
+    physical_lines:
+    - - 66
+      - 78
+    - - 335
+      - 347
+    original_followup_id: CORE-KERNEL-INTEGER-ROUNDING-177
+    original_followup_line: 28
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - - 389
+      - 409
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 332
+    - 353
+  signed_review_identity:
+    value: CORE-KERNEL-INTEGER-ROUNDING-177
+    physical_line: 28
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 604
+    - 628
+  signed_review_185:
+    input_key: H177R
+    followup_id: CORE-KERNEL-INTEGER-ROUNDING-177
+    identity_physical_line: 28
+    physical_lines:
+    - - 66
+      - 78
+    - - 335
+      - 347
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1026
+    - 1069
+    raw_entry_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-01
+  signed_review_186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-INTEGER-ROUNDING-177-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 8db17ee71930
+    sha256_short12: 1e8a3fde0a6b
+    bytes: 38843
+    physical_lines: 388
+    use_lines:
+    - - 28
+      - 28
+    - - 55
+      - 55
+    - - 57
+      - 57
+    - - 95
+      - 95
+    - - 66
+      - 68
+    - - 66
+      - 78
+    - - 335
+      - 347
+    use: 按采纳件、独审实例及具名判闭原处续接历史记录。
+    reviewed_followup_id: CORE-KERNEL-INTEGER-ROUNDING-177
+    identity_line: 28
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-177
+    reviewer_identity_line: 55
+    reviewer_task_id: 01a23620-99f7-7532-b4ec-740ae9ab2e2d
+    reviewer_task_line: 95
+    publisher: MYOS2-A-X14
+    publisher_line: 57
+    closed_items_lines:
+    - 66
+    - 68
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-02
+  status: CLOSED_BY_ADOPTED_177_REVIEW
+  closed_in_round: 177
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-177
+  original_adjudication: CLOSED
+  scope: 177 闭合旧来源索引漏掉的三段，175 证据窗口保留旧编号。
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  kind: 历史文档补正
+  adopted_adjudication_source:
+    input_key: H177R
+    physical_lines:
+    - - 66
+      - 78
+    - - 349
+      - 359
+    original_followup_id: CORE-KERNEL-INTEGER-ROUNDING-177
+    original_followup_line: 28
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - - 410
+      - 430
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 354
+    - 375
+  signed_review_identity:
+    value: CORE-KERNEL-INTEGER-ROUNDING-177
+    physical_line: 28
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 629
+    - 653
+  signed_review_185:
+    input_key: H177R
+    followup_id: CORE-KERNEL-INTEGER-ROUNDING-177
+    identity_physical_line: 28
+    physical_lines:
+    - - 66
+      - 78
+    - - 349
+      - 359
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1070
+    - 1113
+    raw_entry_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-02
+  signed_review_186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-INTEGER-ROUNDING-177-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 8db17ee71930
+    sha256_short12: 1e8a3fde0a6b
+    bytes: 38843
+    physical_lines: 388
+    use_lines:
+    - - 28
+      - 28
+    - - 55
+      - 55
+    - - 57
+      - 57
+    - - 95
+      - 95
+    - - 66
+      - 68
+    - - 66
+      - 78
+    - - 349
+      - 359
+    use: 按采纳件、独审实例及具名判闭原处续接历史记录。
+    reviewed_followup_id: CORE-KERNEL-INTEGER-ROUNDING-177
+    identity_line: 28
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-177
+    reviewer_identity_line: 55
+    reviewer_task_id: 01a23620-99f7-7532-b4ec-740ae9ab2e2d
+    reviewer_task_line: 95
+    publisher: MYOS2-A-X14
+    publisher_line: 57
+    closed_items_lines:
+    - 66
+    - 68
+- qualified_id: CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-01
+  status: CLOSED_BY_ADOPTED_180_REVIEW
+  closed_in_round: 180
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-180
+  original_adjudication: CLOSED
+  scope: 第 179 批主件 L226 对三个历史技术待证的逐项标识与出处补正。
+  reopen_when: 有与对应文档补正的来源或范围冲突的可信新证据时重新登记。历史技术待证继续沿各自记录。
+  kind: 历史文档补正
+  historical_179_formal_decision: RETURN_DOCUMENTATION
+  historical_179_decision_source:
+    input_key: H179REVIEW
+    physical_lines:
+    - - 171
+      - 176
+    - - 193
+      - 193
+  at_180_author_freeze: OPEN_SUBMITTED_FOR_INDEPENDENT_REVIEW
+  adopted_adjudication_source:
+    input_key: REV180
+    physical_lines:
+    - - 207
+      - 215
+    original_followup_id: CORE-KERNEL-ELF-INFO-FIELDS-180
+    original_followup_line: 28
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - - 431
+      - 458
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 376
+    - 404
+  signed_review_identity:
+    value: CORE-KERNEL-ELF-INFO-FIELDS-180
+    physical_line: 28
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 654
+    - 684
+  signed_review_185:
+    input_key: A180
+    followup_id: CORE-KERNEL-ELF-INFO-FIELDS-180
+    identity_physical_line: 28
+    physical_lines:
+    - - 207
+      - 215
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1114
+    - 1162
+    raw_entry_id: CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-01
+  signed_review_186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ELF-INFO-FIELDS-180-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 64aa3e623e0a
+    sha256_short12: db8203893c88
+    bytes: 29690
+    physical_lines: 312
+    use_lines:
+    - - 28
+      - 28
+    - - 55
+      - 55
+    - - 57
+      - 57
+    - - 100
+      - 100
+    - - 66
+      - 68
+    - - 207
+      - 215
+    use: 按采纳件、独审实例及具名判闭原处续接历史记录。
+    reviewed_followup_id: CORE-KERNEL-ELF-INFO-FIELDS-180
+    identity_line: 28
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-180
+    reviewer_identity_line: 55
+    reviewer_task_id: 01a26895-d3ba-70b3-8c8a-dfe7bcdcd757
+    reviewer_task_line: 100
+    publisher: MYOS2-A-X14
+    publisher_line: 57
+    closed_items_lines:
+    - 66
+    - 68
+- qualified_id: CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-02
+  status: CLOSED_BY_ADOPTED_180_REVIEW
+  closed_in_round: 180
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-180
+  original_adjudication: CLOSED
+  scope: 第 179 批证据件实际解析的旧 YAML 图与 DOT 图所缺的来源、摘要和范围补正。
+  reopen_when: 有与对应文档补正的来源或范围冲突的可信新证据时重新登记。历史技术待证继续沿各自记录。
+  kind: 历史文档补正
+  historical_179_formal_decision: RETURN_DOCUMENTATION
+  historical_179_decision_source:
+    input_key: H179REVIEW
+    physical_lines:
+    - - 171
+      - 176
+    - - 195
+      - 200
+  at_180_author_freeze: OPEN_SUBMITTED_FOR_INDEPENDENT_REVIEW
+  adopted_adjudication_source:
+    input_key: REV180
+    physical_lines:
+    - - 217
+      - 226
+    original_followup_id: CORE-KERNEL-ELF-INFO-FIELDS-180
+    original_followup_line: 28
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - - 459
+      - 486
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 405
+    - 433
+  signed_review_identity:
+    value: CORE-KERNEL-ELF-INFO-FIELDS-180
+    physical_line: 28
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 685
+    - 715
+  signed_review_185:
+    input_key: A180
+    followup_id: CORE-KERNEL-ELF-INFO-FIELDS-180
+    identity_physical_line: 28
+    physical_lines:
+    - - 217
+      - 226
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1163
+    - 1211
+    raw_entry_id: CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-02
+  signed_review_186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ELF-INFO-FIELDS-180-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 64aa3e623e0a
+    sha256_short12: db8203893c88
+    bytes: 29690
+    physical_lines: 312
+    use_lines:
+    - - 28
+      - 28
+    - - 55
+      - 55
+    - - 57
+      - 57
+    - - 100
+      - 100
+    - - 66
+      - 68
+    - - 217
+      - 226
+    use: 按采纳件、独审实例及具名判闭原处续接历史记录。
+    reviewed_followup_id: CORE-KERNEL-ELF-INFO-FIELDS-180
+    identity_line: 28
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-180
+    reviewer_identity_line: 55
+    reviewer_task_id: 01a26895-d3ba-70b3-8c8a-dfe7bcdcd757
+    reviewer_task_line: 100
+    publisher: MYOS2-A-X14
+    publisher_line: 57
+    closed_items_lines:
+    - 66
+    - 68
+- qualified_id: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183::R183-01
+  status: CLOSED
+  kind: 图字段语义及原定位补正
+  historical_author_status: OPEN
+  previous_freeze_source:
+    input_key: D184
+    physical_lines:
+    - - 405
+      - 450
+  adjudicated_by: MYOS2-LEAD-002-CODEX-REVIEW-184
+  adopted_by: MYOS2-A-X14
+  signed_review_185:
+    input_key: A184
+    followup_id: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+    identity_physical_line: 91
+    physical_lines:
+    - - 189
+      - 194
+    - - 242
+      - 244
+    embedded_original_at: 88
+    signed_sha256_short12: b85b924093c5
+  scope: R183-01 两次 K02 表下标见证，184 具名复核旧边、补正图及原有证据顺序
+  reopen_when: 独审按 253 固定题与 K/KH 重演两次见证，分别从两份新图定位三项原边和新增第六次，核有序键、两次暂存、原字节及字段语义。
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1212
+    - 1235
+    raw_entry_id: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183::R183-01
+  signed_review_186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-TTY-POSITIONED-OUTPUT-184-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 241be1c4ed04
+    sha256_short12: 53768d6af8fa
+    bytes: 36099
+    physical_lines: 311
+    use_lines:
+    - - 91
+      - 91
+    - - 56
+      - 56
+    - - 58
+      - 58
+    - - 102
+      - 102
+    - - 69
+      - 70
+    - - 189
+      - 194
+    - - 242
+      - 244
+    use: 按采纳件、独审实例及具名判闭原处续接历史记录。
+    reviewed_followup_id: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+    identity_line: 91
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-184
+    reviewer_identity_line: 56
+    reviewer_task_id: 01a26957-05e2-7752-aa6c-a0ec6fb35144
+    reviewer_task_line: 102
+    publisher: MYOS2-A-X14
+    publisher_line: 58
+    closed_items_lines:
+    - 69
+    - 70
+- qualified_id: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-01
+  status: CLOSED
+  kind: 历史文档补正
+  historical_author_status: OPEN
+  scope: 184 七案三色与写／去重回读。
+  reopen_when: 分别从实际主表与事实件读取 T01–T07，按 I184/T/F 独立重建事件和最终数组，再按 Y184 的真实整数键取回七组明细。逐例给差异，三色和 6144，前景加背景等于不同写入数，T01 保留全初值，T07 累计值超过去重值。七例相合才独立判闭。
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 642
+    - 661
+    raw_entry_id: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-01
+  signed_review_186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ERRNO-NAME-LOOKUP-185-review.md
+    commit_short12: 8a9405be31cf
+    blob_short12: acac50c0ae36
+    sha256_short12: d9548bce1d82
+    bytes: 26236
+    physical_lines: 278
+    use_lines:
+    - - 28
+      - 28
+    - - 55
+      - 55
+    - - 57
+      - 57
+    - - 101
+      - 101
+    - - 67
+      - 69
+    - - 75
+      - 85
+    - - 208
+      - 223
+    - - 278
+      - 278
+    use: 按采纳件、独审实例及具名判闭原处续接历史记录。
+    reviewed_followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+    identity_line: 28
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-185
+    reviewer_identity_line: 55
+    reviewer_task_id: 01a26983-53ab-7113-8fae-b3f743afd342
+    reviewer_task_line: 101
+    publisher: MYOS2-A-X14
+    publisher_line: 57
+    closed_items_lines:
+    - 67
+    - 69
+- qualified_id: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-02
+  status: CLOSED
+  kind: 历史文档补正
+  historical_author_status: OPEN
+  scope: 184 T07 三笔同格覆写、两位置及双图字段。
+  reopen_when: 按 I184、T L86–110、174–234 和 F L44、63、83 再重建三笔。逐字段读两图旧新 ID、端点、类别、条件、值和有序键，核主件三笔、384/128/3、3219 与 3220 时间顺序及证据摘录，全部一致时仅判闭本项。
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 662
+    - 751
+    raw_entry_id: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184::R184-02
+  signed_review_186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ERRNO-NAME-LOOKUP-185-review.md
+    commit_short12: 8a9405be31cf
+    blob_short12: acac50c0ae36
+    sha256_short12: d9548bce1d82
+    bytes: 26236
+    physical_lines: 278
+    use_lines:
+    - - 28
+      - 28
+    - - 55
+      - 55
+    - - 57
+      - 57
+    - - 101
+      - 101
+    - - 67
+      - 69
+    - - 75
+      - 85
+    - - 224
+      - 237
+    - - 278
+      - 278
+    use: 按采纳件、独审实例及具名判闭原处续接历史记录。
+    reviewed_followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+    identity_line: 28
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-185
+    reviewer_identity_line: 55
+    reviewer_task_id: 01a26983-53ab-7113-8fae-b3f743afd342
+    reviewer_task_line: 101
+    publisher: MYOS2-A-X14
+    publisher_line: 57
+    closed_items_lines:
+    - 67
+    - 69
+document_closures_inherited_total: 13
+inherited_technical_items:
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 固定文本和 244 给定的普通类型、位宽与稳定值
+  known: 174 的固定文本和给定普通值域支持分别消费两个候选转换。
+  unknown: 实际活动头、编译器常量探针选择、诊断、产物符号与链接行为
+  impact: 两候选与有界数值仍可从源码分别消费
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 获得单独授权且有可信固定工具链与产物证据
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 488
+      - 503
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 435
+    - 449
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 717
+    - 733
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1237
+    - 1261
+    raw_entry_id: CORE-KERNEL-PACKED-BCD-174::U174-01
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-02
+  kind: 分析边界
+  status: needs_evidence
+  premises: BCD 字节合法与值域只按本批模型判定；三个非法样例只供谓词
+  known: 174 原件仅在其 BCD 模型内判定合法性，三条非法样例只消费谓词。
+  unknown: 实际 RTC 采样、模式、时间及日历字段有效性；越域与副作用输入行为
+  impact: BCD 数值结论不授权对设备或有副作用的实参外推
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另有授权与相应设备、调用场景或扩展域证据
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 504
+      - 519
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 450
+    - 464
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 734
+    - 750
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1262
+    - 1286
+    raw_entry_id: CORE-KERNEL-PACKED-BCD-174::U174-02
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 245 的十个正常正秒、32 位 int 和 unsigned int、非负数学余数可写进模型。
+  known: 175 固定调用用 unsigned int *，对应形参 s32 *，有符号整日商的类型为 s64。模型按给定非负数学余数取值。
+  unknown: 编译器的诊断、接受状态、预处理的活动声明和生成代码。
+  impact: 十例数学字段可按给定余数核算。工具链与实际结果对象表现待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另有授权且取得可核的固定编译器、选项、诊断和产物。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 520
+      - 535
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 465
+    - 479
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 751
+    - 767
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1287
+    - 1311
+    raw_entry_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02
+  kind: 分析边界
+  status: needs_evidence
+  premises: 稳定正常值、普通输出对象、公历、日为 86400 秒、零偏移分解，值域仅限 T01–T10。
+  known: 175 的十个给定正秒按零偏移分解。rtc_time64_to_tm 写 0 到 tm_isdst，rtc_year_days 以其独立闰年函数选月前缀。
+  unknown: 负秒、全域年代映射、时区、设备采样和外部状态变化。
+  impact: 星期／时刻／日期／双方年内日只支持十例的源码模型。tm_isdst=0 是字段赋值。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应范围授权，并给出所涉输入、时区／设备状态或独立证据。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 536
+      - 551
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 480
+    - 494
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 768
+    - 784
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1312
+    - 1336
+    raw_entry_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 固定定义及所需类型、GNU 语义与数值高低字对应的题设。
+  known: 176 固定文本及选定条件给出宽乘积两路和具名高低字条款，11 例经采纳的独审按有界模型复算。
+  unknown: 当前工具链活动覆盖门／宏与预处理选路、实际 ABI 的联合体布局、接受、诊断和生成指令。
+  impact: 本批可按固定源码和有限算术消费；真实程序及布局性质需额外证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 获得相应授权及固定工具链、实际构建输入、布局和产物证据。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 552
+      - 567
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 495
+    - 509
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 785
+    - 801
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1337
+    - 1361
+    raw_entry_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-01
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-02
+  kind: 分析边界
+  status: needs_evidence
+  premises: 11 个稳定算例，位移 0–127。B 的幅值与缩放结果可由非负 s64 表示；C 正除数且最终商可表示。
+  known: 176 独审的 11 例在各自前提内相合，分别覆盖位移、符号恢复和两步商余。
+  unknown: 题外位移、s64 最小值、过宽商、零除数及带副作用实参；设备或外界状态无观察。
+  impact: 数值表的结论限于合同样例和明确前提。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获题外输入或运行研究授权，并提供确切调用、输入范围及相应的工具链或设备证据。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 568
+      - 583
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 510
+    - 524
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 802
+    - 818
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1362
+    - 1386
+    raw_entry_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-02
+- qualified_id: CORE-KERNEL-INTEGER-ROUNDING-177::U177-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 固定宏和类型文本，题设 int、unsigned int 32 位，unsigned long long 为无符号 64 位。使用题设 GNU 语义。
+  known: 固定文本足以追类型链、三项短路条件和通用 do_div 的两条输出。
+  unknown: 各构建实际活动宏、头文件选路、真实编译诊断、ABI、机器指令及生成产物。
+  impact: 可按固定源码和给定十例理解返回值。工具链性质或真实输出需单独证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应授权，取得固定编译器、目标、活动选项和可核对的产物。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 584
+      - 599
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 525
+    - 539
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 819
+    - 835
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1387
+    - 1411
+    raw_entry_id: CORE-KERNEL-INTEGER-ROUNDING-177::U177-01
+- qualified_id: CORE-KERNEL-INTEGER-ROUNDING-177::U177-02
+  kind: 分析边界
+  status: needs_evidence
+  premises: 十个稳定普通输入，中间计算可表示。A 正步长，B 的混合有符号实参非负，C 正 32 位除数。
+  known: A、B、C 的给定中间值和结果可按整数恒等式重算。
+  unknown: 负数倍数域、零步长或除数、溢出、不同混合符号、窄类型提升、非 32 位除数及带副作用调用的题外行为。真实运行和设备效果待证。
+  impact: 输出支持本合同值域。扩大调用范围需给出相应类型、调用点、中间量容量和证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获明确题外范围或运行授权，并有精确输入、调用场景及相应工具链或设备证据。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 600
+      - 615
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 540
+    - 554
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 836
+    - 852
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1412
+    - 1436
+    raw_entry_id: CORE-KERNEL-INTEGER-ROUNDING-177::U177-02
+- qualified_id: MyOS2:178:U178-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 所列固定头、typedef、包含表达式与 CMake 配置文本，加 M01 的普通值和位宽。
+  known: bitops.h 的直接包含、候选 x86_64 类型链与编译器属性路径可按 O01/O02/O05/O06/O07/O08 追读。六个静态函数的参数和返回别名有固定定义。
+  unknown: 实际活动翻译单元、包含搜索路径与顺序、活动 typedef / 宏、编译器及版本/语言模式、实际位宽、ABI、诊断、内联和机器代码。
+  impact: 固定数表可按假设复算。实际构建采用相同别名、签名、ABI 或生成某条指令的结论待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获具备对应范围的授权，并取得固定编译器/目标/命令行、可追的活动头与宏、ABI 或代码产物记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 616
+      - 631
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 555
+    - 569
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 853
+    - 869
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1437
+    - 1461
+    raw_entry_id: MyOS2:178:U178-01
+- qualified_id: MyOS2:178:U178-02
+  kind: 带符号转换的实现条件
+  status: needs_evidence
+  premises: C01、C03 的无符号左移位型超出同宽有符号正值域。M02 规定二补数按同一位型解释。
+  known: 源表达式完成无符号左移后才强制转换为 __s32 或 __s64。C02、C04 的左移结果都在有符号范围内。
+  unknown: 活动语言模式与目标编译器对超范围无符号值到同宽有符号值的实际约定、可能的其他结果/诊断，以及实际代码。
+  impact: C01、C03 转换后的负数依赖 M02。C02、C04 的数值转换由可表示性决定。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应核查授权，取得与 U178-01 对应的目标和语言模式，且有明确转换语义或可核的产物及观察记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 632
+      - 647
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 570
+    - 584
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 870
+    - 886
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1462
+    - 1486
+    raw_entry_id: MyOS2:178:U178-02
+- qualified_id: MyOS2:178:U178-03
+  kind: 负有符号右移的实现条件
+  status: needs_evidence
+  premises: C01、C03 在 M02 的转换后为负。M03 在负值右移时要求补符号位。
+  known: 源式将有符号转换的结果右移同一个计数。C01 为 24，C03 为 31，C02 为正值右移，C04 为正值的零位移。
+  unknown: 活动语言模式和目标对负有符号右移的规则以及实际产物中的移位行为。
+  impact: 负值算例的算术右移结果依赖补符号位。正值算例不需要这项条件。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应核查授权，并取得固定语言模式/工具链的右移语义或用精确输入得到的可核产物与观察。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 648
+      - 663
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 585
+    - 599
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 887
+    - 903
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1487
+    - 1511
+    raw_entry_id: MyOS2:178:U178-03
+- qualified_id: MyOS2:178:U178-04
+  kind: 分析范围
+  status: needs_evidence
+  premises: 十个普通稳定整数，且 C 的索引满足相应源码注释的范围。
+  known: 四个旋转和两个符号扩展各自形成一个标量结果。A01 与 C01 的字节相等出自题设。
+  unknown: 题外类型或实参、越界下标及副作用情形的具体行为、真实调用点/输入来源/活跃路径、软件实际运行与外部状态。设备或真实 I/O 没有观察。
+  impact: 结果仅供固定十例和明列的模型前提分析。真实调用覆盖与运行效果需要实证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获扩大静态范围或运行的明确授权，并提供实际调用点、输入范围和相应工具链/产物或运行证据。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 664
+      - 679
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 600
+    - 614
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 904
+    - 920
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1512
+    - 1536
+    raw_entry_id: MyOS2:178:U178-04
+- qualified_id: MyOS2:179:U179-01
+  kind: 工具链与 ABI 证据缺口
+  status: needs_evidence
+  premises: 按 M01 的普通整数类型、固定头原文及精确的宏参数使用约定分析。
+  known: K/U 的数组成员声明、P→F→K→U 的包含原字面、F 的 GNU 具名可变形参 d... 和 efi_guid_t 上的对齐表达式，以及 T 的三种候选别名。
+  unknown: 活动翻译单元／搜索顺序／头与 typedef、编译器版本和语言模式、GNU 形参和属性的实际支持、诊断、实际 ABI／有效对齐、sizeof、填充、对象表示与目标机器端序。
+  impact: 七例和两段数学关系可用。工具链接受状态、真实布局与 ABI 尚待对应的构建证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 取得覆盖相应目标与构建的授权、固定翻译单元／配置／编译器和可核实的活动定义、诊断或产物布局记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 680
+      - 695
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 615
+    - 629
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 921
+    - 937
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1537
+    - 1561
+    raw_entry_id: MyOS2:179:U179-01
+- qualified_id: MyOS2:179:U179-02
+  kind: 题外实参与实际调用边界
+  status: needs_evidence
+  premises: 七例按约定宽度和稳定值，C 的高低半段按显式数学权重解码。
+  known: K/U/F 文本和 P 的两固定元组给出这些数组，C01 与 G 两个具名字面各相等，C02 各不等。
+  unknown: 负值、超域或有副作用实参的调用、实际调用点及输入来源、内存读取／分区解析、磁盘或固件状态、实际启动与设备行为。
+  impact: 可消费给定七例的值关系。题外调用、真实分区、磁盘 I/O 和启动行为仍待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获覆盖确切调用及输入域的分析许可，或另有运行授权和可核实的调用、镜像／设备及观察记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 696
+      - 711
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 630
+    - 644
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 938
+    - 954
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1562
+    - 1586
+    raw_entry_id: MyOS2:179:U179-02
+- qualified_id: MyOS2:180:U180-01
+  kind: 编译环境与 ABI 证据缺口
+  status: needs_evidence
+  premises: 固定 H/K/T 声明及合同的 8、32、64 位模型。
+  known: 固定宏算式、成员声明和候选 typedef 支持十个给定值与表达式类型。
+  unknown: 实际活动头、搜索顺序、语言模式、位宽、编译器与目标版本、ABI、布局、对象表示和诊断。
+  impact: 给定模型的值关系可复算。实际翻译、对象布局及编译器行为待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 对应授权到位并取得固定目标、活动输入及工具链参数、定义和诊断或产物记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 712
+      - 727
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 645
+    - 659
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 955
+    - 971
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1587
+    - 1611
+    raw_entry_id: MyOS2:180:U180-01
+- qualified_id: MyOS2:180:U180-02
+  kind: 题外值与实际 ELF 处理
+  status: needs_evidence
+  premises: 五个稳定符号字节、五个给定信息值及五个数值键。
+  known: 两类结果按位提取。C05 在五键中无匹配，其余四例各有一个数值匹配。
+  unknown: 实际调用及实参形态、符号表范围、对象字节序和序列化、文件 I/O、装载及重定位动作。
+  impact: 报告的字段值与键匹配仅覆盖合同样例，实际对象和调用需要独立证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另有分析或运行授权，并取得确定的真实调用、输入对象与处理记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 728
+      - 743
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 660
+    - 674
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 972
+    - 988
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1612
+    - 1636
+    raw_entry_id: MyOS2:180:U180-02
+- qualified_id: MyOS2:181:U181-01
+  kind: 实际翻译、活动头与工具链证据缺口
+  status: needs_evidence
+  premises: 题设使用稳定非负 int、32 位 int 与 unsigned int，并按 K 与单独 UAPI 的指定守卫分别建模。
+  known: 固定头文件的守卫、三式和候选 typedef 已定位。CMake 文本列 -D__KERNEL__ 及包含目录。
+  unknown: 实际翻译单元、搜索顺序、活动头及宏、真实编译器与目标 ABI、所得整数布局。UAPI 头对实际用户态库或应用的采用待证。
+  impact: 题给位宽下的算式与例值可用。跨翻译单元、实际编译或 ABI 推论须取实际证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 取得相应授权以及固定翻译单元、构建配置、编译器和目标标识、实际活动定义，并取得诊断或产物记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 744
+      - 759
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 675
+    - 689
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 989
+    - 1005
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1637
+    - 1661
+    raw_entry_id: MyOS2:181:U181-01
+- qualified_id: MyOS2:181:U181-02
+  kind: 真实设备活动与题外输入边界
+  status: needs_evidence
+  premises: 五个具名字符路径与五个显式磁盘参数。题设 disk、part0 和 ddev 可取字段。
+  known: 固定源给出字符号值登记与条件创建，及显式磁盘数量判断、写回、早返和赋号的次序。
+  unknown: 实际设备、初始化和调用实参、登记结果、节点状态、磁盘 I/O、动态主号、题外负值／溢出、分区扫描和回调。
+  impact: 报告只支持给定值与条件下能否到达调用或赋值。观察具体设备行为需要目标配置和实际记录。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应分析或运行范围授权，并得到固定源码与配置、确切调用和实参、对象或设备标识及相应登记、I/O 或受控运行记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 760
+      - 775
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 690
+    - 704
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 1006
+    - 1022
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1662
+    - 1686
+    raw_entry_id: MyOS2:181:U181-02
+- qualified_id: MyOS2:182:U182-01
+  kind: 实际翻译与 ABI 证据缺口
+  status: needs_evidence
+  premises: 固定源码和合同给定的 32/16/8 位无符号模型及有效对象。
+  known: 明确定位头和通用结构成员、候选别名与定义，算术比较支持题给输入。
+  unknown: 活动翻译单元、头与宏的真实选路、编译器及目标 ABI、实际诊断和产物。
+  impact: 消费限于固定文本及题给类型假设。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 取得相应授权与固定翻译单元、实际工具链和选项、预处理活动定义、可核目标 ABI 或产物。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 777
+      - 793
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 705
+    - 719
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 1023
+    - 1039
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1687
+    - 1711
+    raw_entry_id: MyOS2:182:U182-01
+- qualified_id: MyOS2:182:U182-02
+  kind: 真实配置读值与入口效果
+  status: needs_evidence
+  premises: 八组题给配置读数、固定表、不透明调用正常返回。通用路径另给等值输出。
+  known: 按候选、表序与守卫求值可得 Name 和入口调用点，P04 的头与分派字分别有各自来源。
+  unknown: 真实 BDF、VH/Hword/S 的读值及读间一致性、活动表和对象状态、实际入口活动、后续注册、I/O 与设备结果。
+  impact: 实际名称、调用、设备状态和结果各自需要额外证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应分析或运行许可，并取得指向固定源码和配置的设备身份、各次读数、表状态与确切调用或设备观测。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - - 794
+      - 809
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 720
+    - 734
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 1040
+    - 1056
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1712
+    - 1736
+    raw_entry_id: MyOS2:182:U182-02
+- qualified_id: MyOS2:183:U183-01
+  kind: 活动翻译与 ABI 的技术证据缺口
+  status: needs_evidence
+  premises: 固定 time 源、题给 ASCII 执行字符集、八位字节及足容小整数；头及表对象在模型有效。
+  known: H 的特殊键值为 1、2、4，D 的解析返回类型为 char，P 的回调结果是 ssize_t，B 有八位定义。读取了固定 CMake 配置。
+  unknown: 活动翻译单元、实际选用头及宏、真实工具链与参数、执行字符集、目标 ABI 和产物是否对应。
+  impact: 八例暂存值与返回表达式只支持所列文本及前提，活动二进制的字节与 ABI 待证。
+  reopen_when: 另有相应授权，且提供固定翻译单元、实际活动头、工具链与参数、目标字符集和 ABI 的证据或可核产物。
+  source_refs:
+  - I183
+  - K
+  - H
+  - D
+  - T
+  - P
+  - B
+  - FLAGS_T
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 736
+    - 754
+  source_refs_namespace: 183，按 D183 头部 input_identities 解回；本件使用的是该冻结待证记录。
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 1057
+    - 1071
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1737
+    - 1766
+    raw_entry_id: MyOS2:183:U183-01
+- qualified_id: MyOS2:183:U183-02
+  kind: 取码可用性、并发、设备及实际复制效果
+  status: needs_evidence
+  premises: 合同给定一名稳定读取者、有效对象、按序返回的有限字节和不透明复制正常返回条件。
+  known: 七例攒满给定配额，K08 在位置 5 的取码仍没有题给返回。两表各有注册调用和同一个回调。
+  unknown: 真实设备、注册、IRQ、取码可用性、等待时长与唤醒、并发读写、真实 copy_to_user 返回及用户空间观察。
+  impact: 内部暂存的次数和值与实际用户内存、调用耗时和设备效果分别取证。
+  reopen_when: 另获相应分析或运行授权，取得固定配置与设备身份、各次取码及可用性、并发时序、实际注册与用户端复制／可观察字节记录。
+  source_refs:
+  - I183
+  - K
+  - H
+  - T
+  - F
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  current_consumed_source:
+    key: D183
+    physical_lines:
+    - 755
+    - 770
+  source_refs_namespace: 183，按 D183 头部 input_identities 解回；本件使用的是该冻结待证记录。
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 1072
+    - 1086
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1767
+    - 1793
+    raw_entry_id: MyOS2:183:U183-02
+- qualified_id: MyOS2:184:U184-01
+  kind: 活动翻译及 ABI 证据缺口
+  status: needs_evidence
+  premises: 固定 time 文本和题给 8 位字节、ASCII、32 位 int/unsigned int、足容 size_t。
+  known: T 定点写者形参、P 光标字段、字体声明及固定 CMake 文本均有定位。
+  unknown: 活动翻译单元、头、工具链参数、执行字符集、目标 ABI 和实际产物是否对应。
+  impact: 七案结果限定于给定类型和源码，尚无活动二进制的属性证据。
+  reopen_when: 取得另行授权与固定本地编译配置、实际选用头、工具链和产物证据。
+  source_refs:
+  - T
+  - P
+  - TTY
+  - FD
+  - FLAGS_T
+  - I184
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 1088
+    - 1098
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1794
+    - 1815
+    raw_entry_id: MyOS2:184:U184-01
+- qualified_id: MyOS2:184:U184-02
+  kind: 实际诊断入口、输入与可见性证据缺口
+  status: needs_evidence
+  premises: 七案是直接请求；真实调用点需要进入对应回调或线程并满足前置条件。
+  known: 固定源的四调用点给出长度、坐标及近端守卫；K02 两字节用于题给前缀。
+  unknown: IRQ 注册和实际投递、线程的实际启动与调度、计时守卫时间、真实格式化内容和端到端字节传递。
+  impact: 条件路径与七次输入不足以判断诊断何时显示及进入写者的实际字节。
+  reopen_when: 另获权限并取得固定构建下的调用入口、分支条件和缓冲内容的可追溯记录。
+  source_refs:
+  - K
+  - KH
+  - HP
+  - LVT
+  - INIT
+  - H101
+  - FMT
+  - LEN
+  - B183
+  - I184
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 1099
+    - 1109
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1816
+    - 1841
+    raw_entry_id: MyOS2:184:U184-02
+- qualified_id: MyOS2:184:U184-03
+  kind: 映射、显示及并发证据缺口
+  status: needs_evidence
+  premises: 纸面模型使用互异有效对象、稳定字节和独占帧缓冲，且 stride=96 元素。
+  known: T 按分辨率乘行号且使用 unsigned int 指针；95 与 96 已给出行距与映射的适用边界。
+  unknown: 真实缓冲地址、容量、pitch、像素格式、并发写者、长位置和硬件实际画面。
+  impact: 附加的活动状态可改变索引有效性、写入次序和可见效果。
+  reopen_when: 另获授权，取得固定对象和设备配置、显示布局、并发调用与观察证据。
+  source_refs:
+  - T
+  - P
+  - V
+  - H95
+  - H96
+  - I184
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  consumed_185_from:
+    input_key: D184
+    physical_lines:
+    - 1110
+    - 1120
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1842
+    - 1863
+    raw_entry_id: MyOS2:184:U184-03
+- qualified_id: MyOS2:185:U185-01
+  status: needs_evidence
+  kind: 活动翻译、配置和 ABI
+  premises: 给定 x86_64、32 位 int、活性宏按合同选，幅值可表示，合法数组静态约束项为零。
+  known: 固定 I→U→G→B、H、N、AM、SZ/CC/CT/BB 与 FLAGS 的候选源可定位。
+  unknown: 实际选用翻译单元、编译参数和活动头、平台宏、工具链诊断、目标 ABI 与链接产物。
+  impact: 有界数组容量与返回分类可以按当前题设消费，活动二进制仍待证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获授权并取得固定构建配置、实际头和宏、编译及 ABI/链接证据。
+  source_refs:
+  - I185
+  - I
+  - U
+  - G
+  - B
+  - H
+  - N
+  - AM
+  - SZ
+  - CC
+  - CT
+  - BB
+  - FLAGS
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1869
+    - 1892
+    raw_entry_id: MyOS2:185:U185-01
+- qualified_id: MyOS2:185:U185-02
+  status: needs_evidence
+  kind: 调用来源、格式化消费和实际输出
+  premises: N01–N13 的输入直接给定，err_ptr 消费以其已进入且 int err 已有为前提。
+  known: FMT L565–582 有名称和有符号十进制两路，L2377–2381 为注释行。
+  unknown: 实际到达所需调用关系、ptr 转换值、真正在用的格式规范和缓冲，终端或日志可见结果。
+  impact: 符号或数字分派的局部模型不能说明哪次真实输出发生。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获授权后，取得固定活动产物、可追溯调用实参、格式规格、输出边界和真实观察。
+  source_refs:
+  - I185
+  - N
+  - FMT
+  - H93
+  - C93
+  consumed_186_from:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    identity_line: 3
+    physical_lines:
+    - 1893
+    - 1908
+    raw_entry_id: MyOS2:185:U185-02
+technical_needs_evidence_inherited_total: 27
+inherited_key_scope: 条目携带的较早 original_record、source_refs 等仍按其直接旧件 D185 的 input_identities 及该处历史命名空间追溯。该批实际读数入口逐项见 consumed_186_from。
+new_technical_gaps:
+- qualified_id: MyOS2:186:U186-01
+  kind: 活动翻译、配置和整数类型
+  status: needs_evidence
+  premises: 本批设 unsigned long 及 size_t 为 64 位，unsigned int 为 32 位，数组充足且对齐。
+  known: 源头的字长宏、sizeof 逻辑、位图声明宏及候选 CMake 选项可定位。
+  unknown: 实际活动头、宏、大小类型、翻译单元和编译链接实际对象。
+  impact: 源码模型可在题给宽度消费。目标产物及配置仍待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获授权并拿到已固定工具链、活动宏、预处理和链接证据。
+  source_refs:
+  - I186
+  - K
+  - O
+  - T
+  - F
+- qualified_id: MyOS2:186:U186-02
+  kind: 调用、常量传播和实际路径
+  status: needs_evidence
+  premises: K 在宏表达式处由每个案例给定。只研究同起点或分离的普通对象。
+  known: 包装源码给出常量门及辅助调用，八案两路普通值可重建。
+  unknown: 具体编译器的内联、常量传播及产物调用路线，实际操作数与读写状态。
+  impact: 可说明八案的语义路径，实际调用与机器访存结论待额外证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获授权并取得活动宏、编译器结果、调用条件及产物证据。
+  source_refs:
+  - I186
+  - K
+  - H
+  - B
+  - C
+- qualified_id: MyOS2:186:U186-03
+  kind: 位操作实现及集合运行结果
+  status: needs_evidence
+  premises: B08 在给定否定集合内。清位普通效果为只把集合位 0 清零。
+  known: 源码在整字求补后提出清零号位请求，后续检测集合成员。
+  unknown: 活动 DEBUG／头文件／位操作实现、机器写入、实际集合与缓冲输出。
+  impact: 三态数据可按固定题设消费，实际设备和项目运行效果留待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获授权并取得活动位操作实现与可追溯输入、机器观察及输出。
+  source_refs:
+  - I186
+  - C
+  - A
+  - O
+  - T
+  - F
+technical_needs_evidence_total: 30
+stage_stop:
+  preprocessing: NOT_RUN
+  project_programs: NOT_RUN
+  project_scripts: NOT_RUN
+  compilation: NOT_RUN
+  link: NOT_RUN
+  Graphviz: NOT_RUN
+  device_io: NOT_RUN
+  vm: NOT_RUN
+  bare_metal: NOT_RUN
+  project_runtime: NOT_RUN
+  full_local_P9: NOT_RUN

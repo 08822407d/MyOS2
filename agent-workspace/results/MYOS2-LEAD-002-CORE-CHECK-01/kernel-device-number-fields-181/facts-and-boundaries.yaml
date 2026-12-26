@@ -1,0 +1,1469 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-DEVICE-NUMBER-FIELDS-181
+record_type: device_number_facts_and_graph
+evidence_class: 宏、注册实参及限定的区间运算模型
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-41
+author_task_id: 01a268ad-2a8f-7441-9297-72e9daa2e2fb
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+publication_status: PENDING_POST_FREEZE
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+phase: 2
+read_channel: 本人读取本机固定 Git 原对象、首次 G00 原始回读和本任务冻结候选。
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/251-kernel-device-number-fields-contract.md
+- mykernel/include/linux/kernel/kdev_t.h
+- mykernel/include/uapi/linux/kdev_t.h
+- mykernel/include/uapi/linux/major.h
+- mykernel/drivers/char/mem.c
+- mykernel/drivers/char/tty_io.c
+- mykernel/include/linux/block/genhd.h
+- mykernel/block/genhd.c
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- mykernel/include/linux/device/device.h
+- mykernel/scripts/options_flags.cmake
+- mykernel/include/linux/device/cdev.h
+input_identities:
+  C251:
+    path: agent-workspace/lead/MYOS2-LEAD-002/251-kernel-device-number-fields-contract.md
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 19b18b7871fe
+    blob_short12: 09d94413b4d8
+    physical_lines:
+    - - 252
+      - 287
+    - - 289
+      - 321
+  K:
+    path: mykernel/include/linux/kernel/kdev_t.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: bf05dd06471e
+    physical_lines:
+    - - 1
+      - 83
+  U:
+    path: mykernel/include/uapi/linux/kdev_t.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: fafdb7b139ca
+    physical_lines:
+    - - 1
+      - 15
+  J:
+    path: mykernel/include/uapi/linux/major.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 89cbcec1f41d
+    physical_lines:
+    - - 10
+      - 23
+  M:
+    path: mykernel/drivers/char/mem.c
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 9d5baa47448d
+    physical_lines:
+    - - 157
+      - 181
+    - - 184
+      - 208
+  T:
+    path: mykernel/drivers/char/tty_io.c
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 41084fc78b21
+    physical_lines:
+    - - 151
+      - 176
+  G:
+    path: mykernel/include/linux/block/genhd.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 6d9b3ba5295b
+    physical_lines:
+    - - 13
+      - 25
+    - - 86
+      - 98
+    - - 146
+      - 161
+  D:
+    path: mykernel/block/genhd.c
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 605a982b099a
+    physical_lines:
+    - - 72
+      - 117
+  Y:
+    path: mykernel/include/linux/kernel/types.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: ef531baa8317
+    physical_lines:
+    - - 5
+      - 8
+    - - 29
+      - 35
+  I:
+    path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 101d49bbd30f
+    physical_lines:
+    - - 8
+      - 21
+  N:
+    path: mykernel/include/uapi/asm-generic/int-ll64.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 14802a5ae5f4
+    physical_lines:
+    - - 12
+      - 15
+    - - 23
+      - 27
+  V:
+    path: mykernel/include/linux/device/device.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 1c1db1f727e9
+    physical_lines:
+    - - 482
+      - 484
+    - - 551
+      - 553
+    - - 579
+      - 580
+    - - 825
+      - 825
+    - - 992
+      - 992
+  F:
+    path: mykernel/scripts/options_flags.cmake
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: 6019436417ad
+    physical_lines:
+    - - 1
+      - 85
+  Q:
+    path: mykernel/include/linux/device/cdev.h
+    branch: time
+    commit_short12: a039d9803ade
+    blob_short12: ad7007b69529
+    physical_lines:
+    - - 25
+      - 25
+status: final
+open_questions:
+- 实际活动头、整数模型及目标工具链待证。
+- 实际登记、设备号、设备创建及后续状态待证。
+full_local_P9: NOT_RUN
+project_runtime: NOT_RUN
+model:
+  bits_int_and_unsigned_int: 32
+  dev_t_model: unsigned int via __kernel_dev_t / u32 / __u32
+  integer_arguments: 稳定、无副作用、非负且为 int
+  decode_input: unsigned int
+  kernel:
+    guard: _LINUX_KDEV_T_H
+    scenario: __KERNEL__ 已定义
+    minor_bits: 20
+    minor_mask: '0x000fffff'
+    minor_mask_type: unsigned int
+    major: ((unsigned int) ((dev) >> MINORBITS))
+    minor: ((unsigned int) ((dev) & MINORMASK))
+    join: (((ma) << MINORBITS) | (mi))
+    selected_by_char_registration: true
+  uapi_comparison:
+    guard: _UAPI_LINUX_KDEV_T_H
+    scenario: 单独 UAPI 头且 __KERNEL__ 未定义
+    minor_bits: 8
+    minor_mask: '0x000000ff'
+    mask_literal_type: int
+    major: ((dev)>>8)
+    minor: ((dev) & 0xff)
+    join: ((ma)<<8 | (mi))
+    selected_by_char_registration: false
+  direct_minor_masking_by_join: false
+  possible_actual_toolchain_or_runtime_conclusions: 待证
+ordinary_locators:
+  O01:
+    input_keys:
+    - K
+    - U
+    - F
+    source_line_spans:
+      K:
+      - 2–12
+      - 14–82
+      U:
+      - 2–13
+      F:
+      - 38–51
+      - 57–70
+      - 78–85
+  O02:
+    input_keys:
+    - J
+    - M
+    - T
+    source_line_spans:
+      J:
+      - 10–23
+      M:
+      - 157–181
+      - 184–208
+      T:
+      - 151–176
+  O03:
+    input_keys:
+    - G
+    - D
+    - V
+    - Q
+    source_line_spans:
+      G:
+      - 13–25
+      - 86–98
+      - 146–161
+      D:
+      - 72–109
+      V:
+      - '482'
+      - 551–553
+      - '580'
+      - '825'
+      - '992'
+      Q:
+      - '25'
+  O04:
+    input_keys:
+    - Y
+    - I
+    - N
+    source_line_spans:
+      Y:
+      - 5–8
+      - 29–35
+      I:
+      - 8–21
+      N:
+      - 12–15
+      - 23–27
+scenario_locators:
+  G01:
+    input_key: C251
+    physical_lines:
+    - - 252
+      - 271
+  G02:
+    input_key: C251
+    physical_lines:
+    - - 273
+      - 287
+evidence_coordinates:
+  E01:
+    input_key: K
+    symbol: MINORBITS
+    physical_lines:
+    - 7
+    - 7
+  E02:
+    input_key: K
+    symbol: MINORMASK
+    physical_lines:
+    - 8
+    - 8
+  E03:
+    input_key: K
+    symbol: MAJOR
+    physical_lines:
+    - 10
+    - 10
+  E04:
+    input_key: K
+    symbol: MINOR
+    physical_lines:
+    - 11
+    - 11
+  E05:
+    input_key: K
+    symbol: MKDEV
+    physical_lines:
+    - 12
+    - 12
+  E06:
+    input_key: U
+    symbol: MAJOR
+    physical_lines:
+    - 10
+    - 10
+  E07:
+    input_key: U
+    symbol: MINOR
+    physical_lines:
+    - 11
+    - 11
+  E08:
+    input_key: U
+    symbol: MKDEV
+    physical_lines:
+    - 12
+    - 12
+  E09:
+    input_key: M
+    symbol: chr_dev_init
+    physical_lines:
+    - 197
+    - 200
+  E10:
+    input_key: T
+    symbol: tty_init
+    physical_lines:
+    - 160
+    - 163
+  E11:
+    input_key: T
+    symbol: tty_init
+    physical_lines:
+    - 167
+    - 170
+  E12:
+    input_key: G
+    symbol: DISK_MAX_PARTS
+    physical_lines:
+    - 24
+    - 24
+  E13:
+    input_key: D
+    symbol: myos_device_add_disk
+    physical_lines:
+    - 84
+    - 86
+  E14:
+    input_key: D
+    symbol: myos_device_add_disk
+    physical_lines:
+    - 91
+    - 94
+  E15:
+    input_key: D
+    symbol: myos_device_add_disk
+    physical_lines:
+    - 108
+    - 109
+  E16:
+    input_key: G
+    symbol: disk_devt
+    physical_lines:
+    - 160
+    - 160
+cases:
+- id: A01
+  device: 'null'
+  arguments_int:
+  - 1
+  - 3
+  file_operations: null_fops
+  kernel:
+    macro_expr_type: int
+    decode_operand_and_results_type: unsigned int
+    shift_value: 1048576
+    macro_value_hex: '0x00100003'
+    radix_value_hex: '0x00100003'
+    macro_decoded:
+    - 1
+    - 3
+    radix_decoded:
+    - 1
+    - 3
+    encoding_delta: 0
+    decode_delta:
+    - 0
+    - 0
+  uapi_comparison:
+    macro_expr_type: int
+    decode_operand_and_results_type: unsigned int
+    shift_value: 256
+    macro_value_hex: '0x00000103'
+    radix_value_hex: '0x00000103'
+    macro_decoded:
+    - 1
+    - 3
+    radix_decoded:
+    - 1
+    - 3
+    encoding_delta: 0
+    decode_delta:
+    - 0
+    - 0
+  registration:
+    source:
+    - J L11
+    - M L170
+    - C251 G01
+    source_defined_major: MEM_MAJOR
+    table_index: 3
+    local_devt_line: M L198
+    registration_line: M L200
+    registration_expression: cdev_add(&memdev.cdev, devt, 1)
+    creation_line: M L203
+    creation_expression: myos_device_create(mem_class, devt, memdev.name)
+    condition_before_either_call: 具名项，M L194–195 的空名跳过不发生
+    expression_passed_type: dev_t
+    separate_macro_evaluations: false
+    evidence_keys:
+    - G01
+    - O02
+    - O03
+    - E09
+    cdev_add_range_argument: 1
+    if_nonzero: color_printk 诊断
+    if_zero: 调用 myos_device_create
+    consumer_device_number_type: dev_t
+    consumer_device_number_value: kernel.macro_value_hex
+- id: A02
+  device: zero
+  arguments_int:
+  - 1
+  - 5
+  file_operations: zero_fops
+  kernel:
+    macro_expr_type: int
+    decode_operand_and_results_type: unsigned int
+    shift_value: 1048576
+    macro_value_hex: '0x00100005'
+    radix_value_hex: '0x00100005'
+    macro_decoded:
+    - 1
+    - 5
+    radix_decoded:
+    - 1
+    - 5
+    encoding_delta: 0
+    decode_delta:
+    - 0
+    - 0
+  uapi_comparison:
+    macro_expr_type: int
+    decode_operand_and_results_type: unsigned int
+    shift_value: 256
+    macro_value_hex: '0x00000105'
+    radix_value_hex: '0x00000105'
+    macro_decoded:
+    - 1
+    - 5
+    radix_decoded:
+    - 1
+    - 5
+    encoding_delta: 0
+    decode_delta:
+    - 0
+    - 0
+  registration:
+    source:
+    - J L11
+    - M L174
+    - C251 G01
+    source_defined_major: MEM_MAJOR
+    table_index: 5
+    local_devt_line: M L198
+    registration_line: M L200
+    registration_expression: cdev_add(&memdev.cdev, devt, 1)
+    creation_line: M L203
+    creation_expression: myos_device_create(mem_class, devt, memdev.name)
+    condition_before_either_call: 具名项，M L194–195 的空名跳过不发生
+    expression_passed_type: dev_t
+    separate_macro_evaluations: false
+    evidence_keys:
+    - G01
+    - O02
+    - O03
+    - E09
+    cdev_add_range_argument: 1
+    if_nonzero: color_printk 诊断
+    if_zero: 调用 myos_device_create
+    consumer_device_number_type: dev_t
+    consumer_device_number_value: kernel.macro_value_hex
+- id: A03
+  device: full
+  arguments_int:
+  - 1
+  - 7
+  file_operations: full_fops
+  kernel:
+    macro_expr_type: int
+    decode_operand_and_results_type: unsigned int
+    shift_value: 1048576
+    macro_value_hex: '0x00100007'
+    radix_value_hex: '0x00100007'
+    macro_decoded:
+    - 1
+    - 7
+    radix_decoded:
+    - 1
+    - 7
+    encoding_delta: 0
+    decode_delta:
+    - 0
+    - 0
+  uapi_comparison:
+    macro_expr_type: int
+    decode_operand_and_results_type: unsigned int
+    shift_value: 256
+    macro_value_hex: '0x00000107'
+    radix_value_hex: '0x00000107'
+    macro_decoded:
+    - 1
+    - 7
+    radix_decoded:
+    - 1
+    - 7
+    encoding_delta: 0
+    decode_delta:
+    - 0
+    - 0
+  registration:
+    source:
+    - J L11
+    - M L175
+    - C251 G01
+    source_defined_major: MEM_MAJOR
+    table_index: 7
+    local_devt_line: M L198
+    registration_line: M L200
+    registration_expression: cdev_add(&memdev.cdev, devt, 1)
+    creation_line: M L203
+    creation_expression: myos_device_create(mem_class, devt, memdev.name)
+    condition_before_either_call: 具名项，M L194–195 的空名跳过不发生
+    expression_passed_type: dev_t
+    separate_macro_evaluations: false
+    evidence_keys:
+    - G01
+    - O02
+    - O03
+    - E09
+    cdev_add_range_argument: 1
+    if_nonzero: color_printk 诊断
+    if_zero: 调用 myos_device_create
+    consumer_device_number_type: dev_t
+    consumer_device_number_value: kernel.macro_value_hex
+- id: B01
+  device: tty
+  arguments_int:
+  - 5
+  - 0
+  file_operations: tty_fops
+  kernel:
+    macro_expr_type: int
+    decode_operand_and_results_type: unsigned int
+    shift_value: 5242880
+    macro_value_hex: '0x00500000'
+    radix_value_hex: '0x00500000'
+    macro_decoded:
+    - 5
+    - 0
+    radix_decoded:
+    - 5
+    - 0
+    encoding_delta: 0
+    decode_delta:
+    - 0
+    - 0
+  uapi_comparison:
+    macro_expr_type: int
+    decode_operand_and_results_type: unsigned int
+    shift_value: 1280
+    macro_value_hex: '0x00000500'
+    radix_value_hex: '0x00000500'
+    macro_decoded:
+    - 5
+    - 0
+    radix_decoded:
+    - 5
+    - 0
+    encoding_delta: 0
+    decode_delta:
+    - 0
+    - 0
+  registration:
+    source:
+    - J L19
+    - T L158–163
+    - C251 G01
+    source_defined_major: TTYAUX_MAJOR
+    object: tty_cdev
+    registration_line: T L160
+    registration_expression: cdev_add(&tty_cdev, MKDEV(TTYAUX_MAJOR, 0), 1)
+    creation_line: T L163
+    creation_expression: myos_device_create(tty_class, MKDEV(TTYAUX_MAJOR, 0), "tty")
+    registration_macro_arguments:
+    - 5
+    - 0
+    creation_macro_arguments:
+    - 5
+    - 0
+    creation_macro_arguments_equal: true
+    expression_passed_type: int
+    separate_macro_evaluations: true
+    evidence_keys:
+    - G01
+    - O02
+    - O03
+    - E10
+    cdev_add_range_argument: 1
+    if_nonzero: color_printk 诊断
+    if_zero: 调用 myos_device_create
+    consumer_device_number_type: dev_t
+    consumer_device_number_value: kernel.macro_value_hex
+- id: B02
+  device: console
+  arguments_int:
+  - 5
+  - 1
+  file_operations: console_fops
+  kernel:
+    macro_expr_type: int
+    decode_operand_and_results_type: unsigned int
+    shift_value: 5242880
+    macro_value_hex: '0x00500001'
+    radix_value_hex: '0x00500001'
+    macro_decoded:
+    - 5
+    - 1
+    radix_decoded:
+    - 5
+    - 1
+    encoding_delta: 0
+    decode_delta:
+    - 0
+    - 0
+  uapi_comparison:
+    macro_expr_type: int
+    decode_operand_and_results_type: unsigned int
+    shift_value: 1280
+    macro_value_hex: '0x00000501'
+    radix_value_hex: '0x00000501'
+    macro_decoded:
+    - 5
+    - 1
+    radix_decoded:
+    - 5
+    - 1
+    encoding_delta: 0
+    decode_delta:
+    - 0
+    - 0
+  registration:
+    source:
+    - J L19
+    - T L165–170
+    - C251 G01
+    source_defined_major: TTYAUX_MAJOR
+    object: console_cdev
+    registration_line: T L167
+    registration_expression: cdev_add(&console_cdev, MKDEV(TTYAUX_MAJOR, 1), 1)
+    creation_line: T L170
+    creation_expression: myos_device_create(tty_class, MKDEV(TTYAUX_MAJOR, 1), "console")
+    registration_macro_arguments:
+    - 5
+    - 1
+    creation_macro_arguments:
+    - 5
+    - 1
+    creation_macro_arguments_equal: true
+    expression_passed_type: int
+    separate_macro_evaluations: true
+    evidence_keys:
+    - G01
+    - O02
+    - O03
+    - E11
+    cdev_add_range_argument: 1
+    if_nonzero: color_printk 诊断
+    if_zero: 调用 myos_device_create
+    consumer_device_number_type: dev_t
+    consumer_device_number_value: kernel.macro_value_hex
+  kernel_value_as_uapi_input:
+    input: '0x00500001'
+    input_type: unsigned int (32 位)
+    macro_decoded:
+    - 20480
+    - 1
+    radix_decoded:
+    - 20480
+    - 1
+    decode_delta:
+    - 0
+    - 0
+    evidence_keys:
+    - E03
+    - E05
+    - E06
+    - E07
+    - E11
+    - G01
+- id: C01
+  input:
+    major: 8
+    first_minor: 256
+    minors: 1
+  field_types:
+    major: int
+    first_minor: int
+    minors: int
+  source_input:
+  - C251 G02
+  - G L94–96
+  - D L72–109
+  source_order:
+  - 74
+  - 84
+  - 85
+  - 88
+  - 93
+  - 106
+  - 108
+  - 109
+  effective_minors: 1
+  minors_field_after_path: 1
+  count_writeback: 无
+  sum_evaluated: true
+  source_sum: 257
+  arithmetic_input_sum_before_count_limit: 257
+  arithmetic_independent:
+    remaining_capacity: 1048320
+    after_nonzero_effective_count: 1
+    quantity_within_remaining: true
+    path_reaches_assignment: true
+  c_addition_type: int
+  c_comparison_types:
+  - unsigned int
+  - unsigned int
+  comparison_upper_bound: 1048576
+  comparison_relation: <
+  path_result: L108 赋号、L109 调用
+  reached_devt_assignment: true
+  reached_device_add_call: true
+  assigned_number:
+    macro_expr_type: int
+    decode_operand_and_results_type: unsigned int
+    shift_value: 8388608
+    macro_value_hex: '0x00800100'
+    radix_value_hex: '0x00800100'
+    macro_decoded:
+    - 8
+    - 256
+    radix_decoded:
+    - 8
+    - 256
+    encoding_delta: 0
+    decode_delta:
+    - 0
+    - 0
+  independent_disk_devt:
+    source: G L159–161；按相同两个字段单独读返回式
+    value_hex: '0x00800100'
+    value_type: dev_t
+    difference_to_assignment: 0
+  kernel_decode:
+    macro:
+    - 8
+    - 256
+    arithmetic:
+    - 8
+    - 256
+    delta:
+    - 0
+    - 0
+  evidence_keys:
+  - G02
+  - O03
+  - E13
+  - E12
+  - E14
+  - E02
+  - E05
+  - E15
+  - E16
+  comparison_input_delta: 0
+- id: C02
+  input:
+    major: 8
+    first_minor: 1048575
+    minors: 1
+  field_types:
+    major: int
+    first_minor: int
+    minors: int
+  source_input:
+  - C251 G02
+  - G L94–96
+  - D L72–109
+  source_order:
+  - 74
+  - 84
+  - 85
+  - 88
+  - 93
+  - 106
+  - 108
+  - 109
+  effective_minors: 1
+  minors_field_after_path: 1
+  count_writeback: 无
+  sum_evaluated: true
+  source_sum: 1048576
+  arithmetic_input_sum_before_count_limit: 1048576
+  arithmetic_independent:
+    remaining_capacity: 1
+    after_nonzero_effective_count: 1
+    quantity_within_remaining: true
+    path_reaches_assignment: true
+  c_addition_type: int
+  c_comparison_types:
+  - unsigned int
+  - unsigned int
+  comparison_upper_bound: 1048576
+  comparison_relation: '='
+  path_result: L108 赋号、L109 调用
+  reached_devt_assignment: true
+  reached_device_add_call: true
+  assigned_number:
+    macro_expr_type: int
+    decode_operand_and_results_type: unsigned int
+    shift_value: 8388608
+    macro_value_hex: '0x008fffff'
+    radix_value_hex: '0x008fffff'
+    macro_decoded:
+    - 8
+    - 1048575
+    radix_decoded:
+    - 8
+    - 1048575
+    encoding_delta: 0
+    decode_delta:
+    - 0
+    - 0
+  independent_disk_devt:
+    source: G L159–161；按相同两个字段单独读返回式
+    value_hex: '0x008fffff'
+    value_type: dev_t
+    difference_to_assignment: 0
+  kernel_decode:
+    macro:
+    - 8
+    - 1048575
+    arithmetic:
+    - 8
+    - 1048575
+    delta:
+    - 0
+    - 0
+  evidence_keys:
+  - G02
+  - O03
+  - E13
+  - E12
+  - E14
+  - E02
+  - E05
+  - E15
+  - E16
+  comparison_input_delta: 0
+- id: C03
+  input:
+    major: 8
+    first_minor: 1048575
+    minors: 2
+  field_types:
+    major: int
+    first_minor: int
+    minors: int
+  source_input:
+  - C251 G02
+  - G L94–96
+  - D L72–109
+  source_order:
+  - 74
+  - 84
+  - 85
+  - 88
+  - 93
+  - 94
+  effective_minors: 2
+  minors_field_after_path: 2
+  count_writeback: 无
+  sum_evaluated: true
+  source_sum: 1048577
+  arithmetic_input_sum_before_count_limit: 1048577
+  arithmetic_independent:
+    remaining_capacity: 1
+    after_nonzero_effective_count: 2
+    quantity_within_remaining: false
+    path_reaches_assignment: false
+  c_addition_type: int
+  c_comparison_types:
+  - unsigned int
+  - unsigned int
+  comparison_upper_bound: 1048576
+  comparison_relation: '>'
+  path_result: L94 返回 -EINVAL
+  reached_devt_assignment: false
+  reached_device_add_call: false
+  assigned_number: 未到达
+  independent_disk_devt: 未到达
+  kernel_decode: 未到达
+  evidence_keys:
+  - G02
+  - O03
+  - E13
+  - E12
+  - E14
+  - E02
+  comparison_input_delta: 0
+- id: C04
+  input:
+    major: 8
+    first_minor: 1048560
+    minors: 0
+  field_types:
+    major: int
+    first_minor: int
+    minors: int
+  source_input:
+  - C251 G02
+  - G L94–96
+  - D L72–109
+  source_order:
+  - 74
+  - 84
+  - 85
+  - 86
+  effective_minors: 不求值
+  minors_field_after_path: 0
+  count_writeback: 无
+  sum_evaluated: false
+  source_sum: 不求值
+  arithmetic_input_sum_before_count_limit: 1048560
+  arithmetic_independent:
+    remaining_capacity: 16
+    after_nonzero_effective_count: 不求值
+    quantity_within_remaining: 不求值
+    path_reaches_assignment: false
+  c_addition_type: 不求值
+  c_comparison_types: 不求值
+  comparison_upper_bound: 不求值
+  comparison_relation: 不求值
+  path_result: L86 返回 -EINVAL
+  reached_devt_assignment: false
+  reached_device_add_call: false
+  assigned_number: 未到达
+  independent_disk_devt: 未到达
+  kernel_decode: 未到达
+  evidence_keys:
+  - G02
+  - O03
+  - E13
+- id: C05
+  input:
+    major: 8
+    first_minor: 1048320
+    minors: 300
+  field_types:
+    major: int
+    first_minor: int
+    minors: int
+  source_input:
+  - C251 G02
+  - G L94–96
+  - D L72–109
+  source_order:
+  - 74
+  - 84
+  - 85
+  - 88
+  - 91
+  - 93
+  - 106
+  - 108
+  - 109
+  effective_minors: 256
+  minors_field_after_path: 256
+  count_writeback: 256
+  sum_evaluated: true
+  source_sum: 1048576
+  arithmetic_input_sum_before_count_limit: 1048620
+  arithmetic_independent:
+    remaining_capacity: 256
+    after_nonzero_effective_count: 256
+    quantity_within_remaining: true
+    path_reaches_assignment: true
+  c_addition_type: int
+  c_comparison_types:
+  - unsigned int
+  - unsigned int
+  comparison_upper_bound: 1048576
+  comparison_relation: '='
+  path_result: L108 赋号、L109 调用
+  reached_devt_assignment: true
+  reached_device_add_call: true
+  assigned_number:
+    macro_expr_type: int
+    decode_operand_and_results_type: unsigned int
+    shift_value: 8388608
+    macro_value_hex: '0x008fff00'
+    radix_value_hex: '0x008fff00'
+    macro_decoded:
+    - 8
+    - 1048320
+    radix_decoded:
+    - 8
+    - 1048320
+    encoding_delta: 0
+    decode_delta:
+    - 0
+    - 0
+  independent_disk_devt:
+    source: G L159–161；按相同两个字段单独读返回式
+    value_hex: '0x008fff00'
+    value_type: dev_t
+    difference_to_assignment: 0
+  kernel_decode:
+    macro:
+    - 8
+    - 1048320
+    arithmetic:
+    - 8
+    - 1048320
+    delta:
+    - 0
+    - 0
+  evidence_keys:
+  - G02
+  - O03
+  - E13
+  - E12
+  - E14
+  - E02
+  - E05
+  - E15
+  - E16
+  comparison_input_delta: 0
+  unclamped_counterfactual:
+    mathematical_sum: 1048620
+    amount_over_upper: 44
+    would_trigger_range_return: true
+graph:
+  nodes:
+  - id: d.input
+    label: 显式主号五个题给输入
+    kind: model_input
+  - id: d.object
+    label: ddev 指向 part0 的 bd_device
+    kind: object
+  - id: d.explicit
+    label: 非零 major 分支
+    kind: guard
+  - id: d.zero
+    label: 先检查零数量
+    kind: guard
+  - id: d.zero_error
+    label: L86 返回 -EINVAL
+    kind: branch_exit
+  - id: d.cap
+    label: 数量上限判断
+    kind: guard
+  - id: d.effective
+    label: 进入区间判断的数量字段
+    kind: number
+  - id: d.bound
+    label: 首号与有效数量之和检查
+    kind: guard
+  - id: d.range_error
+    label: L94 返回 -EINVAL
+    kind: branch_exit
+  - id: d.assign
+    label: D L108 赋 ddev->devt
+    kind: assignment
+  - id: d.add
+    label: D L109 的 device_add
+    kind: call_site
+  - id: g.helper
+    label: G L160 的 disk_devt 返回式
+    kind: separate_expression
+  - id: j.mem
+    label: MEM_MAJOR (1)
+    kind: constant
+  - id: j.ttyaux
+    label: TTYAUX_MAJOR (5)
+    kind: constant
+  - id: m.null
+    label: null 表项 (3)
+    kind: table_entry
+  - id: m.zero
+    label: zero 表项 (5)
+    kind: table_entry
+  - id: m.full
+    label: full 表项 (7)
+    kind: table_entry
+  - id: m.index
+    label: 按 minor 读 devlist
+    kind: table_read
+  - id: m.skip
+    label: 空名字时 continue
+    kind: branch_exit
+  - id: m.kdevt
+    label: 单个局部 dev_t devt
+    kind: number
+  - id: m.add
+    label: mem cdev_add
+    kind: call_site
+  - id: m.diag
+    label: mem 登记诊断
+    kind: call_site
+  - id: m.create
+    label: mem myos_device_create
+    kind: call_site
+  - id: t.init
+    label: tty_init
+    kind: function
+  - id: t.tty
+    label: tty_cdev (5,0)
+    kind: device
+  - id: t.console
+    label: console_cdev (5,1)
+    kind: device
+  - id: t.tty_add
+    label: tty cdev_add
+    kind: call_site
+  - id: t.tty_diag
+    label: tty 登记诊断
+    kind: call_site
+  - id: t.tty_create
+    label: tty myos_device_create
+    kind: call_site
+  - id: t.console_add
+    label: console cdev_add
+    kind: call_site
+  - id: t.console_diag
+    label: console 登记诊断
+    kind: call_site
+  - id: t.console_create
+    label: console myos_device_create
+    kind: call_site
+  - id: u.compare
+    label: 同一元组的 UAPI 编码
+    kind: model
+  - id: u.b02
+    label: B02 K 值的 UAPI 解码
+    kind: model
+  edges:
+  - id: C.object
+    source: d.input
+    target: d.object
+    kind: data
+    condition: 进入 myos_device_add_disk
+    value_expression: ddev=&disk->part0->bd_device
+    evidence_key: G02 O03
+  - id: C.explicit
+    source: d.input
+    target: d.explicit
+    kind: control
+    condition: disk->major != 0
+    value_expression: 本题 major=8，五行均进入显式分支
+    evidence_key: G02 E13 O03
+  - id: C.check_zero
+    source: d.explicit
+    target: d.zero
+    kind: control
+    condition: 显式分支内
+    value_expression: 检查 !disk->minors
+    evidence_key: E13
+  - id: C04.zero_return
+    source: d.zero
+    target: d.zero_error
+    kind: control
+    condition: C04 的 disk->minors == 0
+    value_expression: L86 返回 -EINVAL，区间和不求值
+    evidence_key: G02 E13
+  - id: C.nonzero
+    source: d.zero
+    target: d.cap
+    kind: control
+    condition: disk->minors != 0
+    value_expression: 继续 L88 的数量检查
+    evidence_key: E12 E13 O03
+  - id: C.keep_count
+    source: d.cap
+    target: d.effective
+    kind: data
+    condition: 0 < disk->minors <= 256
+    value_expression: C01/C02/C03 保留 1/1/2
+    evidence_key: G02 E12 O03
+  - id: C05.cap_writeback
+    source: d.cap
+    target: d.effective
+    kind: data
+    condition: C05 的初始 minors=300 > 256
+    value_expression: L91 把 256 写回 disk->minors
+    evidence_key: G02 E12 E14 O03
+  - id: C.range_sum
+    source: d.effective
+    target: d.bound
+    kind: data
+    condition: C01/C02/C03 到达 L93
+    value_expression: int 和 257/1048576/1048577 转为 unsigned int 比较
+    evidence_key: G02 E02 E14 O03
+  - id: C05.effective_range
+    source: d.effective
+    target: d.bound
+    kind: data
+    condition: C05 L91 写回后到达 L93
+    value_expression: 1048320 + 256 = 1048576，等于上界
+    evidence_key: G02 E02 E12 E14 O03
+  - id: C03.range_return
+    source: d.bound
+    target: d.range_error
+    kind: control
+    condition: C03 的 1048577 > 1048576
+    value_expression: L94 返回 -EINVAL，未到 L108
+    evidence_key: G02 E02 E14
+  - id: C.pass_range
+    source: d.bound
+    target: d.assign
+    kind: control
+    condition: C01/C02/C05 的端点 <= 1048576
+    value_expression: 通过 L93，继续 L106 和 L108
+    evidence_key: G02 E02 E14 E15 O03
+  - id: C.devt_target
+    source: d.object
+    target: d.assign
+    kind: data
+    condition: 显式范围通过
+    value_expression: 写 ddev 的 dev_t devt 字段
+    evidence_key: E15 O03
+  - id: C.assigned_number
+    source: d.input
+    target: d.assign
+    kind: data
+    condition: C01/C02/C05 到达 L108
+    value_expression: MKDEV(major, first_minor)=0x00800100/0x008fffff/0x008fff00
+    evidence_key: G02 E05 E15 O03
+  - id: C.device_add
+    source: d.assign
+    target: d.add
+    kind: source_call
+    condition: L108 赋号后
+    value_expression: device_add(ddev)
+    evidence_key: E15 O03
+  - id: C.helper_compare
+    source: d.assign
+    target: g.helper
+    kind: model_comparison
+    condition: 只比较三个放行样例的相同 major 与 first_minor
+    value_expression: 两个 MKDEV 表达式的 dev_t 数值差为 0
+    evidence_key: G02 E05 E15 E16 O03
+  - id: A01.index
+    source: m.null
+    target: m.index
+    kind: data
+    condition: minor == 3
+    value_expression: devlist[3] 的 null 与 null_fops
+    evidence_key: G01 O02
+  - id: A02.index
+    source: m.zero
+    target: m.index
+    kind: data
+    condition: minor == 5
+    value_expression: devlist[5] 的 zero 与 zero_fops
+    evidence_key: G01 O02
+  - id: A03.index
+    source: m.full
+    target: m.index
+    kind: data
+    condition: minor == 7
+    value_expression: devlist[7] 的 full 与 full_fops
+    evidence_key: G01 O02
+  - id: A.skip
+    source: m.index
+    target: m.skip
+    kind: control
+    condition: '!memdev.name'
+    value_expression: continue
+    evidence_key: O02
+  - id: A.major
+    source: j.mem
+    target: m.kdevt
+    kind: data
+    condition: memdev.name 有值
+    value_expression: MEM_MAJOR=1
+    evidence_key: O02 E09
+  - id: A.minor
+    source: m.index
+    target: m.kdevt
+    kind: data
+    condition: memdev.name 有值
+    value_expression: MKDEV(MEM_MAJOR, minor) 赋给 dev_t devt
+    evidence_key: O02 E05 E09
+  - id: A.register
+    source: m.kdevt
+    target: m.add
+    kind: source_call
+    condition: memdev.name 有值且调用 cdev_init 后
+    value_expression: cdev_add(&memdev.cdev, devt, 1)
+    evidence_key: E09 O03
+  - id: A.diagnostic
+    source: m.add
+    target: m.diag
+    kind: source_call
+    condition: cdev_add 返回非零
+    value_expression: color_printk 诊断
+    evidence_key: O02
+  - id: A.create
+    source: m.add
+    target: m.create
+    kind: source_call
+    condition: cdev_add 返回 0
+    value_expression: myos_device_create(mem_class, devt, memdev.name)
+    evidence_key: O02 O03
+  - id: A.reuse_devt
+    source: m.kdevt
+    target: m.create
+    kind: data
+    condition: cdev_add 返回 0
+    value_expression: 复用同一个局部 devt
+    evidence_key: E09 O02 O03
+  - id: A.exit_to_tty
+    source: m.index
+    target: t.init
+    kind: source_call
+    condition: mem 的表循环结束
+    value_expression: return tty_init()
+    evidence_key: O02
+  - id: B01.object
+    source: t.init
+    target: t.tty
+    kind: data
+    condition: tty_init 进入函数体
+    value_expression: tty_cdev 配 tty_fops，名 tty
+    evidence_key: O02
+  - id: B02.object
+    source: t.init
+    target: t.console
+    kind: data
+    condition: tty 的分支完成，继续执行
+    value_expression: console_cdev 配 console_fops，名 console
+    evidence_key: O02
+  - id: B01.major
+    source: j.ttyaux
+    target: t.tty
+    kind: data
+    condition: B01 给定
+    value_expression: (TTYAUX_MAJOR, 0) = (5,0)
+    evidence_key: G01 O02 E10
+  - id: B02.major
+    source: j.ttyaux
+    target: t.console
+    kind: data
+    condition: B02 给定
+    value_expression: (TTYAUX_MAJOR, 1) = (5,1)
+    evidence_key: G01 O02 E11
+  - id: B01.register
+    source: t.tty
+    target: t.tty_add
+    kind: source_call
+    condition: tty 对象已初始化并命名
+    value_expression: cdev_add(&tty_cdev, MKDEV(TTYAUX_MAJOR, 0), 1)
+    evidence_key: E10 O03
+  - id: B01.diagnostic
+    source: t.tty_add
+    target: t.tty_diag
+    kind: source_call
+    condition: tty 的 cdev_add 返回非零
+    value_expression: color_printk 诊断
+    evidence_key: E10
+  - id: B01.register_condition
+    source: t.tty_add
+    target: t.tty_create
+    kind: control
+    condition: tty 的 cdev_add 返回 0
+    value_expression: 进入 tty 创建调用的 else 分支
+    evidence_key: E10
+  - id: B01.create
+    source: t.tty
+    target: t.tty_create
+    kind: source_call
+    condition: tty 的 cdev_add 返回 0
+    value_expression: myos_device_create(tty_class, MKDEV(TTYAUX_MAJOR, 0), "tty")
+    evidence_key: E10 O03
+  - id: B02.register
+    source: t.console
+    target: t.console_add
+    kind: source_call
+    condition: console 对象已初始化并命名
+    value_expression: cdev_add(&console_cdev, MKDEV(TTYAUX_MAJOR, 1), 1)
+    evidence_key: E11 O03
+  - id: B02.diagnostic
+    source: t.console_add
+    target: t.console_diag
+    kind: source_call
+    condition: console 的 cdev_add 返回非零
+    value_expression: color_printk 诊断
+    evidence_key: E11
+  - id: B02.register_condition
+    source: t.console_add
+    target: t.console_create
+    kind: control
+    condition: console 的 cdev_add 返回 0
+    value_expression: 进入 console 创建调用的 else 分支
+    evidence_key: E11
+  - id: B02.create
+    source: t.console
+    target: t.console_create
+    kind: source_call
+    condition: console 的 cdev_add 返回 0
+    value_expression: myos_device_create(tty_class, MKDEV(TTYAUX_MAJOR, 1), "console")
+    evidence_key: E11 O03
+  - id: A.uapi_compare
+    source: m.kdevt
+    target: u.compare
+    kind: model_comparison
+    condition: A01–A03 同一数对，UAPI 头单独构型
+    value_expression: K 值 0x00100003/0x00100005/0x00100007，U 值 0x00000103/0x00000105/0x00000107
+    evidence_key: G01 E05 E08 O01 O02
+  - id: B01.uapi_compare
+    source: t.tty_add
+    target: u.compare
+    kind: model_comparison
+    condition: B01 同一数对，UAPI 头单独构型
+    value_expression: K 0x00500000，U 0x00000500
+    evidence_key: G01 E05 E08 E10 O01
+  - id: B02.uapi_compare
+    source: t.console_add
+    target: u.compare
+    kind: model_comparison
+    condition: B02 同一数对，UAPI 头单独构型
+    value_expression: K 0x00500001，U 0x00000501
+    evidence_key: G01 E05 E08 E11 O01
+  - id: B02.cross_decode
+    source: t.console_add
+    target: u.b02
+    kind: model_comparison
+    condition: 把 B02 K 值放入无符号 32 位模型变量
+    value_expression: U.MAJOR(0x00500001)=20480，U.MINOR(0x00500001)=1
+    evidence_key: G01 E06 E07 E11

@@ -1,0 +1,232 @@
+/*
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-TASKFILE-ADDRESS-192
+batch: 192
+record_type: bounded_source_model_dot
+evidence_class: 固定源码和普通值组合的路径图文本
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-52
+author_task_id: 01a26f49-2347-79e3-813d-87c9c78b30a9
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+role: author
+publication_assignment: MYOS2-A-X15
+date: '2026-12-13'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+status: final
+open_questions:
+- MyOS2:192:U192-01 等待与固定源匹配的构建配置、头和装入对象。
+- MyOS2:192:U192-02 等待同一设备和命令的任务文件取数、前态、消费者及时间关联。
+- 191 的两项文档补正等待独立签署。
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/262-kernel-ata-taskfile-address-contract.md
+- mykernel/drivers/ata/libata-core.c
+- mykernel/drivers/ata/libata-sff.c
+- mykernel/include/linux/drivers/libata.h
+- mykernel/drivers/ata/libata.h
+input_versions:
+  I262:
+    path: agent-workspace/lead/MYOS2-LEAD-002/262-kernel-ata-taskfile-address-contract.md
+    version_short12: 5390b44ae1b7
+    blob_short12: c828c727f65f
+    sha256_short12: 0f6a45a30f5c
+    bytes: 50677
+    identity_lines:
+    - 2
+    - 4
+    - 7
+    - 8
+    - 14
+    uses:
+    - source: I262
+      lines:
+      - 265
+      - 266
+      data: 双图字段、两条保留及高位写入的区分
+      url: https://github.com/08822407d/MyOS2/blob/5390b44ae1b7/agent-workspace/lead/MYOS2-LEAD-002/262-kernel-ata-taskfile-address-contract.md#L265-L266
+    - source: I262
+      lines:
+      - 233
+      - 240
+      data: 八案原输入六列
+      url: https://github.com/08822407d/MyOS2/blob/5390b44ae1b7/agent-workspace/lead/MYOS2-LEAD-002/262-kernel-ata-taskfile-address-contract.md#L233-L240
+  C:
+    path: mykernel/drivers/ata/libata-core.c
+    version_short12: a039d9803ade
+    blob_short12: 7a887ba536b6
+    sha256_short12: 024bf7b1c0ed
+    bytes: 14040
+    identity_lines:
+    - 83
+    - 97
+    - 110
+    - 126
+    uses:
+    - source: C
+      lines:
+      - 87
+      - 89
+      data: 三次并入分别截取 hob_lbah、hob_lbam、hob_lbal 的低八位，先转 u64 后左移 40、32、24 位。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L87-L89
+    - source: C
+      lines:
+      - 90
+      - 92
+      data: lbah、lbam、lbal 的低八位按 16、8、0 位并入同一累加值。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L90-L92
+    - source: C
+      lines:
+      - 101
+      - 104
+      data: device 由 0x0f 截取低半字节并移到位 24，lbah、lbam、lbal 分别贡献其余低 24 位。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L101-L104
+  S:
+    path: mykernel/drivers/ata/libata-sff.c
+    version_short12: a039d9803ade
+    blob_short12: 0b4c4c8e3b9a
+    sha256_short12: d8082b7064f9
+    bytes: 14870
+    identity_lines:
+    - 21
+    - 208
+    - 256
+    uses:
+    - source: S
+      lines:
+      - 263
+      - 266
+      data: 四行依次把 lbal_addr、lbam_addr、lbah_addr 和 device_addr 的读数写入 lbal、lbam、lbah 和 device。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-sff.c#L263-L266
+    - source: S
+      lines:
+      - 268
+      - 269
+      data: 外层测试 flags 与 ATA_TFLAG_LBA48 相与的结果，内层才测试 ioaddr->ctl_addr。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-sff.c#L268-L269
+    - source: S
+      lines:
+      - 273
+      - 275
+      data: 这三个赋值依次把 lbal_addr、lbam_addr、lbah_addr 的读数写入 hob_lbal、hob_lbam、hob_lbah。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-sff.c#L273-L275
+    - source: S
+      lines:
+      - 268
+      - 281
+      data: 外层和内层守卫至闭合位置，三个 HOB 赋值局限在内层
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-sff.c#L268-L281
+    - source: S
+      lines:
+      - 39
+      - 39
+      data: 具名操作表成员初始化所指的函数
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-sff.c#L39
+  H:
+    path: mykernel/include/linux/drivers/libata.h
+    version_short12: a039d9803ade
+    blob_short12: 5dc4e0c52afc
+    sha256_short12: 6f97920a0ea2
+    bytes: 72567
+    identity_lines:
+    - 75
+    - 504
+    - 529
+    - 587
+    - 1772
+    uses:
+    - source: H
+      lines:
+      - 512
+      - 514
+      data: hob_lbal、hob_lbam、hob_lbah 的声明类型均为 u8。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L512-L514
+    - source: H
+      lines:
+      - 518
+      - 522
+      data: lbal、lbam、lbah、device 四个字段均以 u8 声明。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L518-L522
+    - source: H
+      lines:
+      - 74
+      - 79
+      data: 位 0 的 LBA48 标志及相邻标志位
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L74-L79
+    - source: H
+      lines:
+      - 504
+      - 529
+      data: 字段声明、flags 类型和 ata_tf_s 别名
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L504-L529
+    - source: H
+      lines:
+      - 1898
+      - 1898
+      data: SFF 读函数的原型
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1898
+  I:
+    path: mykernel/drivers/ata/libata.h
+    version_short12: a039d9803ade
+    blob_short12: aeaee12e1274
+    sha256_short12: 38a7e3ab0e98
+    bytes: 11087
+    identity_lines:
+    - 45
+    - 46
+    uses:
+    - source: I
+      lines:
+      - 45
+      - 45
+      data: 28 位解码函数的返回与参数类型
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata.h#L45
+    - source: I
+      lines:
+      - 46
+      - 46
+      data: 48 位解码函数的返回与参数类型
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata.h#L46
+phase: 2
+case_id_scope: 192
+evidence_key_scope: 192
+graphviz: NOT_RUN
+---
+*/
+digraph ata_taskfile_address {
+  rankdir=LR;
+  "drivers.ata.tf_given" [id="drivers.ata.tf_given", label="题给普通字段", kind="scenario_input"];
+  "drivers.ata.tf_low_device" [id="drivers.ata.tf_low_device", label="常规低三字节及设备字段", kind="source_assignment"];
+  "drivers.ata.tf_flag" [id="drivers.ata.tf_flag", label="先查 flags 的 LBA48 位", kind="source_gate"];
+  "drivers.ata.tf_ctl" [id="drivers.ata.tf_ctl", label="再查控制地址", kind="source_gate"];
+  "drivers.ata.tf_high_after" [id="drivers.ata.tf_high_after", label="投影完成时的高三字节", kind="scenario_output"];
+  "drivers.ata.tf_projection" [id="drivers.ata.tf_projection", label="用于两次解码的同一普通字段集合", kind="model_composition"];
+  "drivers.ata.tf_lba28" [id="drivers.ata.tf_lba28", label="28 位字段解码得到逻辑扇区地址", kind="model_output"];
+  "drivers.ata.tf_lba48" [id="drivers.ata.tf_lba48", label="48 位字段解码得到逻辑扇区地址", kind="model_output"];
+  "drivers.ata.tf_address_compare" [id="drivers.ata.tf_address_compare", label="同一低 24 位，比较高位部分", kind="model_comparison"];
+  "drivers.ata.tf_type_decl" [id="drivers.ata.tf_type_decl", label="ata_taskfile 结构声明", kind="declaration"];
+  "drivers.ata.tf_decode_decl" [id="drivers.ata.tf_decode_decl", label="两个 u64 解码原型", kind="declaration"];
+  "drivers.ata.tf_read_decl" [id="drivers.ata.tf_read_decl", label="SFF 读函数原型", kind="declaration"];
+  "drivers.ata.tf_read_ops" [id="drivers.ata.tf_read_ops", label="ata_sff_port_ops 初始化入口", kind="operation_table"];
+  "drivers.ata.tf_given" -> "drivers.ata.tf_low_device" [id="tf.read_low_device", source="drivers.ata.tf_given", target="drivers.ata.tf_low_device", kind="static_assignment", condition="假定已到达对应赋值处且有题给读数", value_expr="依次赋 lbal、lbam、lbah、device", case_ids="[\"A01\", \"A02\", \"A03\", \"A04\", \"A05\", \"A06\", \"A07\", \"A08\"]", evidence_keys="[\"FIXTURE\", \"E04\", \"E08\"]"];
+  "drivers.ata.tf_low_device" -> "drivers.ata.tf_flag" [id="tf.test_flag", source="drivers.ata.tf_low_device", target="drivers.ata.tf_flag", kind="source_step", condition="四个常规字段已赋值", value_expr="求 flags & ATA_TFLAG_LBA48", case_ids="[\"A01\", \"A02\", \"A03\", \"A04\", \"A05\", \"A06\", \"A07\", \"A08\"]", evidence_keys="[\"E04\", \"E05\", \"FLAG\"]"];
+  "drivers.ata.tf_flag" -> "drivers.ata.tf_high_after" [id="tf.retain_flag_clear", source="drivers.ata.tf_flag", target="drivers.ata.tf_high_after", kind="model_retention", condition="(flags & 1) == 0", value_expr="ctl_test = NOT_EVALUATED，high_after = old_H", case_ids="[\"A01\", \"A02\", \"A06\"]", evidence_keys="[\"FIXTURE\", \"FLAG\", \"HOB_SCOPE\"]"];
+  "drivers.ata.tf_flag" -> "drivers.ata.tf_ctl" [id="tf.test_ctl", source="drivers.ata.tf_flag", target="drivers.ata.tf_ctl", kind="source_branch", condition="(flags & 1) != 0", value_expr="按题给 ctl_present 求内层条件", case_ids="[\"A03\", \"A04\", \"A05\", \"A07\", \"A08\"]", evidence_keys="[\"FIXTURE\", \"E05\", \"FLAG\"]"];
+  "drivers.ata.tf_ctl" -> "drivers.ata.tf_high_after" [id="tf.retain_ctl_missing", source="drivers.ata.tf_ctl", target="drivers.ata.tf_high_after", kind="model_retention", condition="(flags & 1) != 0 且 ctl_present 为假", value_expr="ctl_test = false，high_after = old_H", case_ids="[\"A03\"]", evidence_keys="[\"FIXTURE\", \"E05\", \"HOB_SCOPE\"]"];
+  "drivers.ata.tf_ctl" -> "drivers.ata.tf_high_after" [id="tf.write_hob", source="drivers.ata.tf_ctl", target="drivers.ata.tf_high_after", kind="static_assignment", condition="(flags & 1) != 0 且 ctl_present 为真", value_expr="依次赋 hob_lbal、hob_lbam、hob_lbah，高中低合读为 sample_H", case_ids="[\"A04\", \"A05\", \"A07\", \"A08\"]", evidence_keys="[\"FIXTURE\", \"E05\", \"E06\", \"E07\"]"];
+  "drivers.ata.tf_high_after" -> "drivers.ata.tf_projection" [id="tf.compose_fields", source="drivers.ata.tf_high_after", target="drivers.ata.tf_projection", kind="model_composition", condition="旧值保留或三高字节赋值后", value_expr="组合 high_after 与题给 low、device", case_ids="[\"A01\", \"A02\", \"A03\", \"A04\", \"A05\", \"A06\", \"A07\", \"A08\"]", evidence_keys="[\"FIXTURE\", \"E04\", \"HOB_SCOPE\", \"TYPE\"]"];
+  "drivers.ata.tf_projection" -> "drivers.ata.tf_lba28" [id="tf.decode_28", source="drivers.ata.tf_projection", target="drivers.ata.tf_lba28", kind="model_decode", condition="将投影字段代入 ata_tf_to_lba", value_expr="((device & 15) << 24) | (lbah << 16) | (lbam << 8) | lbal", case_ids="[\"A01\", \"A02\", \"A03\", \"A04\", \"A05\", \"A06\", \"A07\", \"A08\"]", evidence_keys="[\"E03\", \"E08\"]"];
+  "drivers.ata.tf_projection" -> "drivers.ata.tf_lba48" [id="tf.decode_48", source="drivers.ata.tf_projection", target="drivers.ata.tf_lba48", kind="model_decode", condition="将投影字段代入 ata_tf_to_lba48", value_expr="高中低 HOB 字节按 u64 左移 40、32、24 位，再并入 low", case_ids="[\"A01\", \"A02\", \"A03\", \"A04\", \"A05\", \"A06\", \"A07\", \"A08\"]", evidence_keys="[\"E01\", \"E02\", \"E07\", \"E08\"]"];
+  "drivers.ata.tf_lba28" -> "drivers.ata.tf_address_compare" [id="tf.compare_28", source="drivers.ata.tf_lba28", target="drivers.ata.tf_address_compare", kind="model_comparison", condition="按整数比较两次解码", value_expr="28 位地址高位部分取 device 的低半字节", case_ids="[\"A01\", \"A02\", \"A03\", \"A04\", \"A05\", \"A06\", \"A07\", \"A08\"]", evidence_keys="[\"E03\", \"E08\"]"];
+  "drivers.ata.tf_lba48" -> "drivers.ata.tf_address_compare" [id="tf.compare_48", source="drivers.ata.tf_lba48", target="drivers.ata.tf_address_compare", kind="model_comparison", condition="按整数比较两次解码", value_expr="48 位地址高位部分取 high_after", case_ids="[\"A01\", \"A02\", \"A03\", \"A04\", \"A05\", \"A06\", \"A07\", \"A08\"]", evidence_keys="[\"E01\", \"E02\", \"E07\"]"];
+  "drivers.ata.tf_type_decl" -> "drivers.ata.tf_projection" [id="tf.type", source="drivers.ata.tf_type_decl", target="drivers.ata.tf_projection", kind="source_declaration", condition="类型和别名定位", value_expr="u8 字段与 ata_tf_s 别名", case_ids="[]", evidence_keys="[\"TYPE\", \"E07\", \"E08\"]"];
+  "drivers.ata.tf_decode_decl" -> "drivers.ata.tf_lba28" [id="tf.prototype_28", source="drivers.ata.tf_decode_decl", target="drivers.ata.tf_lba28", kind="source_declaration", condition="解码原型定位", value_expr="extern u64 ata_tf_to_lba(const ata_tf_s *tf)", case_ids="[]", evidence_keys="[\"PROTO28\"]"];
+  "drivers.ata.tf_decode_decl" -> "drivers.ata.tf_lba48" [id="tf.prototype_48", source="drivers.ata.tf_decode_decl", target="drivers.ata.tf_lba48", kind="source_declaration", condition="解码原型定位", value_expr="extern u64 ata_tf_to_lba48(const ata_tf_s *tf)", case_ids="[]", evidence_keys="[\"PROTO48\"]"];
+  "drivers.ata.tf_read_decl" -> "drivers.ata.tf_low_device" [id="tf.prototype_read", source="drivers.ata.tf_read_decl", target="drivers.ata.tf_low_device", kind="source_declaration", condition="SFF 原型定位", value_expr="extern void ata_sff_tf_read(ata_port_s *ap, ata_tf_s *tf)", case_ids="[]", evidence_keys="[\"SF_DECL\"]"];
+  "drivers.ata.tf_read_ops" -> "drivers.ata.tf_low_device" [id="tf.ops_read", source="drivers.ata.tf_read_ops", target="drivers.ata.tf_low_device", kind="operation_table_entry", condition="SFF 操作表文字初始化", value_expr=".sff_tf_read = ata_sff_tf_read", case_ids="[]", evidence_keys="[\"SF_TABLE\"]"];
+}

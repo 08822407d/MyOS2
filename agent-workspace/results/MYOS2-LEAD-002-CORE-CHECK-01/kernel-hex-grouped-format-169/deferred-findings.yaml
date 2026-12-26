@@ -1,0 +1,198 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-HEX-GROUPED-FORMAT-169
+record_type: deferred_findings_169
+conversation_display_name: MYOS2-A-X14a 代码分析执行
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-33
+produced_by: Codex／gpt-6.2-sol／max（客户端派发）
+model_per_owner: Sol／Max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+date: '2026-12-01'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+status: final
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/238-kernel-hex-grouped-format-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168-review.md
+open_questions: []
+D00:
+- R168-01
+new_D00: []
+corrections_168:
+  D00:
+  - R168-01
+  qualified_id: CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168::R168-01
+  author_correction_material: READY_FOR_MAINLINE_REVIEW
+  mainline_close: PENDING
+  predecessor_disposition: OPEN
+  ordinary_corrections: 7
+  kind: LOCAL_DOCUMENTATION_RETURN
+  source_ref: time@a039d9803ade
+  status: OPEN
+  evidence_ids:
+  - E014
+  - E015
+  - E016
+  - E017
+  - E018
+  - S08
+  - S04
+  supersedes:
+  - old_commit_short12: 5d08046a99f2
+    old_evidence_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+    old_evidence_blob_short12: 50869b4cad44
+    old_evidence_heading_line: 178
+    old_facts_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/facts-and-boundaries.yaml
+    old_facts_blob_short12: 48ac385d8228
+    old_facts_entry: ordinary_locators/E014
+    scope: 补齐原可读片段及缺少的机器 quote。
+  - old_commit_short12: 5d08046a99f2
+    old_evidence_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+    old_evidence_blob_short12: 50869b4cad44
+    old_evidence_heading_line: 186
+    old_facts_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/facts-and-boundaries.yaml
+    old_facts_blob_short12: 48ac385d8228
+    old_facts_entry: ordinary_locators/E015
+    scope: 补齐原可读片段及缺少的机器 quote。
+  - old_commit_short12: 5d08046a99f2
+    old_evidence_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+    old_evidence_blob_short12: 50869b4cad44
+    old_evidence_heading_line: 194
+    old_facts_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/facts-and-boundaries.yaml
+    old_facts_blob_short12: 48ac385d8228
+    old_facts_entry: ordinary_locators/E016
+    scope: 补齐原可读片段及缺少的机器 quote。
+  - old_commit_short12: 5d08046a99f2
+    old_evidence_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+    old_evidence_blob_short12: 50869b4cad44
+    old_evidence_heading_line: 202
+    old_facts_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/facts-and-boundaries.yaml
+    old_facts_blob_short12: 48ac385d8228
+    old_facts_entry: ordinary_locators/E017
+    scope: 补齐原可读片段及缺少的机器 quote。
+  - old_commit_short12: 5d08046a99f2
+    old_evidence_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+    old_evidence_blob_short12: 50869b4cad44
+    old_evidence_heading_line: 210
+    old_facts_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/facts-and-boundaries.yaml
+    old_facts_blob_short12: 48ac385d8228
+    old_facts_entry: ordinary_locators/E018
+    scope: 补齐原可读片段及缺少的机器 quote。
+  - old_commit_short12: 5d08046a99f2
+    old_evidence_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+    old_evidence_blob_short12: 50869b4cad44
+    old_evidence_heading_line: 317
+    old_facts_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/facts-and-boundaries.yaml
+    old_facts_blob_short12: 48ac385d8228
+    old_facts_entry: supplementary_locators/S08
+    scope: 补回原第 52 行前导 TAB。
+  - old_commit_short12: 5d08046a99f2
+    old_evidence_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+    old_evidence_blob_short12: 50869b4cad44
+    old_evidence_heading_line: 269
+    old_facts_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/facts-and-boundaries.yaml
+    old_facts_blob_short12: 48ac385d8228
+    old_facts_entry: supplementary_locators/S04
+    scope: 将旧范围说明所指的 294–295 两行完整列出；原 S04 单行 295 引文本身成立。
+  static_work_blocking: false
+  formal_predecessor_close_requires_mainline: true
+  source: evidence.md#corrections_168
+predecessor_candidates:
+- qualified_id: CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168::H168-CANDIDATE-TYPE-001
+  status: PRESERVE_ORIGINAL_CONSUMPTION_LIMIT
+  kind: INHERITED_CONDITIONAL
+  scope: unsigned char[131] 与 helper char * 固定形参差异
+  missing_evidence: 编译诊断及最终构建
+- qualified_id: CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168::H168-CANDIDATE-FORMAT-001
+  status: PRESERVE_ORIGINAL_CONSUMPTION_LIMIT
+  kind: INHERITED_CONDITIONAL
+  scope: printk 格式中的指针、偏移和字符串实参候选
+  missing_evidence: 实际格式检查与输出
+- qualified_id: CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168::H168-CANDIDATE-EXPORT-001
+  status: PRESERVE_ORIGINAL_CONSUMPTION_LIMIT
+  kind: INHERITED_CONDITIONAL
+  scope: 空 EXPORT_SYMBOL 源码宏候选
+  missing_evidence: 最终导出与链接
+- qualified_id: CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168::H168-CANDIDATE-DECL-001
+  status: PRESERVE_ORIGINAL_CONSUMPTION_LIMIT
+  kind: INHERITED_CONDITIONAL
+  scope: 活动声明与注释声明可见位置的原候选
+  missing_evidence: 完整活动声明选择
+unverified_bindings:
+- qualified_id: CORE-KERNEL-HEX-GROUPED-FORMAT-169::U169-01
+  kind: EVIDENCE_GAP
+  status: needs_evidence
+  source_ref: time@a039d9803ade
+  static_work_blocking: false
+  runtime_claim_blocking: true
+  id: U169-01
+  earliest_gate: H 159–187，组指针形成与其后的成员读
+  given: 健在、至少 8 字节对齐、不别名的行输入可覆盖逐组跨度，选定 packed 语义有效
+  open: 实际指针形成、有效类型／别名、GNU typeof／statement expression、packed 编译与硬件语义
+  disposition: CONDITIONAL_ONLY
+- qualified_id: CORE-KERNEL-HEX-GROUPED-FORMAT-169::U169-02
+  kind: EVIDENCE_GAP
+  status: needs_evidence
+  source_ref: time@a039d9803ade
+  static_work_blocking: false
+  runtime_claim_blocking: true
+  id: U169-02
+  earliest_gate: 定位 H/U/V 到选用的工具链定义
+  given: 按已读的定义、给定 u8/u16/u32/u64 表示和局部 ABI 模型消费
+  open: 头文件解析、同名头的选择、活动属性及宏分支、真实预处理、编译链接和符号绑定
+  disposition: CONDITIONAL_ONLY
+- qualified_id: CORE-KERNEL-HEX-GROUPED-FORMAT-169::U169-03
+  kind: EVIDENCE_GAP
+  status: needs_evidence
+  source_ref: time@a039d9803ade
+  static_work_blocking: false
+  runtime_claim_blocking: true
+  id: U169-03
+  earliest_gate: V 2709–2711 与 2739–2776 的取参
+  given: 字面量衰变为 char *，整数提升及对应有符号／无符号双方都可表示时的消费条件成立
+  open: 真实 ABI／变参实现与诊断。64 位例子仅覆盖小于 LLONG_MAX 的值
+  disposition: CONDITIONAL_ONLY
+- qualified_id: CORE-KERNEL-HEX-GROUPED-FORMAT-169::U169-04
+  kind: EVIDENCE_GAP
+  status: needs_evidence
+  source_ref: time@a039d9803ade
+  static_work_blocking: false
+  runtime_claim_blocking: true
+  id: U169-04
+  earliest_gate: V 604–626 的地址门，先于 V 553–557
+  given: 两个选定字面量均可读至 NUL 且选定地址通过检查
+  open: 真实地址表示及分类。只给出可读性时本门保持未证
+  disposition: CONDITIONAL_ONLY
+- qualified_id: CORE-KERNEL-HEX-GROUPED-FORMAT-169::U169-05
+  kind: EVIDENCE_GAP
+  status: needs_evidence
+  source_ref: time@a039d9803ade
+  static_work_blocking: false
+  runtime_claim_blocking: true
+  id: U169-05
+  earliest_gate: V 2651–2666，许可 end 和同一 OUT 的游标
+  given: 给定 OUT[131] 内所示相对位置与 end、游标比较和偏移计算均有效
+  open: 实际调用方、编译／链接、运行与设备 I/O
+  disposition: CONDITIONAL_ONLY
+nonblocking_inherited_notice:
+  source: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+  source_ref: 5d08046a99f2
+  git_blob_short12: 50869b4cad44
+  bytes: 9630
+  lf_count: 345
+  terminal_lf: false
+  scope: 168 已记录的单独格式提示，R168-01 七项之外。
+validation_exclusions:
+  full_local_P9: NOT_RUN
+  preprocessing: NOT_RUN
+  compile: NOT_RUN
+  link: NOT_RUN
+  repository_programs_and_scripts: NOT_RUN
+  Graphviz: NOT_RUN
+  QEMU: NOT_RUN
+  hardware: NOT_RUN
+  actual_IO: NOT_RUN
+owner_decisions_requested_now: []

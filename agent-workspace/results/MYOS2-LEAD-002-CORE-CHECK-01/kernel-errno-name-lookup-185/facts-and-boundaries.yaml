@@ -1,0 +1,4414 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+record_type: source_model_facts_and_graph
+evidence_class: 正式发表的固定文本、题给普通值、作者独立复算及实际成品复读
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-45
+author_task_id: 01a26972-8eed-7430-8f08-1902a363ba85
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+publication_status_at_freeze: PENDING
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+phase: 2
+status: final
+open_questions:
+- R184-01、R184-02 已作作者候选补正，分别待独审。
+- 活动翻译单元、实际配置、工具链和 ABI 待证。
+- 实际进入格式化消费点的条件、错误码来源及真实输出待证。
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/255-kernel-errno-name-lookup-contract.md
+- mykernel/lib/errname.c
+- mykernel/include/linux/lib/errno.h
+- mykernel/include/linux/lib/errname.h
+- mykernel/include/uapi/linux/errno.h
+- mykernel/include/uapi/asm-generic/errno.h
+- mykernel/include/uapi/asm-generic/errno-base.h
+- mykernel/include/linux/kernel/math.h
+- mykernel/include/linux/kernel/kernel.h
+- mykernel/include/linux/compiler/compiler.h
+- mykernel/include/linux/compiler/compiler_types.h
+- mykernel/include/linux/debug/build_bug.h
+- mykernel/include/linux/kernel/stddef.h
+- mykernel/lib/printf/vsprintf.c
+- mykernel/scripts/options_flags.cmake
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-return-signal-09/stdio-08-disposition.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-return-signal-09/evidence.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-printf-string-pointer-93/printf-string-pointer.md
+- agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-11-16-string93-reviewed-printk94-ready.md
+- agent-workspace/lead/MYOS2-LEAD-002/254-kernel-tty-positioned-output-contract.md
+- mykernel/drivers/char/myos_tty.c
+- mykernel/klib/font.c
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/kernel-tty-positioned-output.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/kernel-tty-positioned-output-paths.dot
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/evidence.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-TTY-POSITIONED-OUTPUT-184-review.md
+input_identities:
+  I185:
+    path: agent-workspace/lead/MYOS2-LEAD-002/255-kernel-errno-name-lookup-contract.md
+    commit_short12: ac29315d3aa9
+    blob_short12: a41aa07ad79f
+    physical_lines:
+    - - 4
+      - 4
+    - - 239
+      - 342
+    use: 实际发令后重取原题、八窗、补正与验收条件
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        physical_line: 4
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        physical_line: 5
+        value: bounded_source_model_successor_contract
+      authored_by:
+        physical_line: 8
+        value: MYOS2-LEAD-002-CODEX-DESIGN-185
+  N:
+    path: mykernel/lib/errname.c
+    commit_short12: a039d9803ade
+    blob_short12: 8734a99a6dfa
+    physical_lines:
+    - - 1
+      - 227
+    use: 两处 E 宏、指定初始化、查表、空槽与符号视图。
+  I:
+    path: mykernel/include/linux/lib/errno.h
+    commit_short12: a039d9803ade
+    blob_short12: e58cab61b391
+    physical_lines:
+    - - 1
+      - 35
+    use: 头链、高表数字、531 定义。
+  H:
+    path: mykernel/include/linux/lib/errname.h
+    commit_short12: a039d9803ade
+    blob_short12: 559b4590d950
+    physical_lines:
+    - - 1
+      - 9
+    use: 公共函数类型。
+  U:
+    path: mykernel/include/uapi/linux/errno.h
+    commit_short12: a039d9803ade
+    blob_short12: 73481623d27e
+    physical_lines:
+    - - 1
+      - 1
+    use: 通用编号头的实际转接。
+  G:
+    path: mykernel/include/uapi/asm-generic/errno.h
+    commit_short12: a039d9803ade
+    blob_short12: 300dd57bc24b
+    physical_lines:
+    - - 1
+      - 123
+    use: 普通编号、同值别名、低表最大候选。
+  B:
+    path: mykernel/include/uapi/asm-generic/errno-base.h
+    commit_short12: a039d9803ade
+    blob_short12: 8705e60aee51
+    physical_lines:
+    - - 1
+      - 42
+    use: 零和基础 errno 定义。
+  AM:
+    path: mykernel/include/linux/kernel/math.h
+    commit_short12: a039d9803ade
+    blob_short12: a83a89133d87
+    physical_lines:
+    - - 119
+      - 140
+    use: int 有限输入的 abs 选择及求值。
+  SZ:
+    path: mykernel/include/linux/kernel/kernel.h
+    commit_short12: a039d9803ade
+    blob_short12: 427f61c87a95
+    physical_lines:
+    - - 54
+      - 58
+    use: 数组元素数。
+  CC:
+    path: mykernel/include/linux/compiler/compiler.h
+    commit_short12: a039d9803ade
+    blob_short12: 776d8cf51de2
+    physical_lines:
+    - - 231
+      - 231
+    use: 数组类型约束。
+  CT:
+    path: mykernel/include/linux/compiler/compiler_types.h
+    commit_short12: a039d9803ade
+    blob_short12: 77c23bdeda76
+    physical_lines:
+    - - 338
+      - 338
+    use: 固定类型比较候选。
+  BB:
+    path: mykernel/include/linux/debug/build_bug.h
+    commit_short12: a039d9803ade
+    blob_short12: 869abe227472
+    physical_lines:
+    - - 5
+      - 18
+    use: 编译期常量式候选及题设约束。
+  Z:
+    path: mykernel/include/linux/kernel/stddef.h
+    commit_short12: a039d9803ade
+    blob_short12: 73e39f650fb0
+    physical_lines:
+    - - 5
+      - 9
+    use: 空指针宏的固定定义。
+  FMT:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    physical_lines:
+    - - 565
+      - 582
+    - - 2305
+      - 2309
+    - - 2377
+      - 2382
+    - - 2390
+      - 2393
+    use: 唯一邻接消费体和带行注释的调用点。
+  FLAGS:
+    path: mykernel/scripts/options_flags.cmake
+    commit_short12: a039d9803ade
+    blob_short12: 6019436417ad
+    physical_lines:
+    - - 1
+      - 51
+    - - 57
+      - 75
+    use: 固定选项候选与历史时间分支金丝雀。
+  H09:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-return-signal-09/stdio-08-disposition.md
+    commit_short12: 2c5f2b3a0c4c
+    blob_short12: cdad1c19535b
+    physical_lines:
+    - - 4
+      - 4
+    - - 396
+      - 402
+    use: 09 的重启码名字行，仅取历史范围。
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      followup_id:
+        physical_line: 4
+        value: CORE-USER-RETURN-SIGNAL-09
+      record_type:
+        physical_line: 5
+        value: stdio08_disposition
+  E09hist:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-return-signal-09/evidence.md
+    commit_short12: 2c5f2b3a0c4c
+    blob_short12: aa50171e6ceb
+    physical_lines:
+    - - 4
+      - 4
+    - - 85
+      - 88
+    use: 09 的文件定位。
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      followup_id:
+        physical_line: 4
+        value: CORE-USER-RETURN-SIGNAL-09
+      record_type:
+        physical_line: 5
+        value: user_return_signal_evidence
+  H93:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-printf-string-pointer-93/printf-string-pointer.md
+    commit_short12: 2c5f2b3a0c4c
+    blob_short12: 05f97a55a0c0
+    physical_lines:
+    - - 4
+      - 4
+    - - 90
+      - 96
+    use: 93 的格式分派注释边界。
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        physical_line: 4
+        value: CORE-USER-PRINTF-STRING-POINTER-93
+      record_type:
+        physical_line: 5
+        value: bounded_printf_string_padding_character_pointer_static_report
+  C93:
+    path: agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-11-16-string93-reviewed-printk94-ready.md
+    commit_short12: bb6bf400ba90
+    blob_short12: f8c5457244f4
+    physical_lines:
+    - - 2
+      - 4
+    - - 62
+      - 67
+    use: 93 周边阅读范围，按其实际 record_type 识别。
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002
+      track_id:
+        physical_line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        physical_line: 4
+        value: review93_and_printk94_publication_checkpoint
+  I184:
+    path: agent-workspace/lead/MYOS2-LEAD-002/254-kernel-tty-positioned-output-contract.md
+    commit_short12: bb6bf400ba90
+    blob_short12: aa836c756007
+    physical_lines:
+    - - 4
+      - 4
+    - - 204
+      - 214
+    - - 232
+      - 250
+    - - 252
+      - 273
+    - - 292
+      - 319
+    use: 原发任务、T01–T07 题给值、模型及当轮旧暂停。
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        physical_line: 4
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+      record_type:
+        physical_line: 5
+        value: bounded_source_model_successor_contract
+      authored_by:
+        physical_line: 8
+        value: MYOS2-LEAD-002-CODEX-DESIGN-184
+  T:
+    path: mykernel/drivers/char/myos_tty.c
+    commit_short12: a039d9803ade
+    blob_short12: 439f0c43b10f
+    physical_lines:
+    - - 86
+      - 110
+    - - 174
+      - 234
+    use: 输入消费、坐标和逐元素单色写。
+  F:
+    path: mykernel/klib/font.c
+    commit_short12: a039d9803ade
+    blob_short12: e3953c261e16
+    physical_lines:
+    - - 3
+      - 6
+    - - 44
+      - 45
+    - - 63
+      - 63
+    - - 83
+      - 84
+    use: 00、20、21、31、41、42 的 16 行字形。
+  B184:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/kernel-tty-positioned-output.md
+    commit_short12: 2c5f2b3a0c4c
+    blob_short12: 0e5d397e4ccf
+    physical_lines:
+    - - 4
+      - 4
+    - - 292
+      - 311
+    - - 313
+      - 326
+    use: 七项冻结主表和 T07 说明。
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        physical_line: 4
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+      record_type:
+        physical_line: 5
+        value: positioned_tty_source_report
+      authored_by:
+        physical_line: 9
+        value: MYOS2-LEAD-002-CODEX-EXEC-44
+  Y184:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/facts-and-boundaries.yaml
+    commit_short12: 2c5f2b3a0c4c
+    blob_short12: 443fe51e9c98
+    physical_lines:
+    - - 3
+      - 3
+    - - 530
+      - 581
+    - - 602
+      - 603
+    - - 1359
+      - 1850
+    - - 1851
+      - 1971
+    - - 2187
+      - 2192
+    - - 2553
+      - 2566
+    use: 两路明细的入口、七案汇总、末写者和原边。
+    original_identity:
+      task_id:
+        physical_line: 1
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002
+      followup_id:
+        physical_line: 3
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+      record_type:
+        physical_line: 4
+        value: bounded_positioned_tty_facts_and_graph
+      authored_by:
+        physical_line: 8
+        value: MYOS2-LEAD-002-CODEX-EXEC-44
+  G184:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/kernel-tty-positioned-output-paths.dot
+    commit_short12: 2c5f2b3a0c4c
+    blob_short12: 5f316ede911c
+    physical_lines:
+    - - 4
+      - 4
+    - - 558
+      - 559
+    - - 595
+      - 596
+    use: 原两端节点与 t07.last_owner。
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        physical_line: 4
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+      record_type:
+        physical_line: 5
+        value: bounded_positioned_tty_graph
+      authored_by:
+        physical_line: 9
+        value: MYOS2-LEAD-002-CODEX-EXEC-44
+  E184:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/evidence.md
+    commit_short12: 2c5f2b3a0c4c
+    blob_short12: 58825efd32d4
+    physical_lines:
+    - - 4
+      - 4
+    - - 744
+      - 764
+    - - 816
+      - 824
+    - - 1098
+      - 1113
+    use: 旧证据件所摘两图原文及定位。
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        physical_line: 4
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+      record_type:
+        physical_line: 5
+        value: fixed_windows_and_frozen_graph_roundtrip
+      authored_by:
+        physical_line: 9
+        value: MYOS2-LEAD-002-CODEX-EXEC-44
+  A184:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-TTY-POSITIONED-OUTPUT-184-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 241be1c4ed04
+    physical_lines:
+    - - 29
+      - 29
+    - - 76
+      - 88
+    - - 91
+      - 105
+    - - 189
+      - 194
+    - - 206
+      - 244
+    - - 301
+      - 311
+    use: 主线采纳与嵌入具名原件，分别核两项退回与 R183-01 已判闭
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        physical_line: 4
+        value: adopted_independent_review
+      followup_id:
+        physical_line: 29
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+  184.I184:
+    path: agent-workspace/lead/MYOS2-LEAD-002/254-kernel-tty-positioned-output-contract.md
+    commit_short12: bb6bf400ba90
+    blob_short12: aa836c756007
+    physical_lines:
+    - - 4
+      - 4
+    - - 232
+      - 250
+    use: 原边证据键首项，T01–T07 题给
+    original_identity:
+      task_id:
+        physical_line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        physical_line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        physical_line: 4
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+      record_type:
+        physical_line: 5
+        value: bounded_source_model_successor_contract
+      authored_by:
+        physical_line: 8
+        value: MYOS2-LEAD-002-CODEX-DESIGN-184
+  184.E11:
+    path: mykernel/drivers/char/myos_tty.c
+    commit_short12: a039d9803ade
+    blob_short12: 439f0c43b10f
+    physical_lines:
+    - - 95
+      - 99
+    use: 原边证据键，逐行行起与位掩码初值
+  184.E12:
+    path: mykernel/drivers/char/myos_tty.c
+    commit_short12: a039d9803ade
+    blob_short12: 439f0c43b10f
+    physical_lines:
+    - - 101
+      - 105
+    use: 原边证据键，按位二选一赋值
+  184.F:
+    path: mykernel/klib/font.c
+    commit_short12: a039d9803ade
+    blob_short12: e3953c261e16
+    physical_lines:
+    - - 44
+      - 44
+    - - 63
+      - 63
+    - - 83
+      - 83
+    use: 原边证据键，空格、1、A 字形
+  185.E01:
+    path: mykernel/lib/errname.c
+    commit_short12: a039d9803ade
+    blob_short12: 8734a99a6dfa
+    physical_lines:
+    - - 209
+      - 210
+    use: 低表守卫成立时，返回 names_0[err] 的槽值，即使该槽为空。
+  185.E02:
+    path: mykernel/lib/errname.c
+    commit_short12: a039d9803ade
+    blob_short12: 8734a99a6dfa
+    physical_lines:
+    - - 211
+      - 213
+    use: 低表路径未返回时，先比较 512，才可能求无符号差和高表长度门。两门未命中时返回空指针。
+  185.E03:
+    path: mykernel/lib/errname.c
+    commit_short12: a039d9803ade
+    blob_short12: 8734a99a6dfa
+    physical_lines:
+    - - 222
+      - 224
+    use: 给定绝对值可表示为 int 时，查询使用其非负幅值。查表返回空指针时立即收尾。
+  185.E04:
+    path: mykernel/lib/errname.c
+    commit_short12: a039d9803ade
+    blob_short12: 8734a99a6dfa
+    physical_lines:
+    - - 226
+      - 226
+    use: 有名时以原输入的正负选字面起点。原输入正时跳过一个字符。
+  185.E05:
+    path: mykernel/include/linux/kernel/math.h
+    commit_short12: a039d9803ade
+    blob_short12: a83a89133d87
+    physical_lines:
+    - - 136
+      - 140
+    use: 类型匹配后先以对应有符号局部变量接收输入，只在其为负时取反。本题选 int 且幅值可表示。
+  185.E06:
+    path: mykernel/include/linux/kernel/kernel.h
+    commit_short12: a039d9803ade
+    blob_short12: 427f61c87a95
+    physical_lines:
+    - - 58
+      - 58
+    use: 固定数组的元素数由两项 sizeof 的比值加上类型约束项得出，合法数组约束项按题设为零。
+  185.E07:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    physical_lines:
+    - - 568
+      - 572
+    use: 在 err_ptr 已到达且已有 int err 时，非空名称交 string_nocheck。
+  185.E08:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    physical_lines:
+    - - 579
+      - 581
+    use: 在 err_ptr 已到达且查名返回空时，设置 SIGN、十进制，再传原 err 到 number。
+graph_evidence_keys:
+- 184.I184
+- 184.E11
+- 184.E12
+- 184.F
+- I185
+- T
+- F
+- 185.E01
+- 185.E02
+- 185.E03
+- 185.E04
+- 185.E05
+- 185.E06
+- 185.E07
+- 185.E08
+- N
+- I
+- U
+- G
+- B
+- AM
+- SZ
+- Z
+- FMT
+- BB
+- CC
+- CT
+graphviz: NOT_RUN
+r184_01:
+  status: OPEN / 已补正，待独审
+  palette_order:
+  - foreground
+  - background
+  - initial
+  geometry:
+    width: 96
+    height: 64
+    char_w: 8
+    char_h: 16
+    initial: 66051
+    fg: 2245734
+    bg: 12290116
+  cases:
+    T01:
+      original_summary:
+        B184_line: 298
+        Y184_line: 1864
+        printed:
+        - 0
+        - 0
+        - 0
+      integer_key_detail:
+        Y184_last_counts_lines:
+        - 1859
+        - 1860
+        last_counts:
+          66051: 6144
+        absent_color_count: 0
+      input:
+        local:
+        - 5
+        - 1
+        shared:
+        - 2
+        - 0
+        buffer:
+        - 65
+        length: 0
+        line: 238
+      independent_draw_replay: []
+      terminal_FG_BG_initial:
+      - 0
+      - 0
+      - 6144
+      total_writes: 0
+      distinct_written_elements: 0
+      ordered_pixel_sha256_short12: e3b0c44298fc
+      final_owner_pixel_sha256_short12: 4fbdf64b5f4f
+      iterations: 0
+      source_read_evaluations: 0
+      local_final:
+      - 5
+      - 1
+      shared_final:
+      - 2
+      - 0
+    T02:
+      original_summary:
+        B184_line: 299
+        Y184_line: 1882
+        printed:
+        - 0
+        - 0
+        - 0
+      integer_key_detail:
+        Y184_last_counts_lines:
+        - 1873
+        - 1876
+        last_counts:
+          66051: 5760
+          12290116: 354
+          2245734: 30
+        absent_color_count: 0
+      input:
+        local:
+        - 1
+        - 1
+        shared:
+        - 9
+        - 2
+        buffer:
+        - 33
+        - 49
+        - 0
+        length: 3
+        line: 239
+      independent_draw_replay:
+      - event: 1
+        byte_hex: '21'
+        cell:
+        - 1
+        - 1
+        pixel_origin:
+        - 8
+        - 16
+        font_physical_line: 45
+        masks_hex_top_to_bottom:
+        - '00'
+        - '10'
+        - '10'
+        - '10'
+        - '10'
+        - '10'
+        - '10'
+        - '10'
+        - '10'
+        - '10'
+        - '00'
+        - '00'
+        - '10'
+        - '10'
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 11
+        - 117
+      - event: 2
+        byte_hex: '31'
+        cell:
+        - 2
+        - 1
+        pixel_origin:
+        - 16
+        - 16
+        font_physical_line: 63
+        masks_hex_top_to_bottom:
+        - '00'
+        - 08
+        - '18'
+        - '28'
+        - 08
+        - 08
+        - 08
+        - 08
+        - 08
+        - 08
+        - 08
+        - 08
+        - 08
+        - 3e
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 19
+        - 109
+      - event: 3
+        byte_hex: '00'
+        cell:
+        - 3
+        - 1
+        pixel_origin:
+        - 24
+        - 16
+        font_physical_line: 6
+        masks_hex_top_to_bottom:
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 0
+        - 128
+      terminal_FG_BG_initial:
+      - 30
+      - 354
+      - 5760
+      total_writes: 384
+      distinct_written_elements: 384
+      ordered_pixel_sha256_short12: 05b925719461
+      final_owner_pixel_sha256_short12: 9b26d62c67b9
+      iterations: 3
+      source_read_evaluations: 12
+      local_final:
+      - 4
+      - 1
+      shared_final:
+      - 9
+      - 2
+    T03:
+      original_summary:
+        B184_line: 300
+        Y184_line: 1900
+        printed:
+        - 0
+        - 0
+        - 0
+      integer_key_detail:
+        Y184_last_counts_lines:
+        - 1891
+        - 1894
+        last_counts:
+          66051: 5888
+          12290116: 222
+          2245734: 34
+        absent_color_count: 0
+      input:
+        local:
+        - 6
+        - 2
+        shared:
+        - 2
+        - 1
+        buffer:
+        - 8
+        - 65
+        length: 2
+        line: 240
+      independent_draw_replay:
+      - event: 1
+        byte_hex: '20'
+        cell:
+        - 2
+        - 2
+        pixel_origin:
+        - 16
+        - 32
+        font_physical_line: 44
+        masks_hex_top_to_bottom:
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 0
+        - 128
+      - event: 2
+        byte_hex: '41'
+        cell:
+        - 5
+        - 2
+        pixel_origin:
+        - 40
+        - 32
+        font_physical_line: 83
+        masks_hex_top_to_bottom:
+        - '00'
+        - '18'
+        - '18'
+        - '18'
+        - '18'
+        - '24'
+        - '24'
+        - '24'
+        - '24'
+        - 7e
+        - '42'
+        - '42'
+        - '42'
+        - e7
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 34
+        - 94
+      terminal_FG_BG_initial:
+      - 34
+      - 222
+      - 5888
+      total_writes: 256
+      distinct_written_elements: 256
+      ordered_pixel_sha256_short12: 5e01b1583649
+      final_owner_pixel_sha256_short12: ec33123d1237
+      iterations: 2
+      source_read_evaluations: 6
+      local_final:
+      - 6
+      - 2
+      shared_final:
+      - 2
+      - 1
+    T04:
+      original_summary:
+        B184_line: 301
+        Y184_line: 1918
+        printed:
+        - 0
+        - 0
+        - 0
+      integer_key_detail:
+        Y184_last_counts_lines:
+        - 1909
+        - 1912
+        last_counts:
+          66051: 5888
+          12290116: 189
+          2245734: 67
+        absent_color_count: 0
+      input:
+        local:
+        - 11
+        - 1
+        shared:
+        - 3
+        - 2
+        buffer:
+        - 65
+        - 66
+        length: 2
+        line: 241
+      independent_draw_replay:
+      - event: 1
+        byte_hex: '41'
+        cell:
+        - 11
+        - 1
+        pixel_origin:
+        - 88
+        - 16
+        font_physical_line: 83
+        masks_hex_top_to_bottom:
+        - '00'
+        - '18'
+        - '18'
+        - '18'
+        - '18'
+        - '24'
+        - '24'
+        - '24'
+        - '24'
+        - 7e
+        - '42'
+        - '42'
+        - '42'
+        - e7
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 34
+        - 94
+      - event: 2
+        byte_hex: '42'
+        cell:
+        - 0
+        - 1
+        pixel_origin:
+        - 0
+        - 16
+        font_physical_line: 84
+        masks_hex_top_to_bottom:
+        - '00'
+        - f0
+        - '48'
+        - '44'
+        - '44'
+        - '44'
+        - '48'
+        - '78'
+        - '44'
+        - '42'
+        - '42'
+        - '42'
+        - '44'
+        - f8
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 33
+        - 95
+      terminal_FG_BG_initial:
+      - 67
+      - 189
+      - 5888
+      total_writes: 256
+      distinct_written_elements: 256
+      ordered_pixel_sha256_short12: 501bb0bf470c
+      final_owner_pixel_sha256_short12: b28c38fba169
+      iterations: 2
+      source_read_evaluations: 8
+      local_final:
+      - 1
+      - 1
+      shared_final:
+      - 3
+      - 3
+    T05:
+      original_summary:
+        B184_line: 302
+        Y184_line: 1934
+        printed:
+        - 0
+        - 0
+        - 0
+      integer_key_detail:
+        Y184_last_counts_lines:
+        - 1927
+        - 1929
+        last_counts:
+          66051: 5376
+          12290116: 768
+        absent_color_count: 0
+      input:
+        local:
+        - 10
+        - 1
+        shared:
+        - 2
+        - 0
+        buffer:
+        - 9
+        length: 1
+        line: 242
+      independent_draw_replay:
+      - event: 1
+        byte_hex: '20'
+        cell:
+        - 10
+        - 1
+        pixel_origin:
+        - 80
+        - 16
+        font_physical_line: 44
+        masks_hex_top_to_bottom:
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 0
+        - 128
+      - event: 2
+        byte_hex: '20'
+        cell:
+        - 11
+        - 1
+        pixel_origin:
+        - 88
+        - 16
+        font_physical_line: 44
+        masks_hex_top_to_bottom:
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 0
+        - 128
+      - event: 3
+        byte_hex: '20'
+        cell:
+        - 0
+        - 1
+        pixel_origin:
+        - 0
+        - 16
+        font_physical_line: 44
+        masks_hex_top_to_bottom:
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 0
+        - 128
+      - event: 4
+        byte_hex: '20'
+        cell:
+        - 1
+        - 1
+        pixel_origin:
+        - 8
+        - 16
+        font_physical_line: 44
+        masks_hex_top_to_bottom:
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 0
+        - 128
+      - event: 5
+        byte_hex: '20'
+        cell:
+        - 2
+        - 1
+        pixel_origin:
+        - 16
+        - 16
+        font_physical_line: 44
+        masks_hex_top_to_bottom:
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 0
+        - 128
+      - event: 6
+        byte_hex: '20'
+        cell:
+        - 3
+        - 1
+        pixel_origin:
+        - 24
+        - 16
+        font_physical_line: 44
+        masks_hex_top_to_bottom:
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 0
+        - 128
+      terminal_FG_BG_initial:
+      - 0
+      - 768
+      - 5376
+      total_writes: 768
+      distinct_written_elements: 768
+      ordered_pixel_sha256_short12: 22584bec19f9
+      final_owner_pixel_sha256_short12: 7d6360e95741
+      iterations: 6
+      source_read_evaluations: 3
+      local_final:
+      - 4
+      - 1
+      shared_final:
+      - 2
+      - 1
+    T06:
+      original_summary:
+        B184_line: 303
+        Y184_line: 1952
+        printed:
+        - 0
+        - 0
+        - 0
+      integer_key_detail:
+        Y184_last_counts_lines:
+        - 1943
+        - 1946
+        last_counts:
+          12290116: 94
+          66051: 6016
+          2245734: 34
+        absent_color_count: 0
+      input:
+        local:
+        - 4
+        - 3
+        shared:
+        - 8
+        - 1
+        buffer:
+        - 10
+        - 65
+        length: 2
+        line: 243
+      independent_draw_replay:
+      - event: 1
+        byte_hex: '41'
+        cell:
+        - 0
+        - 0
+        pixel_origin:
+        - 0
+        - 0
+        font_physical_line: 83
+        masks_hex_top_to_bottom:
+        - '00'
+        - '18'
+        - '18'
+        - '18'
+        - '18'
+        - '24'
+        - '24'
+        - '24'
+        - '24'
+        - 7e
+        - '42'
+        - '42'
+        - '42'
+        - e7
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 34
+        - 94
+      terminal_FG_BG_initial:
+      - 34
+      - 94
+      - 6016
+      total_writes: 128
+      distinct_written_elements: 128
+      ordered_pixel_sha256_short12: f9122444e31e
+      final_owner_pixel_sha256_short12: 9893b5e05e51
+      iterations: 2
+      source_read_evaluations: 5
+      local_final:
+      - 1
+      - 0
+      shared_final:
+      - 8
+      - 1
+    T07:
+      original_summary:
+        B184_line: 304
+        Y184_line: 1970
+        printed:
+        - 0
+        - 0
+        - 0
+      integer_key_detail:
+        Y184_last_counts_lines:
+        - 1961
+        - 1964
+        last_counts:
+          66051: 6016
+          12290116: 109
+          2245734: 19
+        absent_color_count: 0
+      input:
+        local:
+        - 6
+        - 2
+        shared:
+        - 6
+        - 1
+        buffer:
+        - 65
+        - 8
+        - 49
+        length: 3
+        line: 244
+      independent_draw_replay:
+      - event: 1
+        byte_hex: '41'
+        cell:
+        - 6
+        - 2
+        pixel_origin:
+        - 48
+        - 32
+        font_physical_line: 83
+        masks_hex_top_to_bottom:
+        - '00'
+        - '18'
+        - '18'
+        - '18'
+        - '18'
+        - '24'
+        - '24'
+        - '24'
+        - '24'
+        - 7e
+        - '42'
+        - '42'
+        - '42'
+        - e7
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 34
+        - 94
+      - event: 2
+        byte_hex: '20'
+        cell:
+        - 6
+        - 2
+        pixel_origin:
+        - 48
+        - 32
+        font_physical_line: 44
+        masks_hex_top_to_bottom:
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 0
+        - 128
+      - event: 3
+        byte_hex: '31'
+        cell:
+        - 6
+        - 2
+        pixel_origin:
+        - 48
+        - 32
+        font_physical_line: 63
+        masks_hex_top_to_bottom:
+        - '00'
+        - 08
+        - '18'
+        - '28'
+        - 08
+        - 08
+        - 08
+        - 08
+        - 08
+        - 08
+        - 08
+        - 08
+        - 08
+        - 3e
+        - '00'
+        - '00'
+        fg_bg_assignments:
+        - 19
+        - 109
+      terminal_FG_BG_initial:
+      - 19
+      - 109
+      - 6016
+      total_writes: 384
+      distinct_written_elements: 128
+      ordered_pixel_sha256_short12: 34c45dbc085f
+      final_owner_pixel_sha256_short12: 3b929ea64e44
+      iterations: 3
+      source_read_evaluations: 10
+      local_final:
+      - 7
+      - 2
+      shared_final:
+      - 6
+      - 1
+r184_02:
+  status: OPEN / 已补正，待独审
+  edge_id: t07.last_owner
+  witness:
+    case_id: T07
+    cell:
+    - 6
+    - 2
+    pixel_origin:
+    - 48
+    - 32
+    per_element_rule: each glyph bit selects exactly one of foreground and background
+    events:
+    - event: 1
+      byte_hex: '41'
+      font_physical_line: 83
+      fg_bg_assignments:
+      - 34
+      - 94
+    - event: 2
+      byte_hex: '20'
+      font_physical_line: 44
+      fg_bg_assignments:
+      - 0
+      - 128
+    - event: 3
+      byte_hex: '31'
+      font_physical_line: 63
+      fg_bg_assignments:
+      - 19
+      - 109
+    cumulative_fg_bg_assignments:
+    - 53
+    - 331
+    total_writes: 384
+    distinct_written_elements: 128
+    final_owner_event: 3
+    terminal_FG_BG_initial:
+    - 19
+    - 109
+    - 6016
+    witness_by_zero_based_index:
+      '3219':
+      - FG
+      - BG
+      - BG
+      '3220':
+      - FG
+      - BG
+      - FG
+errno_lookup:
+  given:
+    arch: x86_64
+    bits_byte: 8
+    bits_signed_int: 32
+    size_t: sufficient for the two array objects and all given comparisons
+    evaluation: valid GNU C array and literal types, chosen abs(int), source inputs stable and side-effect free
+    config_mips: undefined in the given model
+    conditionals:
+    - condition: '#if EDEADLK != EDEADLOCK'
+      N_line: 43
+    - condition: '#ifdef EINIT'
+      N_line: 60
+    - condition: '#ifdef ENOSYM'
+      N_line: 114
+    - condition: '#ifdef EPROCLIM'
+      N_line: 134
+    - condition: '#ifdef EREMDEV'
+      N_line: 142
+    - condition: '#ifdef EREMOTERELEASE'
+      N_line: 147
+    - condition: '#ifdef ERREMOTE'
+      N_line: 153
+    retained_edquot:
+      N_line: 50
+      G_line: 105
+    aliases:
+    - numeric_value: 11
+      caller_spelling: EWOULDBLOCK
+      initializer_spelling: EAGAIN
+      equal_from:
+      - G L22
+      - B L17
+      N_initializer: 24
+      N_assertion: 181
+    - numeric_value: 35
+      alias_spelling: EDEADLOCK
+      initializer_spelling: EDEADLK
+      equal_from:
+      - G L7
+      - G L40
+      N_initializer: 42
+      N_conditional:
+      - 43
+      - 45
+    compile_time_checks:
+      designators: Legal lower or higher input keeps BUILD_BUG_ON_ZERO at zero under the stated GNU C model (BB L7–18).
+      array_length: sizeof array / sizeof element; __must_be_array adds zero for a valid array (SZ L58, CC L231, CT L338).
+  order: abs → unsigned lookup → lower guard → optional high left and right → name/null → optional original sign
+  headers_maximum:
+    ordinary: 133
+    internal_range: 531
+  tables:
+    names_0:
+      base: 0
+      max_designated_index: 133
+      length: 134
+      max_designated_entry:
+        number: 133
+        spelling: EHWPOISON
+        literal: -EHWPOISON
+        N_initializer_line: 57
+        definition_chain:
+        - identifier: EHWPOISON
+          replacement: '133'
+          input_key: G
+          physical_line: 121
+      guarded_numbers:
+      - 0
+      - 133
+      macro_allowed_numbers:
+      - 1
+      - 300
+      macro_definition_line: 16
+      active_designated_entries: 131
+      holes:
+      - 0
+      - 41
+      - 58
+      entries_by_index:
+        7:
+          number: 7
+          spelling: E2BIG
+          literal: -E2BIG
+          N_initializer_line: 18
+          definition_chain:
+          - identifier: E2BIG
+            replacement: '7'
+            input_key: B
+            physical_line: 13
+        13:
+          number: 13
+          spelling: EACCES
+          literal: -EACCES
+          N_initializer_line: 19
+          definition_chain:
+          - identifier: EACCES
+            replacement: '13'
+            input_key: B
+            physical_line: 19
+        98:
+          number: 98
+          spelling: EADDRINUSE
+          literal: -EADDRINUSE
+          N_initializer_line: 20
+          definition_chain:
+          - identifier: EADDRINUSE
+            replacement: '98'
+            input_key: G
+            physical_line: 81
+        99:
+          number: 99
+          spelling: EADDRNOTAVAIL
+          literal: -EADDRNOTAVAIL
+          N_initializer_line: 21
+          definition_chain:
+          - identifier: EADDRNOTAVAIL
+            replacement: '99'
+            input_key: G
+            physical_line: 82
+        68:
+          number: 68
+          spelling: EADV
+          literal: -EADV
+          N_initializer_line: 22
+          definition_chain:
+          - identifier: EADV
+            replacement: '68'
+            input_key: G
+            physical_line: 51
+        97:
+          number: 97
+          spelling: EAFNOSUPPORT
+          literal: -EAFNOSUPPORT
+          N_initializer_line: 23
+          definition_chain:
+          - identifier: EAFNOSUPPORT
+            replacement: '97'
+            input_key: G
+            physical_line: 80
+        11:
+          number: 11
+          spelling: EAGAIN
+          literal: -EAGAIN
+          N_initializer_line: 24
+          definition_chain:
+          - identifier: EAGAIN
+            replacement: '11'
+            input_key: B
+            physical_line: 17
+        114:
+          number: 114
+          spelling: EALREADY
+          literal: -EALREADY
+          N_initializer_line: 25
+          definition_chain:
+          - identifier: EALREADY
+            replacement: '114'
+            input_key: G
+            physical_line: 97
+        52:
+          number: 52
+          spelling: EBADE
+          literal: -EBADE
+          N_initializer_line: 26
+          definition_chain:
+          - identifier: EBADE
+            replacement: '52'
+            input_key: G
+            physical_line: 33
+        9:
+          number: 9
+          spelling: EBADF
+          literal: -EBADF
+          N_initializer_line: 27
+          definition_chain:
+          - identifier: EBADF
+            replacement: '9'
+            input_key: B
+            physical_line: 15
+        77:
+          number: 77
+          spelling: EBADFD
+          literal: -EBADFD
+          N_initializer_line: 28
+          definition_chain:
+          - identifier: EBADFD
+            replacement: '77'
+            input_key: G
+            physical_line: 60
+        74:
+          number: 74
+          spelling: EBADMSG
+          literal: -EBADMSG
+          N_initializer_line: 29
+          definition_chain:
+          - identifier: EBADMSG
+            replacement: '74'
+            input_key: G
+            physical_line: 57
+        53:
+          number: 53
+          spelling: EBADR
+          literal: -EBADR
+          N_initializer_line: 30
+          definition_chain:
+          - identifier: EBADR
+            replacement: '53'
+            input_key: G
+            physical_line: 34
+        56:
+          number: 56
+          spelling: EBADRQC
+          literal: -EBADRQC
+          N_initializer_line: 31
+          definition_chain:
+          - identifier: EBADRQC
+            replacement: '56'
+            input_key: G
+            physical_line: 37
+        57:
+          number: 57
+          spelling: EBADSLT
+          literal: -EBADSLT
+          N_initializer_line: 32
+          definition_chain:
+          - identifier: EBADSLT
+            replacement: '57'
+            input_key: G
+            physical_line: 38
+        59:
+          number: 59
+          spelling: EBFONT
+          literal: -EBFONT
+          N_initializer_line: 33
+          definition_chain:
+          - identifier: EBFONT
+            replacement: '59'
+            input_key: G
+            physical_line: 42
+        16:
+          number: 16
+          spelling: EBUSY
+          literal: -EBUSY
+          N_initializer_line: 34
+          definition_chain:
+          - identifier: EBUSY
+            replacement: '16'
+            input_key: B
+            physical_line: 22
+        125:
+          number: 125
+          spelling: ECANCELED
+          literal: -ECANCELED
+          N_initializer_line: 35
+          definition_chain:
+          - identifier: ECANCELED
+            replacement: '125'
+            input_key: G
+            physical_line: 109
+        10:
+          number: 10
+          spelling: ECHILD
+          literal: -ECHILD
+          N_initializer_line: 36
+          definition_chain:
+          - identifier: ECHILD
+            replacement: '10'
+            input_key: B
+            physical_line: 16
+        44:
+          number: 44
+          spelling: ECHRNG
+          literal: -ECHRNG
+          N_initializer_line: 37
+          definition_chain:
+          - identifier: ECHRNG
+            replacement: '44'
+            input_key: G
+            physical_line: 25
+        70:
+          number: 70
+          spelling: ECOMM
+          literal: -ECOMM
+          N_initializer_line: 38
+          definition_chain:
+          - identifier: ECOMM
+            replacement: '70'
+            input_key: G
+            physical_line: 53
+        103:
+          number: 103
+          spelling: ECONNABORTED
+          literal: -ECONNABORTED
+          N_initializer_line: 39
+          definition_chain:
+          - identifier: ECONNABORTED
+            replacement: '103'
+            input_key: G
+            physical_line: 86
+        111:
+          number: 111
+          spelling: ECONNREFUSED
+          literal: -ECONNREFUSED
+          N_initializer_line: 40
+          definition_chain:
+          - identifier: ECONNREFUSED
+            replacement: '111'
+            input_key: G
+            physical_line: 94
+        104:
+          number: 104
+          spelling: ECONNRESET
+          literal: -ECONNRESET
+          N_initializer_line: 41
+          definition_chain:
+          - identifier: ECONNRESET
+            replacement: '104'
+            input_key: G
+            physical_line: 87
+        35:
+          number: 35
+          spelling: EDEADLK
+          literal: -EDEADLK
+          N_initializer_line: 42
+          definition_chain:
+          - identifier: EDEADLK
+            replacement: '35'
+            input_key: G
+            physical_line: 7
+        89:
+          number: 89
+          spelling: EDESTADDRREQ
+          literal: -EDESTADDRREQ
+          N_initializer_line: 46
+          definition_chain:
+          - identifier: EDESTADDRREQ
+            replacement: '89'
+            input_key: G
+            physical_line: 72
+        33:
+          number: 33
+          spelling: EDOM
+          literal: -EDOM
+          N_initializer_line: 47
+          definition_chain:
+          - identifier: EDOM
+            replacement: '33'
+            input_key: B
+            physical_line: 39
+        73:
+          number: 73
+          spelling: EDOTDOT
+          literal: -EDOTDOT
+          N_initializer_line: 48
+          definition_chain:
+          - identifier: EDOTDOT
+            replacement: '73'
+            input_key: G
+            physical_line: 56
+        122:
+          number: 122
+          spelling: EDQUOT
+          literal: -EDQUOT
+          N_initializer_line: 50
+          definition_chain:
+          - identifier: EDQUOT
+            replacement: '122'
+            input_key: G
+            physical_line: 105
+        17:
+          number: 17
+          spelling: EEXIST
+          literal: -EEXIST
+          N_initializer_line: 52
+          definition_chain:
+          - identifier: EEXIST
+            replacement: '17'
+            input_key: B
+            physical_line: 23
+        14:
+          number: 14
+          spelling: EFAULT
+          literal: -EFAULT
+          N_initializer_line: 53
+          definition_chain:
+          - identifier: EFAULT
+            replacement: '14'
+            input_key: B
+            physical_line: 20
+        27:
+          number: 27
+          spelling: EFBIG
+          literal: -EFBIG
+          N_initializer_line: 54
+          definition_chain:
+          - identifier: EFBIG
+            replacement: '27'
+            input_key: B
+            physical_line: 33
+        112:
+          number: 112
+          spelling: EHOSTDOWN
+          literal: -EHOSTDOWN
+          N_initializer_line: 55
+          definition_chain:
+          - identifier: EHOSTDOWN
+            replacement: '112'
+            input_key: G
+            physical_line: 95
+        113:
+          number: 113
+          spelling: EHOSTUNREACH
+          literal: -EHOSTUNREACH
+          N_initializer_line: 56
+          definition_chain:
+          - identifier: EHOSTUNREACH
+            replacement: '113'
+            input_key: G
+            physical_line: 96
+        133:
+          number: 133
+          spelling: EHWPOISON
+          literal: -EHWPOISON
+          N_initializer_line: 57
+          definition_chain:
+          - identifier: EHWPOISON
+            replacement: '133'
+            input_key: G
+            physical_line: 121
+        43:
+          number: 43
+          spelling: EIDRM
+          literal: -EIDRM
+          N_initializer_line: 58
+          definition_chain:
+          - identifier: EIDRM
+            replacement: '43'
+            input_key: G
+            physical_line: 24
+        84:
+          number: 84
+          spelling: EILSEQ
+          literal: -EILSEQ
+          N_initializer_line: 59
+          definition_chain:
+          - identifier: EILSEQ
+            replacement: '84'
+            input_key: G
+            physical_line: 67
+        115:
+          number: 115
+          spelling: EINPROGRESS
+          literal: -EINPROGRESS
+          N_initializer_line: 63
+          definition_chain:
+          - identifier: EINPROGRESS
+            replacement: '115'
+            input_key: G
+            physical_line: 98
+        4:
+          number: 4
+          spelling: EINTR
+          literal: -EINTR
+          N_initializer_line: 64
+          definition_chain:
+          - identifier: EINTR
+            replacement: '4'
+            input_key: B
+            physical_line: 10
+        22:
+          number: 22
+          spelling: EINVAL
+          literal: -EINVAL
+          N_initializer_line: 65
+          definition_chain:
+          - identifier: EINVAL
+            replacement: '22'
+            input_key: B
+            physical_line: 28
+        5:
+          number: 5
+          spelling: EIO
+          literal: -EIO
+          N_initializer_line: 66
+          definition_chain:
+          - identifier: EIO
+            replacement: '5'
+            input_key: B
+            physical_line: 11
+        106:
+          number: 106
+          spelling: EISCONN
+          literal: -EISCONN
+          N_initializer_line: 67
+          definition_chain:
+          - identifier: EISCONN
+            replacement: '106'
+            input_key: G
+            physical_line: 89
+        21:
+          number: 21
+          spelling: EISDIR
+          literal: -EISDIR
+          N_initializer_line: 68
+          definition_chain:
+          - identifier: EISDIR
+            replacement: '21'
+            input_key: B
+            physical_line: 27
+        120:
+          number: 120
+          spelling: EISNAM
+          literal: -EISNAM
+          N_initializer_line: 69
+          definition_chain:
+          - identifier: EISNAM
+            replacement: '120'
+            input_key: G
+            physical_line: 103
+        127:
+          number: 127
+          spelling: EKEYEXPIRED
+          literal: -EKEYEXPIRED
+          N_initializer_line: 70
+          definition_chain:
+          - identifier: EKEYEXPIRED
+            replacement: '127'
+            input_key: G
+            physical_line: 111
+        129:
+          number: 129
+          spelling: EKEYREJECTED
+          literal: -EKEYREJECTED
+          N_initializer_line: 71
+          definition_chain:
+          - identifier: EKEYREJECTED
+            replacement: '129'
+            input_key: G
+            physical_line: 113
+        128:
+          number: 128
+          spelling: EKEYREVOKED
+          literal: -EKEYREVOKED
+          N_initializer_line: 72
+          definition_chain:
+          - identifier: EKEYREVOKED
+            replacement: '128'
+            input_key: G
+            physical_line: 112
+        51:
+          number: 51
+          spelling: EL2HLT
+          literal: -EL2HLT
+          N_initializer_line: 73
+          definition_chain:
+          - identifier: EL2HLT
+            replacement: '51'
+            input_key: G
+            physical_line: 32
+        45:
+          number: 45
+          spelling: EL2NSYNC
+          literal: -EL2NSYNC
+          N_initializer_line: 74
+          definition_chain:
+          - identifier: EL2NSYNC
+            replacement: '45'
+            input_key: G
+            physical_line: 26
+        46:
+          number: 46
+          spelling: EL3HLT
+          literal: -EL3HLT
+          N_initializer_line: 75
+          definition_chain:
+          - identifier: EL3HLT
+            replacement: '46'
+            input_key: G
+            physical_line: 27
+        47:
+          number: 47
+          spelling: EL3RST
+          literal: -EL3RST
+          N_initializer_line: 76
+          definition_chain:
+          - identifier: EL3RST
+            replacement: '47'
+            input_key: G
+            physical_line: 28
+        79:
+          number: 79
+          spelling: ELIBACC
+          literal: -ELIBACC
+          N_initializer_line: 77
+          definition_chain:
+          - identifier: ELIBACC
+            replacement: '79'
+            input_key: G
+            physical_line: 62
+        80:
+          number: 80
+          spelling: ELIBBAD
+          literal: -ELIBBAD
+          N_initializer_line: 78
+          definition_chain:
+          - identifier: ELIBBAD
+            replacement: '80'
+            input_key: G
+            physical_line: 63
+        83:
+          number: 83
+          spelling: ELIBEXEC
+          literal: -ELIBEXEC
+          N_initializer_line: 79
+          definition_chain:
+          - identifier: ELIBEXEC
+            replacement: '83'
+            input_key: G
+            physical_line: 66
+        82:
+          number: 82
+          spelling: ELIBMAX
+          literal: -ELIBMAX
+          N_initializer_line: 80
+          definition_chain:
+          - identifier: ELIBMAX
+            replacement: '82'
+            input_key: G
+            physical_line: 65
+        81:
+          number: 81
+          spelling: ELIBSCN
+          literal: -ELIBSCN
+          N_initializer_line: 81
+          definition_chain:
+          - identifier: ELIBSCN
+            replacement: '81'
+            input_key: G
+            physical_line: 64
+        48:
+          number: 48
+          spelling: ELNRNG
+          literal: -ELNRNG
+          N_initializer_line: 82
+          definition_chain:
+          - identifier: ELNRNG
+            replacement: '48'
+            input_key: G
+            physical_line: 29
+        40:
+          number: 40
+          spelling: ELOOP
+          literal: -ELOOP
+          N_initializer_line: 83
+          definition_chain:
+          - identifier: ELOOP
+            replacement: '40'
+            input_key: G
+            physical_line: 21
+        124:
+          number: 124
+          spelling: EMEDIUMTYPE
+          literal: -EMEDIUMTYPE
+          N_initializer_line: 84
+          definition_chain:
+          - identifier: EMEDIUMTYPE
+            replacement: '124'
+            input_key: G
+            physical_line: 108
+        24:
+          number: 24
+          spelling: EMFILE
+          literal: -EMFILE
+          N_initializer_line: 85
+          definition_chain:
+          - identifier: EMFILE
+            replacement: '24'
+            input_key: B
+            physical_line: 30
+        31:
+          number: 31
+          spelling: EMLINK
+          literal: -EMLINK
+          N_initializer_line: 86
+          definition_chain:
+          - identifier: EMLINK
+            replacement: '31'
+            input_key: B
+            physical_line: 37
+        90:
+          number: 90
+          spelling: EMSGSIZE
+          literal: -EMSGSIZE
+          N_initializer_line: 87
+          definition_chain:
+          - identifier: EMSGSIZE
+            replacement: '90'
+            input_key: G
+            physical_line: 73
+        72:
+          number: 72
+          spelling: EMULTIHOP
+          literal: -EMULTIHOP
+          N_initializer_line: 88
+          definition_chain:
+          - identifier: EMULTIHOP
+            replacement: '72'
+            input_key: G
+            physical_line: 55
+        36:
+          number: 36
+          spelling: ENAMETOOLONG
+          literal: -ENAMETOOLONG
+          N_initializer_line: 89
+          definition_chain:
+          - identifier: ENAMETOOLONG
+            replacement: '36'
+            input_key: G
+            physical_line: 8
+        119:
+          number: 119
+          spelling: ENAVAIL
+          literal: -ENAVAIL
+          N_initializer_line: 90
+          definition_chain:
+          - identifier: ENAVAIL
+            replacement: '119'
+            input_key: G
+            physical_line: 102
+        100:
+          number: 100
+          spelling: ENETDOWN
+          literal: -ENETDOWN
+          N_initializer_line: 91
+          definition_chain:
+          - identifier: ENETDOWN
+            replacement: '100'
+            input_key: G
+            physical_line: 83
+        102:
+          number: 102
+          spelling: ENETRESET
+          literal: -ENETRESET
+          N_initializer_line: 92
+          definition_chain:
+          - identifier: ENETRESET
+            replacement: '102'
+            input_key: G
+            physical_line: 85
+        101:
+          number: 101
+          spelling: ENETUNREACH
+          literal: -ENETUNREACH
+          N_initializer_line: 93
+          definition_chain:
+          - identifier: ENETUNREACH
+            replacement: '101'
+            input_key: G
+            physical_line: 84
+        23:
+          number: 23
+          spelling: ENFILE
+          literal: -ENFILE
+          N_initializer_line: 94
+          definition_chain:
+          - identifier: ENFILE
+            replacement: '23'
+            input_key: B
+            physical_line: 29
+        55:
+          number: 55
+          spelling: ENOANO
+          literal: -ENOANO
+          N_initializer_line: 95
+          definition_chain:
+          - identifier: ENOANO
+            replacement: '55'
+            input_key: G
+            physical_line: 36
+        105:
+          number: 105
+          spelling: ENOBUFS
+          literal: -ENOBUFS
+          N_initializer_line: 96
+          definition_chain:
+          - identifier: ENOBUFS
+            replacement: '105'
+            input_key: G
+            physical_line: 88
+        50:
+          number: 50
+          spelling: ENOCSI
+          literal: -ENOCSI
+          N_initializer_line: 97
+          definition_chain:
+          - identifier: ENOCSI
+            replacement: '50'
+            input_key: G
+            physical_line: 31
+        61:
+          number: 61
+          spelling: ENODATA
+          literal: -ENODATA
+          N_initializer_line: 98
+          definition_chain:
+          - identifier: ENODATA
+            replacement: '61'
+            input_key: G
+            physical_line: 44
+        19:
+          number: 19
+          spelling: ENODEV
+          literal: -ENODEV
+          N_initializer_line: 99
+          definition_chain:
+          - identifier: ENODEV
+            replacement: '19'
+            input_key: B
+            physical_line: 25
+        2:
+          number: 2
+          spelling: ENOENT
+          literal: -ENOENT
+          N_initializer_line: 100
+          definition_chain:
+          - identifier: ENOENT
+            replacement: '2'
+            input_key: B
+            physical_line: 8
+        8:
+          number: 8
+          spelling: ENOEXEC
+          literal: -ENOEXEC
+          N_initializer_line: 101
+          definition_chain:
+          - identifier: ENOEXEC
+            replacement: '8'
+            input_key: B
+            physical_line: 14
+        126:
+          number: 126
+          spelling: ENOKEY
+          literal: -ENOKEY
+          N_initializer_line: 102
+          definition_chain:
+          - identifier: ENOKEY
+            replacement: '126'
+            input_key: G
+            physical_line: 110
+        37:
+          number: 37
+          spelling: ENOLCK
+          literal: -ENOLCK
+          N_initializer_line: 103
+          definition_chain:
+          - identifier: ENOLCK
+            replacement: '37'
+            input_key: G
+            physical_line: 9
+        67:
+          number: 67
+          spelling: ENOLINK
+          literal: -ENOLINK
+          N_initializer_line: 104
+          definition_chain:
+          - identifier: ENOLINK
+            replacement: '67'
+            input_key: G
+            physical_line: 50
+        123:
+          number: 123
+          spelling: ENOMEDIUM
+          literal: -ENOMEDIUM
+          N_initializer_line: 105
+          definition_chain:
+          - identifier: ENOMEDIUM
+            replacement: '123'
+            input_key: G
+            physical_line: 107
+        12:
+          number: 12
+          spelling: ENOMEM
+          literal: -ENOMEM
+          N_initializer_line: 106
+          definition_chain:
+          - identifier: ENOMEM
+            replacement: '12'
+            input_key: B
+            physical_line: 18
+        42:
+          number: 42
+          spelling: ENOMSG
+          literal: -ENOMSG
+          N_initializer_line: 107
+          definition_chain:
+          - identifier: ENOMSG
+            replacement: '42'
+            input_key: G
+            physical_line: 23
+        64:
+          number: 64
+          spelling: ENONET
+          literal: -ENONET
+          N_initializer_line: 108
+          definition_chain:
+          - identifier: ENONET
+            replacement: '64'
+            input_key: G
+            physical_line: 47
+        65:
+          number: 65
+          spelling: ENOPKG
+          literal: -ENOPKG
+          N_initializer_line: 109
+          definition_chain:
+          - identifier: ENOPKG
+            replacement: '65'
+            input_key: G
+            physical_line: 48
+        92:
+          number: 92
+          spelling: ENOPROTOOPT
+          literal: -ENOPROTOOPT
+          N_initializer_line: 110
+          definition_chain:
+          - identifier: ENOPROTOOPT
+            replacement: '92'
+            input_key: G
+            physical_line: 75
+        28:
+          number: 28
+          spelling: ENOSPC
+          literal: -ENOSPC
+          N_initializer_line: 111
+          definition_chain:
+          - identifier: ENOSPC
+            replacement: '28'
+            input_key: B
+            physical_line: 34
+        63:
+          number: 63
+          spelling: ENOSR
+          literal: -ENOSR
+          N_initializer_line: 112
+          definition_chain:
+          - identifier: ENOSR
+            replacement: '63'
+            input_key: G
+            physical_line: 46
+        60:
+          number: 60
+          spelling: ENOSTR
+          literal: -ENOSTR
+          N_initializer_line: 113
+          definition_chain:
+          - identifier: ENOSTR
+            replacement: '60'
+            input_key: G
+            physical_line: 43
+        38:
+          number: 38
+          spelling: ENOSYS
+          literal: -ENOSYS
+          N_initializer_line: 117
+          definition_chain:
+          - identifier: ENOSYS
+            replacement: '38'
+            input_key: G
+            physical_line: 18
+        15:
+          number: 15
+          spelling: ENOTBLK
+          literal: -ENOTBLK
+          N_initializer_line: 118
+          definition_chain:
+          - identifier: ENOTBLK
+            replacement: '15'
+            input_key: B
+            physical_line: 21
+        107:
+          number: 107
+          spelling: ENOTCONN
+          literal: -ENOTCONN
+          N_initializer_line: 119
+          definition_chain:
+          - identifier: ENOTCONN
+            replacement: '107'
+            input_key: G
+            physical_line: 90
+        20:
+          number: 20
+          spelling: ENOTDIR
+          literal: -ENOTDIR
+          N_initializer_line: 120
+          definition_chain:
+          - identifier: ENOTDIR
+            replacement: '20'
+            input_key: B
+            physical_line: 26
+        39:
+          number: 39
+          spelling: ENOTEMPTY
+          literal: -ENOTEMPTY
+          N_initializer_line: 121
+          definition_chain:
+          - identifier: ENOTEMPTY
+            replacement: '39'
+            input_key: G
+            physical_line: 20
+        118:
+          number: 118
+          spelling: ENOTNAM
+          literal: -ENOTNAM
+          N_initializer_line: 122
+          definition_chain:
+          - identifier: ENOTNAM
+            replacement: '118'
+            input_key: G
+            physical_line: 101
+        131:
+          number: 131
+          spelling: ENOTRECOVERABLE
+          literal: -ENOTRECOVERABLE
+          N_initializer_line: 123
+          definition_chain:
+          - identifier: ENOTRECOVERABLE
+            replacement: '131'
+            input_key: G
+            physical_line: 117
+        88:
+          number: 88
+          spelling: ENOTSOCK
+          literal: -ENOTSOCK
+          N_initializer_line: 124
+          definition_chain:
+          - identifier: ENOTSOCK
+            replacement: '88'
+            input_key: G
+            physical_line: 71
+        25:
+          number: 25
+          spelling: ENOTTY
+          literal: -ENOTTY
+          N_initializer_line: 125
+          definition_chain:
+          - identifier: ENOTTY
+            replacement: '25'
+            input_key: B
+            physical_line: 31
+        76:
+          number: 76
+          spelling: ENOTUNIQ
+          literal: -ENOTUNIQ
+          N_initializer_line: 126
+          definition_chain:
+          - identifier: ENOTUNIQ
+            replacement: '76'
+            input_key: G
+            physical_line: 59
+        6:
+          number: 6
+          spelling: ENXIO
+          literal: -ENXIO
+          N_initializer_line: 127
+          definition_chain:
+          - identifier: ENXIO
+            replacement: '6'
+            input_key: B
+            physical_line: 12
+        95:
+          number: 95
+          spelling: EOPNOTSUPP
+          literal: -EOPNOTSUPP
+          N_initializer_line: 128
+          definition_chain:
+          - identifier: EOPNOTSUPP
+            replacement: '95'
+            input_key: G
+            physical_line: 78
+        75:
+          number: 75
+          spelling: EOVERFLOW
+          literal: -EOVERFLOW
+          N_initializer_line: 129
+          definition_chain:
+          - identifier: EOVERFLOW
+            replacement: '75'
+            input_key: G
+            physical_line: 58
+        130:
+          number: 130
+          spelling: EOWNERDEAD
+          literal: -EOWNERDEAD
+          N_initializer_line: 130
+          definition_chain:
+          - identifier: EOWNERDEAD
+            replacement: '130'
+            input_key: G
+            physical_line: 116
+        1:
+          number: 1
+          spelling: EPERM
+          literal: -EPERM
+          N_initializer_line: 131
+          definition_chain:
+          - identifier: EPERM
+            replacement: '1'
+            input_key: B
+            physical_line: 7
+        96:
+          number: 96
+          spelling: EPFNOSUPPORT
+          literal: -EPFNOSUPPORT
+          N_initializer_line: 132
+          definition_chain:
+          - identifier: EPFNOSUPPORT
+            replacement: '96'
+            input_key: G
+            physical_line: 79
+        32:
+          number: 32
+          spelling: EPIPE
+          literal: -EPIPE
+          N_initializer_line: 133
+          definition_chain:
+          - identifier: EPIPE
+            replacement: '32'
+            input_key: B
+            physical_line: 38
+        71:
+          number: 71
+          spelling: EPROTO
+          literal: -EPROTO
+          N_initializer_line: 137
+          definition_chain:
+          - identifier: EPROTO
+            replacement: '71'
+            input_key: G
+            physical_line: 54
+        93:
+          number: 93
+          spelling: EPROTONOSUPPORT
+          literal: -EPROTONOSUPPORT
+          N_initializer_line: 138
+          definition_chain:
+          - identifier: EPROTONOSUPPORT
+            replacement: '93'
+            input_key: G
+            physical_line: 76
+        91:
+          number: 91
+          spelling: EPROTOTYPE
+          literal: -EPROTOTYPE
+          N_initializer_line: 139
+          definition_chain:
+          - identifier: EPROTOTYPE
+            replacement: '91'
+            input_key: G
+            physical_line: 74
+        34:
+          number: 34
+          spelling: ERANGE
+          literal: -ERANGE
+          N_initializer_line: 140
+          definition_chain:
+          - identifier: ERANGE
+            replacement: '34'
+            input_key: B
+            physical_line: 40
+        78:
+          number: 78
+          spelling: EREMCHG
+          literal: -EREMCHG
+          N_initializer_line: 141
+          definition_chain:
+          - identifier: EREMCHG
+            replacement: '78'
+            input_key: G
+            physical_line: 61
+        66:
+          number: 66
+          spelling: EREMOTE
+          literal: -EREMOTE
+          N_initializer_line: 145
+          definition_chain:
+          - identifier: EREMOTE
+            replacement: '66'
+            input_key: G
+            physical_line: 49
+        121:
+          number: 121
+          spelling: EREMOTEIO
+          literal: -EREMOTEIO
+          N_initializer_line: 146
+          definition_chain:
+          - identifier: EREMOTEIO
+            replacement: '121'
+            input_key: G
+            physical_line: 104
+        85:
+          number: 85
+          spelling: ERESTART
+          literal: -ERESTART
+          N_initializer_line: 150
+          definition_chain:
+          - identifier: ERESTART
+            replacement: '85'
+            input_key: G
+            physical_line: 68
+        132:
+          number: 132
+          spelling: ERFKILL
+          literal: -ERFKILL
+          N_initializer_line: 151
+          definition_chain:
+          - identifier: ERFKILL
+            replacement: '132'
+            input_key: G
+            physical_line: 119
+        30:
+          number: 30
+          spelling: EROFS
+          literal: -EROFS
+          N_initializer_line: 152
+          definition_chain:
+          - identifier: EROFS
+            replacement: '30'
+            input_key: B
+            physical_line: 36
+        108:
+          number: 108
+          spelling: ESHUTDOWN
+          literal: -ESHUTDOWN
+          N_initializer_line: 156
+          definition_chain:
+          - identifier: ESHUTDOWN
+            replacement: '108'
+            input_key: G
+            physical_line: 91
+        94:
+          number: 94
+          spelling: ESOCKTNOSUPPORT
+          literal: -ESOCKTNOSUPPORT
+          N_initializer_line: 157
+          definition_chain:
+          - identifier: ESOCKTNOSUPPORT
+            replacement: '94'
+            input_key: G
+            physical_line: 77
+        29:
+          number: 29
+          spelling: ESPIPE
+          literal: -ESPIPE
+          N_initializer_line: 158
+          definition_chain:
+          - identifier: ESPIPE
+            replacement: '29'
+            input_key: B
+            physical_line: 35
+        3:
+          number: 3
+          spelling: ESRCH
+          literal: -ESRCH
+          N_initializer_line: 159
+          definition_chain:
+          - identifier: ESRCH
+            replacement: '3'
+            input_key: B
+            physical_line: 9
+        69:
+          number: 69
+          spelling: ESRMNT
+          literal: -ESRMNT
+          N_initializer_line: 160
+          definition_chain:
+          - identifier: ESRMNT
+            replacement: '69'
+            input_key: G
+            physical_line: 52
+        116:
+          number: 116
+          spelling: ESTALE
+          literal: -ESTALE
+          N_initializer_line: 161
+          definition_chain:
+          - identifier: ESTALE
+            replacement: '116'
+            input_key: G
+            physical_line: 99
+        86:
+          number: 86
+          spelling: ESTRPIPE
+          literal: -ESTRPIPE
+          N_initializer_line: 162
+          definition_chain:
+          - identifier: ESTRPIPE
+            replacement: '86'
+            input_key: G
+            physical_line: 69
+        62:
+          number: 62
+          spelling: ETIME
+          literal: -ETIME
+          N_initializer_line: 163
+          definition_chain:
+          - identifier: ETIME
+            replacement: '62'
+            input_key: G
+            physical_line: 45
+        110:
+          number: 110
+          spelling: ETIMEDOUT
+          literal: -ETIMEDOUT
+          N_initializer_line: 164
+          definition_chain:
+          - identifier: ETIMEDOUT
+            replacement: '110'
+            input_key: G
+            physical_line: 93
+        109:
+          number: 109
+          spelling: ETOOMANYREFS
+          literal: -ETOOMANYREFS
+          N_initializer_line: 165
+          definition_chain:
+          - identifier: ETOOMANYREFS
+            replacement: '109'
+            input_key: G
+            physical_line: 92
+        26:
+          number: 26
+          spelling: ETXTBSY
+          literal: -ETXTBSY
+          N_initializer_line: 166
+          definition_chain:
+          - identifier: ETXTBSY
+            replacement: '26'
+            input_key: B
+            physical_line: 32
+        117:
+          number: 117
+          spelling: EUCLEAN
+          literal: -EUCLEAN
+          N_initializer_line: 167
+          definition_chain:
+          - identifier: EUCLEAN
+            replacement: '117'
+            input_key: G
+            physical_line: 100
+        49:
+          number: 49
+          spelling: EUNATCH
+          literal: -EUNATCH
+          N_initializer_line: 168
+          definition_chain:
+          - identifier: EUNATCH
+            replacement: '49'
+            input_key: G
+            physical_line: 30
+        87:
+          number: 87
+          spelling: EUSERS
+          literal: -EUSERS
+          N_initializer_line: 169
+          definition_chain:
+          - identifier: EUSERS
+            replacement: '87'
+            input_key: G
+            physical_line: 70
+        18:
+          number: 18
+          spelling: EXDEV
+          literal: -EXDEV
+          N_initializer_line: 170
+          definition_chain:
+          - identifier: EXDEV
+            replacement: '18'
+            input_key: B
+            physical_line: 24
+        54:
+          number: 54
+          spelling: EXFULL
+          literal: -EXFULL
+          N_initializer_line: 171
+          definition_chain:
+          - identifier: EXFULL
+            replacement: '54'
+            input_key: G
+            physical_line: 35
+    names_512:
+      base: 512
+      max_designated_index: 18
+      length: 19
+      max_designated_entry:
+        number: 530
+        spelling: ERECALLCONFLICT
+        literal: -ERECALLCONFLICT
+        N_initializer_line: 203
+        definition_chain:
+        - identifier: ERECALLCONFLICT
+          replacement: '530'
+          input_key: I
+          physical_line: 32
+      guarded_numbers:
+      - 512
+      - 530
+      macro_allowed_numbers:
+      - 512
+      - 550
+      macro_definition_line: 183
+      active_designated_entries: 18
+      holes:
+      - 8
+      entries_by_index:
+        0:
+          number: 512
+          spelling: ERESTARTSYS
+          literal: -ERESTARTSYS
+          N_initializer_line: 185
+          definition_chain:
+          - identifier: ERESTARTSYS
+            replacement: '512'
+            input_key: I
+            physical_line: 13
+        1:
+          number: 513
+          spelling: ERESTARTNOINTR
+          literal: -ERESTARTNOINTR
+          N_initializer_line: 186
+          definition_chain:
+          - identifier: ERESTARTNOINTR
+            replacement: '513'
+            input_key: I
+            physical_line: 14
+        2:
+          number: 514
+          spelling: ERESTARTNOHAND
+          literal: -ERESTARTNOHAND
+          N_initializer_line: 187
+          definition_chain:
+          - identifier: ERESTARTNOHAND
+            replacement: '514'
+            input_key: I
+            physical_line: 15
+        3:
+          number: 515
+          spelling: ENOIOCTLCMD
+          literal: -ENOIOCTLCMD
+          N_initializer_line: 188
+          definition_chain:
+          - identifier: ENOIOCTLCMD
+            replacement: '515'
+            input_key: I
+            physical_line: 16
+        4:
+          number: 516
+          spelling: ERESTART_RESTARTBLOCK
+          literal: -ERESTART_RESTARTBLOCK
+          N_initializer_line: 189
+          definition_chain:
+          - identifier: ERESTART_RESTARTBLOCK
+            replacement: '516'
+            input_key: I
+            physical_line: 17
+        5:
+          number: 517
+          spelling: EPROBE_DEFER
+          literal: -EPROBE_DEFER
+          N_initializer_line: 190
+          definition_chain:
+          - identifier: EPROBE_DEFER
+            replacement: '517'
+            input_key: I
+            physical_line: 18
+        6:
+          number: 518
+          spelling: EOPENSTALE
+          literal: -EOPENSTALE
+          N_initializer_line: 191
+          definition_chain:
+          - identifier: EOPENSTALE
+            replacement: '518'
+            input_key: I
+            physical_line: 19
+        7:
+          number: 519
+          spelling: ENOPARAM
+          literal: -ENOPARAM
+          N_initializer_line: 192
+          definition_chain:
+          - identifier: ENOPARAM
+            replacement: '519'
+            input_key: I
+            physical_line: 20
+        9:
+          number: 521
+          spelling: EBADHANDLE
+          literal: -EBADHANDLE
+          N_initializer_line: 194
+          definition_chain:
+          - identifier: EBADHANDLE
+            replacement: '521'
+            input_key: I
+            physical_line: 23
+        10:
+          number: 522
+          spelling: ENOTSYNC
+          literal: -ENOTSYNC
+          N_initializer_line: 195
+          definition_chain:
+          - identifier: ENOTSYNC
+            replacement: '522'
+            input_key: I
+            physical_line: 24
+        11:
+          number: 523
+          spelling: EBADCOOKIE
+          literal: -EBADCOOKIE
+          N_initializer_line: 196
+          definition_chain:
+          - identifier: EBADCOOKIE
+            replacement: '523'
+            input_key: I
+            physical_line: 25
+        12:
+          number: 524
+          spelling: ENOTSUPP
+          literal: -ENOTSUPP
+          N_initializer_line: 197
+          definition_chain:
+          - identifier: ENOTSUPP
+            replacement: '524'
+            input_key: I
+            physical_line: 26
+        13:
+          number: 525
+          spelling: ETOOSMALL
+          literal: -ETOOSMALL
+          N_initializer_line: 198
+          definition_chain:
+          - identifier: ETOOSMALL
+            replacement: '525'
+            input_key: I
+            physical_line: 27
+        14:
+          number: 526
+          spelling: ESERVERFAULT
+          literal: -ESERVERFAULT
+          N_initializer_line: 199
+          definition_chain:
+          - identifier: ESERVERFAULT
+            replacement: '526'
+            input_key: I
+            physical_line: 28
+        15:
+          number: 527
+          spelling: EBADTYPE
+          literal: -EBADTYPE
+          N_initializer_line: 200
+          definition_chain:
+          - identifier: EBADTYPE
+            replacement: '527'
+            input_key: I
+            physical_line: 29
+        16:
+          number: 528
+          spelling: EJUKEBOX
+          literal: -EJUKEBOX
+          N_initializer_line: 201
+          definition_chain:
+          - identifier: EJUKEBOX
+            replacement: '528'
+            input_key: I
+            physical_line: 30
+        17:
+          number: 529
+          spelling: EIOCBQUEUED
+          literal: -EIOCBQUEUED
+          N_initializer_line: 202
+          definition_chain:
+          - identifier: EIOCBQUEUED
+            replacement: '529'
+            input_key: I
+            physical_line: 31
+        18:
+          number: 530
+          spelling: ERECALLCONFLICT
+          literal: -ERECALLCONFLICT
+          N_initializer_line: 203
+          definition_chain:
+          - identifier: ERECALLCONFLICT
+            replacement: '530'
+            input_key: I
+            physical_line: 32
+  null_pointer_encoding: return_kind=null_pointer; visible_text=null, never the four-character text NULL
+  not_evaluated_encoding: NOT_EVALUATED
+  queries:
+    N01:
+      group: Q01
+      expression: +EWOULDBLOCK
+      subject_line: 289
+      definition_chain:
+      - identifier: EWOULDBLOCK
+        replacement: EAGAIN
+        input_key: G
+        physical_line: 22
+      - identifier: EAGAIN
+        replacement: '11'
+        input_key: B
+        physical_line: 17
+      route_A:
+        input_int: 11
+        abs_int: 11
+        lookup_unsigned: 11
+        low_lt_length: true
+        high_ge_512_left: NOT_EVALUATED
+        high_offset_lt_length_right: NOT_EVALUATED
+        unsigned_subtraction_evaluated: false
+        mathematical_high_offset: -501
+        actual_table: names_0
+        actual_index: 11
+        slot_literal: -EAGAIN
+        read_count: 1
+        outer_null_test: false
+        sign_test_positive: true
+        literal_offset: 1
+        return_kind: named_literal_view
+        null_origin: null
+        visible_text: EAGAIN
+      route_B:
+        input_int: 11
+        abs_int: 11
+        lookup_unsigned: 11
+        actual_table: names_0
+        actual_index: 11
+        slot_literal: -EAGAIN
+        read_count: 1
+        literal_offset: 1
+        return_kind: named_literal_view
+        null_origin: null
+        visible_text: EAGAIN
+      common_field_differences: {}
+      evidence_keys:
+      - I185
+      - N
+      - AM
+      - SZ
+      - G
+      - B
+      status: STATIC_GIVEN_INPUT
+    N02:
+      group: Q01
+      expression: -EWOULDBLOCK
+      subject_line: 289
+      definition_chain:
+      - identifier: EWOULDBLOCK
+        replacement: EAGAIN
+        input_key: G
+        physical_line: 22
+      - identifier: EAGAIN
+        replacement: '11'
+        input_key: B
+        physical_line: 17
+      route_A:
+        input_int: -11
+        abs_int: 11
+        lookup_unsigned: 11
+        low_lt_length: true
+        high_ge_512_left: NOT_EVALUATED
+        high_offset_lt_length_right: NOT_EVALUATED
+        unsigned_subtraction_evaluated: false
+        mathematical_high_offset: -501
+        actual_table: names_0
+        actual_index: 11
+        slot_literal: -EAGAIN
+        read_count: 1
+        outer_null_test: false
+        sign_test_positive: false
+        literal_offset: 0
+        return_kind: named_literal_view
+        null_origin: null
+        visible_text: -EAGAIN
+      route_B:
+        input_int: -11
+        abs_int: 11
+        lookup_unsigned: 11
+        actual_table: names_0
+        actual_index: 11
+        slot_literal: -EAGAIN
+        read_count: 1
+        literal_offset: 0
+        return_kind: named_literal_view
+        null_origin: null
+        visible_text: -EAGAIN
+      common_field_differences: {}
+      evidence_keys:
+      - I185
+      - N
+      - AM
+      - SZ
+      - G
+      - B
+      status: STATIC_GIVEN_INPUT
+    N03:
+      group: Q02
+      expression: ENOERR
+      subject_line: 290
+      definition_chain:
+      - identifier: ENOERR
+        replacement: '0'
+        input_key: B
+        physical_line: 5
+      route_A:
+        input_int: 0
+        abs_int: 0
+        lookup_unsigned: 0
+        low_lt_length: true
+        high_ge_512_left: NOT_EVALUATED
+        high_offset_lt_length_right: NOT_EVALUATED
+        unsigned_subtraction_evaluated: false
+        mathematical_high_offset: -512
+        actual_table: names_0
+        actual_index: 0
+        slot_literal: null
+        read_count: 1
+        outer_null_test: true
+        sign_test_positive: NOT_EVALUATED
+        literal_offset: NOT_EVALUATED
+        return_kind: null_pointer
+        null_origin: zero_initialized_slot
+        visible_text: null
+      route_B:
+        input_int: 0
+        abs_int: 0
+        lookup_unsigned: 0
+        actual_table: names_0
+        actual_index: 0
+        slot_literal: null
+        read_count: 1
+        literal_offset: NOT_EVALUATED
+        return_kind: null_pointer
+        null_origin: zero_initialized_slot
+        visible_text: null
+      common_field_differences: {}
+      evidence_keys:
+      - I185
+      - N
+      - AM
+      - SZ
+      - Z
+      - B
+      status: STATIC_GIVEN_INPUT
+    N04:
+      group: Q02
+      expression: '+41'
+      subject_line: 290
+      definition_chain: []
+      route_A:
+        input_int: 41
+        abs_int: 41
+        lookup_unsigned: 41
+        low_lt_length: true
+        high_ge_512_left: NOT_EVALUATED
+        high_offset_lt_length_right: NOT_EVALUATED
+        unsigned_subtraction_evaluated: false
+        mathematical_high_offset: -471
+        actual_table: names_0
+        actual_index: 41
+        slot_literal: null
+        read_count: 1
+        outer_null_test: true
+        sign_test_positive: NOT_EVALUATED
+        literal_offset: NOT_EVALUATED
+        return_kind: null_pointer
+        null_origin: zero_initialized_slot
+        visible_text: null
+      route_B:
+        input_int: 41
+        abs_int: 41
+        lookup_unsigned: 41
+        actual_table: names_0
+        actual_index: 41
+        slot_literal: null
+        read_count: 1
+        literal_offset: NOT_EVALUATED
+        return_kind: null_pointer
+        null_origin: zero_initialized_slot
+        visible_text: null
+      common_field_differences: {}
+      evidence_keys:
+      - I185
+      - N
+      - AM
+      - SZ
+      - Z
+      status: STATIC_GIVEN_INPUT
+    N05:
+      group: Q03
+      expression: +EHWPOISON
+      subject_line: 291
+      definition_chain:
+      - identifier: EHWPOISON
+        replacement: '133'
+        input_key: G
+        physical_line: 121
+      route_A:
+        input_int: 133
+        abs_int: 133
+        lookup_unsigned: 133
+        low_lt_length: true
+        high_ge_512_left: NOT_EVALUATED
+        high_offset_lt_length_right: NOT_EVALUATED
+        unsigned_subtraction_evaluated: false
+        mathematical_high_offset: -379
+        actual_table: names_0
+        actual_index: 133
+        slot_literal: -EHWPOISON
+        read_count: 1
+        outer_null_test: false
+        sign_test_positive: true
+        literal_offset: 1
+        return_kind: named_literal_view
+        null_origin: null
+        visible_text: EHWPOISON
+      route_B:
+        input_int: 133
+        abs_int: 133
+        lookup_unsigned: 133
+        actual_table: names_0
+        actual_index: 133
+        slot_literal: -EHWPOISON
+        read_count: 1
+        literal_offset: 1
+        return_kind: named_literal_view
+        null_origin: null
+        visible_text: EHWPOISON
+      common_field_differences: {}
+      evidence_keys:
+      - I185
+      - N
+      - AM
+      - SZ
+      - G
+      status: STATIC_GIVEN_INPUT
+    N06:
+      group: Q03
+      expression: '+134'
+      subject_line: 291
+      definition_chain: []
+      route_A:
+        input_int: 134
+        abs_int: 134
+        lookup_unsigned: 134
+        low_lt_length: false
+        high_ge_512_left: false
+        high_offset_lt_length_right: NOT_EVALUATED
+        unsigned_subtraction_evaluated: false
+        mathematical_high_offset: -378
+        actual_table: NOT_EVALUATED
+        actual_index: NOT_EVALUATED
+        slot_literal: NOT_EVALUATED
+        read_count: 0
+        outer_null_test: true
+        sign_test_positive: NOT_EVALUATED
+        literal_offset: NOT_EVALUATED
+        return_kind: null_pointer
+        null_origin: out_of_range
+        visible_text: null
+      route_B:
+        input_int: 134
+        abs_int: 134
+        lookup_unsigned: 134
+        actual_table: NOT_EVALUATED
+        actual_index: NOT_EVALUATED
+        slot_literal: NOT_EVALUATED
+        read_count: 0
+        literal_offset: NOT_EVALUATED
+        return_kind: null_pointer
+        null_origin: out_of_range
+        visible_text: null
+      common_field_differences: {}
+      evidence_keys:
+      - I185
+      - N
+      - AM
+      - SZ
+      - Z
+      status: STATIC_GIVEN_INPUT
+    N07:
+      group: Q04
+      expression: '-511'
+      subject_line: 292
+      definition_chain: []
+      route_A:
+        input_int: -511
+        abs_int: 511
+        lookup_unsigned: 511
+        low_lt_length: false
+        high_ge_512_left: false
+        high_offset_lt_length_right: NOT_EVALUATED
+        unsigned_subtraction_evaluated: false
+        mathematical_high_offset: -1
+        actual_table: NOT_EVALUATED
+        actual_index: NOT_EVALUATED
+        slot_literal: NOT_EVALUATED
+        read_count: 0
+        outer_null_test: true
+        sign_test_positive: NOT_EVALUATED
+        literal_offset: NOT_EVALUATED
+        return_kind: null_pointer
+        null_origin: out_of_range
+        visible_text: null
+      route_B:
+        input_int: -511
+        abs_int: 511
+        lookup_unsigned: 511
+        actual_table: NOT_EVALUATED
+        actual_index: NOT_EVALUATED
+        slot_literal: NOT_EVALUATED
+        read_count: 0
+        literal_offset: NOT_EVALUATED
+        return_kind: null_pointer
+        null_origin: out_of_range
+        visible_text: null
+      common_field_differences: {}
+      evidence_keys:
+      - I185
+      - N
+      - AM
+      - SZ
+      - Z
+      status: STATIC_GIVEN_INPUT
+    N08:
+      group: Q04
+      expression: -ERESTARTSYS
+      subject_line: 292
+      definition_chain:
+      - identifier: ERESTARTSYS
+        replacement: '512'
+        input_key: I
+        physical_line: 13
+      route_A:
+        input_int: -512
+        abs_int: 512
+        lookup_unsigned: 512
+        low_lt_length: false
+        high_ge_512_left: true
+        high_offset_lt_length_right: true
+        unsigned_subtraction_evaluated: true
+        mathematical_high_offset: 0
+        actual_table: names_512
+        actual_index: 0
+        slot_literal: -ERESTARTSYS
+        read_count: 1
+        outer_null_test: false
+        sign_test_positive: false
+        literal_offset: 0
+        return_kind: named_literal_view
+        null_origin: null
+        visible_text: -ERESTARTSYS
+      route_B:
+        input_int: -512
+        abs_int: 512
+        lookup_unsigned: 512
+        actual_table: names_512
+        actual_index: 0
+        slot_literal: -ERESTARTSYS
+        read_count: 1
+        literal_offset: 0
+        return_kind: named_literal_view
+        null_origin: null
+        visible_text: -ERESTARTSYS
+      common_field_differences: {}
+      evidence_keys:
+      - I185
+      - N
+      - AM
+      - SZ
+      - I
+      status: STATIC_GIVEN_INPUT
+    N09:
+      group: Q05
+      expression: +ENOPARAM
+      subject_line: 293
+      definition_chain:
+      - identifier: ENOPARAM
+        replacement: '519'
+        input_key: I
+        physical_line: 20
+      route_A:
+        input_int: 519
+        abs_int: 519
+        lookup_unsigned: 519
+        low_lt_length: false
+        high_ge_512_left: true
+        high_offset_lt_length_right: true
+        unsigned_subtraction_evaluated: true
+        mathematical_high_offset: 7
+        actual_table: names_512
+        actual_index: 7
+        slot_literal: -ENOPARAM
+        read_count: 1
+        outer_null_test: false
+        sign_test_positive: true
+        literal_offset: 1
+        return_kind: named_literal_view
+        null_origin: null
+        visible_text: ENOPARAM
+      route_B:
+        input_int: 519
+        abs_int: 519
+        lookup_unsigned: 519
+        actual_table: names_512
+        actual_index: 7
+        slot_literal: -ENOPARAM
+        read_count: 1
+        literal_offset: 1
+        return_kind: named_literal_view
+        null_origin: null
+        visible_text: ENOPARAM
+      common_field_differences: {}
+      evidence_keys:
+      - I185
+      - N
+      - AM
+      - SZ
+      - I
+      status: STATIC_GIVEN_INPUT
+    N10:
+      group: Q05
+      expression: '-520'
+      subject_line: 293
+      definition_chain: []
+      route_A:
+        input_int: -520
+        abs_int: 520
+        lookup_unsigned: 520
+        low_lt_length: false
+        high_ge_512_left: true
+        high_offset_lt_length_right: true
+        unsigned_subtraction_evaluated: true
+        mathematical_high_offset: 8
+        actual_table: names_512
+        actual_index: 8
+        slot_literal: null
+        read_count: 1
+        outer_null_test: true
+        sign_test_positive: NOT_EVALUATED
+        literal_offset: NOT_EVALUATED
+        return_kind: null_pointer
+        null_origin: zero_initialized_slot
+        visible_text: null
+      route_B:
+        input_int: -520
+        abs_int: 520
+        lookup_unsigned: 520
+        actual_table: names_512
+        actual_index: 8
+        slot_literal: null
+        read_count: 1
+        literal_offset: NOT_EVALUATED
+        return_kind: null_pointer
+        null_origin: zero_initialized_slot
+        visible_text: null
+      common_field_differences: {}
+      evidence_keys:
+      - I185
+      - N
+      - AM
+      - SZ
+      - Z
+      status: STATIC_GIVEN_INPUT
+    N11:
+      group: Q05
+      expression: +EBADHANDLE
+      subject_line: 293
+      definition_chain:
+      - identifier: EBADHANDLE
+        replacement: '521'
+        input_key: I
+        physical_line: 23
+      route_A:
+        input_int: 521
+        abs_int: 521
+        lookup_unsigned: 521
+        low_lt_length: false
+        high_ge_512_left: true
+        high_offset_lt_length_right: true
+        unsigned_subtraction_evaluated: true
+        mathematical_high_offset: 9
+        actual_table: names_512
+        actual_index: 9
+        slot_literal: -EBADHANDLE
+        read_count: 1
+        outer_null_test: false
+        sign_test_positive: true
+        literal_offset: 1
+        return_kind: named_literal_view
+        null_origin: null
+        visible_text: EBADHANDLE
+      route_B:
+        input_int: 521
+        abs_int: 521
+        lookup_unsigned: 521
+        actual_table: names_512
+        actual_index: 9
+        slot_literal: -EBADHANDLE
+        read_count: 1
+        literal_offset: 1
+        return_kind: named_literal_view
+        null_origin: null
+        visible_text: EBADHANDLE
+      common_field_differences: {}
+      evidence_keys:
+      - I185
+      - N
+      - AM
+      - SZ
+      - I
+      status: STATIC_GIVEN_INPUT
+    N12:
+      group: Q06
+      expression: -ERECALLCONFLICT
+      subject_line: 294
+      definition_chain:
+      - identifier: ERECALLCONFLICT
+        replacement: '530'
+        input_key: I
+        physical_line: 32
+      route_A:
+        input_int: -530
+        abs_int: 530
+        lookup_unsigned: 530
+        low_lt_length: false
+        high_ge_512_left: true
+        high_offset_lt_length_right: true
+        unsigned_subtraction_evaluated: true
+        mathematical_high_offset: 18
+        actual_table: names_512
+        actual_index: 18
+        slot_literal: -ERECALLCONFLICT
+        read_count: 1
+        outer_null_test: false
+        sign_test_positive: false
+        literal_offset: 0
+        return_kind: named_literal_view
+        null_origin: null
+        visible_text: -ERECALLCONFLICT
+      route_B:
+        input_int: -530
+        abs_int: 530
+        lookup_unsigned: 530
+        actual_table: names_512
+        actual_index: 18
+        slot_literal: -ERECALLCONFLICT
+        read_count: 1
+        literal_offset: 0
+        return_kind: named_literal_view
+        null_origin: null
+        visible_text: -ERECALLCONFLICT
+      common_field_differences: {}
+      evidence_keys:
+      - I185
+      - N
+      - AM
+      - SZ
+      - I
+      status: STATIC_GIVEN_INPUT
+    N13:
+      group: Q06
+      expression: +ENOGRACE
+      subject_line: 294
+      definition_chain:
+      - identifier: ENOGRACE
+        replacement: '531'
+        input_key: I
+        physical_line: 33
+      route_A:
+        input_int: 531
+        abs_int: 531
+        lookup_unsigned: 531
+        low_lt_length: false
+        high_ge_512_left: true
+        high_offset_lt_length_right: false
+        unsigned_subtraction_evaluated: true
+        mathematical_high_offset: 19
+        actual_table: NOT_EVALUATED
+        actual_index: NOT_EVALUATED
+        slot_literal: NOT_EVALUATED
+        read_count: 0
+        outer_null_test: true
+        sign_test_positive: NOT_EVALUATED
+        literal_offset: NOT_EVALUATED
+        return_kind: null_pointer
+        null_origin: out_of_range
+        visible_text: null
+      route_B:
+        input_int: 531
+        abs_int: 531
+        lookup_unsigned: 531
+        actual_table: NOT_EVALUATED
+        actual_index: NOT_EVALUATED
+        slot_literal: NOT_EVALUATED
+        read_count: 0
+        literal_offset: NOT_EVALUATED
+        return_kind: null_pointer
+        null_origin: out_of_range
+        visible_text: null
+      common_field_differences: {}
+      evidence_keys:
+      - I185
+      - N
+      - AM
+      - SZ
+      - Z
+      - I
+      status: STATIC_GIVEN_INPUT
+  common_projection:
+  - input_int
+  - abs_int
+  - lookup_unsigned
+  - actual_table
+  - actual_index
+  - slot_literal
+  - read_count
+  - literal_offset
+  - return_kind
+  - null_origin
+  - visible_text
+  totals:
+    groups: 6
+    queries: 13
+    named: 7
+    'null': 6
+    reads_low: 5
+    reads_high: 5
+    no_slot_read: 3
+    null_in_table: 3
+    null_out_of_range: 3
+  format_consumer:
+    source: FMT L565–582
+    given: already within err_ptr with an existing int err
+    named_branch: string_nocheck(buf, end, sym, spec)
+    null_branch:
+      flags: spec.flags |= SIGN
+      base: 10
+      call: number(buf, end, err, spec)
+    commented_context: FMT L2308–2392 is a line-commented dispatch; case e and err_ptr are at L2377–2381
+    actual_call_and_output: needs_evidence
+  historical_search:
+  - commit_short12: bb6bf400ba90
+    tree_scope: agent-workspace/lead/MYOS2-LEAD-002
+    markdown_files: 788
+    terms:
+    - errname
+    - __errname
+    - names_0
+    - names_512
+    - err_ptr
+    whole_word: true
+    matched_lines:
+    - input_key: C93
+      path: agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-11-16-string93-reviewed-printk94-ready.md
+      physical_line: 65
+  - commit_short12: 2c5f2b3a0c4c
+    tree_scope: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01
+    markdown_files: 566
+    terms:
+    - errname
+    - __errname
+    - names_0
+    - names_512
+    - err_ptr
+    whole_word: true
+    matched_lines:
+    - input_key: H93
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-printf-string-pointer-93/printf-string-pointer.md
+      physical_line: 94
+    - input_key: E09hist
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-return-signal-09/evidence.md
+      physical_line: 87
+    - input_key: H09
+      path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-return-signal-09/stdio-08-disposition.md
+      physical_line: 400
+graph:
+  nodes:
+  - id: case.t07.same_cell
+    label: T07 同一格按 A、空格、1 覆写
+    kind: case
+  - id: case.t07.last
+    label: T07 仅末次字体掩码决定该格最终色值
+    kind: case
+  - id: errno.designators
+    label: 两次独立定义 E，数字作指定下标，原拼写作带负号字面
+    kind: formation
+  - id: errno.table0
+    label: names_0 含 134 个元素，守卫编号 0 至 133
+    kind: table
+  - id: errno.table512
+    label: names_512 含 19 个元素，守卫编号 512 至 530
+    kind: table
+  - id: errno.input
+    label: errname(int) 给定整数
+    kind: input
+  - id: errno.magnitude
+    label: int abs 后转换为 __errname 的 unsigned 实参
+    kind: data
+  - id: errno.low_guard
+    label: err < ARRAY_SIZE(names_0)
+    kind: condition
+  - id: errno.high_left
+    label: err >= 512
+    kind: condition
+  - id: errno.high_right
+    label: err - 512 < ARRAY_SIZE(names_512)
+    kind: condition
+  - id: errno.value
+    label: 已读槽的 const char * 值
+    kind: data
+  - id: errno.no_slot
+    label: __errname 的通用空出口，读槽次数为零
+    kind: return
+  - id: errno.null_check
+    label: 外层查询判空
+    kind: condition
+  - id: errno.null_return
+    label: 外层提前返回 NULL
+    kind: return
+  - id: errno.sign
+    label: 按原 int 输入正负决定字面起点
+    kind: condition
+  - id: errno.return_name
+    label: 带负号字面的字符起点，返回 const char *
+    kind: return
+  - id: fmt.consumer
+    label: 已进入 err_ptr 且已有 int err 的条件路径
+    kind: consumer
+  - id: fmt.name
+    label: string_nocheck
+    kind: consumer
+  - id: fmt.number
+    label: 设置 SIGN、base=10，再传给 number
+    kind: consumer
+  - id: case.n01
+    label: N01 +EWOULDBLOCK
+    kind: given_case
+  - id: case.n02
+    label: N02 -EWOULDBLOCK
+    kind: given_case
+  - id: case.n06
+    label: N06 +134
+    kind: given_case
+  - id: case.n07
+    label: N07 -511
+    kind: given_case
+  - id: case.n10
+    label: N10 -520
+    kind: given_case
+  - id: case.n13
+    label: N13 +ENOGRACE
+    kind: given_case
+  edges:
+  - id: t07.last_owner
+    source: case.t07.same_cell
+    target: case.t07.last
+    kind: model
+    condition: 'T07: A, space, then 1 write the same 128 elements; each glyph bit selects exactly one color'
+    value_expr: 384 assignments, 128 different indices, last owner event 3; 19 FG and 109 BG there
+    evidence_keys:
+    - 184.I184
+    - 184.E11
+    - 184.E12
+    - 184.F
+    - I185
+    - T
+    - F
+    correction:
+      case_id: T07
+      cell:
+      - 6
+      - 2
+      pixel_origin:
+      - 48
+      - 32
+      per_element_rule: each glyph bit selects exactly one of foreground and background
+      events:
+      - event: 1
+        byte_hex: '41'
+        font_physical_line: 83
+        fg_bg_assignments:
+        - 34
+        - 94
+      - event: 2
+        byte_hex: '20'
+        font_physical_line: 44
+        fg_bg_assignments:
+        - 0
+        - 128
+      - event: 3
+        byte_hex: '31'
+        font_physical_line: 63
+        fg_bg_assignments:
+        - 19
+        - 109
+      cumulative_fg_bg_assignments:
+      - 53
+      - 331
+      total_writes: 384
+      distinct_written_elements: 128
+      final_owner_event: 3
+      terminal_FG_BG_initial:
+      - 19
+      - 109
+      - 6016
+      witness_by_zero_based_index:
+        '3219':
+        - FG
+        - BG
+        - BG
+        '3220':
+        - FG
+        - BG
+        - FG
+  - id: errno.make_low
+    source: errno.designators
+    target: errno.table0
+    kind: formation
+    condition: N L16–173; fixed generic definitions and given conditions
+    value_expr: designator=err; literal='-' + original spelling
+    evidence_keys:
+    - N
+    - I
+    - U
+    - G
+    - B
+    - BB
+    table:
+      max_designated_index: 133
+      length: 134
+      guarded_numbers:
+      - 0
+      - 133
+      macro_allowed_numbers:
+      - 1
+      - 300
+      holes:
+      - 0
+      - 41
+      - 58
+  - id: errno.make_high
+    source: errno.designators
+    target: errno.table512
+    kind: formation
+    condition: N L183–205; numbers from the fixed internal header
+    value_expr: designator=err-512; literal='-' + original spelling
+    evidence_keys:
+    - N
+    - I
+    - BB
+    table:
+      max_designated_index: 18
+      length: 19
+      guarded_numbers:
+      - 512
+      - 530
+      macro_allowed_numbers:
+      - 512
+      - 550
+      holes:
+      - 8
+  - id: errno.abs
+    source: errno.input
+    target: errno.magnitude
+    kind: data
+    condition: given representable abs(int)
+    value_expr: __errname(abs(err)); int becomes non-negative unsigned
+    evidence_keys:
+    - 185.E03
+    - 185.E05
+  - id: errno.check_low
+    source: errno.magnitude
+    target: errno.low_guard
+    kind: control
+    condition: initial lookup
+    value_expr: compare with array elements; array differs in type from pointer to element
+    evidence_keys:
+    - 185.E01
+    - 185.E06
+    - CC
+    - CT
+    - BB
+  - id: errno.load_low
+    source: errno.low_guard
+    target: errno.value
+    kind: read
+    condition: low guard true
+    value_expr: read names_0[err]; high guard is not evaluated
+    evidence_keys:
+    - 185.E01
+    - N
+  - id: errno.next_band
+    source: errno.low_guard
+    target: errno.high_left
+    kind: control
+    condition: low guard false
+    value_expr: test err >= 512
+    evidence_keys:
+    - 185.E01
+    - 185.E02
+  - id: errno.short_circuit
+    source: errno.high_left
+    target: errno.no_slot
+    kind: control
+    condition: err < 512
+    value_expr: right operand not evaluated; no element read
+    evidence_keys:
+    - 185.E02
+  - id: errno.compare_high
+    source: errno.high_left
+    target: errno.high_right
+    kind: control
+    condition: err >= 512
+    value_expr: evaluate err - 512 and compare with high table length
+    evidence_keys:
+    - 185.E02
+    - 185.E06
+  - id: errno.load_high
+    source: errno.high_right
+    target: errno.value
+    kind: read
+    condition: right operand true
+    value_expr: read names_512[err-512]
+    evidence_keys:
+    - 185.E02
+  - id: errno.too_high
+    source: errno.high_right
+    target: errno.no_slot
+    kind: control
+    condition: right operand false
+    value_expr: return null pointer without reading any array element
+    evidence_keys:
+    - 185.E02
+    - Z
+  - id: errno.zero_slot
+    source: errno.value
+    target: errno.null_check
+    kind: data
+    condition: an in-range slot is consumed
+    value_expr: designated literal pointer or a zero-initialized null pointer
+    evidence_keys:
+    - N
+    - 185.E03
+    - Z
+  - id: errno.outer_from_no_slot
+    source: errno.no_slot
+    target: errno.null_check
+    kind: data
+    condition: lookup fell outside both ranges
+    value_expr: the no-slot lookup result is NULL
+    evidence_keys:
+    - 185.E02
+    - 185.E03
+    - Z
+  - id: errno.return_null
+    source: errno.null_check
+    target: errno.null_return
+    kind: return
+    condition: '!name'
+    value_expr: return NULL; skip err > 0
+    evidence_keys:
+    - 185.E03
+    - Z
+  - id: errno.have_name
+    source: errno.null_check
+    target: errno.sign
+    kind: control
+    condition: name != NULL
+    value_expr: evaluate original err > 0
+    evidence_keys:
+    - 185.E03
+    - 185.E04
+  - id: errno.offset
+    source: errno.sign
+    target: errno.return_name
+    kind: return
+    condition: name is non-null; compare the original int with zero
+    value_expr: 'positive: name + 1; otherwise: name'
+    evidence_keys:
+    - 185.E04
+    - N
+  - id: fmt.check_name
+    source: fmt.consumer
+    target: errno.input
+    kind: conditional_context
+    condition: given an existing int err inside err_ptr
+    value_expr: apply the same query classification inside err_ptr; pointer case e is a comment
+    evidence_keys:
+    - 185.E07
+    - FMT
+  - id: fmt.named
+    source: fmt.consumer
+    target: fmt.name
+    kind: consumer
+    condition: sym != NULL
+    value_expr: pass sym to string_nocheck
+    evidence_keys:
+    - 185.E07
+  - id: fmt.fallback
+    source: fmt.consumer
+    target: fmt.number
+    kind: consumer
+    condition: sym == NULL
+    value_expr: pass original signed err to number with SIGN and decimal base
+    evidence_keys:
+    - 185.E08
+  - id: errno.witness_n01
+    source: case.n01
+    target: errno.return_name
+    kind: model
+    condition: N01 at 255 L289
+    value_expr: route A observed guard order and result
+    evidence_keys:
+    - I185
+    - N
+    - AM
+    - SZ
+    - G
+    - B
+    - 185.E01
+    - 185.E02
+    - 185.E03
+    - 185.E04
+    witness:
+      input_int: 11
+      abs_int: 11
+      lookup_unsigned: 11
+      low_lt_length: true
+      high_ge_512_left: NOT_EVALUATED
+      high_offset_lt_length_right: NOT_EVALUATED
+      unsigned_subtraction_evaluated: false
+      mathematical_high_offset: -501
+      actual_table: names_0
+      actual_index: 11
+      slot_literal: -EAGAIN
+      read_count: 1
+      outer_null_test: false
+      sign_test_positive: true
+      literal_offset: 1
+      return_kind: named_literal_view
+      null_origin: null
+      visible_text: EAGAIN
+  - id: errno.witness_n02
+    source: case.n02
+    target: errno.return_name
+    kind: model
+    condition: N02 at 255 L289
+    value_expr: route A observed guard order and result
+    evidence_keys:
+    - I185
+    - N
+    - AM
+    - SZ
+    - G
+    - B
+    - 185.E01
+    - 185.E02
+    - 185.E03
+    - 185.E04
+    witness:
+      input_int: -11
+      abs_int: 11
+      lookup_unsigned: 11
+      low_lt_length: true
+      high_ge_512_left: NOT_EVALUATED
+      high_offset_lt_length_right: NOT_EVALUATED
+      unsigned_subtraction_evaluated: false
+      mathematical_high_offset: -501
+      actual_table: names_0
+      actual_index: 11
+      slot_literal: -EAGAIN
+      read_count: 1
+      outer_null_test: false
+      sign_test_positive: false
+      literal_offset: 0
+      return_kind: named_literal_view
+      null_origin: null
+      visible_text: -EAGAIN
+  - id: errno.witness_n06
+    source: case.n06
+    target: errno.null_return
+    kind: model
+    condition: N06 at 255 L291
+    value_expr: route A observed guard order and result
+    evidence_keys:
+    - I185
+    - N
+    - AM
+    - SZ
+    - Z
+    - 185.E01
+    - 185.E02
+    - 185.E03
+    - 185.E04
+    witness:
+      input_int: 134
+      abs_int: 134
+      lookup_unsigned: 134
+      low_lt_length: false
+      high_ge_512_left: false
+      high_offset_lt_length_right: NOT_EVALUATED
+      unsigned_subtraction_evaluated: false
+      mathematical_high_offset: -378
+      actual_table: NOT_EVALUATED
+      actual_index: NOT_EVALUATED
+      slot_literal: NOT_EVALUATED
+      read_count: 0
+      outer_null_test: true
+      sign_test_positive: NOT_EVALUATED
+      literal_offset: NOT_EVALUATED
+      return_kind: null_pointer
+      null_origin: out_of_range
+      visible_text: null
+  - id: errno.witness_n07
+    source: case.n07
+    target: errno.null_return
+    kind: model
+    condition: N07 at 255 L292
+    value_expr: route A observed guard order and result
+    evidence_keys:
+    - I185
+    - N
+    - AM
+    - SZ
+    - Z
+    - 185.E01
+    - 185.E02
+    - 185.E03
+    - 185.E04
+    witness:
+      input_int: -511
+      abs_int: 511
+      lookup_unsigned: 511
+      low_lt_length: false
+      high_ge_512_left: false
+      high_offset_lt_length_right: NOT_EVALUATED
+      unsigned_subtraction_evaluated: false
+      mathematical_high_offset: -1
+      actual_table: NOT_EVALUATED
+      actual_index: NOT_EVALUATED
+      slot_literal: NOT_EVALUATED
+      read_count: 0
+      outer_null_test: true
+      sign_test_positive: NOT_EVALUATED
+      literal_offset: NOT_EVALUATED
+      return_kind: null_pointer
+      null_origin: out_of_range
+      visible_text: null
+  - id: errno.witness_n10
+    source: case.n10
+    target: errno.null_return
+    kind: model
+    condition: N10 at 255 L293
+    value_expr: route A observed guard order and result
+    evidence_keys:
+    - I185
+    - N
+    - AM
+    - SZ
+    - Z
+    - 185.E01
+    - 185.E02
+    - 185.E03
+    - 185.E04
+    witness:
+      input_int: -520
+      abs_int: 520
+      lookup_unsigned: 520
+      low_lt_length: false
+      high_ge_512_left: true
+      high_offset_lt_length_right: true
+      unsigned_subtraction_evaluated: true
+      mathematical_high_offset: 8
+      actual_table: names_512
+      actual_index: 8
+      slot_literal: null
+      read_count: 1
+      outer_null_test: true
+      sign_test_positive: NOT_EVALUATED
+      literal_offset: NOT_EVALUATED
+      return_kind: null_pointer
+      null_origin: zero_initialized_slot
+      visible_text: null
+  - id: errno.witness_n13
+    source: case.n13
+    target: errno.null_return
+    kind: model
+    condition: N13 at 255 L294
+    value_expr: route A observed guard order and result
+    evidence_keys:
+    - I185
+    - N
+    - AM
+    - SZ
+    - Z
+    - I
+    - 185.E01
+    - 185.E02
+    - 185.E03
+    - 185.E04
+    witness:
+      input_int: 531
+      abs_int: 531
+      lookup_unsigned: 531
+      low_lt_length: false
+      high_ge_512_left: true
+      high_offset_lt_length_right: false
+      unsigned_subtraction_evaluated: true
+      mathematical_high_offset: 19
+      actual_table: NOT_EVALUATED
+      actual_index: NOT_EVALUATED
+      slot_literal: NOT_EVALUATED
+      read_count: 0
+      outer_null_test: true
+      sign_test_positive: NOT_EVALUATED
+      literal_offset: NOT_EVALUATED
+      return_kind: null_pointer
+      null_origin: out_of_range
+      visible_text: null
+  subgraphs:
+    r184_02:
+      nodes:
+      - case.t07.same_cell
+      - case.t07.last
+      edges:
+      - t07.last_owner
+    errno_185:
+      nodes:
+      - errno.designators
+      - errno.table0
+      - errno.table512
+      - errno.input
+      - errno.magnitude
+      - errno.low_guard
+      - errno.high_left
+      - errno.high_right
+      - errno.value
+      - errno.no_slot
+      - errno.null_check
+      - errno.null_return
+      - errno.sign
+      - errno.return_name
+      - fmt.consumer
+      - fmt.name
+      - fmt.number
+      - case.n01
+      - case.n02
+      - case.n06
+      - case.n07
+      - case.n10
+      - case.n13
+      edges:
+      - errno.make_low
+      - errno.make_high
+      - errno.abs
+      - errno.check_low
+      - errno.load_low
+      - errno.next_band
+      - errno.short_circuit
+      - errno.compare_high
+      - errno.load_high
+      - errno.too_high
+      - errno.zero_slot
+      - errno.outer_from_no_slot
+      - errno.return_null
+      - errno.have_name
+      - errno.offset
+      - fmt.check_name
+      - fmt.named
+      - fmt.fallback
+      - errno.witness_n01
+      - errno.witness_n02
+      - errno.witness_n06
+      - errno.witness_n07
+      - errno.witness_n10
+      - errno.witness_n13
+stage_stop:
+  preprocessing: NOT_RUN
+  project_programs: NOT_RUN
+  project_scripts: NOT_RUN
+  compilation: NOT_RUN
+  link: NOT_RUN
+  Graphviz: NOT_RUN
+  device_io: NOT_RUN
+  vm: NOT_RUN
+  bare_metal: NOT_RUN
+  project_runtime: NOT_RUN
+  full_local_P9: NOT_RUN
