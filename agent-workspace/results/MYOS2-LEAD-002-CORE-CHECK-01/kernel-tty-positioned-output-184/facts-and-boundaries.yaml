@@ -1,0 +1,2681 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+record_type: bounded_positioned_tty_facts_and_graph
+evidence_class: 源码、给定请求、两路独立静态数据库及两个不同图段
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-44
+author_task_id: 01a26942-658b-7201-9e9b-aa559a90beac
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+publication_status_at_freeze: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+phase: 2
+status: final
+open_questions: [R183-01 在站为 OPEN / 待独立审查。, 实际活动头、工具链和目标 ABI 待证。, 真实诊断调用、帧缓冲步长和格式、并发及实际显示待证。]
+inputs_read:
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/evidence.md
+- mykernel/arch/x86_64/myos/keyboard.c
+- mykernel/drivers/char/myos_tty.c
+- agent-workspace/lead/MYOS2-LEAD-002/253-kernel-keyboard-scancode-consumption-contract.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/facts-and-boundaries.yaml
+- mykernel/arch/x86_64/include/obsolete/keyboard.h
+- mykernel/klib/font.c
+- mykernel/include/klib/font.h
+- mykernel/lib/printf/vsprintf.c
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-console-registration-output-95/console-registration-output.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-framebuffer-mapping-96/framebuffer-mapping.md
+- mykernel/arch/x86_64/kernel/hpet.c
+- agent-workspace/lead/MYOS2-LEAD-002/254-kernel-tty-positioned-output-contract.md
+- mykernel/init/main.c
+- mykernel/lib/string/string.c
+- mykernel/arch/x86_64/myos/LVT_timer.c
+- mykernel/include/obsolete/printk.h
+- mykernel/include/linux/device/tty.h
+- mykernel/drivers/char/tty_io.c
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183-review.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/kernel-keyboard-scancode-consumption-paths.dot
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/kernel-keyboard-scancode-consumption.md
+- mykernel/scripts/options_flags.cmake
+input_identities:
+  E183:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/evidence.md
+    commit_short12: e6afac9fce0a
+    blob_short12: a73fcbd2e5a8
+    physical_lines:
+    - [4, 4]
+    - [177, 211]
+    - [237, 247]
+    - [325, 329]
+    use: 本图 183.* 的历史键和旧值
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 4
+  K:
+    path: mykernel/arch/x86_64/myos/keyboard.c
+    commit_short12: a039d9803ade
+    blob_short12: a40b5c7e56b3
+    physical_lines:
+    - [24, 28]
+    - [41, 44]
+    - [73, 86]
+    - [95, 140]
+    - [167, 191]
+    - [236, 260]
+    - [272, 293]
+    - [333, 347]
+    use: 两处键盘调用、左右 Shift 和固定表项
+  T:
+    path: mykernel/drivers/char/myos_tty.c
+    commit_short12: a039d9803ade
+    blob_short12: 439f0c43b10f
+    physical_lines:
+    - [6, 16]
+    - [66, 84]
+    - [86, 110]
+    - [112, 172]
+    - [174, 240]
+    use: 绘字、定点写者、普通路径和 R183-01 的暂存
+  I183:
+    path: agent-workspace/lead/MYOS2-LEAD-002/253-kernel-keyboard-scancode-consumption-contract.md
+    commit_short12: 3f423bc3a9b7
+    blob_short12: 33b3c5a2c719
+    physical_lines:
+    - [4, 6]
+    - [232, 269]
+    - [270, 303]
+    - [304, 335]
+    use: 253 旧题及图和判闭约定
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 4
+  Y183:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/facts-and-boundaries.yaml
+    commit_short12: e6afac9fce0a
+    blob_short12: 5a1a5e51327b
+    physical_lines:
+    - [3, 3]
+    - [75, 83]
+    - [123, 162]
+    - [501, 547]
+    - [596, 642]
+    - [1841, 1942]
+    - [2162, 2190]
+    - [2280, 2312]
+    use: 183 冻结证据，保留原批含义及实际行段
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 3
+  KH:
+    path: mykernel/arch/x86_64/include/obsolete/keyboard.h
+    commit_short12: a039d9803ade
+    blob_short12: 4cf407b6b28d
+    physical_lines:
+    - [23, 30]
+    - [48, 49]
+    use: 行列尺寸、释放掩码和数组声明
+  F:
+    path: mykernel/klib/font.c
+    commit_short12: a039d9803ade
+    blob_short12: e3953c261e16
+    physical_lines:
+    - [3, 7]
+    - [41, 45]
+    - [60, 64]
+    - [77, 84]
+    use: 按字节下标定位六个字体初始化行
+  FD:
+    path: mykernel/include/klib/font.h
+    commit_short12: a039d9803ade
+    blob_short12: d85349015a8c
+    physical_lines:
+    - [16, 22]
+    use: 字体声明和维度
+  FMT:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    physical_lines:
+    - [2775, 2791]
+    - [2823, 2847]
+    use: 候选格式化实现的终止、返回与 size
+  H95:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-console-registration-output-95/console-registration-output.md
+    commit_short12: e6afac9fce0a
+    blob_short12: 275df6f63533
+    physical_lines:
+    - [4, 4]
+    - [23, 27]
+    - [59, 75]
+    - [111, 123]
+    use: 普通写者、字体、对象和行跨度的既有证据边界
+    historical_identity:
+      followup_id:
+        value: CORE-USER-CONSOLE-REGISTRATION-OUTPUT-95
+        physical_line: 4
+  H96:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-framebuffer-mapping-96/framebuffer-mapping.md
+    commit_short12: e6afac9fce0a
+    blob_short12: 6f5b7651b9e3
+    physical_lines:
+    - [4, 4]
+    - [80, 86]
+    use: 行/像素跨度、映射与 95 的旧待证
+    historical_identity:
+      followup_id:
+        value: CORE-USER-FRAMEBUFFER-MAPPING-96
+        physical_line: 4
+  HP:
+    path: mykernel/arch/x86_64/kernel/hpet.c
+    commit_short12: a039d9803ade
+    blob_short12: ad0180bcd975
+    physical_lines:
+    - [523, 537]
+    - [539, 554]
+    use: 守卫、格式、定点参数和源码注册
+  I184:
+    path: agent-workspace/lead/MYOS2-LEAD-002/254-kernel-tty-positioned-output-contract.md
+    commit_short12: bb6bf400ba90
+    blob_short12: aa836c756007
+    physical_lines:
+    - [4, 4]
+    - [214, 224]
+    - [234, 250]
+    - [275, 286]
+    use: 题表、双路、图定义与补正要求
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+        physical_line: 4
+  INIT:
+    path: mykernel/init/main.c
+    commit_short12: a039d9803ade
+    blob_short12: 06a900f8d509
+    physical_lines:
+    - [281, 295]
+    use: HPET 调试开关在启动路径中的置真赋值
+  LEN:
+    path: mykernel/lib/string/string.c
+    commit_short12: a039d9803ade
+    blob_short12: cbb2752bc8b2
+    physical_lines:
+    - [473, 486]
+    use: 候选 strlen 的首个 NUL 边界与编译守卫
+  LVT:
+    path: mykernel/arch/x86_64/myos/LVT_timer.c
+    commit_short12: a039d9803ade
+    blob_short12: ea7efddd45ea
+    physical_lines:
+    - [16, 19]
+    - [31, 41]
+    - [43, 53]
+    use: 条件、格式、定点参数和源码注册
+  P:
+    path: mykernel/include/obsolete/printk.h
+    commit_short12: a039d9803ade
+    blob_short12: 8106e4fcb018
+    physical_lines:
+    - [34, 41]
+    - [47, 62]
+    use: 颜色、几何、坐标和缓冲指针类型
+  TTY:
+    path: mykernel/include/linux/device/tty.h
+    commit_short12: a039d9803ade
+    blob_short12: 24b023cd1a80
+    physical_lines:
+    - [529, 534]
+    use: 三个相关接口原型
+  V:
+    path: mykernel/drivers/char/tty_io.c
+    commit_short12: a039d9803ade
+    blob_short12: 41084fc78b21
+    physical_lines:
+    - [183, 184]
+    - [193, 205]
+    use: 全局 Pos 的生产处
+  A183:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183-review.md
+    commit_short12: bb6bf400ba90
+    blob_short12: 592bce451de7
+    physical_lines:
+    - [28, 28]
+    - [75, 83]
+    - [88, 88]
+    - [195, 199]
+    use: 已采纳的 R183-01 原标识和具体图义差异
+    historical_identity:
+      adoption_followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 28
+      signed_followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 88
+  G183:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/kernel-keyboard-scancode-consumption-paths.dot
+    commit_short12: e6afac9fce0a
+    blob_short12: f034459e30d8
+    physical_lines:
+    - [4, 4]
+    - [95, 127]
+    - [129, 173]
+    use: 183 冻结证据，保留原批含义及实际行段
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 4
+  B183:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/kernel-keyboard-scancode-consumption.md
+    commit_short12: e6afac9fce0a
+    blob_short12: 4d53fa201e7e
+    physical_lines:
+    - [4, 4]
+    - [158, 175]
+    use: K02 的两次暂存旧明细供题给转接
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 4
+  FLAGS_T:
+    path: mykernel/scripts/options_flags.cmake
+    commit_short12: a039d9803ade
+    blob_short12: 6019436417ad
+    physical_lines:
+    - [1, 85]
+    use: 固定选项文本和整行见证
+graph_evidence_key_registry:
+  183.E06:
+    records:
+    - key: E183
+      physical_lines: [177, 186]
+    - key: K
+      physical_lines: [241, 243]
+  183.E07:
+    records:
+    - key: E183
+      physical_lines: [188, 198]
+    - key: K
+      physical_lines: [245, 248]
+  183.E11:
+    records:
+    - key: E183
+      physical_lines: [237, 247]
+    - key: T
+      physical_lines: [74, 78]
+  183.I183:
+    records:
+    - key: I183
+      physical_lines: [249, 268]
+  183.OH:
+    records:
+    - key: Y183
+      physical_lines: [123, 126]
+    - key: KH
+      physical_lines: [23, 30]
+  183.OK:
+    records:
+    - key: Y183
+      physical_lines: [151, 154]
+    - key: K
+      physical_lines: [236, 260]
+  183.OM:
+    records:
+    - key: Y183
+      physical_lines: [159, 162]
+    - key: K
+      physical_lines: [285, 291]
+  184.E01:
+    records:
+    - key: T
+      physical_lines: [181, 185]
+    evidence_window: E01
+  184.E02:
+    records:
+    - key: T
+      physical_lines: [184, 187]
+    evidence_window: E02
+  184.E03:
+    records:
+    - key: T
+      physical_lines: [189, 193]
+    evidence_window: E03
+  184.E04:
+    records:
+    - key: T
+      physical_lines: [194, 197]
+    evidence_window: E04
+  184.E05:
+    records:
+    - key: T
+      physical_lines: [204, 205]
+    evidence_window: E05
+  184.E06:
+    records:
+    - key: T
+      physical_lines: [207, 209]
+    evidence_window: E06
+  184.E07:
+    records:
+    - key: T
+      physical_lines: [211, 215]
+    evidence_window: E07
+  184.E08:
+    records:
+    - key: T
+      physical_lines: [219, 221]
+    evidence_window: E08
+  184.E09:
+    records:
+    - key: T
+      physical_lines: [224, 228]
+    evidence_window: E09
+  184.E10:
+    records:
+    - key: T
+      physical_lines: [229, 232]
+    evidence_window: E10
+  184.E11:
+    records:
+    - key: T
+      physical_lines: [95, 99]
+    evidence_window: E11
+  184.E12:
+    records:
+    - key: T
+      physical_lines: [101, 105]
+    evidence_window: E12
+  184.F:
+    records:
+    - key: F
+      physical_lines: [3, 7]
+    - key: F
+      physical_lines: [41, 45]
+    - key: F
+      physical_lines: [60, 64]
+    - key: F
+      physical_lines: [77, 84]
+  184.FD:
+    records:
+    - key: FD
+      physical_lines: [16, 22]
+  184.FMT:
+    records:
+    - key: FMT
+      physical_lines: [2775, 2791]
+    - key: FMT
+      physical_lines: [2823, 2847]
+  184.H95:
+    records:
+    - key: H95
+      physical_lines: [4, 4]
+    - key: H95
+      physical_lines: [23, 27]
+    - key: H95
+      physical_lines: [59, 75]
+    - key: H95
+      physical_lines: [111, 123]
+  184.H96:
+    records:
+    - key: H96
+      physical_lines: [4, 4]
+    - key: H96
+      physical_lines: [80, 86]
+  184.HP:
+    records:
+    - key: HP
+      physical_lines: [523, 537]
+    - key: HP
+      physical_lines: [539, 554]
+  184.I184:
+    records:
+    - key: I184
+      physical_lines: [1, 319]
+  184.INIT:
+    records:
+    - key: INIT
+      physical_lines: [281, 295]
+  184.K:
+    records:
+    - key: K
+      physical_lines: [24, 28]
+    - key: K
+      physical_lines: [41, 44]
+    - key: K
+      physical_lines: [73, 86]
+    - key: K
+      physical_lines: [95, 140]
+    - key: K
+      physical_lines: [167, 191]
+    - key: K
+      physical_lines: [236, 260]
+    - key: K
+      physical_lines: [272, 293]
+    - key: K
+      physical_lines: [333, 347]
+  184.KH:
+    records:
+    - key: KH
+      physical_lines: [23, 30]
+    - key: KH
+      physical_lines: [48, 49]
+  184.LEN:
+    records:
+    - key: LEN
+      physical_lines: [473, 486]
+  184.LVT:
+    records:
+    - key: LVT
+      physical_lines: [16, 19]
+    - key: LVT
+      physical_lines: [31, 41]
+    - key: LVT
+      physical_lines: [43, 53]
+  184.P:
+    records:
+    - key: P
+      physical_lines: [34, 41]
+    - key: P
+      physical_lines: [47, 62]
+  184.T:
+    records:
+    - key: T
+      physical_lines: [6, 16]
+    - key: T
+      physical_lines: [66, 84]
+    - key: T
+      physical_lines: [86, 110]
+    - key: T
+      physical_lines: [112, 172]
+    - key: T
+      physical_lines: [174, 240]
+  184.TTY:
+    records:
+    - key: TTY
+      physical_lines: [529, 534]
+  184.V:
+    records:
+    - key: V
+      physical_lines: [183, 184]
+    - key: V
+      physical_lines: [193, 205]
+  184.Y183:
+    records:
+    - key: Y183
+      physical_lines: [3, 3]
+    - key: Y183
+      physical_lines: [75, 83]
+    - key: Y183
+      physical_lines: [123, 162]
+    - key: Y183
+      physical_lines: [501, 547]
+    - key: Y183
+      physical_lines: [596, 642]
+    - key: Y183
+      physical_lines: [1841, 1942]
+    - key: Y183
+      physical_lines: [2162, 2190]
+    - key: Y183
+      physical_lines: [2280, 2312]
+r183_01_author_status: OPEN / 待独审
+Graphviz: NOT_RUN
+given:
+  case_source: I184 L234、238–244，7 个独立请求
+  geometry:
+    width: 96
+    height: 64
+    char_w: 8
+    char_h: 16
+    columns: 12
+    rows: 4
+    elements: 6144
+    row_stride_elements: 96
+  pixel_values_hex:
+    initial: '00010203'
+    fg: '00224466'
+    bg: 00bb8844
+  types_and_scope: ASCII、8 位字节、32 位 int 与 unsigned int、足容 size_t；对象互异有效、输入稳定、无并发
+  cases:
+    T01:
+      local: [5, 1]
+      shared: [2, 0]
+      buf: ['41']
+      length: 0
+    T02:
+      local: [1, 1]
+      shared: [9, 2]
+      buf: ['21', '31', '00']
+      length: 3
+    T03:
+      local: [6, 2]
+      shared: [2, 1]
+      buf: [08, '41']
+      length: 2
+    T04:
+      local: [11, 1]
+      shared: [3, 2]
+      buf: ['41', '42']
+      length: 2
+    T05:
+      local: [10, 1]
+      shared: [2, 0]
+      buf: [09]
+      length: 1
+    T06:
+      local: [4, 3]
+      shared: [8, 1]
+      buf: [0a, '41']
+      length: 2
+    T07:
+      local: [6, 2]
+      shared: [6, 1]
+      buf: ['41', 08, '31']
+      length: 3
+notation:
+  cursors_order: [LX, LY, SX, SY]
+  cursor_objects:
+    LX: 传值形参 XPosition
+    LY: 传值形参 YPosition
+    SX: Pos.XPosition
+    SY: Pos.YPosition
+  units:
+    input_index: 零基字节下标
+    cell: 零基字符格
+    origin: 像素坐标
+    pixel_index: 零基 unsigned int 元素下标
+  type_rules: [count 和 line 为 int，count 与 length 比较遵循 int/size_t 通常算术转换，七案的比较状态均可表示。, 局部及共享光标均 unsigned int。退格后 LX < 0 恒假，退格内嵌
+      LY < 0 未求值。, TAB 的 XPosition + 8 按无符号运算， int 的 ~7 经转换为 0xfffffff8。余量赋 int，T05 的 6 在值域内。, Pos 的无符号列、行数为整除所得 12、4。送给 kputchar
+      的分辨率和像素原点转换成 int，在七例均可表示。, 先画后横纵比较，普通写者 T L112–172 的锁与共享光标变化单列。]
+  each_source_read: '[buf 零基下标, 发生读取的守卫/实参]，计 C 抽象求值'
+  'null': 未求值或该字段不适用，由上下游条件区分
+  data_unpack: 每个 draw 按 event、0..15 行、0..7 列顺序；ord=0 表未触达。取 fonts.mask_rows_hex 的第 i 项，掩码为 0x80 >> j，1 前景、0 背景。
+  index: 96*(pixel_y+i)+pixel_x+j。last_cells 中每格后到的写者给末态，其余保持初值。色计数按 32 位数值。
+  hash_serialization: 比较用数据序列化为小端 u32。写序列 event,index,color；末缓冲固定下标顺序的 last_event,color。只用于静态复算核对。
+route_A:
+  method: 按写者源条件逐次前进，以指针计步及右移掩码展开每个写事件
+  fonts:
+    '00':
+      source_line: 6
+      mask_rows_hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      foreground_bits: 0
+    '20':
+      source_line: 44
+      mask_rows_hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      foreground_bits: 0
+    '21':
+      source_line: 45
+      mask_rows_hex: 00 10 10 10 10 10 10 10 10 10 00 00 10 10 00 00
+      foreground_bits: 11
+    '31':
+      source_line: 63
+      mask_rows_hex: 00 08 18 28 08 08 08 08 08 08 08 08 08 3e 00 00
+      foreground_bits: 19
+    '41':
+      source_line: 83
+      mask_rows_hex: 00 18 18 18 18 24 24 24 24 7e 42 42 42 e7 00 00
+      foreground_bits: 34
+    '42':
+      source_line: 84
+      mask_rows_hex: 00 f0 48 44 44 44 48 78 44 42 42 42 44 f8 00 00
+      foreground_bits: 33
+  cases:
+    T01:
+      steps: []
+      events: []
+      exit_gate:
+        count: 0
+        line: 0
+        count_lt_length: false
+        line_truth: false
+        enters: false
+      final_cursors: [5, 1, 2, 0]
+      return: void_fallthrough
+    T02:
+      steps:
+      - mode: BYTE
+        gate:
+          count: 0
+          line: 0
+          count_lt_length: true
+          line_truth: null
+          enters: true
+        tests:
+          line_positive: false
+          LF: false
+          BS: false
+          TAB: false
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [1, 1, 9, 2]
+        source_reads:
+        - [0, LF]
+        - [0, BS]
+        - [0, TAB]
+        - [0, glyph]
+        before_normalization: [2, 1, 9, 2]
+        after_horizontal: [2, 1, 9, 2]
+        after: [2, 1, 9, 2]
+        count_after_decrement_or_at_input: 0
+        count_after_tail: 1
+        line_after: 0
+        input_index: 0
+        event: 1
+        assignments:
+        - [LX, 2]
+        - [count, 1]
+      - mode: BYTE
+        gate:
+          count: 1
+          line: 0
+          count_lt_length: true
+          line_truth: null
+          enters: true
+        tests:
+          line_positive: false
+          LF: false
+          BS: false
+          TAB: false
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [2, 1, 9, 2]
+        source_reads:
+        - [1, LF]
+        - [1, BS]
+        - [1, TAB]
+        - [1, glyph]
+        before_normalization: [3, 1, 9, 2]
+        after_horizontal: [3, 1, 9, 2]
+        after: [3, 1, 9, 2]
+        count_after_decrement_or_at_input: 1
+        count_after_tail: 2
+        line_after: 0
+        input_index: 1
+        event: 2
+        assignments:
+        - [LX, 3]
+        - [count, 2]
+      - mode: BYTE
+        gate:
+          count: 2
+          line: 0
+          count_lt_length: true
+          line_truth: null
+          enters: true
+        tests:
+          line_positive: false
+          LF: false
+          BS: false
+          TAB: false
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [3, 1, 9, 2]
+        source_reads:
+        - [2, LF]
+        - [2, BS]
+        - [2, TAB]
+        - [2, glyph]
+        before_normalization: [4, 1, 9, 2]
+        after_horizontal: [4, 1, 9, 2]
+        after: [4, 1, 9, 2]
+        count_after_decrement_or_at_input: 2
+        count_after_tail: 3
+        line_after: 0
+        input_index: 2
+        event: 3
+        assignments:
+        - [LX, 4]
+        - [count, 3]
+      events:
+      - event: 1
+        iteration: 1
+        glyph_hex: '21'
+        cell: [1, 1]
+        origin: [8, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 2
+        iteration: 2
+        glyph_hex: '31'
+        cell: [2, 1]
+        origin: [16, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 3
+        iteration: 3
+        glyph_hex: '00'
+        cell: [3, 1]
+        origin: [24, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      exit_gate:
+        count: 3
+        line: 0
+        count_lt_length: false
+        line_truth: false
+        enters: false
+      final_cursors: [4, 1, 9, 2]
+      return: void_fallthrough
+    T03:
+      steps:
+      - mode: BS
+        gate:
+          count: 0
+          line: 0
+          count_lt_length: true
+          line_truth: null
+          enters: true
+        tests:
+          line_positive: false
+          LF: false
+          BS: true
+          LX_lt_zero: false
+          LY_lt_zero: null
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [6, 2, 2, 1]
+        source_reads:
+        - [0, LF]
+        - [0, BS]
+        before_normalization: [5, 2, 2, 1]
+        after_horizontal: [5, 2, 2, 1]
+        after: [5, 2, 2, 1]
+        count_after_decrement_or_at_input: 0
+        count_after_tail: 1
+        line_after: 0
+        input_index: 0
+        event: 1
+        assignments:
+        - [LX, 5]
+        - [count, 1]
+      - mode: BYTE
+        gate:
+          count: 1
+          line: 0
+          count_lt_length: true
+          line_truth: null
+          enters: true
+        tests:
+          line_positive: false
+          LF: false
+          BS: false
+          TAB: false
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [5, 2, 2, 1]
+        source_reads:
+        - [1, LF]
+        - [1, BS]
+        - [1, TAB]
+        - [1, glyph]
+        before_normalization: [6, 2, 2, 1]
+        after_horizontal: [6, 2, 2, 1]
+        after: [6, 2, 2, 1]
+        count_after_decrement_or_at_input: 1
+        count_after_tail: 2
+        line_after: 0
+        input_index: 1
+        event: 2
+        assignments:
+        - [LX, 6]
+        - [count, 2]
+      events:
+      - event: 1
+        iteration: 1
+        glyph_hex: '20'
+        cell: [2, 2]
+        origin: [16, 32]
+        arg_x_from: SX
+        arg_y_from: LY
+      - event: 2
+        iteration: 2
+        glyph_hex: '41'
+        cell: [5, 2]
+        origin: [40, 32]
+        arg_x_from: LX
+        arg_y_from: LY
+      exit_gate:
+        count: 2
+        line: 0
+        count_lt_length: false
+        line_truth: false
+        enters: false
+      final_cursors: [6, 2, 2, 1]
+      return: void_fallthrough
+    T04:
+      steps:
+      - mode: BYTE
+        gate:
+          count: 0
+          line: 0
+          count_lt_length: true
+          line_truth: null
+          enters: true
+        tests:
+          line_positive: false
+          LF: false
+          BS: false
+          TAB: false
+          LX_ge_cols: true
+          LY_ge_rows: false
+        before: [11, 1, 3, 2]
+        source_reads:
+        - [0, LF]
+        - [0, BS]
+        - [0, TAB]
+        - [0, glyph]
+        before_normalization: [12, 1, 3, 2]
+        after_horizontal: [0, 1, 3, 3]
+        after: [0, 1, 3, 3]
+        count_after_decrement_or_at_input: 0
+        count_after_tail: 1
+        line_after: 0
+        input_index: 0
+        event: 1
+        assignments:
+        - [LX, 12]
+        - [SY, 3]
+        - [LX, 0]
+        - [count, 1]
+      - mode: BYTE
+        gate:
+          count: 1
+          line: 0
+          count_lt_length: true
+          line_truth: null
+          enters: true
+        tests:
+          line_positive: false
+          LF: false
+          BS: false
+          TAB: false
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [0, 1, 3, 3]
+        source_reads:
+        - [1, LF]
+        - [1, BS]
+        - [1, TAB]
+        - [1, glyph]
+        before_normalization: [1, 1, 3, 3]
+        after_horizontal: [1, 1, 3, 3]
+        after: [1, 1, 3, 3]
+        count_after_decrement_or_at_input: 1
+        count_after_tail: 2
+        line_after: 0
+        input_index: 1
+        event: 2
+        assignments:
+        - [LX, 1]
+        - [count, 2]
+      events:
+      - event: 1
+        iteration: 1
+        glyph_hex: '41'
+        cell: [11, 1]
+        origin: [88, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 2
+        iteration: 2
+        glyph_hex: '42'
+        cell: [0, 1]
+        origin: [0, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      exit_gate:
+        count: 2
+        line: 0
+        count_lt_length: false
+        line_truth: false
+        enters: false
+      final_cursors: [1, 1, 3, 3]
+      return: void_fallthrough
+    T05:
+      steps:
+      - mode: TAB
+        gate:
+          count: 0
+          line: 0
+          count_lt_length: true
+          line_truth: null
+          enters: true
+        tests:
+          line_positive: false
+          LF: false
+          BS: false
+          TAB: true
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [10, 1, 2, 0]
+        source_reads:
+        - [0, LF]
+        - [0, BS]
+        - [0, TAB]
+        before_normalization: [11, 1, 2, 0]
+        after_horizontal: [11, 1, 2, 0]
+        after: [11, 1, 2, 0]
+        count_after_decrement_or_at_input: 0
+        count_after_tail: 1
+        line_after: 5
+        input_index: 0
+        event: 1
+        assignments:
+        - [line, 6]
+        - [line, 5]
+        - [LX, 11]
+        - [count, 1]
+      - mode: TAB_CONT
+        gate:
+          count: 1
+          line: 5
+          count_lt_length: false
+          line_truth: true
+          enters: true
+        tests:
+          line_positive: true
+          LX_ge_cols: true
+          LY_ge_rows: false
+        before: [11, 1, 2, 0]
+        source_reads: []
+        before_normalization: [12, 1, 2, 0]
+        after_horizontal: [0, 1, 2, 1]
+        after: [0, 1, 2, 1]
+        count_after_decrement_or_at_input: 0
+        count_after_tail: 1
+        line_after: 4
+        input_index: null
+        event: 2
+        assignments:
+        - [count, 0]
+        - [line, 4]
+        - [LX, 12]
+        - [SY, 1]
+        - [LX, 0]
+        - [count, 1]
+      - mode: TAB_CONT
+        gate:
+          count: 1
+          line: 4
+          count_lt_length: false
+          line_truth: true
+          enters: true
+        tests:
+          line_positive: true
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [0, 1, 2, 1]
+        source_reads: []
+        before_normalization: [1, 1, 2, 1]
+        after_horizontal: [1, 1, 2, 1]
+        after: [1, 1, 2, 1]
+        count_after_decrement_or_at_input: 0
+        count_after_tail: 1
+        line_after: 3
+        input_index: null
+        event: 3
+        assignments:
+        - [count, 0]
+        - [line, 3]
+        - [LX, 1]
+        - [count, 1]
+      - mode: TAB_CONT
+        gate:
+          count: 1
+          line: 3
+          count_lt_length: false
+          line_truth: true
+          enters: true
+        tests:
+          line_positive: true
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [1, 1, 2, 1]
+        source_reads: []
+        before_normalization: [2, 1, 2, 1]
+        after_horizontal: [2, 1, 2, 1]
+        after: [2, 1, 2, 1]
+        count_after_decrement_or_at_input: 0
+        count_after_tail: 1
+        line_after: 2
+        input_index: null
+        event: 4
+        assignments:
+        - [count, 0]
+        - [line, 2]
+        - [LX, 2]
+        - [count, 1]
+      - mode: TAB_CONT
+        gate:
+          count: 1
+          line: 2
+          count_lt_length: false
+          line_truth: true
+          enters: true
+        tests:
+          line_positive: true
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [2, 1, 2, 1]
+        source_reads: []
+        before_normalization: [3, 1, 2, 1]
+        after_horizontal: [3, 1, 2, 1]
+        after: [3, 1, 2, 1]
+        count_after_decrement_or_at_input: 0
+        count_after_tail: 1
+        line_after: 1
+        input_index: null
+        event: 5
+        assignments:
+        - [count, 0]
+        - [line, 1]
+        - [LX, 3]
+        - [count, 1]
+      - mode: TAB_CONT
+        gate:
+          count: 1
+          line: 1
+          count_lt_length: false
+          line_truth: true
+          enters: true
+        tests:
+          line_positive: true
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [3, 1, 2, 1]
+        source_reads: []
+        before_normalization: [4, 1, 2, 1]
+        after_horizontal: [4, 1, 2, 1]
+        after: [4, 1, 2, 1]
+        count_after_decrement_or_at_input: 0
+        count_after_tail: 1
+        line_after: 0
+        input_index: null
+        event: 6
+        assignments:
+        - [count, 0]
+        - [line, 0]
+        - [LX, 4]
+        - [count, 1]
+      events:
+      - event: 1
+        iteration: 1
+        glyph_hex: '20'
+        cell: [10, 1]
+        origin: [80, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 2
+        iteration: 2
+        glyph_hex: '20'
+        cell: [11, 1]
+        origin: [88, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 3
+        iteration: 3
+        glyph_hex: '20'
+        cell: [0, 1]
+        origin: [0, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 4
+        iteration: 4
+        glyph_hex: '20'
+        cell: [1, 1]
+        origin: [8, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 5
+        iteration: 5
+        glyph_hex: '20'
+        cell: [2, 1]
+        origin: [16, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 6
+        iteration: 6
+        glyph_hex: '20'
+        cell: [3, 1]
+        origin: [24, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      exit_gate:
+        count: 1
+        line: 0
+        count_lt_length: false
+        line_truth: false
+        enters: false
+      final_cursors: [4, 1, 2, 1]
+      return: void_fallthrough
+    T06:
+      steps:
+      - mode: LF
+        gate:
+          count: 0
+          line: 0
+          count_lt_length: true
+          line_truth: null
+          enters: true
+        tests:
+          line_positive: false
+          LF: true
+          LX_ge_cols: false
+          LY_ge_rows: true
+        before: [4, 3, 8, 1]
+        source_reads:
+        - [0, LF]
+        before_normalization: [0, 4, 8, 1]
+        after_horizontal: [0, 4, 8, 1]
+        after: [0, 0, 8, 1]
+        count_after_decrement_or_at_input: 0
+        count_after_tail: 1
+        line_after: 0
+        input_index: 0
+        event: null
+        assignments:
+        - [LY, 4]
+        - [LX, 0]
+        - [LY, 0]
+        - [count, 1]
+      - mode: BYTE
+        gate:
+          count: 1
+          line: 0
+          count_lt_length: true
+          line_truth: null
+          enters: true
+        tests:
+          line_positive: false
+          LF: false
+          BS: false
+          TAB: false
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [0, 0, 8, 1]
+        source_reads:
+        - [1, LF]
+        - [1, BS]
+        - [1, TAB]
+        - [1, glyph]
+        before_normalization: [1, 0, 8, 1]
+        after_horizontal: [1, 0, 8, 1]
+        after: [1, 0, 8, 1]
+        count_after_decrement_or_at_input: 1
+        count_after_tail: 2
+        line_after: 0
+        input_index: 1
+        event: 1
+        assignments:
+        - [LX, 1]
+        - [count, 2]
+      events:
+      - event: 1
+        iteration: 2
+        glyph_hex: '41'
+        cell: [0, 0]
+        origin: [0, 0]
+        arg_x_from: LX
+        arg_y_from: LY
+      exit_gate:
+        count: 2
+        line: 0
+        count_lt_length: false
+        line_truth: false
+        enters: false
+      final_cursors: [1, 0, 8, 1]
+      return: void_fallthrough
+    T07:
+      steps:
+      - mode: BYTE
+        gate:
+          count: 0
+          line: 0
+          count_lt_length: true
+          line_truth: null
+          enters: true
+        tests:
+          line_positive: false
+          LF: false
+          BS: false
+          TAB: false
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [6, 2, 6, 1]
+        source_reads:
+        - [0, LF]
+        - [0, BS]
+        - [0, TAB]
+        - [0, glyph]
+        before_normalization: [7, 2, 6, 1]
+        after_horizontal: [7, 2, 6, 1]
+        after: [7, 2, 6, 1]
+        count_after_decrement_or_at_input: 0
+        count_after_tail: 1
+        line_after: 0
+        input_index: 0
+        event: 1
+        assignments:
+        - [LX, 7]
+        - [count, 1]
+      - mode: BS
+        gate:
+          count: 1
+          line: 0
+          count_lt_length: true
+          line_truth: null
+          enters: true
+        tests:
+          line_positive: false
+          LF: false
+          BS: true
+          LX_lt_zero: false
+          LY_lt_zero: null
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [7, 2, 6, 1]
+        source_reads:
+        - [1, LF]
+        - [1, BS]
+        before_normalization: [6, 2, 6, 1]
+        after_horizontal: [6, 2, 6, 1]
+        after: [6, 2, 6, 1]
+        count_after_decrement_or_at_input: 1
+        count_after_tail: 2
+        line_after: 0
+        input_index: 1
+        event: 2
+        assignments:
+        - [LX, 6]
+        - [count, 2]
+      - mode: BYTE
+        gate:
+          count: 2
+          line: 0
+          count_lt_length: true
+          line_truth: null
+          enters: true
+        tests:
+          line_positive: false
+          LF: false
+          BS: false
+          TAB: false
+          LX_ge_cols: false
+          LY_ge_rows: false
+        before: [6, 2, 6, 1]
+        source_reads:
+        - [2, LF]
+        - [2, BS]
+        - [2, TAB]
+        - [2, glyph]
+        before_normalization: [7, 2, 6, 1]
+        after_horizontal: [7, 2, 6, 1]
+        after: [7, 2, 6, 1]
+        count_after_decrement_or_at_input: 2
+        count_after_tail: 3
+        line_after: 0
+        input_index: 2
+        event: 3
+        assignments:
+        - [LX, 7]
+        - [count, 3]
+      events:
+      - event: 1
+        iteration: 1
+        glyph_hex: '41'
+        cell: [6, 2]
+        origin: [48, 32]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 2
+        iteration: 2
+        glyph_hex: '20'
+        cell: [6, 2]
+        origin: [48, 32]
+        arg_x_from: SX
+        arg_y_from: LY
+      - event: 3
+        iteration: 3
+        glyph_hex: '31'
+        cell: [6, 2]
+        origin: [48, 32]
+        arg_x_from: LX
+        arg_y_from: LY
+      exit_gate:
+        count: 3
+        line: 0
+        count_lt_length: false
+        line_truth: false
+        enters: false
+      final_cursors: [7, 2, 6, 1]
+      return: void_fallthrough
+route_B:
+  method: 按输入分字符格组，以八列补齐展开组；按最后覆盖格及位图另取全缓冲末值
+  fonts:
+    '00':
+      source_line: 6
+      mask_rows_hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      foreground_bits: 0
+    '20':
+      source_line: 44
+      mask_rows_hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+      foreground_bits: 0
+    '21':
+      source_line: 45
+      mask_rows_hex: 00 10 10 10 10 10 10 10 10 10 00 00 10 10 00 00
+      foreground_bits: 11
+    '31':
+      source_line: 63
+      mask_rows_hex: 00 08 18 28 08 08 08 08 08 08 08 08 08 3e 00 00
+      foreground_bits: 19
+    '41':
+      source_line: 83
+      mask_rows_hex: 00 18 18 18 18 24 24 24 24 7e 42 42 42 e7 00 00
+      foreground_bits: 34
+    '42':
+      source_line: 84
+      mask_rows_hex: 00 f0 48 44 44 44 48 78 44 42 42 42 44 f8 00 00
+      foreground_bits: 33
+  cases:
+    T01:
+      phases: []
+      events: []
+      exit_gate:
+        count: 0
+        line: 0
+        count_lt_length: false
+        line_truth: false
+        enters: false
+      final_cursors: [5, 1, 2, 0]
+      return: void_fallthrough
+      last_cells: []
+    T02:
+      phases:
+      - role: BYTE
+        group_input: [0, '21']
+        input_at_iteration: [0, '21']
+        group_pos_zero_based: 0
+        group_size: 1
+        before: [1, 1, 9, 2]
+        before_normalization: [2, 1, 9, 2]
+        after_horizontal: [2, 1, 9, 2]
+        after: [2, 1, 9, 2]
+        event: 1
+        column_wrapped: false
+        row_wrapped: false
+      - role: BYTE
+        group_input: [1, '31']
+        input_at_iteration: [1, '31']
+        group_pos_zero_based: 0
+        group_size: 1
+        before: [2, 1, 9, 2]
+        before_normalization: [3, 1, 9, 2]
+        after_horizontal: [3, 1, 9, 2]
+        after: [3, 1, 9, 2]
+        event: 2
+        column_wrapped: false
+        row_wrapped: false
+      - role: BYTE
+        group_input: [2, '00']
+        input_at_iteration: [2, '00']
+        group_pos_zero_based: 0
+        group_size: 1
+        before: [3, 1, 9, 2]
+        before_normalization: [4, 1, 9, 2]
+        after_horizontal: [4, 1, 9, 2]
+        after: [4, 1, 9, 2]
+        event: 3
+        column_wrapped: false
+        row_wrapped: false
+      events:
+      - event: 1
+        iteration: 1
+        glyph_hex: '21'
+        cell: [1, 1]
+        origin: [8, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 2
+        iteration: 2
+        glyph_hex: '31'
+        cell: [2, 1]
+        origin: [16, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 3
+        iteration: 3
+        glyph_hex: '00'
+        cell: [3, 1]
+        origin: [24, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      exit_gate:
+        count: 3
+        line: 0
+        count_lt_length: false
+        line_truth: false
+        enters: false
+      final_cursors: [4, 1, 9, 2]
+      return: void_fallthrough
+      last_cells:
+      - cell: [1, 1]
+        event: 1
+        glyph_hex: '21'
+      - cell: [2, 1]
+        event: 2
+        glyph_hex: '31'
+      - cell: [3, 1]
+        event: 3
+        glyph_hex: '00'
+    T03:
+      phases:
+      - role: BS
+        group_input: [0, 08]
+        input_at_iteration: [0, 08]
+        group_pos_zero_based: 0
+        group_size: 1
+        before: [6, 2, 2, 1]
+        before_normalization: [5, 2, 2, 1]
+        after_horizontal: [5, 2, 2, 1]
+        after: [5, 2, 2, 1]
+        event: 1
+        column_wrapped: false
+        row_wrapped: false
+      - role: BYTE
+        group_input: [1, '41']
+        input_at_iteration: [1, '41']
+        group_pos_zero_based: 0
+        group_size: 1
+        before: [5, 2, 2, 1]
+        before_normalization: [6, 2, 2, 1]
+        after_horizontal: [6, 2, 2, 1]
+        after: [6, 2, 2, 1]
+        event: 2
+        column_wrapped: false
+        row_wrapped: false
+      events:
+      - event: 1
+        iteration: 1
+        glyph_hex: '20'
+        cell: [2, 2]
+        origin: [16, 32]
+        arg_x_from: SX
+        arg_y_from: LY
+      - event: 2
+        iteration: 2
+        glyph_hex: '41'
+        cell: [5, 2]
+        origin: [40, 32]
+        arg_x_from: LX
+        arg_y_from: LY
+      exit_gate:
+        count: 2
+        line: 0
+        count_lt_length: false
+        line_truth: false
+        enters: false
+      final_cursors: [6, 2, 2, 1]
+      return: void_fallthrough
+      last_cells:
+      - cell: [2, 2]
+        event: 1
+        glyph_hex: '20'
+      - cell: [5, 2]
+        event: 2
+        glyph_hex: '41'
+    T04:
+      phases:
+      - role: BYTE
+        group_input: [0, '41']
+        input_at_iteration: [0, '41']
+        group_pos_zero_based: 0
+        group_size: 1
+        before: [11, 1, 3, 2]
+        before_normalization: [12, 1, 3, 2]
+        after_horizontal: [0, 1, 3, 3]
+        after: [0, 1, 3, 3]
+        event: 1
+        column_wrapped: true
+        row_wrapped: false
+      - role: BYTE
+        group_input: [1, '42']
+        input_at_iteration: [1, '42']
+        group_pos_zero_based: 0
+        group_size: 1
+        before: [0, 1, 3, 3]
+        before_normalization: [1, 1, 3, 3]
+        after_horizontal: [1, 1, 3, 3]
+        after: [1, 1, 3, 3]
+        event: 2
+        column_wrapped: false
+        row_wrapped: false
+      events:
+      - event: 1
+        iteration: 1
+        glyph_hex: '41'
+        cell: [11, 1]
+        origin: [88, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 2
+        iteration: 2
+        glyph_hex: '42'
+        cell: [0, 1]
+        origin: [0, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      exit_gate:
+        count: 2
+        line: 0
+        count_lt_length: false
+        line_truth: false
+        enters: false
+      final_cursors: [1, 1, 3, 3]
+      return: void_fallthrough
+      last_cells:
+      - cell: [11, 1]
+        event: 1
+        glyph_hex: '41'
+      - cell: [0, 1]
+        event: 2
+        glyph_hex: '42'
+    T05:
+      phases:
+      - role: TAB
+        group_input: [0, 09]
+        input_at_iteration: [0, 09]
+        group_pos_zero_based: 0
+        group_size: 6
+        before: [10, 1, 2, 0]
+        before_normalization: [11, 1, 2, 0]
+        after_horizontal: [11, 1, 2, 0]
+        after: [11, 1, 2, 0]
+        event: 1
+        column_wrapped: false
+        row_wrapped: false
+      - role: TAB_CONT
+        group_input: [0, 09]
+        input_at_iteration: null
+        group_pos_zero_based: 1
+        group_size: 6
+        before: [11, 1, 2, 0]
+        before_normalization: [12, 1, 2, 0]
+        after_horizontal: [0, 1, 2, 1]
+        after: [0, 1, 2, 1]
+        event: 2
+        column_wrapped: true
+        row_wrapped: false
+      - role: TAB_CONT
+        group_input: [0, 09]
+        input_at_iteration: null
+        group_pos_zero_based: 2
+        group_size: 6
+        before: [0, 1, 2, 1]
+        before_normalization: [1, 1, 2, 1]
+        after_horizontal: [1, 1, 2, 1]
+        after: [1, 1, 2, 1]
+        event: 3
+        column_wrapped: false
+        row_wrapped: false
+      - role: TAB_CONT
+        group_input: [0, 09]
+        input_at_iteration: null
+        group_pos_zero_based: 3
+        group_size: 6
+        before: [1, 1, 2, 1]
+        before_normalization: [2, 1, 2, 1]
+        after_horizontal: [2, 1, 2, 1]
+        after: [2, 1, 2, 1]
+        event: 4
+        column_wrapped: false
+        row_wrapped: false
+      - role: TAB_CONT
+        group_input: [0, 09]
+        input_at_iteration: null
+        group_pos_zero_based: 4
+        group_size: 6
+        before: [2, 1, 2, 1]
+        before_normalization: [3, 1, 2, 1]
+        after_horizontal: [3, 1, 2, 1]
+        after: [3, 1, 2, 1]
+        event: 5
+        column_wrapped: false
+        row_wrapped: false
+      - role: TAB_CONT
+        group_input: [0, 09]
+        input_at_iteration: null
+        group_pos_zero_based: 5
+        group_size: 6
+        before: [3, 1, 2, 1]
+        before_normalization: [4, 1, 2, 1]
+        after_horizontal: [4, 1, 2, 1]
+        after: [4, 1, 2, 1]
+        event: 6
+        column_wrapped: false
+        row_wrapped: false
+      events:
+      - event: 1
+        iteration: 1
+        glyph_hex: '20'
+        cell: [10, 1]
+        origin: [80, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 2
+        iteration: 2
+        glyph_hex: '20'
+        cell: [11, 1]
+        origin: [88, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 3
+        iteration: 3
+        glyph_hex: '20'
+        cell: [0, 1]
+        origin: [0, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 4
+        iteration: 4
+        glyph_hex: '20'
+        cell: [1, 1]
+        origin: [8, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 5
+        iteration: 5
+        glyph_hex: '20'
+        cell: [2, 1]
+        origin: [16, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 6
+        iteration: 6
+        glyph_hex: '20'
+        cell: [3, 1]
+        origin: [24, 16]
+        arg_x_from: LX
+        arg_y_from: LY
+      exit_gate:
+        count: 1
+        line: 0
+        count_lt_length: false
+        line_truth: false
+        enters: false
+      final_cursors: [4, 1, 2, 1]
+      return: void_fallthrough
+      last_cells:
+      - cell: [10, 1]
+        event: 1
+        glyph_hex: '20'
+      - cell: [11, 1]
+        event: 2
+        glyph_hex: '20'
+      - cell: [0, 1]
+        event: 3
+        glyph_hex: '20'
+      - cell: [1, 1]
+        event: 4
+        glyph_hex: '20'
+      - cell: [2, 1]
+        event: 5
+        glyph_hex: '20'
+      - cell: [3, 1]
+        event: 6
+        glyph_hex: '20'
+    T06:
+      phases:
+      - role: LF
+        group_input: [0, 0a]
+        input_at_iteration: [0, 0a]
+        group_pos_zero_based: 0
+        group_size: 1
+        before: [4, 3, 8, 1]
+        before_normalization: [0, 4, 8, 1]
+        after_horizontal: [0, 4, 8, 1]
+        after: [0, 0, 8, 1]
+        event: null
+        column_wrapped: false
+        row_wrapped: true
+      - role: BYTE
+        group_input: [1, '41']
+        input_at_iteration: [1, '41']
+        group_pos_zero_based: 0
+        group_size: 1
+        before: [0, 0, 8, 1]
+        before_normalization: [1, 0, 8, 1]
+        after_horizontal: [1, 0, 8, 1]
+        after: [1, 0, 8, 1]
+        event: 1
+        column_wrapped: false
+        row_wrapped: false
+      events:
+      - event: 1
+        iteration: 2
+        glyph_hex: '41'
+        cell: [0, 0]
+        origin: [0, 0]
+        arg_x_from: LX
+        arg_y_from: LY
+      exit_gate:
+        count: 2
+        line: 0
+        count_lt_length: false
+        line_truth: false
+        enters: false
+      final_cursors: [1, 0, 8, 1]
+      return: void_fallthrough
+      last_cells:
+      - cell: [0, 0]
+        event: 1
+        glyph_hex: '41'
+    T07:
+      phases:
+      - role: BYTE
+        group_input: [0, '41']
+        input_at_iteration: [0, '41']
+        group_pos_zero_based: 0
+        group_size: 1
+        before: [6, 2, 6, 1]
+        before_normalization: [7, 2, 6, 1]
+        after_horizontal: [7, 2, 6, 1]
+        after: [7, 2, 6, 1]
+        event: 1
+        column_wrapped: false
+        row_wrapped: false
+      - role: BS
+        group_input: [1, 08]
+        input_at_iteration: [1, 08]
+        group_pos_zero_based: 0
+        group_size: 1
+        before: [7, 2, 6, 1]
+        before_normalization: [6, 2, 6, 1]
+        after_horizontal: [6, 2, 6, 1]
+        after: [6, 2, 6, 1]
+        event: 2
+        column_wrapped: false
+        row_wrapped: false
+      - role: BYTE
+        group_input: [2, '31']
+        input_at_iteration: [2, '31']
+        group_pos_zero_based: 0
+        group_size: 1
+        before: [6, 2, 6, 1]
+        before_normalization: [7, 2, 6, 1]
+        after_horizontal: [7, 2, 6, 1]
+        after: [7, 2, 6, 1]
+        event: 3
+        column_wrapped: false
+        row_wrapped: false
+      events:
+      - event: 1
+        iteration: 1
+        glyph_hex: '41'
+        cell: [6, 2]
+        origin: [48, 32]
+        arg_x_from: LX
+        arg_y_from: LY
+      - event: 2
+        iteration: 2
+        glyph_hex: '20'
+        cell: [6, 2]
+        origin: [48, 32]
+        arg_x_from: SX
+        arg_y_from: LY
+      - event: 3
+        iteration: 3
+        glyph_hex: '31'
+        cell: [6, 2]
+        origin: [48, 32]
+        arg_x_from: LX
+        arg_y_from: LY
+      exit_gate:
+        count: 3
+        line: 0
+        count_lt_length: false
+        line_truth: false
+        enters: false
+      final_cursors: [7, 2, 6, 1]
+      return: void_fallthrough
+      last_cells:
+      - cell: [6, 2]
+        event: 3
+        glyph_hex: '31'
+comparison_and_totals:
+  T01:
+    iterations: 0
+    sourced_indices: []
+    source_read_evaluations: 0
+    draw_calls: 0
+    total_writes: 0
+    distinct_written_elements: 0
+    last_counts:
+      66051: 6144
+    all_write_counts: {}
+    ordered_pixel_sha256_short12: e3b0c44298fc
+    final_owner_pixel_sha256_short12: 4fbdf64b5f4f
+    terminal_FG_BG_initial: [0, 0, 0]
+    shared_fields_differences: 0
+  T02:
+    iterations: 3
+    sourced_indices: [0, 1, 2]
+    source_read_evaluations: 12
+    draw_calls: 3
+    total_writes: 384
+    distinct_written_elements: 384
+    last_counts:
+      66051: 5760
+      12290116: 354
+      2245734: 30
+    all_write_counts:
+      12290116: 354
+      2245734: 30
+    ordered_pixel_sha256_short12: 05b925719461
+    final_owner_pixel_sha256_short12: 9b26d62c67b9
+    terminal_FG_BG_initial: [0, 0, 0]
+    shared_fields_differences: 0
+  T03:
+    iterations: 2
+    sourced_indices: [0, 1]
+    source_read_evaluations: 6
+    draw_calls: 2
+    total_writes: 256
+    distinct_written_elements: 256
+    last_counts:
+      66051: 5888
+      12290116: 222
+      2245734: 34
+    all_write_counts:
+      12290116: 222
+      2245734: 34
+    ordered_pixel_sha256_short12: 5e01b1583649
+    final_owner_pixel_sha256_short12: ec33123d1237
+    terminal_FG_BG_initial: [0, 0, 0]
+    shared_fields_differences: 0
+  T04:
+    iterations: 2
+    sourced_indices: [0, 1]
+    source_read_evaluations: 8
+    draw_calls: 2
+    total_writes: 256
+    distinct_written_elements: 256
+    last_counts:
+      66051: 5888
+      12290116: 189
+      2245734: 67
+    all_write_counts:
+      12290116: 189
+      2245734: 67
+    ordered_pixel_sha256_short12: 501bb0bf470c
+    final_owner_pixel_sha256_short12: b28c38fba169
+    terminal_FG_BG_initial: [0, 0, 0]
+    shared_fields_differences: 0
+  T05:
+    iterations: 6
+    sourced_indices: [0]
+    source_read_evaluations: 3
+    draw_calls: 6
+    total_writes: 768
+    distinct_written_elements: 768
+    last_counts:
+      66051: 5376
+      12290116: 768
+    all_write_counts:
+      12290116: 768
+    ordered_pixel_sha256_short12: 22584bec19f9
+    final_owner_pixel_sha256_short12: 7d6360e95741
+    terminal_FG_BG_initial: [0, 0, 0]
+    shared_fields_differences: 0
+  T06:
+    iterations: 2
+    sourced_indices: [0, 1]
+    source_read_evaluations: 5
+    draw_calls: 1
+    total_writes: 128
+    distinct_written_elements: 128
+    last_counts:
+      12290116: 94
+      66051: 6016
+      2245734: 34
+    all_write_counts:
+      12290116: 94
+      2245734: 34
+    ordered_pixel_sha256_short12: f9122444e31e
+    final_owner_pixel_sha256_short12: 9893b5e05e51
+    terminal_FG_BG_initial: [0, 0, 0]
+    shared_fields_differences: 0
+  T07:
+    iterations: 3
+    sourced_indices: [0, 1, 2]
+    source_read_evaluations: 10
+    draw_calls: 3
+    total_writes: 384
+    distinct_written_elements: 128
+    last_counts:
+      66051: 6016
+      12290116: 109
+      2245734: 19
+    all_write_counts:
+      12290116: 331
+      2245734: 53
+    ordered_pixel_sha256_short12: 34c45dbc085f
+    final_owner_pixel_sha256_short12: 3b929ea64e44
+    terminal_FG_BG_initial: [0, 0, 0]
+    shared_fields_differences: 0
+independent_model_freezes_sha256_short12:
+  A: bb6704016478
+  B: 0eea699cc85a
+k02_source_reconstruction:
+- call_1_based: 1
+  x_hex: 2a
+  shift_before: [0, 0]
+  shift_after: [1, 0]
+  make: 1
+  row_number_zero_based: 42
+  row_start: 84
+  column: 0
+  flat_index: 84
+  loaded_hex: 2a
+  return_hex: '00'
+  tmpbuf_index: null
+  tmpbuf_hex: null
+  counter_before: 0
+  counter_after: 0
+- call_1_based: 2
+  x_hex: '36'
+  shift_before: [1, 0]
+  shift_after: [1, 1]
+  make: 1
+  row_number_zero_based: 54
+  row_start: 108
+  column: 1
+  flat_index: 109
+  loaded_hex: '36'
+  return_hex: '00'
+  tmpbuf_index: null
+  tmpbuf_hex: null
+  counter_before: 0
+  counter_after: 0
+- call_1_based: 3
+  x_hex: aa
+  shift_before: [1, 1]
+  shift_after: [0, 1]
+  make: 0
+  row_number_zero_based: 42
+  row_start: 84
+  column: 1
+  flat_index: 85
+  loaded_hex: 2a
+  return_hex: '00'
+  tmpbuf_index: null
+  tmpbuf_hex: null
+  counter_before: 0
+  counter_after: 0
+- call_1_based: 4
+  x_hex: '02'
+  shift_before: [0, 1]
+  shift_after: [0, 1]
+  make: 1
+  row_number_zero_based: 2
+  row_start: 4
+  column: 1
+  flat_index: 5
+  loaded_hex: '21'
+  return_hex: '21'
+  tmpbuf_index: 0
+  tmpbuf_hex: '21'
+  counter_before: 0
+  counter_after: 1
+- call_1_based: 5
+  x_hex: b6
+  shift_before: [0, 1]
+  shift_after: [0, 0]
+  make: 0
+  row_number_zero_based: 54
+  row_start: 108
+  column: 1
+  flat_index: 109
+  loaded_hex: '36'
+  return_hex: '00'
+  tmpbuf_index: null
+  tmpbuf_hex: null
+  counter_before: 1
+  counter_after: 1
+- call_1_based: 6
+  x_hex: '02'
+  shift_before: [0, 0]
+  shift_after: [0, 0]
+  make: 1
+  row_number_zero_based: 2
+  row_start: 4
+  column: 0
+  flat_index: 4
+  loaded_hex: '31'
+  return_hex: '31'
+  tmpbuf_index: 1
+  tmpbuf_hex: '31'
+  counter_before: 1
+  counter_after: 2
+r183_01:
+  status: OPEN
+  author_action: 补正候选，判闭待独审
+  original_followup_id: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+  model_input: I183 L249–268
+  original_edges: Y183/G183 原始图
+  witnesses_original:
+    call4: Y183 L519–545
+    call6: Y183 L613–639
+    tty: B183 L175
+  scope: T02 的 21 31 为给定前缀，输入与输出之间的真实传输待证。
+graph:
+  nodes:
+  - id: kbd.key_guard
+    label: if (key == 0)
+    kind: condition
+  - id: kbd.row
+    label: ordinary row and preliminary make
+    kind: data
+  - id: kbd.column
+    label: column determined by preceding left-or-right Shift
+    kind: data
+  - id: kbd.load
+    label: read keyrow[column]
+    kind: data
+  - id: case.k02.left_release
+    label: K02 call 3 consumed aa; shift_l=0, shift_r=1
+    kind: case
+  - id: case.k02.digit
+    label: K02 call 4 reads 02 and uses column 1
+    kind: case
+  - id: case.k02.right_release
+    label: K02 第五次 b6 释放右 Shift，进入第六次前左右均为零
+    kind: case
+  - id: case.k02.sixth_digit
+    label: K02 第六次 02，零基行 2、列 0、平坦下标 4
+    kind: case
+  - id: tty184.kbd_debug
+    label: 键盘 IRQ 调试文本
+    kind: source_call
+  - id: tty184.kbd_parser
+    label: 键盘解析线程体
+    kind: source_call
+  - id: tty184.hpet
+    label: HPET 条件输出
+    kind: source_call
+  - id: tty184.lvt
+    label: LVT 周期输出
+    kind: source_call
+  - id: tty184.at
+    label: myos_tty_write_color_at
+    kind: source_definition
+  - id: tty184.loop
+    label: count < length || line
+    kind: source_guard
+  - id: tty184.read
+    label: 按 LF、BS、TAB 顺序；普通实参再取值
+    kind: source_data
+  - id: tty184.lf
+    label: LF 更新 LX 和 LY
+    kind: source_state
+  - id: tty184.bs
+    label: BS 递减 LX，绘字横源 SX，纵源 LY
+    kind: source_state
+  - id: tty184.tab
+    label: 按 8 列制表，或继续已在途的余量
+    kind: source_state
+  - id: tty184.byte
+    label: 普通字节按 LX 和 LY 绘字
+    kind: source_state
+  - id: tty184.glyph
+    label: kputchar 的 x/y 实参
+    kind: source_call
+  - id: tty184.index
+    label: 字符格和元素下标的数学换算
+    kind: mathematical
+  - id: tty184.mask
+    label: 字体位决定前景或背景的写值
+    kind: source_data
+  - id: tty184.bound
+    label: 先核局部列，再核局部行
+    kind: source_guard
+  - id: tty184.wrap_x
+    label: 共享 SY 自增，局部 LX 清零
+    kind: source_state
+  - id: tty184.wrap_y
+    label: 局部 LY 清零
+    kind: source_state
+  - id: tty184.tail
+    label: 统一循环尾增
+    kind: source_control
+  - id: tty184.return
+    label: 到函数末尾，void
+    kind: source_return
+  - id: tty184.real
+    label: 实际配置、并发、映射、显示待证
+    kind: unknown
+  - id: case.t01.done
+    label: T01 首门失败，零写入
+    kind: case
+  - id: case.t02.nul
+    label: T02 第三字节 00 取字模 00
+    kind: case
+  - id: case.t03.bs
+    label: T03 第一轮退格写空格
+    kind: case
+  - id: case.t04.wrap
+    label: T04 第一轮末列后共享 SY 赋值
+    kind: case
+  - id: case.t05.first
+    label: T05 第一轮，唯一读入出队为 TAB
+    kind: case
+  - id: case.t05.cont
+    label: T05 第二至六轮，五个续画事件
+    kind: case
+  - id: case.t05.done
+    label: T05 在 count=1、line=0 退出
+    kind: case
+  - id: case.t06.lf
+    label: T06 LF 后局部 LY 归零
+    kind: case
+  - id: case.t07.same_cell
+    label: T07 同一格按 A、空格、1 覆写
+    kind: case
+  - id: case.t07.last
+    label: T07 仅末次字体掩码决定该格最终色值
+    kind: case
+  edges:
+  - id: k.guard_zero
+    source: kbd.key_guard
+    target: kbd.row
+    kind: control
+    condition: key == 0
+    value_expr: make=(x & FLAG_BREAK ? 0:1); row_number_zero_based=x & 0x7f; row_start=row_number_zero_based * MAP_COLS
+    evidence_keys: [183.E06, 183.OH, 183.OK, 184.K, 184.KH]
+    correction:
+      known:
+        x: 先前取码所得 unsigned char
+        MAP_COLS: 2
+      earlier_computation:
+        key: 0
+      evaluated_now:
+        make: 'x & FLAG_BREAK ? 0 : 1'
+        row_start: row_number_zero_based * MAP_COLS
+        keyrow: '&keycode_map_normal[row_start]'
+      equivalent_math:
+        row_number_zero_based: x & 0x7f
+      pending: [column, flat_index]
+      row_start_unit: 表元素
+  - id: k.row_column
+    source: kbd.row
+    target: kbd.column
+    kind: data
+    condition: ordinary block entered before modifier switch
+    value_expr: column 0 unless shift_l || shift_r -> 1
+    evidence_keys: [183.E06, 183.E07]
+  - id: k.column_value
+    source: kbd.column
+    target: kbd.load
+    kind: data
+    condition: read keyrow[column]
+    value_expr: 'column=(shift_l || shift_r) ? 1 : 0; flat_index=row_start+column; key=keyrow[column]'
+    evidence_keys: [183.E06, 183.E07, 183.OM, 184.K, 184.KH]
+    correction:
+      known:
+        MAP_COLS: 2
+      earlier_computation:
+        row_number_zero_based: x & 0x7f
+        row_start: row_number_zero_based * MAP_COLS
+        column: 按当前修饰键更新前的 Shift 左右态取或，真为 1，假为 0
+        make: 'x & FLAG_BREAK ? 0 : 1'
+      evaluated_now:
+        load: keyrow[column]
+      equivalent_math:
+        flat_index: row_start + column
+      flat_index_unit: 表元素
+  - id: k02.next_column
+    source: case.k02.left_release
+    target: case.k02.digit
+    kind: model
+    condition: K02 call 4; input position 4 = 02; shift=(0,1)
+    value_expr: row_number_zero_based=2; row_start=4; column=1; flat_index=5; make=1; key=0x21
+    evidence_keys: [183.I183, 183.E06, 183.E07, 183.OM, 184.K, 184.KH]
+    correction:
+      given_input:
+        x_hex: '02'
+        input_position_1_based: 4
+      earlier_computation:
+        shift_l: 0
+        shift_r: 1
+        counter_before: 0
+      evaluated_now:
+        make: 1
+        row_start: 4
+        column: 1
+        loaded_hex: '21'
+      equivalent_math:
+        row_number_zero_based: 2
+        flat_index: 5
+      following_write:
+        tmpbuf_index: 0
+        tmpbuf_hex: '21'
+        counter_after: 1
+      units:
+        row_number_zero_based: 表行
+        row_start: 表元素
+        column: 行内表元素
+        flat_index: 从原表起点计的表元素
+        tmpbuf_index: 字节
+  - id: k02.sixth_column
+    source: case.k02.right_release
+    target: case.k02.sixth_digit
+    kind: model
+    condition: K02 call 6; input position 6 = 02; shift=(0,0)
+    value_expr: row_number_zero_based=2; row_start=4; column=0; flat_index=4; make=1; key=0x31
+    evidence_keys: [183.I183, 183.E06, 183.E07, 183.OM, 183.E11, 184.K, 184.KH, 184.Y183, 184.T]
+    correction:
+      given_input:
+        x_hex: '02'
+        input_position_1_based: 6
+      earlier_computation:
+        shift_l: 0
+        shift_r: 0
+        counter_before: 1
+      evaluated_now:
+        make: 1
+        row_start: 4
+        column: 0
+        loaded_hex: '31'
+      equivalent_math:
+        row_number_zero_based: 2
+        flat_index: 4
+      following_write:
+        tmpbuf_index: 1
+        tmpbuf_hex: '31'
+        counter_after: 2
+      units:
+        row_number_zero_based: 表行
+        row_start: 表元素
+        column: 行内表元素
+        flat_index: 从原表起点计的表元素
+        tmpbuf_index: 字节
+  - id: src.kbd.debug
+    source: tty184.kbd_debug
+    target: tty184.at
+    kind: source_call
+    condition: keycode_debug reaches L112
+    value_expr: length=strlen(buf); cell=(xpos,0); BLACK/GREEN
+    evidence_keys: [184.K, 184.LEN, 184.FMT, 184.P]
+  - id: src.kbd.parser
+    source: tty184.kbd_parser
+    target: tty184.at
+    kind: source_call
+    condition: keycode_parser loop, parsing returns
+    value_expr: length=1; cell=(0,32); BLACK/GREEN
+    evidence_keys: [184.K, 184.P]
+  - id: src.hpet.at
+    source: tty184.hpet
+    target: tty184.at
+    kind: source_call
+    condition: DEBUG_show_jiffies after do_timer(1)
+    value_expr: length=sizeof(buf)=20; cell=(36,0); BLACK/GREEN
+    evidence_keys: [184.HP, 184.INIT, 184.FMT, 184.P]
+  - id: src.lvt.at
+    source: tty184.lvt
+    target: tty184.at
+    kind: source_call
+    condition: after lvt_count++; lvt_count % SCALE == 0
+    value_expr: length=sizeof(buf)=30; cell=(60,0); BLACK/GREEN
+    evidence_keys: [184.LVT, 184.FMT, 184.P]
+  - id: src.entry
+    source: tty184.at
+    target: tty184.loop
+    kind: control
+    condition: function entry
+    value_expr: local count=line=0; LX,LY passed by value; SX,SY in Pos
+    evidence_keys: [184.T, 184.TTY, 184.P]
+  - id: src.seek_byte
+    source: tty184.loop
+    target: tty184.read
+    kind: read
+    condition: loop entered && line > 0 is false
+    value_expr: reads go to condition operands or byte argument
+    evidence_keys: [184.E01, 184.E03, 184.E04, 184.E06, 184.E08]
+  - id: src.continue_tab
+    source: tty184.loop
+    target: tty184.tab
+    kind: control
+    condition: loop entered && line > 0
+    value_expr: count--; goto Label_tab; zero new input reads
+    evidence_keys: [184.E01, 184.E02, 184.E07]
+  - id: src.select_lf
+    source: tty184.read
+    target: tty184.lf
+    kind: control
+    condition: byte == LF
+    value_expr: LY++; LX=0
+    evidence_keys: [184.E03]
+  - id: src.select_bs
+    source: tty184.read
+    target: tty184.bs
+    kind: control
+    condition: LF false; byte == BS
+    value_expr: LX--; unsigned LX < 0 false; nested LY < 0 unevaluated
+    evidence_keys: [184.E04, 184.T]
+  - id: src.select_tab
+    source: tty184.read
+    target: tty184.tab
+    kind: control
+    condition: LF and BS false; byte == TAB
+    value_expr: line = ((LX + 8) & ~7) - LX
+    evidence_keys: [184.E06]
+  - id: src.select_byte
+    source: tty184.read
+    target: tty184.byte
+    kind: control
+    condition: all three comparisons false
+    value_expr: one more buf[count] evaluation, interpreted as unsigned char
+    evidence_keys: [184.E08]
+  - id: src.bs_draw
+    source: tty184.bs
+    target: tty184.glyph
+    kind: source_call
+    condition: after unsigned BS decrement
+    value_expr: glyph=20; pixel x=SX*XCharSize; pixel y=LY*YCharSize; SY not used
+    evidence_keys: [184.E04, 184.E05]
+  - id: src.tab_draw
+    source: tty184.tab
+    target: tty184.glyph
+    kind: source_call
+    condition: Label_tab reached
+    value_expr: line--; glyph=20 x=LX*XCharSize y=LY*YCharSize; then LX++
+    evidence_keys: [184.E07]
+  - id: src.byte_draw
+    source: tty184.byte
+    target: tty184.glyph
+    kind: source_call
+    condition: ordinary byte arm reached
+    value_expr: glyph=(unsigned char)buf[count]; pixel x/y from LX/LY; then LX++
+    evidence_keys: [184.E08]
+  - id: math.index
+    source: tty184.glyph
+    target: tty184.index
+    kind: mathematical
+    condition: given tight row and valid unsigned int elements
+    value_expr: pixel_index=96*(16*cell_y+i)+8*cell_x+j; i in 0..15; j in 0..7
+    evidence_keys: [184.I184, 184.E11, 184.E12]
+  - id: src.mask
+    source: tty184.glyph
+    target: tty184.mask
+    kind: data
+    condition: font picked by unsigned char
+    value_expr: reset 0x100 per row; test 0x80..0x01; write FRcolor or BKcolor
+    evidence_keys: [184.T, 184.FD, 184.F, 184.E11, 184.E12]
+  - id: src.drawn
+    source: tty184.mask
+    target: tty184.bound
+    kind: control
+    condition: kputchar returns; branch-local LX++ where present
+    value_expr: postdraw adjustment
+    evidence_keys: [184.E05, 184.E07, 184.E08, 184.E09, 184.E10]
+  - id: src.nodraw_lf
+    source: tty184.lf
+    target: tty184.bound
+    kind: control
+    condition: newline branch finishes
+    value_expr: post-LF LX/LY to boundary checks
+    evidence_keys: [184.E03, 184.E09, 184.E10]
+  - id: src.wrap_x
+    source: tty184.bound
+    target: tty184.wrap_x
+    kind: state
+    condition: LX >= columns
+    value_expr: SY++; LX=0; LY and SX untouched
+    evidence_keys: [184.E09]
+  - id: src.wrap_y_after_x
+    source: tty184.wrap_x
+    target: tty184.wrap_y
+    kind: state
+    condition: LY >= rows after horizontal branch
+    value_expr: LY=0; SY is not the tested value
+    evidence_keys: [184.E09, 184.E10]
+  - id: src.wrap_y_only
+    source: tty184.bound
+    target: tty184.wrap_y
+    kind: state
+    condition: LX < columns && LY >= rows
+    value_expr: LY=0
+    evidence_keys: [184.E09, 184.E10]
+  - id: src.no_wrap
+    source: tty184.bound
+    target: tty184.tail
+    kind: control
+    condition: LX < columns && LY < rows
+    value_expr: no normalization writes
+    evidence_keys: [184.E09, 184.E10]
+  - id: src.after_x
+    source: tty184.wrap_x
+    target: tty184.tail
+    kind: control
+    condition: LY < rows
+    value_expr: no LY reset
+    evidence_keys: [184.E09, 184.E10]
+  - id: src.after_y
+    source: tty184.wrap_y
+    target: tty184.tail
+    kind: control
+    condition: LY reset completed
+    value_expr: continue to tail
+    evidence_keys: [184.T, 184.E10]
+  - id: src.tail
+    source: tty184.tail
+    target: tty184.loop
+    kind: control
+    condition: iteration completed
+    value_expr: count++
+    evidence_keys: [184.E01]
+  - id: src.exit
+    source: tty184.loop
+    target: tty184.return
+    kind: control
+    condition: count < length false and line zero
+    value_expr: fall through; no value
+    evidence_keys: [184.E01, 184.T]
+  - id: boundary.real
+    source: tty184.mask
+    target: tty184.real
+    kind: unknown
+    condition: actual invocation and geometry not provided
+    value_expr: runtime, mapping, pitch, and actual visibility need independent evidence
+    evidence_keys: [184.V, 184.H95, 184.H96]
+  - id: t01.empty
+    source: tty184.loop
+    target: case.t01.done
+    kind: model
+    condition: 'T01: count=0; length=0; line=0'
+    value_expr: zero reads, zero font calls, zero pixel writes; void
+    evidence_keys: [184.I184, 184.E01]
+  - id: t02.nul
+    source: tty184.byte
+    target: case.t02.nul
+    kind: model
+    condition: T02 iteration 3, input index 2 in explicit length
+    value_expr: glyph=00; cell=(3,1); origin=(24,16); all 128 background
+    evidence_keys: [184.I184, 184.E08, 184.F]
+  - id: t03.bs_square
+    source: tty184.bs
+    target: case.t03.bs
+    kind: model
+    condition: T03 iteration 1, before LX=6 LY=2 SX=2 SY=1
+    value_expr: LX=5 LY=2 SX=2 SY=1; draw space from SX=2,LY=2 at (2,2), pixel (16,32)
+    evidence_keys: [184.I184, 184.E04, 184.E05]
+  - id: t04.last_column
+    source: tty184.wrap_x
+    target: case.t04.wrap
+    kind: model
+    condition: T04 first A at cell (11,1); LX reaches 12
+    value_expr: LX:11->12->0; LY=1; SX=3; SY:2->3; next B uses LX=0,LY=1
+    evidence_keys: [184.I184, 184.E08, 184.E09, 184.E10]
+  - id: t05.first_space
+    source: tty184.tab
+    target: case.t05.first
+    kind: model
+    condition: T05 iteration 1; count=0 length=1; input 09
+    value_expr: line:0->6->5, count:0->1; paint (10,1)
+    evidence_keys: [184.I184, 184.E06, 184.E07]
+  - id: t05.follow_spaces
+    source: case.t05.first
+    target: case.t05.cont
+    kind: model
+    condition: T05 iterations 2..6 enter via line with count=length=1
+    value_expr: line:5->4->3->2->1->0; count 1->0->1 each time; (11,1) then (0..3,1); SY:0->1 when wrapping LX
+    evidence_keys: [184.I184, 184.E01, 184.E02, 184.E07, 184.E09]
+  - id: t05.finish
+    source: case.t05.cont
+    target: case.t05.done
+    kind: model
+    condition: after fifth continuation
+    value_expr: count=1 line=0; LX=4 LY=1 SX=2 SY=1; no more draws
+    evidence_keys: [184.I184, 184.E01]
+  - id: t06.last_row_lf
+    source: tty184.wrap_y
+    target: case.t06.lf
+    kind: model
+    condition: T06 LF advances LY from 3 to 4
+    value_expr: LX=0 LY=0 SX=8 SY=1; later A draws at (0,0)
+    evidence_keys: [184.I184, 184.E03, 184.E10]
+  - id: t07.repeated
+    source: tty184.glyph
+    target: case.t07.same_cell
+    kind: model
+    condition: T07 stable valid geometry; all three calls select the same (6,2)
+    value_expr: origin (48,32); glyph 41 -> 20 -> 31
+    evidence_keys: [184.I184, 184.E05, 184.E08, 184.F]
+  - id: t07.last_owner
+    source: case.t07.same_cell
+    target: case.t07.last
+    kind: model
+    condition: T07 three sequential calls write both colors
+    value_expr: 384 assignments, 128 different indices, last owner event 3; 19 FG and 109 BG there
+    evidence_keys: [184.I184, 184.E11, 184.E12, 184.F]
+  subgraphs:
+    r183_01:
+      node_ids: [kbd.key_guard, kbd.row, kbd.column, kbd.load, case.k02.left_release, case.k02.digit, case.k02.right_release,
+        case.k02.sixth_digit]
+      edge_ids: [k.guard_zero, k.row_column, k.column_value, k02.next_column, k02.sixth_column]
+    positioned_tty_184:
+      node_ids:
+      - tty184.kbd_debug
+      - tty184.kbd_parser
+      - tty184.hpet
+      - tty184.lvt
+      - tty184.at
+      - tty184.loop
+      - tty184.read
+      - tty184.lf
+      - tty184.bs
+      - tty184.tab
+      - tty184.byte
+      - tty184.glyph
+      - tty184.index
+      - tty184.mask
+      - tty184.bound
+      - tty184.wrap_x
+      - tty184.wrap_y
+      - tty184.tail
+      - tty184.return
+      - tty184.real
+      - case.t01.done
+      - case.t02.nul
+      - case.t03.bs
+      - case.t04.wrap
+      - case.t05.first
+      - case.t05.cont
+      - case.t05.done
+      - case.t06.lf
+      - case.t07.same_cell
+      - case.t07.last
+      edge_ids:
+      - src.kbd.debug
+      - src.kbd.parser
+      - src.hpet.at
+      - src.lvt.at
+      - src.entry
+      - src.seek_byte
+      - src.continue_tab
+      - src.select_lf
+      - src.select_bs
+      - src.select_tab
+      - src.select_byte
+      - src.bs_draw
+      - src.tab_draw
+      - src.byte_draw
+      - math.index
+      - src.mask
+      - src.drawn
+      - src.nodraw_lf
+      - src.wrap_x
+      - src.wrap_y_after_x
+      - src.wrap_y_only
+      - src.no_wrap
+      - src.after_x
+      - src.after_y
+      - src.tail
+      - src.exit
+      - boundary.real
+      - t01.empty
+      - t02.nul
+      - t03.bs_square
+      - t04.last_column
+      - t05.first_space
+      - t05.follow_spaces
+      - t05.finish
+      - t06.last_row_lf
+      - t07.repeated
+      - t07.last_owner
+bounded_exact_symbol_search:
+  time:
+    commit_short12: a039d9803ade
+    prefix: mykernel
+    non_tree_items: 933
+    files_with_exact_word: 5
+    match_paths_and_lines:
+    - [mykernel/arch/x86_64/kernel/hpet.c, 535]
+    - [mykernel/arch/x86_64/myos/LVT_timer.c, 39]
+    - [mykernel/arch/x86_64/myos/keyboard.c, 112]
+    - [mykernel/arch/x86_64/myos/keyboard.c, 139]
+    - [mykernel/drivers/char/myos_tty.c, 174]
+    - [mykernel/include/linux/device/tty.h, 532]
+  lead:
+    commit_short12: 3f423bc3a9b7
+    prefix: agent-workspace/lead/MYOS2-LEAD-002
+    non_tree_items: 789
+    files_with_exact_word: 1
+    match_paths_and_lines:
+    - [agent-workspace/lead/MYOS2-LEAD-002/133-user-console-registration-output-contract.md, 48]
+  exec:
+    commit_short12: e6afac9fce0a
+    prefix: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01
+    non_tree_items: 1258
+    files_with_exact_word: 2
+    match_paths_and_lines:
+    - [agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/core/fixtures/fx_jiffies.c, 16]
+    - [agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-irq-registration-dispatch-101/evidence.md, 691]
+stage_stop:
+  preprocessing: NOT_RUN
+  project_programs: NOT_RUN
+  project_scripts: NOT_RUN
+  compilation: NOT_RUN
+  link: NOT_RUN
+  Graphviz: NOT_RUN
+  device_io: NOT_RUN
+  vm: NOT_RUN
+  bare_metal: NOT_RUN
+  project_runtime: NOT_RUN
+  full_local_P9: NOT_RUN

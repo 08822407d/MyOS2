@@ -1,0 +1,901 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-INTEGER-ROUNDING-177
+record_type: kernel_integer_rounding_deferred_findings
+evidence_class: 固定历史裁定、逐项文档补录和源码模型未证边界
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-02'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+direct_master_short12: e8e60cd19540
+lead_release_short12: 1e1ef89a2ac8
+exec_parent_short12: bebc77514916
+phase: 2
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-37
+author_instance_id: 01a23612-48c1-77f3-b65f-7003f448af23
+author_agent_path: /root/author_177
+client_selected_effort: max
+publisher_designated: MYOS2-A-X14
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+backend_attestation: UNATTESTED
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/247-kernel-integer-rounding-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-WIDE-PRODUCT-SCALING-176-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-wide-product-scaling-176/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-wide-product-scaling-176/kernel-wide-product-scaling-paths.dot
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-wide-product-scaling-176/evidence.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-wide-product-scaling-176/deferred-findings.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/evidence.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/deferred-findings.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/deferred-findings.yaml
+- mykernel/drivers/rtc/lib.c
+- mykernel/include/linux/kernel/math.h
+- mykernel/include/linux/kernel/asm-generic/div64.h
+- mykernel/include/linux/kernel/math64.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+input_identities:
+- key: contract177
+  path: agent-workspace/lead/MYOS2-LEAD-002/247-kernel-integer-rounding-contract.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 1e1ef89a2ac8
+  blob_short12: b8299bdda6bf
+  read_lines:
+  - - 1
+    - 282
+- key: review176
+  path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-WIDE-PRODUCT-SCALING-176-review.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 1e1ef89a2ac8
+  blob_short12: faa7e197ef6c
+  read_lines:
+  - - 1
+    - 316
+- key: review175
+  path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: a2dbc69c5058
+  blob_short12: a4b8ad10abdf
+  read_lines:
+  - - 74
+    - 94
+  - - 226
+    - 228
+  - - 251
+    - 274
+  - - 280
+    - 306
+  - - 336
+    - 354
+- key: facts176
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-wide-product-scaling-176/facts-and-boundaries.yaml
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: bebc77514916
+  blob_short12: ee09154ccf62
+  read_lines:
+  - - 330
+    - 350
+  - - 727
+    - 774
+- key: dot176
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-wide-product-scaling-176/kernel-wide-product-scaling-paths.dot
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: bebc77514916
+  blob_short12: 5ca2d2d50424
+  read_lines:
+  - - 267
+    - 282
+  - - 681
+    - 690
+- key: evidence176
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-wide-product-scaling-176/evidence.md
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: bebc77514916
+  blob_short12: 75b999bf0d6e
+  read_lines:
+  - - 414
+    - 531
+  - - 533
+    - 559
+  - - 596
+    - 615
+- key: deferred176
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-wide-product-scaling-176/deferred-findings.yaml
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: bebc77514916
+  blob_short12: 77c1375c5c4a
+  read_lines:
+  - - 1
+    - 145
+  - - 340
+    - 511
+- key: evidence175
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/evidence.md
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: 3221fd6694e9
+  blob_short12: 795418c125bc
+  read_lines:
+  - - 232
+    - 256
+  - - 323
+    - 397
+  - - 399
+    - 408
+  - - 410
+    - 419
+  - - 433
+    - 459
+- key: deferred175
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/deferred-findings.yaml
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: 3221fd6694e9
+  blob_short12: a66a6c581707
+  read_lines:
+  - - 218
+    - 250
+  - - 526
+    - 562
+- key: deferred174
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/deferred-findings.yaml
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: b1399c949365
+  blob_short12: c81b9a45724b
+  read_lines:
+  - - 51
+    - 84
+- key: rtc
+  path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  read_lines:
+  - - 42
+    - 45
+  - - 48
+    - 54
+  - - 55
+    - 144
+- key: math_h
+  path: mykernel/include/linux/kernel/math.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: a83a89133d87
+  read_lines:
+  - - 5
+    - 6
+  - - 16
+    - 34
+  - - 48
+    - 97
+- key: div64_h
+  path: mykernel/include/linux/kernel/asm-generic/div64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 0bfc03b66e5f
+  read_lines:
+  - - 26
+    - 27
+  - - 30
+    - 50
+- key: math64_h
+  path: mykernel/include/linux/kernel/math64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 597ff38492e5
+  read_lines:
+  - - 5
+    - 7
+- key: types_h
+  path: mykernel/include/linux/kernel/types.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: ef531baa8317
+  read_lines:
+  - - 122
+    - 125
+- key: int_ll64_h
+  path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 101d49bbd30f
+  read_lines:
+  - - 11
+    - 11
+  - - 18
+    - 21
+- key: uapi_int_ll64_h
+  path: mykernel/include/uapi/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 14802a5ae5f4
+  read_lines:
+  - - 26
+    - 35
+status: final
+open_questions:
+- R176-01 和 R176-02 已提交定点补录，分别待第 177 批独立裁定。
+- 活动头、实际预处理选路、编译器诊断、ABI 和生成产物待证。
+- 范围为合同十个普通输入。题外实参和真实运行效果待证。
+supersedes:
+- key: evidence176
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-wide-product-scaling-176/evidence.md
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: bebc77514916
+  blob_short12: 75b999bf0d6e
+  read_lines:
+  - - 414
+    - 531
+  - - 533
+    - 559
+  - - 596
+    - 615
+  physical_lines:
+  - 596
+  - 615
+  scope: R176-01 补取两份原载体的逐边字段
+- key: deferred176
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-wide-product-scaling-176/deferred-findings.yaml
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: bebc77514916
+  blob_short12: 77c1375c5c4a
+  read_lines:
+  - - 1
+    - 145
+  - - 340
+    - 511
+  physical_lines:
+  - 50
+  - 63
+  scope: R176-02 补取 R173-01 的接受来源范围
+- key: deferred176
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-wide-product-scaling-176/deferred-findings.yaml
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: bebc77514916
+  blob_short12: 77c1375c5c4a
+  read_lines:
+  - - 1
+    - 145
+  - - 340
+    - 511
+  physical_lines:
+  - 118
+  - 129
+  scope: R176-02 补取 U175-02 两个历史引文窗
+prior_adoption:
+  source_ref:
+    object: review176
+    physical_lines:
+    - 59
+    - 87
+  reviewed_exec: bebc77514916
+  bounded_technical: PASS_BOUNDED_SOURCE_MODEL
+  formal: RETURN_DOCUMENTATION
+  independent_original_sha256_short12: 454de2fd7e12
+  author_P6: 13/13/0
+  review_recheck_P6: 13/13/0
+D00:
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-01
+  kind: 证据件补录
+  status: SUBMITTED_FOR_177_REVIEW
+  old_problem: 176 证据件记录了汇总与数值差量。逐边字段读回记录缺失。
+  new_carrier: evidence.md#r176-01
+  fixed_inputs:
+  - object: review176
+    physical_lines:
+    - 218
+    - 222
+  - object: facts176
+    physical_lines:
+    - 727
+    - 774
+  - object: dot176
+    physical_lines:
+    - 684
+    - 688
+  - object: evidence176
+    physical_lines:
+    - 596
+    - 615
+  actual_recheck: 从 YAML 和带引号的 DOT 分别提取 5/5 条，八项字段逐条比对。两种守卫和四个原秒数亦已分别复算。
+  remaining_scope: 此补录的合约验收由 177 独审逐项裁定。RTC 和工具链适用域仍见继承项。
+  blocks_static_work: false
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-02
+  kind: 来源账补录
+  status: SUBMITTED_FOR_177_REVIEW
+  old_problem: 176 待证件的 R173-01 来源少 L226–228，U175-02 的来源少旧 E14、E15 的文档范围。
+  new_carrier: 本件 inherited_closed_items[R173-01] 与 inherited_evidence_boundaries[U175-02].supporting_evidence
+  fixed_inputs:
+  - object: review176
+    physical_lines:
+    - 222
+    - 222
+  - object: deferred176
+    physical_lines:
+    - 50
+    - 63
+  - object: deferred176
+    physical_lines:
+    - 118
+    - 129
+  - object: deferred176
+    physical_lines:
+    - 360
+    - 369
+  - object: deferred176
+    physical_lines:
+    - 434
+    - 434
+  - object: deferred176
+    physical_lines:
+    - 456
+    - 471
+  - object: review175
+    physical_lines:
+    - 226
+    - 228
+  - object: evidence175
+    physical_lines:
+    - 399
+    - 408
+  - object: evidence175
+    physical_lines:
+    - 410
+    - 419
+  restored_ranges:
+  - object: review175
+    physical_lines:
+    - 226
+    - 228
+  - object: evidence175
+    physical_lines:
+    - 399
+    - 408
+  - object: evidence175
+    physical_lines:
+    - 410
+    - 419
+  retained_ranges:
+  - object: review175
+    physical_lines:
+    - 74
+    - 94
+  - object: review175
+    physical_lines:
+    - 251
+    - 274
+  - object: review175
+    physical_lines:
+    - 280
+    - 306
+  - object: review175
+    physical_lines:
+    - 336
+    - 354
+  - object: evidence175
+    physical_lines:
+    - 232
+    - 256
+  - object: evidence175
+    physical_lines:
+    - 323
+    - 397
+  - object: evidence175
+    physical_lines:
+    - 433
+    - 459
+  actual_recheck: R173-01 的条目在 L228。E14、E15 的标题、标签与原文行都回到固定 175 证据件，两段源引文与 time Git 原字节相同。U175-01 的同对象支持段保留。
+  remaining_scope: 等待 177 独审核取三段。继承裁定和六项运行边界沿各自历史证据适用。
+  blocks_static_work: false
+inherited_closed_items:
+- qualified_id: CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01
+  status: INHERITED_CLOSED
+  source_ref:
+    object: review175
+    physical_lines:
+    - 226
+    - 228
+  physical_line_roles:
+    226: R174-01 的旧闭合表项
+    227: inherited_closed_items 字段头
+    228: R173-01 已闭的继承表项
+  raw_lines_with_lf: '- R174-01
+
+    inherited_closed_items:
+
+    - R173-01
+
+    '
+  copied_from:
+    object: deferred176
+    physical_lines:
+    - 360
+    - 369
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::R174-01
+  status: CLOSED_BY_ADOPTED_175_REVIEW
+  source_ref:
+  - object: review175
+    physical_lines:
+    - 78
+    - 84
+  - object: review175
+    physical_lines:
+    - 251
+    - 274
+  copied_from:
+    object: deferred176
+    physical_lines:
+    - 370
+    - 381
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01
+  status: CLOSED_BY_ADOPTED_176_REVIEW
+  source_ref:
+  - object: review176
+    physical_lines:
+    - 79
+    - 87
+  - object: review176
+    physical_lines:
+    - 224
+    - 245
+  scope: 两条闰年值边的守卫与模四等零判别。
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02
+  status: CLOSED_BY_ADOPTED_176_REVIEW
+  source_ref:
+  - object: review176
+    physical_lines:
+    - 79
+    - 87
+  - object: review176
+    physical_lines:
+    - 244
+    - 247
+  scope: 年份布尔量沿无条件数值边作加数。
+inherited_evidence_boundaries:
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-01
+  kind: 证据缺口
+  status: needs_evidence
+  source_ref:
+    commit_short12: a039d9803ade
+    path: mykernel/include/linux/kernel/bcd.h
+    locators_174:
+    - E01
+    - E02
+    - O05
+    - O06
+  premises: 固定文本和 244 给定的普通类型、位宽与稳定值
+  unknown: 实际活动头、编译器常量探针选择、诊断、产物符号与链接行为
+  impact: 两候选与有界数值仍可从源码分别消费
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 获得单独授权且有可信固定工具链与产物证据
+  known: 174 的固定文本和给定普通值域支持分别消费两个候选转换。
+  inherited_from:
+    object: deferred176
+    physical_lines:
+    - 393
+    - 409
+  supporting_evidence:
+    namespace: MyOS2:174
+    inherited_material:
+    - object: deferred174
+      physical_lines:
+      - 51
+      - 67
+    - object: deferred175
+      physical_lines:
+      - 219
+      - 235
+    consumption_rule: 原 source_ref 中条目保持历史命名空间，源窗沿两份原件读取。
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-02
+  kind: 分析边界
+  status: needs_evidence
+  source_ref:
+    commit_short12: cdd563294349
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+    physical_lines:
+    - 55
+    - 61
+  premises: BCD 字节合法与值域只按本批模型判定；三个非法样例只供谓词
+  unknown: 实际 RTC 采样、模式、时间及日历字段有效性；越域与副作用输入行为
+  impact: BCD 数值结论不授权对设备或有副作用的实参外推
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另有授权与相应设备、调用场景或扩展域证据
+  known: 174 原件仅在其 BCD 模型内判定合法性，三条非法样例只消费谓词。
+  inherited_from:
+    object: deferred176
+    physical_lines:
+    - 410
+    - 424
+  supporting_evidence:
+    namespace: MyOS2:174
+    inherited_material:
+    - object: deferred174
+      physical_lines:
+      - 68
+      - 82
+    - object: deferred175
+      physical_lines:
+      - 236
+      - 250
+    consumption_rule: 原 source_ref 中条目保持历史命名空间，源窗沿两份原件读取。
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01
+  kind: 证据缺口
+  status: needs_evidence
+  source_ref:
+  - MyOS2:175:O01
+  - MyOS2:175:O02
+  - MyOS2:175:O05
+  - MyOS2:175:O07
+  - MyOS2:175:O08
+  - MyOS2:175:O09
+  - MyOS2:175:O10
+  - MyOS2:175:E01
+  - MyOS2:175:E02
+  premises: 245 的十个正常正秒、32 位 int 和 unsigned int、非负数学余数可写进模型。
+  observed: 调用方传 unsigned int *。被调形参为 s32 *（signed int *），返回 s64。
+  unknown: 编译器的诊断、接受状态、预处理的活动声明和生成代码。
+  impact: 十例数学字段可按给定余数核算。工具链与实际结果对象表现待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另有授权且取得可核的固定编译器、选项、诊断和产物。
+  known: 175 固定调用用 unsigned int *，对应形参 s32 *，有符号整日商的类型为 s64。模型按给定非负数学余数取值。
+  inherited_from:
+    object: deferred176
+    physical_lines:
+    - 436
+    - 455
+  supporting_evidence:
+    object: evidence175
+    historical_namespace: MyOS2:175
+    source_175_deferred:
+      object: deferred175
+      physical_lines:
+      - 527
+      - 546
+    locator_records:
+      MyOS2:175:O01:
+        object: evidence175
+        physical_lines:
+        - 437
+        - 437
+      MyOS2:175:O02:
+        object: evidence175
+        physical_lines:
+        - 438
+        - 438
+      MyOS2:175:O05:
+        object: evidence175
+        physical_lines:
+        - 441
+        - 441
+      MyOS2:175:O07:
+        object: evidence175
+        physical_lines:
+        - 443
+        - 443
+      MyOS2:175:O08:
+        object: evidence175
+        physical_lines:
+        - 444
+        - 444
+      MyOS2:175:O09:
+        object: evidence175
+        physical_lines:
+        - 445
+        - 445
+      MyOS2:175:O10:
+        object: evidence175
+        physical_lines:
+        - 446
+        - 446
+      MyOS2:175:E01:
+        object: evidence175
+        physical_lines:
+        - 232
+        - 242
+      MyOS2:175:E02:
+        object: evidence175
+        physical_lines:
+        - 244
+        - 256
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02
+  kind: 分析边界
+  status: needs_evidence
+  source_ref:
+  - MyOS2:175:O06
+  - MyOS2:175:O13
+  - MyOS2:175:E02
+  - MyOS2:175:E14
+  - MyOS2:175:E15
+  - MyOS2:175:O20
+  premises: 稳定正常值、普通输出对象、公历、日为 86400 秒、零偏移分解，值域仅限 T01–T10。
+  unknown: 负秒、全域年代映射、时区、设备采样和外部状态变化。
+  impact: 星期／时刻／日期／双方年内日只支持十例的源码模型。tm_isdst=0 是字段赋值。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应范围授权，并给出所涉输入、时区／设备状态或独立证据。
+  known: 175 的十个给定正秒按零偏移分解。rtc_time64_to_tm 写 0 到 tm_isdst，rtc_year_days 以其独立闰年函数选月前缀。
+  inherited_from:
+    object: deferred176
+    physical_lines:
+    - 456
+    - 471
+  supporting_evidence:
+    object: evidence175
+    historical_namespace: MyOS2:175
+    source_175_deferred:
+      object: deferred175
+      physical_lines:
+      - 547
+      - 562
+    locator_records:
+      MyOS2:175:O06:
+        object: evidence175
+        physical_lines:
+        - 442
+        - 442
+      MyOS2:175:O13:
+        object: evidence175
+        physical_lines:
+        - 449
+        - 449
+      MyOS2:175:E02:
+        object: evidence175
+        physical_lines:
+        - 244
+        - 256
+      MyOS2:175:E14:
+        object: evidence175
+        physical_lines:
+        - 399
+        - 408
+        heading_line: 399
+        marker_line: 405
+        verbatim_line: 407
+        source_ref:
+          object: rtc
+          physical_lines:
+          - 143
+          - 143
+        source_definition_lines:
+        - 55
+        - 144
+        symbol: rtc_time64_to_tm
+        raw_quote_with_lf: "\ttm->tm_isdst = 0;\n"
+        raw_quote_sha256_short12: e5af493b041e
+        historical_namespace: MyOS2:175
+        counts_for_177_P6: false
+      MyOS2:175:E15:
+        object: evidence175
+        physical_lines:
+        - 410
+        - 419
+        heading_line: 410
+        marker_line: 416
+        verbatim_line: 418
+        source_ref:
+          object: rtc
+          physical_lines:
+          - 44
+          - 44
+        source_definition_lines:
+        - 42
+        - 45
+        symbol: rtc_year_days
+        raw_quote_with_lf: "\treturn rtc_ydays[is_leap_year(year)][month] + day - 1;\n"
+        raw_quote_sha256_short12: 152675f05076
+        historical_namespace: MyOS2:175
+        counts_for_177_P6: false
+      MyOS2:175:O20:
+        object: evidence175
+        physical_lines:
+        - 456
+        - 456
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-01
+  kind: 证据缺口
+  status: needs_evidence
+  source_ref:
+  - MyOS2:176:O02
+  - MyOS2:176:O03
+  - MyOS2:176:O04
+  - MyOS2:176:O06
+  - MyOS2:176:O07
+  - MyOS2:176:O09
+  - MyOS2:176:O11
+  - MyOS2:176:O12b
+  - MyOS2:176:O13
+  - MyOS2:176:O14
+  premises: 固定定义及所需类型、GNU 语义与数值高低字对应的题设。
+  unknown: 当前工具链活动覆盖门／宏与预处理选路、实际 ABI 的联合体布局、接受、诊断和生成指令。
+  impact: 本批可按固定源码和有限算术消费；真实程序及布局性质需额外证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 获得相应授权及固定工具链、实际构建输入、布局和产物证据。
+  known: 176 固定文本及选定条件给出宽乘积两路和具名高低字条款，11 例经采纳的独审按有界模型复算。
+  inherited_from:
+    object: deferred176
+    physical_lines:
+    - 474
+    - 493
+  supporting_evidence:
+    object: evidence176
+    historical_namespace: MyOS2:176
+    locator_records:
+      MyOS2:176:O02:
+        object: evidence176
+        physical_lines:
+        - 540
+        - 540
+      MyOS2:176:O03:
+        object: evidence176
+        physical_lines:
+        - 541
+        - 541
+      MyOS2:176:O04:
+        object: evidence176
+        physical_lines:
+        - 542
+        - 542
+      MyOS2:176:O06:
+        object: evidence176
+        physical_lines:
+        - 544
+        - 544
+      MyOS2:176:O07:
+        object: evidence176
+        physical_lines:
+        - 545
+        - 545
+      MyOS2:176:O09:
+        object: evidence176
+        physical_lines:
+        - 547
+        - 547
+      MyOS2:176:O11:
+        object: evidence176
+        physical_lines:
+        - 549
+        - 549
+      MyOS2:176:O12b:
+        object: evidence176
+        physical_lines:
+        - 551
+        - 551
+      MyOS2:176:O13:
+        object: evidence176
+        physical_lines:
+        - 552
+        - 552
+      MyOS2:176:O14:
+        object: evidence176
+        physical_lines:
+        - 553
+        - 553
+    adopted_review:
+      object: review176
+      physical_lines:
+      - 249
+      - 277
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-02
+  kind: 分析边界
+  status: needs_evidence
+  source_ref:
+  - MyOS2:176:E05
+  - MyOS2:176:E07
+  - MyOS2:176:E09
+  - MyOS2:176:E11
+  - MyOS2:176:E13
+  premises: 11 个稳定算例，位移 0–127。B 的幅值与缩放结果可由非负 s64 表示；C 正除数且最终商可表示。
+  unknown: 题外位移、s64 最小值、过宽商、零除数及带副作用实参；设备或外界状态无观察。
+  impact: 数值表的结论限于合同样例和明确前提。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获题外输入或运行研究授权，并提供确切调用、输入范围及相应的工具链或设备证据。
+  known: 176 独审的 11 例在各自前提内相合，分别覆盖位移、符号恢复和两步商余。
+  inherited_from:
+    object: deferred176
+    physical_lines:
+    - 494
+    - 508
+  supporting_evidence:
+    object: evidence176
+    historical_namespace: MyOS2:176
+    locator_records:
+      MyOS2:176:E05:
+        object: evidence176
+        physical_lines:
+        - 416
+        - 416
+      MyOS2:176:E07:
+        object: evidence176
+        physical_lines:
+        - 443
+        - 443
+      MyOS2:176:E09:
+        object: evidence176
+        physical_lines:
+        - 468
+        - 468
+      MyOS2:176:E11:
+        object: evidence176
+        physical_lines:
+        - 495
+        - 495
+      MyOS2:176:E13:
+        object: evidence176
+        physical_lines:
+        - 519
+        - 519
+    adopted_review:
+      object: review176
+      physical_lines:
+      - 249
+      - 277
+evidence_boundaries:
+- qualified_id: CORE-KERNEL-INTEGER-ROUNDING-177::U177-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 固定宏和类型文本，题设 int、unsigned int 32 位，unsigned long long 为无符号 64 位。使用题设 GNU 语义。
+  source_ref:
+  - object: math64_h
+    physical_lines:
+    - 5
+    - 7
+  - object: math_h
+    physical_lines:
+    - 79
+    - 97
+  - object: div64_h
+    physical_lines:
+    - 44
+    - 50
+  - object: types_h
+    physical_lines:
+    - 122
+    - 125
+  - object: int_ll64_h
+    physical_lines:
+    - 18
+    - 21
+  - object: uapi_int_ll64_h
+    physical_lines:
+    - 26
+    - 35
+  known: 固定文本足以追类型链、三项短路条件和通用 do_div 的两条输出。
+  unknown: 各构建实际活动宏、头文件选路、真实编译诊断、ABI、机器指令及生成产物。
+  impact: 可按固定源码和给定十例理解返回值。工具链性质或真实输出需单独证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应授权，取得固定编译器、目标、活动选项和可核对的产物。
+- qualified_id: CORE-KERNEL-INTEGER-ROUNDING-177::U177-02
+  kind: 分析边界
+  status: needs_evidence
+  premises: 十个稳定普通输入，中间计算可表示。A 正步长，B 的混合有符号实参非负，C 正 32 位除数。
+  source_ref:
+  - object: contract177
+    physical_lines:
+    - 207
+    - 234
+  - object: math_h
+    physical_lines:
+    - 73
+    - 97
+  - object: div64_h
+    physical_lines:
+    - 30
+    - 50
+  known: A、B、C 的给定中间值和结果可按整数恒等式重算。
+  unknown: 负数倍数域、零步长或除数、溢出、不同混合符号、窄类型提升、非 32 位除数及带副作用调用的题外行为。真实运行和设备效果待证。
+  impact: 输出支持本合同值域。扩大调用范围需给出相应类型、调用点、中间量容量和证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获明确题外范围或运行授权，并有精确输入、调用场景及相应工具链或设备证据。
+full_local_P9: NOT_RUN
+runtime: NOT_RUN
+owner_decisions_requested_now: []

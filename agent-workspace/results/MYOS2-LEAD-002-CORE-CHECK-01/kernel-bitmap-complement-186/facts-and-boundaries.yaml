@@ -1,0 +1,4279 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-BITMAP-COMPLEMENT-186
+record_type: word_and_bitset_results_and_graph
+evidence_class: 固定源码、已发表原件、题给普通值的双路演算及冻结成品复读
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-46
+author_task_id: 01a2699f-4b9a-7160-97bd-4e844db6f53a
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: 01a22f30-ddbe-7641-aeca-413102bb53f7
+publication_status_at_freeze: PENDING
+actual_G04: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+exec_parent_short12: 3e453ef865ee
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/256-kernel-bitmap-complement-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ERRNO-NAME-LOOKUP-185-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-12-12-errno185-reviewed-bitmap186.md
+- mykernel/include/linux/lib/bitmap.h
+- mykernel/lib/bitmap.c
+- mykernel/include/linux/kernel/asm-generic/bitsperlong.h
+- mykernel/include/linux/kernel/bitops.h
+- mykernel/include/uapi/linux/const.h
+- mykernel/include/linux/kernel/bits.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/lib/printf/vsprintf.c
+- mykernel/arch/x86_64/insns/bitops_arch.h
+- mykernel/include/linux/kernel/const.h
+- mykernel/include/uapi/linux/kernel.h
+- mykernel/scripts/options_flags.cmake
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/MANIFEST.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/kernel-errno-name-lookup.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/kernel-errno-name-lookup-paths.dot
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/evidence.md
+- agent-workspace/lead/MYOS2-LEAD-002/228-kernel-scanf-nonnumeric-conversion-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163-review.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-scanf-nonnumeric-conversion-163/kernel-scanf-nonnumeric-conversion.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-scanf-nonnumeric-conversion-163/evidence.md
+input_identities:
+  I186:
+    path: agent-workspace/lead/MYOS2-LEAD-002/256-kernel-bitmap-complement-contract.md
+    commit_short12: 8a9405be31cf
+    blob_short12: 790d14586500
+    sha256_short12: 26d0f35d4d14
+    bytes: 40909
+    physical_lines: 349
+    use_lines:
+    - - 4
+      - 4
+    - - 237
+      - 349
+    use: 实际发布合同的题给输入、原窗口和验收条款。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 4
+        value: CORE-KERNEL-BITMAP-COMPLEMENT-186
+      record_type:
+        line: 5
+        value: bounded_source_model_successor_contract
+      authored_by:
+        line: 8
+        value: MYOS2-LEAD-002-CODEX-DESIGN-186
+  A185:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ERRNO-NAME-LOOKUP-185-review.md
+    commit_short12: 8a9405be31cf
+    blob_short12: acac50c0ae36
+    sha256_short12: d9548bce1d82
+    bytes: 26236
+    physical_lines: 278
+    use_lines:
+    - - 28
+      - 28
+    - - 42
+      - 47
+    - - 58
+      - 69
+    - - 75
+      - 102
+    - - 204
+      - 238
+    - - 258
+      - 278
+    use: 核本轮实际发表的采纳、原件入口、两项旧判闭和 R185-01 开放。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        line: 4
+        value: adopted_independent_review
+      followup_id:
+        line: 28
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      independent_review_by:
+        line: 55
+        value: MYOS2-LEAD-002-CODEX-REVIEW-185
+  C185:
+    path: agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-12-12-errno185-reviewed-bitmap186.md
+    commit_short12: 8a9405be31cf
+    blob_short12: 75e72cb0c14c
+    sha256_short12: 83dbfc427f05
+    bytes: 7100
+    physical_lines: 133
+    use_lines:
+    - - 28
+      - 28
+    - - 59
+      - 80
+    - - 84
+      - 133
+    use: 核同轮检查点所载作者回读、发令与当时的讨论边界。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        line: 4
+        value: publication_checkpoint
+      followup_id:
+        line: 30
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      independent_review_by:
+        line: 57
+        value: MYOS2-LEAD-002-CODEX-REVIEW-185
+  H:
+    path: mykernel/include/linux/lib/bitmap.h
+    commit_short12: a039d9803ade
+    blob_short12: 1a6df8f6c9e4
+    sha256_short12: d4436783adab
+    bytes: 24516
+    physical_lines: 604
+    use_lines:
+    - - 5
+      - 12
+    - - 144
+      - 145
+    - - 237
+      - 239
+    - - 352
+      - 359
+    use: 核包装定义、两种整字赋值路径、注释中的末字掩码和声明。
+  B:
+    path: mykernel/lib/bitmap.c
+    commit_short12: a039d9803ade
+    blob_short12: c702f5858fa5
+    sha256_short12: f840a412b885
+    bytes: 51447
+    physical_lines: 1550
+    use_lines:
+    - - 7
+      - 22
+    - - 24
+      - 39
+    - - 83
+      - 89
+    use: 核辅助定义、升序读取与整字赋值、导出及注释范围。
+  K:
+    path: mykernel/include/linux/kernel/asm-generic/bitsperlong.h
+    commit_short12: a039d9803ade
+    blob_short12: 56f71a53ad49
+    sha256_short12: f52d1af17721
+    bytes: 1172
+    physical_lines: 33
+    use_lines:
+    - - 5
+      - 7
+    - - 21
+      - 31
+    - - 30
+      - 31
+    use: 核 64 位边界和常量性、上界、正数的短路。
+  O:
+    path: mykernel/include/linux/kernel/bitops.h
+    commit_short12: a039d9803ade
+    blob_short12: 4b867c99cee0
+    sha256_short12: 32c38d217ce8
+    bytes: 8259
+    physical_lines: 314
+    use_lines:
+    - - 5
+      - 6
+    - - 15
+      - 16
+    - - 21
+      - 21
+    use: 核 sizeof 乘积、按字上取整和 include 路径。
+  U:
+    path: mykernel/include/uapi/linux/const.h
+    commit_short12: a039d9803ade
+    blob_short12: d8bcaf7e3151
+    sha256_short12: 1865860ade90
+    bytes: 1091
+    physical_lines: 39
+    use_lines:
+    - - 30
+      - 33
+    use: 核向上取整展开中的加、减、除。
+  P:
+    path: mykernel/include/linux/kernel/bits.h
+    commit_short12: a039d9803ade
+    blob_short12: cd48aca4a178
+    sha256_short12: 789a0156b9f9
+    bytes: 1706
+    physical_lines: 53
+    use_lines:
+    - - 5
+      - 13
+    use: 核 8 位字节和位号所在字。
+  T:
+    path: mykernel/include/linux/kernel/types.h
+    commit_short12: a039d9803ade
+    blob_short12: ef531baa8317
+    sha256_short12: 455ddf978d1c
+    bytes: 6524
+    physical_lines: 241
+    use_lines:
+    - - 12
+      - 19
+    - - 26
+      - 27
+    use: 核声明宏使用 unsigned long 数组与长度。
+  C:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    sha256_short12: 606edffe22ef
+    bytes: 92585
+    physical_lines: 3612
+    use_lines:
+    - - 3322
+      - 3327
+    - - 3457
+      - 3469
+    - - 3471
+      - 3492
+    use: 核 vsscanf 集合准备、负集合支路与后续调用边界。
+  A:
+    path: mykernel/arch/x86_64/insns/bitops_arch.h
+    commit_short12: a039d9803ade
+    blob_short12: 87ae81db82d1
+    sha256_short12: 40b7d0f4a43e
+    bytes: 12416
+    physical_lines: 492
+    use_lines:
+    - - 14
+      - 26
+    - - 35
+      - 35
+    - - 53
+      - 65
+    - - 108
+      - 108
+    - - 110
+      - 110
+    - - 313
+      - 322
+    use: 核 DEBUG 分支、位操作别名、候选定义及机器层待证。
+  CH:
+    path: mykernel/include/linux/kernel/const.h
+    commit_short12: a039d9803ade
+    blob_short12: 814d13b85528
+    sha256_short12: 0c0dc303a105
+    bytes: 469
+    physical_lines: 17
+    use_lines:
+    - - 1
+      - 5
+    use: 核 linux/kernel/const.h 到 UAPI const.h 的路径。
+  UH:
+    path: mykernel/include/uapi/linux/kernel.h
+    commit_short12: a039d9803ade
+    blob_short12: 7f15a2e29baf
+    sha256_short12: 15c46b081067
+    bytes: 227
+    physical_lines: 8
+    use_lines:
+    - - 3
+      - 8
+    use: 核 uapi/linux/kernel.h 中通往 const.h 的 include。
+  F:
+    path: mykernel/scripts/options_flags.cmake
+    commit_short12: a039d9803ade
+    blob_short12: 6019436417ad
+    sha256_short12: 67d64e8ae02f
+    bytes: 2658
+    physical_lines: 85
+    use_lines:
+    - - 7
+      - 10
+    - - 16
+      - 23
+    - - 38
+      - 51
+    - - 57
+      - 75
+    use: 核固定配置文字与 time flags 金丝雀。
+  M185:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/MANIFEST.md
+    commit_short12: 3e453ef865ee
+    blob_short12: 2cff7ad450b3
+    sha256_short12: 94128674cc5c
+    bytes: 36734
+    physical_lines: 1211
+    use_lines:
+    - - 4
+      - 4
+    - - 1200
+      - 1211
+    use: 核发表六件的路径、Blob、字节和原工单身份。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 4
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        line: 5
+        value: errno_name_lookup_author_manifest
+      authored_by:
+        line: 9
+        value: MYOS2-LEAD-002-CODEX-EXEC-45
+  B185:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/kernel-errno-name-lookup.md
+    commit_short12: 3e453ef865ee
+    blob_short12: 342949f418a7
+    sha256_short12: 2a922aecd6c1
+    bytes: 23917
+    physical_lines: 572
+    use_lines:
+    - - 4
+      - 4
+    - - 506
+      - 514
+    - - 516
+      - 531
+    - - 539
+      - 544
+    - - 550
+      - 566
+    use: 回读七案、三笔、两表及十三项，并恢复实际消费端点。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 4
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        line: 5
+        value: maintainer_source_report
+      authored_by:
+        line: 9
+        value: MYOS2-LEAD-002-CODEX-EXEC-45
+  Y185:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/facts-and-boundaries.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: f2acca16726a
+    sha256_short12: b20148754341
+    bytes: 110185
+    physical_lines: 4414
+    use_lines:
+    - - 3
+      - 3
+    - - 640
+      - 654
+    - - 655
+      - 697
+    - - 1333
+      - 1466
+    - - 3115
+      - 3734
+    - - 3880
+      - 3940
+    use: 回读七案事实数据、错误码表以及 t07.last_owner 事实边。
+    original_identity:
+      task_id:
+        line: 1
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 2
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 3
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        line: 4
+        value: source_model_facts_and_graph
+      authored_by:
+        line: 8
+        value: MYOS2-LEAD-002-CODEX-EXEC-45
+  G185:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/kernel-errno-name-lookup-paths.dot
+    commit_short12: 3e453ef865ee
+    blob_short12: '934038238562'
+    sha256_short12: c1cc61b7d54a
+    bytes: 25597
+    physical_lines: 528
+    use_lines:
+    - - 5
+      - 5
+    - - 473
+      - 477
+    use: 回读 t07.last_owner 的独立 DOT 边。
+    original_identity:
+      task_id:
+        line: 3
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 4
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 5
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        line: 6
+        value: two_independent_dot_graph_sections
+      authored_by:
+        line: 10
+        value: MYOS2-LEAD-002-CODEX-EXEC-45
+  D185:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+    commit_short12: 3e453ef865ee
+    blob_short12: b0868cf01fcd
+    sha256_short12: ac18921c7d91
+    bytes: 62106
+    physical_lines: 1921
+    use_lines:
+    - - 3
+      - 3
+    - - 637
+      - 663
+    - - 737
+      - 751
+    - - 752
+      - 1235
+    - - 1236
+      - 1865
+    - - 1866
+      - 1921
+    use: 回读两个旧自检消费位置及历史判闭、27 项待证原记录。
+    original_identity:
+      task_id:
+        line: 1
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 2
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 3
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        line: 4
+        value: deferred_findings_and_independent_closure_conditions
+      authored_by:
+        line: 8
+        value: MYOS2-LEAD-002-CODEX-EXEC-45
+  E185:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/evidence.md
+    commit_short12: 3e453ef865ee
+    blob_short12: c0ff9ca7c722
+    sha256_short12: f7e03abc5ef4
+    bytes: 34307
+    physical_lines: 1051
+    use_lines:
+    - - 4
+      - 4
+    - - 612
+      - 667
+    - - 704
+      - 714
+    - - 718
+      - 746
+    - - 747
+      - 756
+    - - 777
+      - 862
+    - - 864
+      - 951
+    use: 回读证据的真实消费位置、逐项读数及冻结图摘录。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      followup_id:
+        line: 4
+        value: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+      record_type:
+        line: 5
+        value: fixed_windows_and_final_artifact_readback
+      authored_by:
+        line: 9
+        value: MYOS2-LEAD-002-CODEX-EXEC-45
+  I163:
+    path: agent-workspace/lead/MYOS2-LEAD-002/228-kernel-scanf-nonnumeric-conversion-contract.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 6ee9d58b1407
+    sha256_short12: 61078cc4486a
+    bytes: 22780
+    physical_lines: 182
+    use_lines:
+    - - 26
+      - 26
+    - - 68
+      - 73
+    - - 85
+      - 89
+    use: 核早先的扫描集合题范围和四个 64 位字的题给前提。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        line: 24
+        value: bounded_execution_contract
+      followup_id:
+        line: 26
+        value: CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163
+  A163:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163-review.md
+    commit_short12: ac29315d3aa9
+    blob_short12: 5910bfd6a9d6
+    sha256_short12: 33ef068cae7b
+    bytes: 14167
+    physical_lines: 116
+    use_lines:
+    - - 25
+      - 31
+    - - 65
+      - 85
+    - - 102
+      - 102
+    use: 核早先裁定的身份、证据界限和集合前提。
+    original_identity:
+      task_id:
+        line: 2
+        value: MYOS2-LEAD-002-CORE-CHECK-01
+      track_id:
+        line: 3
+        value: MYOS2-LEAD-002
+      record_type:
+        line: 24
+        value: independent_mainline_review
+      reviewed_followup_id:
+        line: 25
+        value: CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163
+  B163:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-scanf-nonnumeric-conversion-163/kernel-scanf-nonnumeric-conversion.md
+    commit_short12: 3e453ef865ee
+    blob_short12: 633727e30181
+    sha256_short12: d593b24fb7e8
+    bytes: 3422
+    physical_lines: 34
+    use_lines:
+    - - 1
+      - 3
+    - - 13
+      - 15
+    use: 按旧案题名定位范围及原先未展开的位图数学前提。
+    original_identity:
+      line: 1
+      value: '# 163 内核vsscanf非数值转换'
+  E163:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-scanf-nonnumeric-conversion-163/evidence.md
+    commit_short12: 3e453ef865ee
+    blob_short12: 4816a9dbcbda
+    sha256_short12: 0b82e46c5a74
+    bytes: 21728
+    physical_lines: 581
+    use_lines:
+    - - 1
+      - 3
+    - - 312
+      - 331
+    - - 485
+      - 511
+    - - 581
+      - 581
+    use: 回读既有否定集合调用、声明宏和数学叶子边界。
+    original_identity:
+      line: 1
+      value: '# 163新正式证据'
+status: final
+open_questions:
+- CORE-KERNEL-ERRNO-NAME-LOOKUP-185::R185-01 已补正三处，待独立判闭。
+- 真实活动翻译、常量传播、编译及链接、调用和位操作实现及运转结果待证。
+- 继承的 27 项技术待证沿用历史范围与重开条件。
+premises:
+  source_architecture: x86_64（合同题设）
+  byte_bits: 8
+  sizeof_long: 8
+  unsigned_long_bits: 64
+  size_t_bits: 64
+  unsigned_int_bits: 32
+  bit_index: word = b div 64, bit in word = b mod 64
+  object_assumptions: 普通、对齐、合法且足长的无符号对象。各案重新设值，别名时起点相同。
+  concurrency_and_argument_assumptions: 无并发、无外部写者、无副作用实参。
+  K_assumption: 在 small_const_nbits 展开式中直接给定 __builtin_constant_p(nbits) 的返回值。
+  operation_count: 按源码整字读/赋值记账。B08 调用者清位请求单列。
+  initial_words:
+    S:
+    - '8000000000000001'
+    - 0123456789abcdef
+    - aaaaaaaaaaaaaaaa
+    - 7ffffffffffffffe
+    Z:
+    - '1111111111111111'
+    - '2222222222222222'
+    - '3333333333333333'
+    - '4444444444444444'
+  observation_initial_words:
+  - cafe000000000001
+  - cafe000000000002
+historical_163_search:
+  paths:
+  - commit: ac29315d3aa9
+    root: agent-workspace/lead/MYOS2-LEAD-002
+    markdown_files: 791
+  - commit: 3e453ef865ee
+    root: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01
+    markdown_files: 569
+  identifiers:
+  - bitmap_complement
+  - __bitmap_complement
+  - small_const_nbits
+  - BITS_TO_LONGS
+  matching_lines:
+    agent-workspace/lead/MYOS2-LEAD-002/228-kernel-scanf-nonnumeric-conversion-contract.md:
+    - 69
+    - 70
+    - 71
+    agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163-review.md:
+    - 102
+    agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-scanf-nonnumeric-conversion-163/evidence.md:
+    - 317
+    - 489
+    - 505
+    - 507
+    - 581
+R185_01:
+  status: OPEN / 已补正，待独审
+  parts:
+    R185-01.1:
+      consumer:
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/evidence.md
+        commit_short12: 3e453ef865ee
+        blob_short12: c0ff9ca7c722
+        sha256_short12: f7e03abc5ef4
+        bytes: 34307
+        followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+        identity_line: 4
+        physical_lines:
+        - - 704
+          - 714
+        - - 718
+          - 746
+      input:
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/kernel-errno-name-lookup.md
+        commit_short12: 3e453ef865ee
+        blob_short12: 342949f418a7
+        sha256_short12: 2a922aecd6c1
+        bytes: 23917
+        followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+        identity_line: 4
+        physical_lines:
+        - - 508
+          - 514
+        - - 539
+          - 544
+        - - 550
+          - 566
+      actual_use: 证据件取主表七案末色与累计写／去重、两张表长度、13 次查询和由查询逐行合计的类别。
+      status: OPEN / 已补正，待独审
+      required_location: evidence.md
+    R185-01.2:
+      consumer:
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+        commit_short12: 3e453ef865ee
+        blob_short12: b0868cf01fcd
+        sha256_short12: ac18921c7d91
+        bytes: 62106
+        followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+        identity_line: 3
+        physical_lines:
+        - - 656
+          - 656
+        - - 660
+          - 660
+        - - 748
+          - 748
+        - - 750
+          - 750
+      input:
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/kernel-errno-name-lookup.md
+        commit_short12: 3e453ef865ee
+        blob_short12: 342949f418a7
+        sha256_short12: 2a922aecd6c1
+        bytes: 23917
+        followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+        identity_line: 4
+        physical_lines:
+        - - 508
+          - 514
+        - - 516
+          - 531
+      actual_use: 延期件第一次自检取七案末色，第二次取 T07 三笔、累计／去重／末写事件和两位置写入序列。
+      status: OPEN / 已补正，待独审
+      required_location: deferred-findings.yaml
+    R185-01.3:
+      consumer:
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/deferred-findings.yaml
+        commit_short12: 3e453ef865ee
+        blob_short12: b0868cf01fcd
+        sha256_short12: ac18921c7d91
+        bytes: 62106
+        followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+        identity_line: 3
+        physical_lines:
+        - - 659
+          - 660
+        - - 749
+          - 750
+      input:
+        path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-errno-name-lookup-185/evidence.md
+        commit_short12: 3e453ef865ee
+        blob_short12: c0ff9ca7c722
+        sha256_short12: f7e03abc5ef4
+        bytes: 34307
+        followup_id: CORE-KERNEL-ERRNO-NAME-LOOKUP-185
+        identity_line: 4
+        physical_lines:
+        - - 704
+          - 714
+        - - 747
+          - 756
+        - - 777
+          - 862
+        - - 864
+          - 951
+      actual_use: 延期件第一次取七例复核摘录，第二次取两图的版本与各自物理行和两段边字段摘录。
+      status: OPEN / 已补正，待独审
+      required_location: deferred-findings.yaml
+cases:
+  B01:
+    given:
+      nbits: 0
+      K: 1
+      alias: false
+      contract_line: 284
+      source_initial_words:
+      - '8000000000000001'
+      - 0123456789abcdef
+      - aaaaaaaaaaaaaaaa
+      - 7ffffffffffffffe
+      destination_initial_words:
+      - '1111111111111111'
+      - '2222222222222222'
+      - '3333333333333333'
+      - '4444444444444444'
+      same_start: false
+      object_names:
+      - S
+      - Z
+    A:
+      gates:
+        K: 1
+        nbits_le_64: true
+        nbits_gt_zero: false
+        direct_predicate: false
+      branch: helper
+      lim: 0
+      final_k: 0
+      loop_comparisons:
+      - k: 0
+        less_than_lim: false
+      ceil_arithmetic:
+        formula: (bits + sizeof(long) * BITS_PER_BYTE - 1) / (sizeof(long) * BITS_PER_BYTE)
+        parameter_unsigned_int_value: 0
+        sizeof_long_size_t: 8
+        denominator_size_t: 64
+        widened_bits_size_t: 0
+        added_size_t: 64
+        decremented_size_t: 63
+        quotient_size_t: 0
+        arithmetic_remainder_for_explanation: 63
+        lim_unsigned_int: 0
+        k_unsigned_int_initial: 0
+      word_operations: []
+      common_projection:
+        source_after:
+        - '8000000000000001'
+        - 0123456789abcdef
+        - aaaaaaaaaaaaaaaa
+        - 7ffffffffffffffe
+        destination_after:
+        - '1111111111111111'
+        - '2222222222222222'
+        - '3333333333333333'
+        - '4444444444444444'
+        read_word_indices: []
+        write_word_indices: []
+        source_word_reads: 0
+        destination_word_assignments: 0
+        logical_bits: 0
+        written_word_bits: 0
+        written_tail_bits: 0
+        observations:
+          S:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+          Z:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    B:
+      logical_domain:
+        first: 0
+        stop_exclusive: 0
+      written_word_set: []
+      written_tail_indices: []
+      final_one_indices:
+      - 0
+      - 4
+      - 8
+      - 12
+      - 16
+      - 20
+      - 24
+      - 28
+      - 32
+      - 36
+      - 40
+      - 44
+      - 48
+      - 52
+      - 56
+      - 60
+      - 65
+      - 69
+      - 73
+      - 77
+      - 81
+      - 85
+      - 89
+      - 93
+      - 97
+      - 101
+      - 105
+      - 109
+      - 113
+      - 117
+      - 121
+      - 125
+      - 128
+      - 129
+      - 132
+      - 133
+      - 136
+      - 137
+      - 140
+      - 141
+      - 144
+      - 145
+      - 148
+      - 149
+      - 152
+      - 153
+      - 156
+      - 157
+      - 160
+      - 161
+      - 164
+      - 165
+      - 168
+      - 169
+      - 172
+      - 173
+      - 176
+      - 177
+      - 180
+      - 181
+      - 184
+      - 185
+      - 188
+      - 189
+      - 194
+      - 198
+      - 202
+      - 206
+      - 210
+      - 214
+      - 218
+      - 222
+      - 226
+      - 230
+      - 234
+      - 238
+      - 242
+      - 246
+      - 250
+      - 254
+      common_projection:
+        source_after:
+        - '8000000000000001'
+        - 0123456789abcdef
+        - aaaaaaaaaaaaaaaa
+        - 7ffffffffffffffe
+        destination_after:
+        - '1111111111111111'
+        - '2222222222222222'
+        - '3333333333333333'
+        - '4444444444444444'
+        read_word_indices: []
+        write_word_indices: []
+        source_word_reads: 0
+        destination_word_assignments: 0
+        logical_bits: 0
+        written_word_bits: 0
+        written_tail_bits: 0
+        observations:
+          S:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+          Z:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    compare_fields:
+    - source_after
+    - destination_after
+    - read_word_indices
+    - write_word_indices
+    - source_word_reads
+    - destination_word_assignments
+    - logical_bits
+    - written_word_bits
+    - written_tail_bits
+    - observations
+    - return_contract
+    - scalar_return_value
+    differences: 0
+    boundary_witnesses: {}
+  B02:
+    given:
+      nbits: 1
+      K: 1
+      alias: false
+      contract_line: 285
+      source_initial_words:
+      - '8000000000000001'
+      - 0123456789abcdef
+      - aaaaaaaaaaaaaaaa
+      - 7ffffffffffffffe
+      destination_initial_words:
+      - '1111111111111111'
+      - '2222222222222222'
+      - '3333333333333333'
+      - '4444444444444444'
+      same_start: false
+      object_names:
+      - S
+      - Z
+    A:
+      gates:
+        K: 1
+        nbits_le_64: true
+        nbits_gt_zero: true
+        direct_predicate: true
+      branch: direct
+      lim: NOT_EVALUATED
+      final_k: NOT_EVALUATED
+      loop_comparisons: NOT_EVALUATED
+      ceil_arithmetic: NOT_EVALUATED
+      word_operations:
+      - k: NOT_EVALUATED
+        source_index: 0
+        source_old: '8000000000000001'
+        complement: 7ffffffffffffffe
+        destination_index: 0
+      common_projection:
+        source_after:
+        - '8000000000000001'
+        - 0123456789abcdef
+        - aaaaaaaaaaaaaaaa
+        - 7ffffffffffffffe
+        destination_after:
+        - 7ffffffffffffffe
+        - '2222222222222222'
+        - '3333333333333333'
+        - '4444444444444444'
+        read_word_indices:
+        - 0
+        write_word_indices:
+        - 0
+        source_word_reads: 1
+        destination_word_assignments: 1
+        logical_bits: 1
+        written_word_bits: 64
+        written_tail_bits: 63
+        observations:
+          S:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+          Z:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    B:
+      logical_domain:
+        first: 0
+        stop_exclusive: 1
+      written_word_set:
+      - 0
+      written_tail_indices:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+      - 54
+      - 55
+      - 56
+      - 57
+      - 58
+      - 59
+      - 60
+      - 61
+      - 62
+      - 63
+      final_one_indices:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+      - 54
+      - 55
+      - 56
+      - 57
+      - 58
+      - 59
+      - 60
+      - 61
+      - 62
+      - 65
+      - 69
+      - 73
+      - 77
+      - 81
+      - 85
+      - 89
+      - 93
+      - 97
+      - 101
+      - 105
+      - 109
+      - 113
+      - 117
+      - 121
+      - 125
+      - 128
+      - 129
+      - 132
+      - 133
+      - 136
+      - 137
+      - 140
+      - 141
+      - 144
+      - 145
+      - 148
+      - 149
+      - 152
+      - 153
+      - 156
+      - 157
+      - 160
+      - 161
+      - 164
+      - 165
+      - 168
+      - 169
+      - 172
+      - 173
+      - 176
+      - 177
+      - 180
+      - 181
+      - 184
+      - 185
+      - 188
+      - 189
+      - 194
+      - 198
+      - 202
+      - 206
+      - 210
+      - 214
+      - 218
+      - 222
+      - 226
+      - 230
+      - 234
+      - 238
+      - 242
+      - 246
+      - 250
+      - 254
+      common_projection:
+        source_after:
+        - '8000000000000001'
+        - 0123456789abcdef
+        - aaaaaaaaaaaaaaaa
+        - 7ffffffffffffffe
+        destination_after:
+        - 7ffffffffffffffe
+        - '2222222222222222'
+        - '3333333333333333'
+        - '4444444444444444'
+        read_word_indices:
+        - 0
+        write_word_indices:
+        - 0
+        source_word_reads: 1
+        destination_word_assignments: 1
+        logical_bits: 1
+        written_word_bits: 64
+        written_tail_bits: 63
+        observations:
+          S:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+          Z:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    compare_fields:
+    - source_after
+    - destination_after
+    - read_word_indices
+    - write_word_indices
+    - source_word_reads
+    - destination_word_assignments
+    - logical_bits
+    - written_word_bits
+    - written_tail_bits
+    - observations
+    - return_contract
+    - scalar_return_value
+    differences: 0
+    boundary_witnesses:
+      '0':
+        word: 0
+        bit_in_word: 0
+        role: logical
+        source_at_entry: 1
+        destination_at_entry: 1
+        destination_after: 0
+      '1':
+        word: 0
+        bit_in_word: 1
+        role: tail
+        source_at_entry: 0
+        destination_at_entry: 0
+        destination_after: 1
+      '63':
+        word: 0
+        bit_in_word: 63
+        role: tail
+        source_at_entry: 1
+        destination_at_entry: 0
+        destination_after: 0
+      '64':
+        word: 1
+        bit_in_word: 0
+        role: first_unwritten
+        source_at_entry: 1
+        destination_at_entry: 0
+        destination_after: 0
+  B03:
+    given:
+      nbits: 63
+      K: 1
+      alias: false
+      contract_line: 286
+      source_initial_words:
+      - '8000000000000001'
+      - 0123456789abcdef
+      - aaaaaaaaaaaaaaaa
+      - 7ffffffffffffffe
+      destination_initial_words:
+      - '1111111111111111'
+      - '2222222222222222'
+      - '3333333333333333'
+      - '4444444444444444'
+      same_start: false
+      object_names:
+      - S
+      - Z
+    A:
+      gates:
+        K: 1
+        nbits_le_64: true
+        nbits_gt_zero: true
+        direct_predicate: true
+      branch: direct
+      lim: NOT_EVALUATED
+      final_k: NOT_EVALUATED
+      loop_comparisons: NOT_EVALUATED
+      ceil_arithmetic: NOT_EVALUATED
+      word_operations:
+      - k: NOT_EVALUATED
+        source_index: 0
+        source_old: '8000000000000001'
+        complement: 7ffffffffffffffe
+        destination_index: 0
+      common_projection:
+        source_after:
+        - '8000000000000001'
+        - 0123456789abcdef
+        - aaaaaaaaaaaaaaaa
+        - 7ffffffffffffffe
+        destination_after:
+        - 7ffffffffffffffe
+        - '2222222222222222'
+        - '3333333333333333'
+        - '4444444444444444'
+        read_word_indices:
+        - 0
+        write_word_indices:
+        - 0
+        source_word_reads: 1
+        destination_word_assignments: 1
+        logical_bits: 63
+        written_word_bits: 64
+        written_tail_bits: 1
+        observations:
+          S:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+          Z:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    B:
+      logical_domain:
+        first: 0
+        stop_exclusive: 63
+      written_word_set:
+      - 0
+      written_tail_indices:
+      - 63
+      final_one_indices:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+      - 54
+      - 55
+      - 56
+      - 57
+      - 58
+      - 59
+      - 60
+      - 61
+      - 62
+      - 65
+      - 69
+      - 73
+      - 77
+      - 81
+      - 85
+      - 89
+      - 93
+      - 97
+      - 101
+      - 105
+      - 109
+      - 113
+      - 117
+      - 121
+      - 125
+      - 128
+      - 129
+      - 132
+      - 133
+      - 136
+      - 137
+      - 140
+      - 141
+      - 144
+      - 145
+      - 148
+      - 149
+      - 152
+      - 153
+      - 156
+      - 157
+      - 160
+      - 161
+      - 164
+      - 165
+      - 168
+      - 169
+      - 172
+      - 173
+      - 176
+      - 177
+      - 180
+      - 181
+      - 184
+      - 185
+      - 188
+      - 189
+      - 194
+      - 198
+      - 202
+      - 206
+      - 210
+      - 214
+      - 218
+      - 222
+      - 226
+      - 230
+      - 234
+      - 238
+      - 242
+      - 246
+      - 250
+      - 254
+      common_projection:
+        source_after:
+        - '8000000000000001'
+        - 0123456789abcdef
+        - aaaaaaaaaaaaaaaa
+        - 7ffffffffffffffe
+        destination_after:
+        - 7ffffffffffffffe
+        - '2222222222222222'
+        - '3333333333333333'
+        - '4444444444444444'
+        read_word_indices:
+        - 0
+        write_word_indices:
+        - 0
+        source_word_reads: 1
+        destination_word_assignments: 1
+        logical_bits: 63
+        written_word_bits: 64
+        written_tail_bits: 1
+        observations:
+          S:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+          Z:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    compare_fields:
+    - source_after
+    - destination_after
+    - read_word_indices
+    - write_word_indices
+    - source_word_reads
+    - destination_word_assignments
+    - logical_bits
+    - written_word_bits
+    - written_tail_bits
+    - observations
+    - return_contract
+    - scalar_return_value
+    differences: 0
+    boundary_witnesses:
+      '62':
+        word: 0
+        bit_in_word: 62
+        role: logical
+        source_at_entry: 0
+        destination_at_entry: 0
+        destination_after: 1
+      '63':
+        word: 0
+        bit_in_word: 63
+        role: tail
+        source_at_entry: 1
+        destination_at_entry: 0
+        destination_after: 0
+      '64':
+        word: 1
+        bit_in_word: 0
+        role: first_unwritten
+        source_at_entry: 1
+        destination_at_entry: 0
+        destination_after: 0
+  B04:
+    given:
+      nbits: 63
+      K: 0
+      alias: false
+      contract_line: 287
+      source_initial_words:
+      - '8000000000000001'
+      - 0123456789abcdef
+      - aaaaaaaaaaaaaaaa
+      - 7ffffffffffffffe
+      destination_initial_words:
+      - '1111111111111111'
+      - '2222222222222222'
+      - '3333333333333333'
+      - '4444444444444444'
+      same_start: false
+      object_names:
+      - S
+      - Z
+    A:
+      gates:
+        K: 0
+        nbits_le_64: NOT_EVALUATED
+        nbits_gt_zero: NOT_EVALUATED
+        direct_predicate: false
+      branch: helper
+      lim: 1
+      final_k: 1
+      loop_comparisons:
+      - k: 0
+        less_than_lim: true
+      - k: 1
+        less_than_lim: false
+      ceil_arithmetic:
+        formula: (bits + sizeof(long) * BITS_PER_BYTE - 1) / (sizeof(long) * BITS_PER_BYTE)
+        parameter_unsigned_int_value: 63
+        sizeof_long_size_t: 8
+        denominator_size_t: 64
+        widened_bits_size_t: 63
+        added_size_t: 127
+        decremented_size_t: 126
+        quotient_size_t: 1
+        arithmetic_remainder_for_explanation: 62
+        lim_unsigned_int: 1
+        k_unsigned_int_initial: 0
+      word_operations:
+      - k: 0
+        source_index: 0
+        source_old: '8000000000000001'
+        complement: 7ffffffffffffffe
+        destination_index: 0
+      common_projection:
+        source_after:
+        - '8000000000000001'
+        - 0123456789abcdef
+        - aaaaaaaaaaaaaaaa
+        - 7ffffffffffffffe
+        destination_after:
+        - 7ffffffffffffffe
+        - '2222222222222222'
+        - '3333333333333333'
+        - '4444444444444444'
+        read_word_indices:
+        - 0
+        write_word_indices:
+        - 0
+        source_word_reads: 1
+        destination_word_assignments: 1
+        logical_bits: 63
+        written_word_bits: 64
+        written_tail_bits: 1
+        observations:
+          S:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+          Z:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    B:
+      logical_domain:
+        first: 0
+        stop_exclusive: 63
+      written_word_set:
+      - 0
+      written_tail_indices:
+      - 63
+      final_one_indices:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+      - 54
+      - 55
+      - 56
+      - 57
+      - 58
+      - 59
+      - 60
+      - 61
+      - 62
+      - 65
+      - 69
+      - 73
+      - 77
+      - 81
+      - 85
+      - 89
+      - 93
+      - 97
+      - 101
+      - 105
+      - 109
+      - 113
+      - 117
+      - 121
+      - 125
+      - 128
+      - 129
+      - 132
+      - 133
+      - 136
+      - 137
+      - 140
+      - 141
+      - 144
+      - 145
+      - 148
+      - 149
+      - 152
+      - 153
+      - 156
+      - 157
+      - 160
+      - 161
+      - 164
+      - 165
+      - 168
+      - 169
+      - 172
+      - 173
+      - 176
+      - 177
+      - 180
+      - 181
+      - 184
+      - 185
+      - 188
+      - 189
+      - 194
+      - 198
+      - 202
+      - 206
+      - 210
+      - 214
+      - 218
+      - 222
+      - 226
+      - 230
+      - 234
+      - 238
+      - 242
+      - 246
+      - 250
+      - 254
+      common_projection:
+        source_after:
+        - '8000000000000001'
+        - 0123456789abcdef
+        - aaaaaaaaaaaaaaaa
+        - 7ffffffffffffffe
+        destination_after:
+        - 7ffffffffffffffe
+        - '2222222222222222'
+        - '3333333333333333'
+        - '4444444444444444'
+        read_word_indices:
+        - 0
+        write_word_indices:
+        - 0
+        source_word_reads: 1
+        destination_word_assignments: 1
+        logical_bits: 63
+        written_word_bits: 64
+        written_tail_bits: 1
+        observations:
+          S:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+          Z:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    compare_fields:
+    - source_after
+    - destination_after
+    - read_word_indices
+    - write_word_indices
+    - source_word_reads
+    - destination_word_assignments
+    - logical_bits
+    - written_word_bits
+    - written_tail_bits
+    - observations
+    - return_contract
+    - scalar_return_value
+    differences: 0
+    boundary_witnesses:
+      '62':
+        word: 0
+        bit_in_word: 62
+        role: logical
+        source_at_entry: 0
+        destination_at_entry: 0
+        destination_after: 1
+      '63':
+        word: 0
+        bit_in_word: 63
+        role: tail
+        source_at_entry: 1
+        destination_at_entry: 0
+        destination_after: 0
+      '64':
+        word: 1
+        bit_in_word: 0
+        role: first_unwritten
+        source_at_entry: 1
+        destination_at_entry: 0
+        destination_after: 0
+  B05:
+    given:
+      nbits: 64
+      K: 1
+      alias: false
+      contract_line: 288
+      source_initial_words:
+      - '8000000000000001'
+      - 0123456789abcdef
+      - aaaaaaaaaaaaaaaa
+      - 7ffffffffffffffe
+      destination_initial_words:
+      - '1111111111111111'
+      - '2222222222222222'
+      - '3333333333333333'
+      - '4444444444444444'
+      same_start: false
+      object_names:
+      - S
+      - Z
+    A:
+      gates:
+        K: 1
+        nbits_le_64: true
+        nbits_gt_zero: true
+        direct_predicate: true
+      branch: direct
+      lim: NOT_EVALUATED
+      final_k: NOT_EVALUATED
+      loop_comparisons: NOT_EVALUATED
+      ceil_arithmetic: NOT_EVALUATED
+      word_operations:
+      - k: NOT_EVALUATED
+        source_index: 0
+        source_old: '8000000000000001'
+        complement: 7ffffffffffffffe
+        destination_index: 0
+      common_projection:
+        source_after:
+        - '8000000000000001'
+        - 0123456789abcdef
+        - aaaaaaaaaaaaaaaa
+        - 7ffffffffffffffe
+        destination_after:
+        - 7ffffffffffffffe
+        - '2222222222222222'
+        - '3333333333333333'
+        - '4444444444444444'
+        read_word_indices:
+        - 0
+        write_word_indices:
+        - 0
+        source_word_reads: 1
+        destination_word_assignments: 1
+        logical_bits: 64
+        written_word_bits: 64
+        written_tail_bits: 0
+        observations:
+          S:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+          Z:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    B:
+      logical_domain:
+        first: 0
+        stop_exclusive: 64
+      written_word_set:
+      - 0
+      written_tail_indices: []
+      final_one_indices:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+      - 54
+      - 55
+      - 56
+      - 57
+      - 58
+      - 59
+      - 60
+      - 61
+      - 62
+      - 65
+      - 69
+      - 73
+      - 77
+      - 81
+      - 85
+      - 89
+      - 93
+      - 97
+      - 101
+      - 105
+      - 109
+      - 113
+      - 117
+      - 121
+      - 125
+      - 128
+      - 129
+      - 132
+      - 133
+      - 136
+      - 137
+      - 140
+      - 141
+      - 144
+      - 145
+      - 148
+      - 149
+      - 152
+      - 153
+      - 156
+      - 157
+      - 160
+      - 161
+      - 164
+      - 165
+      - 168
+      - 169
+      - 172
+      - 173
+      - 176
+      - 177
+      - 180
+      - 181
+      - 184
+      - 185
+      - 188
+      - 189
+      - 194
+      - 198
+      - 202
+      - 206
+      - 210
+      - 214
+      - 218
+      - 222
+      - 226
+      - 230
+      - 234
+      - 238
+      - 242
+      - 246
+      - 250
+      - 254
+      common_projection:
+        source_after:
+        - '8000000000000001'
+        - 0123456789abcdef
+        - aaaaaaaaaaaaaaaa
+        - 7ffffffffffffffe
+        destination_after:
+        - 7ffffffffffffffe
+        - '2222222222222222'
+        - '3333333333333333'
+        - '4444444444444444'
+        read_word_indices:
+        - 0
+        write_word_indices:
+        - 0
+        source_word_reads: 1
+        destination_word_assignments: 1
+        logical_bits: 64
+        written_word_bits: 64
+        written_tail_bits: 0
+        observations:
+          S:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+          Z:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    compare_fields:
+    - source_after
+    - destination_after
+    - read_word_indices
+    - write_word_indices
+    - source_word_reads
+    - destination_word_assignments
+    - logical_bits
+    - written_word_bits
+    - written_tail_bits
+    - observations
+    - return_contract
+    - scalar_return_value
+    differences: 0
+    boundary_witnesses: {}
+  B06:
+    given:
+      nbits: 65
+      K: 1
+      alias: false
+      contract_line: 289
+      source_initial_words:
+      - '8000000000000001'
+      - 0123456789abcdef
+      - aaaaaaaaaaaaaaaa
+      - 7ffffffffffffffe
+      destination_initial_words:
+      - '1111111111111111'
+      - '2222222222222222'
+      - '3333333333333333'
+      - '4444444444444444'
+      same_start: false
+      object_names:
+      - S
+      - Z
+    A:
+      gates:
+        K: 1
+        nbits_le_64: false
+        nbits_gt_zero: NOT_EVALUATED
+        direct_predicate: false
+      branch: helper
+      lim: 2
+      final_k: 2
+      loop_comparisons:
+      - k: 0
+        less_than_lim: true
+      - k: 1
+        less_than_lim: true
+      - k: 2
+        less_than_lim: false
+      ceil_arithmetic:
+        formula: (bits + sizeof(long) * BITS_PER_BYTE - 1) / (sizeof(long) * BITS_PER_BYTE)
+        parameter_unsigned_int_value: 65
+        sizeof_long_size_t: 8
+        denominator_size_t: 64
+        widened_bits_size_t: 65
+        added_size_t: 129
+        decremented_size_t: 128
+        quotient_size_t: 2
+        arithmetic_remainder_for_explanation: 0
+        lim_unsigned_int: 2
+        k_unsigned_int_initial: 0
+      word_operations:
+      - k: 0
+        source_index: 0
+        source_old: '8000000000000001'
+        complement: 7ffffffffffffffe
+        destination_index: 0
+      - k: 1
+        source_index: 1
+        source_old: 0123456789abcdef
+        complement: fedcba9876543210
+        destination_index: 1
+      common_projection:
+        source_after:
+        - '8000000000000001'
+        - 0123456789abcdef
+        - aaaaaaaaaaaaaaaa
+        - 7ffffffffffffffe
+        destination_after:
+        - 7ffffffffffffffe
+        - fedcba9876543210
+        - '3333333333333333'
+        - '4444444444444444'
+        read_word_indices:
+        - 0
+        - 1
+        write_word_indices:
+        - 0
+        - 1
+        source_word_reads: 2
+        destination_word_assignments: 2
+        logical_bits: 65
+        written_word_bits: 128
+        written_tail_bits: 63
+        observations:
+          S:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+          Z:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    B:
+      logical_domain:
+        first: 0
+        stop_exclusive: 65
+      written_word_set:
+      - 0
+      - 1
+      written_tail_indices:
+      - 65
+      - 66
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 76
+      - 77
+      - 78
+      - 79
+      - 80
+      - 81
+      - 82
+      - 83
+      - 84
+      - 85
+      - 86
+      - 87
+      - 88
+      - 89
+      - 90
+      - 91
+      - 92
+      - 93
+      - 94
+      - 95
+      - 96
+      - 97
+      - 98
+      - 99
+      - 100
+      - 101
+      - 102
+      - 103
+      - 104
+      - 105
+      - 106
+      - 107
+      - 108
+      - 109
+      - 110
+      - 111
+      - 112
+      - 113
+      - 114
+      - 115
+      - 116
+      - 117
+      - 118
+      - 119
+      - 120
+      - 121
+      - 122
+      - 123
+      - 124
+      - 125
+      - 126
+      - 127
+      final_one_indices:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+      - 54
+      - 55
+      - 56
+      - 57
+      - 58
+      - 59
+      - 60
+      - 61
+      - 62
+      - 68
+      - 73
+      - 76
+      - 77
+      - 82
+      - 84
+      - 86
+      - 89
+      - 90
+      - 92
+      - 93
+      - 94
+      - 99
+      - 100
+      - 103
+      - 105
+      - 107
+      - 108
+      - 109
+      - 111
+      - 114
+      - 115
+      - 116
+      - 118
+      - 119
+      - 121
+      - 122
+      - 123
+      - 124
+      - 125
+      - 126
+      - 127
+      - 128
+      - 129
+      - 132
+      - 133
+      - 136
+      - 137
+      - 140
+      - 141
+      - 144
+      - 145
+      - 148
+      - 149
+      - 152
+      - 153
+      - 156
+      - 157
+      - 160
+      - 161
+      - 164
+      - 165
+      - 168
+      - 169
+      - 172
+      - 173
+      - 176
+      - 177
+      - 180
+      - 181
+      - 184
+      - 185
+      - 188
+      - 189
+      - 194
+      - 198
+      - 202
+      - 206
+      - 210
+      - 214
+      - 218
+      - 222
+      - 226
+      - 230
+      - 234
+      - 238
+      - 242
+      - 246
+      - 250
+      - 254
+      common_projection:
+        source_after:
+        - '8000000000000001'
+        - 0123456789abcdef
+        - aaaaaaaaaaaaaaaa
+        - 7ffffffffffffffe
+        destination_after:
+        - 7ffffffffffffffe
+        - fedcba9876543210
+        - '3333333333333333'
+        - '4444444444444444'
+        read_word_indices:
+        - 0
+        - 1
+        write_word_indices:
+        - 0
+        - 1
+        source_word_reads: 2
+        destination_word_assignments: 2
+        logical_bits: 65
+        written_word_bits: 128
+        written_tail_bits: 63
+        observations:
+          S:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+          Z:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    compare_fields:
+    - source_after
+    - destination_after
+    - read_word_indices
+    - write_word_indices
+    - source_word_reads
+    - destination_word_assignments
+    - logical_bits
+    - written_word_bits
+    - written_tail_bits
+    - observations
+    - return_contract
+    - scalar_return_value
+    differences: 0
+    boundary_witnesses:
+      '64':
+        word: 1
+        bit_in_word: 0
+        role: logical
+        source_at_entry: 1
+        destination_at_entry: 0
+        destination_after: 0
+      '65':
+        word: 1
+        bit_in_word: 1
+        role: tail
+        source_at_entry: 1
+        destination_at_entry: 1
+        destination_after: 0
+      '127':
+        word: 1
+        bit_in_word: 63
+        role: tail
+        source_at_entry: 0
+        destination_at_entry: 0
+        destination_after: 1
+      '128':
+        word: 2
+        bit_in_word: 0
+        role: first_unwritten
+        source_at_entry: 0
+        destination_at_entry: 1
+        destination_after: 1
+  B07:
+    given:
+      nbits: 129
+      K: 0
+      alias: true
+      contract_line: 290
+      source_initial_words:
+      - '8000000000000001'
+      - 0123456789abcdef
+      - aaaaaaaaaaaaaaaa
+      - 7ffffffffffffffe
+      destination_initial_words:
+      - '8000000000000001'
+      - 0123456789abcdef
+      - aaaaaaaaaaaaaaaa
+      - 7ffffffffffffffe
+      same_start: true
+      object_names:
+      - S
+    A:
+      gates:
+        K: 0
+        nbits_le_64: NOT_EVALUATED
+        nbits_gt_zero: NOT_EVALUATED
+        direct_predicate: false
+      branch: helper
+      lim: 3
+      final_k: 3
+      loop_comparisons:
+      - k: 0
+        less_than_lim: true
+      - k: 1
+        less_than_lim: true
+      - k: 2
+        less_than_lim: true
+      - k: 3
+        less_than_lim: false
+      ceil_arithmetic:
+        formula: (bits + sizeof(long) * BITS_PER_BYTE - 1) / (sizeof(long) * BITS_PER_BYTE)
+        parameter_unsigned_int_value: 129
+        sizeof_long_size_t: 8
+        denominator_size_t: 64
+        widened_bits_size_t: 129
+        added_size_t: 193
+        decremented_size_t: 192
+        quotient_size_t: 3
+        arithmetic_remainder_for_explanation: 0
+        lim_unsigned_int: 3
+        k_unsigned_int_initial: 0
+      word_operations:
+      - k: 0
+        source_index: 0
+        source_old: '8000000000000001'
+        complement: 7ffffffffffffffe
+        destination_index: 0
+      - k: 1
+        source_index: 1
+        source_old: 0123456789abcdef
+        complement: fedcba9876543210
+        destination_index: 1
+      - k: 2
+        source_index: 2
+        source_old: aaaaaaaaaaaaaaaa
+        complement: '5555555555555555'
+        destination_index: 2
+      common_projection:
+        source_after:
+        - 7ffffffffffffffe
+        - fedcba9876543210
+        - '5555555555555555'
+        - 7ffffffffffffffe
+        destination_after:
+        - 7ffffffffffffffe
+        - fedcba9876543210
+        - '5555555555555555'
+        - 7ffffffffffffffe
+        read_word_indices:
+        - 0
+        - 1
+        - 2
+        write_word_indices:
+        - 0
+        - 1
+        - 2
+        source_word_reads: 3
+        destination_word_assignments: 3
+        logical_bits: 129
+        written_word_bits: 192
+        written_tail_bits: 63
+        observations:
+          S:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    B:
+      logical_domain:
+        first: 0
+        stop_exclusive: 129
+      written_word_set:
+      - 0
+      - 1
+      - 2
+      written_tail_indices:
+      - 129
+      - 130
+      - 131
+      - 132
+      - 133
+      - 134
+      - 135
+      - 136
+      - 137
+      - 138
+      - 139
+      - 140
+      - 141
+      - 142
+      - 143
+      - 144
+      - 145
+      - 146
+      - 147
+      - 148
+      - 149
+      - 150
+      - 151
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 160
+      - 161
+      - 162
+      - 163
+      - 164
+      - 165
+      - 166
+      - 167
+      - 168
+      - 169
+      - 170
+      - 171
+      - 172
+      - 173
+      - 174
+      - 175
+      - 176
+      - 177
+      - 178
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 187
+      - 188
+      - 189
+      - 190
+      - 191
+      final_one_indices:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+      - 54
+      - 55
+      - 56
+      - 57
+      - 58
+      - 59
+      - 60
+      - 61
+      - 62
+      - 68
+      - 73
+      - 76
+      - 77
+      - 82
+      - 84
+      - 86
+      - 89
+      - 90
+      - 92
+      - 93
+      - 94
+      - 99
+      - 100
+      - 103
+      - 105
+      - 107
+      - 108
+      - 109
+      - 111
+      - 114
+      - 115
+      - 116
+      - 118
+      - 119
+      - 121
+      - 122
+      - 123
+      - 124
+      - 125
+      - 126
+      - 127
+      - 128
+      - 130
+      - 132
+      - 134
+      - 136
+      - 138
+      - 140
+      - 142
+      - 144
+      - 146
+      - 148
+      - 150
+      - 152
+      - 154
+      - 156
+      - 158
+      - 160
+      - 162
+      - 164
+      - 166
+      - 168
+      - 170
+      - 172
+      - 174
+      - 176
+      - 178
+      - 180
+      - 182
+      - 184
+      - 186
+      - 188
+      - 190
+      - 193
+      - 194
+      - 195
+      - 196
+      - 197
+      - 198
+      - 199
+      - 200
+      - 201
+      - 202
+      - 203
+      - 204
+      - 205
+      - 206
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 216
+      - 217
+      - 218
+      - 219
+      - 220
+      - 221
+      - 222
+      - 223
+      - 224
+      - 225
+      - 226
+      - 227
+      - 228
+      - 229
+      - 230
+      - 231
+      - 232
+      - 233
+      - 234
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 241
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 247
+      - 248
+      - 249
+      - 250
+      - 251
+      - 252
+      - 253
+      - 254
+      common_projection:
+        source_after:
+        - 7ffffffffffffffe
+        - fedcba9876543210
+        - '5555555555555555'
+        - 7ffffffffffffffe
+        destination_after:
+        - 7ffffffffffffffe
+        - fedcba9876543210
+        - '5555555555555555'
+        - 7ffffffffffffffe
+        read_word_indices:
+        - 0
+        - 1
+        - 2
+        write_word_indices:
+        - 0
+        - 1
+        - 2
+        source_word_reads: 3
+        destination_word_assignments: 3
+        logical_bits: 129
+        written_word_bits: 192
+        written_tail_bits: 63
+        observations:
+          S:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    compare_fields:
+    - source_after
+    - destination_after
+    - read_word_indices
+    - write_word_indices
+    - source_word_reads
+    - destination_word_assignments
+    - logical_bits
+    - written_word_bits
+    - written_tail_bits
+    - observations
+    - return_contract
+    - scalar_return_value
+    differences: 0
+    boundary_witnesses:
+      '128':
+        word: 2
+        bit_in_word: 0
+        role: logical
+        source_at_entry: 0
+        destination_at_entry: 0
+        destination_after: 1
+      '129':
+        word: 2
+        bit_in_word: 1
+        role: tail
+        source_at_entry: 1
+        destination_at_entry: 1
+        destination_after: 0
+      '191':
+        word: 2
+        bit_in_word: 63
+        role: tail
+        source_at_entry: 1
+        destination_at_entry: 1
+        destination_after: 0
+      '192':
+        word: 3
+        bit_in_word: 0
+        role: first_unwritten
+        source_at_entry: 0
+        destination_at_entry: 0
+        destination_after: 0
+  B08:
+    given:
+      nbits: 256
+      K: 1
+      alias: true
+      contract_line: 291
+      source_initial_words:
+      - '0400000000000000'
+      - '8000000000000001'
+      - '0000000000000001'
+      - '8000000000000000'
+      destination_initial_words:
+      - '0400000000000000'
+      - '8000000000000001'
+      - '0000000000000001'
+      - '8000000000000000'
+      same_start: true
+      object_names:
+      - set
+    A:
+      gates:
+        K: 1
+        nbits_le_64: false
+        nbits_gt_zero: NOT_EVALUATED
+        direct_predicate: false
+      branch: helper
+      lim: 4
+      final_k: 4
+      loop_comparisons:
+      - k: 0
+        less_than_lim: true
+      - k: 1
+        less_than_lim: true
+      - k: 2
+        less_than_lim: true
+      - k: 3
+        less_than_lim: true
+      - k: 4
+        less_than_lim: false
+      ceil_arithmetic:
+        formula: (bits + sizeof(long) * BITS_PER_BYTE - 1) / (sizeof(long) * BITS_PER_BYTE)
+        parameter_unsigned_int_value: 256
+        sizeof_long_size_t: 8
+        denominator_size_t: 64
+        widened_bits_size_t: 256
+        added_size_t: 320
+        decremented_size_t: 319
+        quotient_size_t: 4
+        arithmetic_remainder_for_explanation: 63
+        lim_unsigned_int: 4
+        k_unsigned_int_initial: 0
+      word_operations:
+      - k: 0
+        source_index: 0
+        source_old: '0400000000000000'
+        complement: fbffffffffffffff
+        destination_index: 0
+      - k: 1
+        source_index: 1
+        source_old: '8000000000000001'
+        complement: 7ffffffffffffffe
+        destination_index: 1
+      - k: 2
+        source_index: 2
+        source_old: '0000000000000001'
+        complement: fffffffffffffffe
+        destination_index: 2
+      - k: 3
+        source_index: 3
+        source_old: '8000000000000000'
+        complement: 7fffffffffffffff
+        destination_index: 3
+      common_projection:
+        source_after:
+        - fbffffffffffffff
+        - 7ffffffffffffffe
+        - fffffffffffffffe
+        - 7fffffffffffffff
+        destination_after:
+        - fbffffffffffffff
+        - 7ffffffffffffffe
+        - fffffffffffffffe
+        - 7fffffffffffffff
+        read_word_indices:
+        - 0
+        - 1
+        - 2
+        - 3
+        write_word_indices:
+        - 0
+        - 1
+        - 2
+        - 3
+        source_word_reads: 4
+        destination_word_assignments: 4
+        logical_bits: 256
+        written_word_bits: 256
+        written_tail_bits: 0
+        observations:
+          set:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    B:
+      logical_domain:
+        first: 0
+        stop_exclusive: 256
+      written_word_set:
+      - 0
+      - 1
+      - 2
+      - 3
+      written_tail_indices: []
+      final_one_indices:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+      - 45
+      - 46
+      - 47
+      - 48
+      - 49
+      - 50
+      - 51
+      - 52
+      - 53
+      - 54
+      - 55
+      - 56
+      - 57
+      - 59
+      - 60
+      - 61
+      - 62
+      - 63
+      - 65
+      - 66
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 76
+      - 77
+      - 78
+      - 79
+      - 80
+      - 81
+      - 82
+      - 83
+      - 84
+      - 85
+      - 86
+      - 87
+      - 88
+      - 89
+      - 90
+      - 91
+      - 92
+      - 93
+      - 94
+      - 95
+      - 96
+      - 97
+      - 98
+      - 99
+      - 100
+      - 101
+      - 102
+      - 103
+      - 104
+      - 105
+      - 106
+      - 107
+      - 108
+      - 109
+      - 110
+      - 111
+      - 112
+      - 113
+      - 114
+      - 115
+      - 116
+      - 117
+      - 118
+      - 119
+      - 120
+      - 121
+      - 122
+      - 123
+      - 124
+      - 125
+      - 126
+      - 129
+      - 130
+      - 131
+      - 132
+      - 133
+      - 134
+      - 135
+      - 136
+      - 137
+      - 138
+      - 139
+      - 140
+      - 141
+      - 142
+      - 143
+      - 144
+      - 145
+      - 146
+      - 147
+      - 148
+      - 149
+      - 150
+      - 151
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 160
+      - 161
+      - 162
+      - 163
+      - 164
+      - 165
+      - 166
+      - 167
+      - 168
+      - 169
+      - 170
+      - 171
+      - 172
+      - 173
+      - 174
+      - 175
+      - 176
+      - 177
+      - 178
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 187
+      - 188
+      - 189
+      - 190
+      - 191
+      - 192
+      - 193
+      - 194
+      - 195
+      - 196
+      - 197
+      - 198
+      - 199
+      - 200
+      - 201
+      - 202
+      - 203
+      - 204
+      - 205
+      - 206
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 216
+      - 217
+      - 218
+      - 219
+      - 220
+      - 221
+      - 222
+      - 223
+      - 224
+      - 225
+      - 226
+      - 227
+      - 228
+      - 229
+      - 230
+      - 231
+      - 232
+      - 233
+      - 234
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 241
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 247
+      - 248
+      - 249
+      - 250
+      - 251
+      - 252
+      - 253
+      - 254
+      common_projection:
+        source_after:
+        - fbffffffffffffff
+        - 7ffffffffffffffe
+        - fffffffffffffffe
+        - 7fffffffffffffff
+        destination_after:
+        - fbffffffffffffff
+        - 7ffffffffffffffe
+        - fffffffffffffffe
+        - 7fffffffffffffff
+        read_word_indices:
+        - 0
+        - 1
+        - 2
+        - 3
+        write_word_indices:
+        - 0
+        - 1
+        - 2
+        - 3
+        source_word_reads: 4
+        destination_word_assignments: 4
+        logical_bits: 256
+        written_word_bits: 256
+        written_tail_bits: 0
+        observations:
+          set:
+            before:
+              entry: cafe000000000001
+              after: cafe000000000001
+              reads: 0
+              writes: 0
+            after:
+              entry: cafe000000000002
+              after: cafe000000000002
+              reads: 0
+              writes: 0
+        return_contract: void
+        scalar_return_value: NO_VALUE
+    compare_fields:
+    - source_after
+    - destination_after
+    - read_word_indices
+    - write_word_indices
+    - source_word_reads
+    - destination_word_assignments
+    - logical_bits
+    - written_word_bits
+    - written_tail_bits
+    - observations
+    - return_contract
+    - scalar_return_value
+    differences: 0
+    boundary_witnesses: {}
+    charset:
+      declaration:
+        source_key: E07
+        caller_line: 3460
+        capacity_bits: 256
+        array_words: 4
+        element_type: unsigned long
+        initial_before_set_population: zero_initialized
+      preconditions:
+        caller: vsscanf
+        branch: negate
+        caller_branch_lines:
+        - 3479
+        - 3483
+        given_members:
+        - 58
+        - 64
+        - 127
+        - 128
+        - 255
+        witness_bytes:
+        - 0
+        - 57
+        - 58
+        - 64
+        - 127
+        - 128
+        - 129
+        - 254
+        - 255
+      states:
+        entry:
+          path_A:
+            words:
+            - '0400000000000000'
+            - '8000000000000001'
+            - '0000000000000001'
+            - '8000000000000000'
+            cardinality: 5
+            membership:
+              '0': false
+              '57': false
+              '58': true
+              '64': true
+              '127': true
+              '128': true
+              '129': false
+              '254': false
+              '255': true
+          path_B:
+            words:
+            - '0400000000000000'
+            - '8000000000000001'
+            - '0000000000000001'
+            - '8000000000000000'
+            cardinality: 5
+            membership:
+              '0': false
+              '57': false
+              '58': true
+              '64': true
+              '127': true
+              '128': true
+              '129': false
+              '254': false
+              '255': true
+          differences: 0
+        after_complement:
+          path_A:
+            words:
+            - fbffffffffffffff
+            - 7ffffffffffffffe
+            - fffffffffffffffe
+            - 7fffffffffffffff
+            cardinality: 251
+            membership:
+              '0': true
+              '57': true
+              '58': false
+              '64': false
+              '127': false
+              '128': false
+              '129': true
+              '254': true
+              '255': false
+          path_B:
+            words:
+            - fbffffffffffffff
+            - 7ffffffffffffffe
+            - fffffffffffffffe
+            - 7fffffffffffffff
+            cardinality: 251
+            membership:
+              '0': true
+              '57': true
+              '58': false
+              '64': false
+              '127': false
+              '128': false
+              '129': true
+              '254': true
+              '255': false
+          differences: 0
+        after_clear_zero:
+          path_A:
+            words:
+            - fbfffffffffffffe
+            - 7ffffffffffffffe
+            - fffffffffffffffe
+            - 7fffffffffffffff
+            cardinality: 250
+            membership:
+              '0': false
+              '57': true
+              '58': false
+              '64': false
+              '127': false
+              '128': false
+              '129': true
+              '254': true
+              '255': false
+          path_B:
+            words:
+            - fbfffffffffffffe
+            - 7ffffffffffffffe
+            - fffffffffffffffe
+            - 7fffffffffffffff
+            cardinality: 250
+            membership:
+              '0': false
+              '57': true
+              '58': false
+              '64': false
+              '127': false
+              '128': false
+              '129': true
+              '254': true
+              '255': false
+          differences: 0
+      complement_counters:
+        source_word_reads: 4
+        destination_word_assignments: 4
+        logical_bits: 256
+        written_word_bits: 256
+        written_tail_bits: 0
+      caller_clear:
+        line: 3482
+        request_count: 1
+        modeled_bit: 0
+        modeled_effect: 只清集合位 0
+        bit_before: 1
+        bit_after: 0
+        counted_in_complement_aggregate: false
+        machine_state: NOT_RUN
+      next_consumption:
+        lines:
+        - 3485
+        - 3492
+        limit: 仅定位调用方随后取位与宽度门的源码。
+totals:
+  cases: 8
+  direct: 3
+  helper: 5
+  helper_iterations: 10
+  source_word_reads: 13
+  destination_word_assignments: 13
+  logical_bits: 641
+  written_word_bits: 832
+  written_tail_bits: 191
+  caller_clear_requests_separate: 1
+graph_evidence_keys:
+  E01:
+    path: mykernel/include/linux/kernel/asm-generic/bitsperlong.h
+    commit_short12: a039d9803ade
+    blob_short12: 56f71a53ad49
+    symbol: small_const_nbits
+    physical_lines:
+    - 30
+    - 31
+    sha256_short12: d77ad174e5d4
+  E02:
+    path: mykernel/include/linux/lib/bitmap.h
+    commit_short12: a039d9803ade
+    blob_short12: 1a6df8f6c9e4
+    symbol: bitmap_complement
+    physical_lines:
+    - 355
+    - 358
+    sha256_short12: 38bf18e0f94d
+  E03:
+    path: mykernel/include/linux/kernel/bitops.h
+    commit_short12: a039d9803ade
+    blob_short12: 4b867c99cee0
+    symbol: BITS_PER_TYPE
+    physical_lines:
+    - 15
+    - 15
+    sha256_short12: 2c55df368090
+  E04:
+    path: mykernel/include/linux/kernel/bitops.h
+    commit_short12: a039d9803ade
+    blob_short12: 4b867c99cee0
+    symbol: BITS_TO_LONGS
+    physical_lines:
+    - 16
+    - 16
+    sha256_short12: a4afd05ab5f7
+  E05:
+    path: mykernel/include/uapi/linux/const.h
+    commit_short12: a039d9803ade
+    blob_short12: d8bcaf7e3151
+    symbol: __KERNEL_DIV_ROUND_UP
+    physical_lines:
+    - 33
+    - 33
+    sha256_short12: de58e4de98ce
+  E06:
+    path: mykernel/lib/bitmap.c
+    commit_short12: a039d9803ade
+    blob_short12: c702f5858fa5
+    symbol: __bitmap_complement
+    physical_lines:
+    - 85
+    - 87
+    sha256_short12: d4d16edfb53c
+  E07:
+    path: mykernel/include/linux/kernel/types.h
+    commit_short12: a039d9803ade
+    blob_short12: ef531baa8317
+    symbol: DECLARE_BITMAP
+    physical_lines:
+    - 26
+    - 27
+    sha256_short12: 8c692fe9a887
+  E08:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    symbol: vsscanf
+    physical_lines:
+    - 3479
+    - 3482
+    sha256_short12: 58ed6e661476
+  I186.cases:
+    path: agent-workspace/lead/MYOS2-LEAD-002/256-kernel-bitmap-complement-contract.md
+    commit_short12: 8a9405be31cf
+    blob_short12: 790d14586500
+    physical_lines:
+    - 271
+    - 295
+    use: 八案合同与数组初值
+  I186.B08:
+    path: agent-workspace/lead/MYOS2-LEAD-002/256-kernel-bitmap-complement-contract.md
+    commit_short12: 8a9405be31cf
+    blob_short12: 790d14586500
+    physical_lines:
+    - 291
+    - 297
+    use: 合同给定的集合及清位普通值效果
+  C.consume:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    physical_lines:
+    - 3485
+    - 3492
+    use: 集合调用边界
+graphviz: NOT_RUN
+graph:
+  nodes:
+  - id: bitmap.entry
+    label: 包装入口
+    kind: entry
+  - id: gate.constant
+    label: K 常量性门
+    kind: condition
+  - id: gate.width
+    label: nbits <= 64
+    kind: condition
+  - id: gate.positive
+    label: nbits > 0
+    kind: condition
+  - id: bitmap.direct
+    label: 直接整字赋值
+    kind: operation
+  - id: bitmap.helper
+    label: 求辅助字数 lim
+    kind: operation
+  - id: helper.test
+    label: k < lim
+    kind: condition
+  - id: helper.assign
+    label: 循环整字赋值
+    kind: operation
+  - id: bitmap.tail
+    label: 有效位与末字余位
+    kind: boundary
+  - id: bitmap.exit
+    label: void 返回
+    kind: exit
+  - id: alias.write
+    label: 同址读原字并写回
+    kind: boundary
+  - id: charset.entry
+    label: B08 否定集合入口
+    kind: case
+  - id: charset.complement
+    label: B08 求补返回
+    kind: case
+  - id: charset.clear
+    label: B08 调用者清零号位后
+    kind: case
+  - id: charset.consumer
+    label: 继续读取集合
+    kind: boundary
+  edges:
+  - id: bitmap.begin
+    source: bitmap.entry
+    target: gate.constant
+    kind: evaluate
+    condition: 八案进入包装
+    value_expr: __builtin_constant_p(nbits)
+    evidence_keys:
+    - E01
+    - E02
+    - I186.cases
+  - id: gate.k1
+    source: gate.constant
+    target: gate.width
+    kind: evaluate
+    condition: K 非零
+    value_expr: nbits <= 64
+    evidence_keys:
+    - E01
+    cases:
+    - B01
+    - B02
+    - B03
+    - B05
+    - B06
+    - B08
+  - id: gate.k0
+    source: gate.constant
+    target: bitmap.helper
+    kind: short_circuit
+    condition: K 为零
+    value_expr: 两个数值比较均未求值
+    evidence_keys:
+    - E01
+    - E02
+    cases:
+    - B04
+    - B07
+  - id: gate.le
+    source: gate.width
+    target: gate.positive
+    kind: evaluate
+    condition: 上界为真
+    value_expr: nbits > 0
+    evidence_keys:
+    - E01
+    cases:
+    - B01
+    - B02
+    - B03
+    - B05
+  - id: gate.gt
+    source: gate.width
+    target: bitmap.helper
+    kind: short_circuit
+    condition: 上界为假
+    value_expr: 正数比较未求值
+    evidence_keys:
+    - E01
+    - E02
+    cases:
+    - B06
+    - B08
+  - id: gate.nonzero
+    source: gate.positive
+    target: bitmap.direct
+    kind: select
+    condition: 正数门为真
+    value_expr: '*dst = ~(*src)'
+    evidence_keys:
+    - E01
+    - E02
+    cases:
+    - B02
+    - B03
+    - B05
+  - id: gate.zero
+    source: gate.positive
+    target: bitmap.helper
+    kind: select
+    condition: 正数门为假
+    value_expr: nbits=0 转入辅助
+    evidence_keys:
+    - E01
+    - E02
+    cases:
+    - B01
+  - id: helper.ceil
+    source: bitmap.helper
+    target: helper.test
+    kind: evaluate
+    condition: 已转入辅助
+    value_expr: lim = (bits + 64 - 1) / 64, k = 0
+    evidence_keys:
+    - E03
+    - E04
+    - E05
+    - E06
+    lim_by_case:
+      B01: 0
+      B04: 1
+      B06: 2
+      B07: 3
+      B08: 4
+  - id: helper.zero
+    source: helper.test
+    target: bitmap.exit
+    kind: loop_exit
+    condition: B01 首次比较为假
+    value_expr: lim=0，读字=0，写字=0
+    evidence_keys:
+    - E06
+    - I186.cases
+    case: B01
+    first_comparison:
+      k: 0
+      less_than_lim: false
+  - id: helper.tick
+    source: helper.test
+    target: helper.assign
+    kind: loop_body
+    condition: k < lim
+    value_expr: 读 src[k] 原字，计算 ~，给 dst[k] 赋值
+    evidence_keys:
+    - E06
+    cases:
+    - B04
+    - B06
+    - B07
+    - B08
+  - id: helper.again
+    source: helper.assign
+    target: helper.test
+    kind: loop_increment
+    condition: 本次赋值结束
+    value_expr: ++k
+    evidence_keys:
+    - E06
+  - id: helper.done
+    source: helper.test
+    target: bitmap.exit
+    kind: loop_exit
+    condition: k == lim 且 lim > 0
+    value_expr: 辅助结束，包装返回 void
+    evidence_keys:
+    - E02
+    - E06
+  - id: direct.done
+    source: bitmap.direct
+    target: bitmap.exit
+    kind: return
+    condition: 目标字 0 已赋值
+    value_expr: void 返回，lim 与 k 未求值
+    evidence_keys:
+    - E02
+  - id: direct.tail
+    source: bitmap.direct
+    target: bitmap.tail
+    kind: model
+    condition: B02/B03 的逻辑域不足一字
+    value_expr: 一整字被赋值
+    evidence_keys:
+    - E02
+    - I186.cases
+    cases:
+    - B02
+    - B03
+  - id: b03.b04.equal
+    source: bitmap.tail
+    target: bitmap.exit
+    kind: model
+    condition: B03/B04 同一入口、K 不同
+    value_expr: 各赋值一个字且四字末态相同，调用路径与门求值不同
+    evidence_keys:
+    - E01
+    - E02
+    - E06
+    - I186.cases
+    destination_after:
+    - 7ffffffffffffffe
+    - '2222222222222222'
+    - '3333333333333333'
+    - '4444444444444444'
+  - id: b06.tail
+    source: helper.assign
+    target: bitmap.tail
+    kind: model
+    condition: B06 的第 1 字被整字赋值
+    value_expr: 有效位 64，紧邻余位 65，余位至 127，字 2 首个未写
+    evidence_keys:
+    - E06
+    - I186.cases
+    witnesses:
+      '64':
+        word: 1
+        bit_in_word: 0
+        role: logical
+        source_at_entry: 1
+        destination_at_entry: 0
+        destination_after: 0
+      '65':
+        word: 1
+        bit_in_word: 1
+        role: tail
+        source_at_entry: 1
+        destination_at_entry: 1
+        destination_after: 0
+      '127':
+        word: 1
+        bit_in_word: 63
+        role: tail
+        source_at_entry: 0
+        destination_at_entry: 0
+        destination_after: 1
+      '128':
+        word: 2
+        bit_in_word: 0
+        role: first_unwritten
+        source_at_entry: 0
+        destination_at_entry: 1
+        destination_after: 1
+    destination_after:
+    - 7ffffffffffffffe
+    - fedcba9876543210
+    - '3333333333333333'
+    - '4444444444444444'
+    assignment:
+      k: 1
+      source_index: 1
+      source_old: 0123456789abcdef
+      complement: fedcba9876543210
+      destination_index: 1
+  - id: b07.alias
+    source: helper.assign
+    target: alias.write
+    kind: model
+    condition: B07 的 src 与 dst 同一起点
+    value_expr: 索引 0、1、2 各读原字再赋值，字 3 保持初值
+    evidence_keys:
+    - E06
+    - I186.cases
+    steps:
+    - k: 0
+      source_index: 0
+      source_old: '8000000000000001'
+      complement: 7ffffffffffffffe
+      destination_index: 0
+    - k: 1
+      source_index: 1
+      source_old: 0123456789abcdef
+      complement: fedcba9876543210
+      destination_index: 1
+    - k: 2
+      source_index: 2
+      source_old: aaaaaaaaaaaaaaaa
+      complement: '5555555555555555'
+      destination_index: 2
+  - id: b07.tail
+    source: alias.write
+    target: bitmap.tail
+    kind: model
+    condition: B07 的第 2 字被整字赋值
+    value_expr: 有效位 128，紧邻余位 129，余位至 191，字 3 首个未写
+    evidence_keys:
+    - E06
+    - I186.cases
+    witnesses:
+      '128':
+        word: 2
+        bit_in_word: 0
+        role: logical
+        source_at_entry: 0
+        destination_at_entry: 0
+        destination_after: 1
+      '129':
+        word: 2
+        bit_in_word: 1
+        role: tail
+        source_at_entry: 1
+        destination_at_entry: 1
+        destination_after: 0
+      '191':
+        word: 2
+        bit_in_word: 63
+        role: tail
+        source_at_entry: 1
+        destination_at_entry: 1
+        destination_after: 0
+      '192':
+        word: 3
+        bit_in_word: 0
+        role: first_unwritten
+        source_at_entry: 0
+        destination_at_entry: 0
+        destination_after: 0
+    destination_after:
+    - 7ffffffffffffffe
+    - fedcba9876543210
+    - '5555555555555555'
+    - 7ffffffffffffffe
+  - id: b08.call
+    source: charset.entry
+    target: bitmap.entry
+    kind: call
+    condition: B08 已进入否定集合支路
+    value_expr: bitmap_complement(set, set, 256)
+    evidence_keys:
+    - E07
+    - E08
+    - I186.cases
+    entry:
+      words:
+      - '0400000000000000'
+      - '8000000000000001'
+      - '0000000000000001'
+      - '8000000000000000'
+      cardinality: 5
+      membership:
+        '0': false
+        '57': false
+        '58': true
+        '64': true
+        '127': true
+        '128': true
+        '129': false
+        '254': false
+        '255': true
+    capacity_words: 4
+  - id: b08.complement
+    source: bitmap.exit
+    target: charset.complement
+    kind: model
+    condition: B08 先完成整字求补
+    value_expr: 4 个字原地读取和赋值，位 0 此时为 1
+    evidence_keys:
+    - E06
+    - E08
+    - I186.B08
+    counters:
+      source_word_reads: 4
+      destination_word_assignments: 4
+      logical_bits: 256
+      written_word_bits: 256
+      written_tail_bits: 0
+    state:
+      words:
+      - fbffffffffffffff
+      - 7ffffffffffffffe
+      - fffffffffffffffe
+      - 7fffffffffffffff
+      cardinality: 251
+      membership:
+        '0': true
+        '57': true
+        '58': false
+        '64': false
+        '127': false
+        '128': false
+        '129': true
+        '254': true
+        '255': false
+  - id: b08.clear
+    source: charset.complement
+    target: charset.clear
+    kind: model
+    condition: B08 发出清零号位请求
+    value_expr: 普通值按题设只清位 0，请求次数 1
+    evidence_keys:
+    - E08
+    - I186.B08
+    clear:
+      line: 3482
+      request_count: 1
+      modeled_bit: 0
+      modeled_effect: 只清集合位 0
+      bit_before: 1
+      bit_after: 0
+      counted_in_complement_aggregate: false
+      machine_state: NOT_RUN
+    state:
+      words:
+      - fbfffffffffffffe
+      - 7ffffffffffffffe
+      - fffffffffffffffe
+      - 7fffffffffffffff
+      cardinality: 250
+      membership:
+        '0': false
+        '57': true
+        '58': false
+        '64': false
+        '127': false
+        '128': false
+        '129': true
+        '254': true
+        '255': false
+  - id: b08.consume
+    source: charset.clear
+    target: charset.consumer
+    kind: source_location
+    condition: 调用位置越过否定分支
+    value_expr: 按输入字节检测是否为空匹配，后遇 test_bit 与 field_width 门
+    evidence_keys:
+    - C.consume
+stage_stop:
+  preprocessing: NOT_RUN
+  project_programs: NOT_RUN
+  project_scripts: NOT_RUN
+  compilation: NOT_RUN
+  link: NOT_RUN
+  Graphviz: NOT_RUN
+  device_io: NOT_RUN
+  vm: NOT_RUN
+  bare_metal: NOT_RUN
+  project_runtime: NOT_RUN
+  full_local_P9: NOT_RUN

@@ -1,0 +1,2186 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+record_type: bounded_source_model_facts
+evidence_class: 固定字面、题设与两路整数复算
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+inputs_read:
+- mykernel/include/linux/kernel/uuid.h
+- mykernel/include/uapi/linux/uuid.h
+- mykernel/include/linux/block/efi.h
+- mykernel/block/efi.h
+- mykernel/include/linux/fs/GPT.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- agent-workspace/lead/MYOS2-LEAD-002/249-kernel-uuid-guid-field-layout-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-BIT-ROTATION-SIGN-EXTENSION-178-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-12-02-rotation178-reviewed-uuid179-five-batch-hold.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-bit-rotation-sign-extension-178/deferred-findings.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-integer-rounding-177/deferred-findings.yaml
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PACKED-BCD-174-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-WIDE-PRODUCT-SCALING-176-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-INTEGER-ROUNDING-177-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-12-02-integer-rounding177-reviewed-rotation178.md
+status: final
+open_questions:
+- MyOS2:179:U179-01　实际活动头、GNU 形参与属性支持、工具链、ABI 和目标对象布局待证。
+- MyOS2:179:U179-02　题外实参、真实调用、磁盘、固件与启动行为待证。
+- 完整本地 P9 与实际项目运行为 NOT_RUN。
+followup_id: CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179
+role: 后台执行作者
+conversation_display_name: MYOS2-A-X14-author179 标识符字段布局分析
+author_task_id: 01a2685f-f88e-7f10-aaee-c57338b7867a
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-39
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+backend_attestation: UNATTESTED
+published_by: MYOS2-A-X14
+publication_status: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+read_channel: 固定 Git 提交和 Blob 原字节、作者本人发起的只读 GitHub API G00、已归档的回读原件及本机固定规范。
+input_identities:
+  K:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/include/linux/kernel/uuid.h
+    blob_short12: 6aec9e97cfe5
+    physical_lines:
+    - - 11
+      - 11
+    - - 15
+      - 34
+  U:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/include/uapi/linux/uuid.h
+    blob_short12: d309523e70d6
+    physical_lines:
+    - - 13
+      - 36
+  F:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/include/linux/block/efi.h
+    blob_short12: 9b04d6e4aa27
+    physical_lines:
+    - - 25
+      - 25
+    - - 61
+      - 73
+  P:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/block/efi.h
+    blob_short12: 1b37e8e462de
+    physical_lines:
+    - - 20
+      - 20
+    - - 34
+      - 36
+    - - 43
+      - 45
+  G:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/include/linux/fs/GPT.h
+    blob_short12: c06f8c9ab51a
+    physical_lines:
+    - - 16
+      - 17
+  T:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/include/uapi/asm-generic/int-ll64.h
+    blob_short12: 14802a5ae5f4
+    physical_lines:
+    - - 19
+      - 27
+  contract249:
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 35b0e04ffff8
+    path: agent-workspace/lead/MYOS2-LEAD-002/249-kernel-uuid-guid-field-layout-contract.md
+    blob_short12: 10e014e37363
+    physical_lines:
+    - - 1
+      - 265
+  review178:
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 35b0e04ffff8
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-BIT-ROTATION-SIGN-EXTENSION-178-review.md
+    blob_short12: 8653f1ffce60
+    physical_lines:
+    - - 1
+      - 379
+  checkpoint178:
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 35b0e04ffff8
+    path: agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-12-02-rotation178-reviewed-uuid179-five-batch-hold.md
+    blob_short12: e082343da7dc
+    physical_lines:
+    - - 1
+      - 115
+  deferred178:
+    branch: claude/dazzling-cori-q0dnyt
+    commit_short12: 44222d7c168a
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-bit-rotation-sign-extension-178/deferred-findings.yaml
+    blob_short12: c55110b0bba0
+    physical_lines:
+    - - 242
+      - 260
+    - - 262
+      - 275
+    - - 276
+      - 289
+    - - 290
+      - 303
+    - - 304
+      - 317
+    - - 318
+      - 333
+    - - 334
+      - 349
+    - - 351
+      - 365
+    - - 366
+      - 380
+    - - 381
+      - 395
+    - - 396
+      - 410
+    - - 411
+      - 425
+    - - 426
+      - 440
+    - - 441
+      - 455
+    - - 456
+      - 470
+    - - 472
+      - 506
+    - - 507
+      - 540
+    - - 541
+      - 569
+    - - 570
+      - 602
+  deferred177:
+    branch: claude/dazzling-cori-q0dnyt
+    commit_short12: b96fa017a84c
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-integer-rounding-177/deferred-findings.yaml
+    blob_short12: 49c4f06742a6
+    physical_lines:
+    - - 281
+      - 306
+    - - 307
+      - 393
+    - - 395
+      - 417
+    - - 418
+      - 433
+    - - 434
+      - 445
+    - - 446
+      - 457
+    - - 459
+      - 493
+    - - 494
+      - 526
+    - - 527
+      - 606
+    - - 607
+      - 699
+    - - 700
+      - 784
+    - - 785
+      - 839
+    - - 841
+      - 875
+    - - 876
+      - 898
+  review174:
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 35b0e04ffff8
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PACKED-BCD-174-review.md
+    blob_short12: 0adca1c82aec
+    physical_lines:
+    - - 67
+      - 78
+    - - 252
+      - 279
+  review175:
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 35b0e04ffff8
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+    blob_short12: a4b8ad10abdf
+    physical_lines:
+    - - 70
+      - 81
+  review176:
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 35b0e04ffff8
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-WIDE-PRODUCT-SCALING-176-review.md
+    blob_short12: faa7e197ef6c
+    physical_lines:
+    - - 69
+      - 81
+  review177:
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 35b0e04ffff8
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-INTEGER-ROUNDING-177-review.md
+    blob_short12: 8db17ee71930
+    physical_lines:
+    - - 66
+      - 78
+    - - 335
+      - 347
+    - - 349
+      - 359
+  checkpoint177:
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: 35b0e04ffff8
+    path: agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-12-02-integer-rounding177-reviewed-rotation178.md
+    blob_short12: e33577b31fa2
+    physical_lines:
+    - - 65
+      - 90
+evidence_index:
+  formal:
+    E01:
+      object: K
+      symbol: UUID_INIT
+      definition_lines:
+      - 21
+      - 28
+      definition_sha256_short12: a6b679d5d3b5
+      quote_lines:
+      - 22
+      - 26
+      quote_sha256_short12: 54346060248e
+      byte_count: 239
+      LF_count: 5
+      TAB_count: 41
+      claim: a 依 24、16、8、0 位移取字节，b/c 依 8、0 位移取字节，各取低八位，尾八参数依原序入数组。
+    E02:
+      object: U
+      symbol: GUID_INIT
+      definition_lines:
+      - 19
+      - 26
+      definition_sha256_short12: 9ffa2ea6dd10
+      quote_lines:
+      - 21
+      - 25
+      quote_sha256_short12: 3f6f6ba7df6a
+      byte_count: 229
+      LF_count: 5
+      TAB_count: 43
+      claim: a 依 0、8、16、24 位移取字节，b/c 依 0、8 位移取字节，各取低八位，尾八参数依原序入数组。
+    E03:
+      object: U
+      symbol: UUID_LE
+      definition_lines:
+      - 30
+      - 31
+      definition_sha256_short12: 3ef1eb81c50c
+      quote_lines:
+      - 30
+      - 31
+      quote_sha256_short12: 3ef1eb81c50c
+      byte_count: 116
+      LF_count: 2
+      TAB_count: 7
+      claim: 全部具名实参按原顺序转交 GUID_INIT。全零元组另在 O04。
+    E04:
+      object: F
+      symbol: EFI_GUID
+      definition_lines:
+      - 67
+      - 73
+      definition_sha256_short12: 47aa2f62812b
+      quote_lines:
+      - 68
+      - 72
+      quote_sha256_short12: b1fe50932aef
+      byte_count: 175
+      LF_count: 5
+      TAB_count: 35
+      claim: 自身的 a、b、c 取低字节在先，c 的高字节后接 d。具名可变形参签名另在 O05。
+    E05:
+      object: P
+      symbol: PARTITION_SYSTEM_GUID
+      definition_lines:
+      - 34
+      - 36
+      definition_sha256_short12: ff06af4f84e4
+      quote_lines:
+      - 35
+      - 36
+      quote_sha256_short12: 6c4d8638d5d6
+      byte_count: 101
+      LF_count: 2
+      TAB_count: 13
+      claim: 该命名宏把这一个固定 11 项元组传给 EFI_GUID。
+    E06:
+      object: P
+      symbol: PARTITION_BASIC_DATA_GUID
+      definition_lines:
+      - 43
+      - 45
+      definition_sha256_short12: 98f956cc62cc
+      quote_lines:
+      - 44
+      - 45
+      quote_sha256_short12: 26ab4757ee5a
+      byte_count: 100
+      LF_count: 2
+      TAB_count: 13
+      claim: 该命名宏把另一固定 11 项元组传给 EFI_GUID。
+  ordinary:
+    O01:
+      object: K
+      physical_lines:
+      - - 11
+        - 11
+      - - 15
+        - 19
+      claim: 包含拼写与 uuid_t.b[UUID_SIZE]，UUID_SIZE 为 16。
+      windows:
+      - physical_lines:
+        - 11
+        - 11
+        quote: "\t#include <uapi/linux/uuid.h>\n"
+        sha256_short12: d46efb78eec3
+      - physical_lines:
+        - 15
+        - 19
+        quote: "\t#define UUID_SIZE 16\n\n\ttypedef struct {\n\t\t__u8\tb[UUID_SIZE];\n\t} uuid_t;\n"
+        sha256_short12: 5d50c5935484
+    O02:
+      object: K
+      physical_lines:
+      - - 30
+        - 34
+      claim: 注释给出 8-4-4-4-12 展示形状，UUID_STRING_LEN 为 36，末尾 NUL 不计。
+      windows:
+      - physical_lines:
+        - 30
+        - 34
+        quote: "\t/*\n\t * The length of a UUID string (\"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\")\n\t * not including trailing NUL.\n\t */\n\t#define\tUUID_STRING_LEN\t\
+          \t36\n"
+        sha256_short12: 999a0c079b6f
+    O03:
+      object: U
+      physical_lines:
+      - - 13
+        - 17
+      claim: 类型头拼写和 guid_t 的 __u8 b[16]。
+      windows:
+      - physical_lines:
+        - 13
+        - 17
+        quote: "\t#include <linux/kernel/types.h>\n\n\ttypedef struct {\n\t\t__u8\tb[16];\n\t} guid_t;\n"
+        sha256_short12: 13cd5f80800a
+    O04:
+      object: U
+      physical_lines:
+      - - 28
+        - 36
+      claim: 兼容说明、uuid_le 别名与 NULL_UUID_LE 的全零元组。
+      windows:
+      - physical_lines:
+        - 28
+        - 36
+        quote: "\t/* backwards compatibility, don't use in new code */\n\ttypedef guid_t uuid_le;\n\t#define UUID_LE(a, b, c, d0, d1, d2, d3, d4, d5, d6, d7)\t\t\\\
+          \n\t\t\t\tGUID_INIT(a, b, c, d0, d1, d2, d3, d4, d5, d6, d7)\n\t#define NULL_UUID_LE UUID_LE(\t\t\t\\\n\t\t\t\t0x00000000, 0x0000, 0x0000,\t\\\n\t\t\t\t\
+          0x00, 0x00, 0x00, 0x00,\t\t\\\n\t\t\t\t0x00, 0x00, 0x00, 0x00\t\t\\\n\t\t\t)\n"
+        sha256_short12: 00a4fbdfb94c
+    O05:
+      object: F
+      physical_lines:
+      - - 25
+        - 25
+      - - 65
+        - 67
+      claim: K 的包含拼写、efi_guid_t 类型别名及对齐表达式、EFI_GUID 的 GNU 具名可变形参。
+      windows:
+      - physical_lines:
+        - 25
+        - 25
+        quote: "\t#include <linux/kernel/uuid.h>\n"
+        sha256_short12: fbdf4b01ec76
+      - physical_lines:
+        - 65
+        - 67
+        quote: "\ttypedef guid_t\tefi_guid_t __aligned(__alignof__(u32));\n\n\t#define EFI_GUID(a, b, c, d...) (efi_guid_t){{\t\\\n"
+        sha256_short12: eb78142655ce
+    O06:
+      object: P
+      physical_lines:
+      - - 20
+        - 20
+      claim: F 的包含拼写。
+      windows:
+      - physical_lines:
+        - 20
+        - 20
+        quote: "\t#include <linux/block/efi.h>\n"
+        sha256_short12: 67a8d76104e6
+    O07:
+      object: G
+      physical_lines:
+      - - 16
+        - 17
+      claim: 分开的 EFIBOOT_PART_GUID_LOW 与 EFIBOOT_PART_GUID_HIGH 原字面定义。
+      windows:
+      - physical_lines:
+        - 16
+        - 17
+        quote: "#define EFIBOOT_PART_GUID_LOW\t0x11D2F81FC12A7328\n#define EFIBOOT_PART_GUID_HIGH\t0x3BC93EC9A0004BBA\n"
+        sha256_short12: 682069a07402
+    O08:
+      object: T
+      physical_lines:
+      - - 19
+        - 27
+      claim: 候选 __u8、__u16、__u32 各自拼写。
+      windows:
+      - physical_lines:
+        - 19
+        - 27
+        quote: "\n\t\ttypedef signed char\t\t__s8;\n\t\ttypedef unsigned char\t__u8;\n\n\t\ttypedef signed short\t__s16;\n\t\ttypedef unsigned short\t__u16;\n\n\t\
+          \ttypedef signed int\t\t__s32;\n\t\ttypedef unsigned int\t__u32;\n"
+        sha256_short12: 891c0e4c8691
+models:
+  M01:
+    class: GIVEN
+    byte_bits: 8
+    int_bits: 32
+    unsigned_int_bits: 32
+    unsigned_short_bits: 16
+    unsigned_char_bits: 8
+    input: A/B 非零例的 a 是无符号32位值，b/c 是无符号16位值，尾八项是能由一字节表示的非负整数常量。稳定且无副作用。
+    integer_promotions: A/B 非零例的 b/c 提升到 int，仍非负。B03 的无后缀零字段都是 int。C 的两个高位为 1 的无后缀 32 位首字段取 unsigned int，其余给定字面量均可由 int 表示。
+    mask: a/b/c 均按宏体右移或直接取低位，再与 0xff 按位与。尾八项直接作为元素值进入 __u8 数组。
+    byte_index_scope: b[i] 表示纯值位置，从 0 至 15。
+    half_integer_scope: 256 的幂用于数学整数权重，范围为两个独立无符号 64 位数值。真实对象、机器端序、对齐和外部运行另待证。
+source_facts:
+  K_UUID_INIT:
+    result: uuid_t.b[UUID_SIZE]
+    size: 16
+    shifts_a_b_c:
+    - 24
+    - 16
+    - 8
+    - 0
+    - 8
+    - 0
+    - 8
+    - 0
+    tail_indexes:
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    display_groups:
+    - 8
+    - 4
+    - 4
+    - 4
+    - 12
+    display_length: 36
+    evidence:
+    - E01
+    - O01
+    - O02
+  U_GUID_INIT:
+    result: guid_t.b[16]
+    shifts_a_b_c:
+    - 0
+    - 8
+    - 16
+    - 24
+    - 0
+    - 8
+    - 0
+    - 8
+    tail_indexes:
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    evidence:
+    - E02
+    - O03
+  U_compatibility:
+    uuid_le_typedef_of: guid_t
+    UUID_LE_delegates_to: GUID_INIT
+    NULL_UUID_LE_delegates_to: UUID_LE
+    zero_literals_source: &id001
+    - '00000000'
+    - '0000'
+    - '0000'
+    - '00'
+    - '00'
+    - '00'
+    - '00'
+    - '00'
+    - '00'
+    - '00'
+    - '00'
+    evidence:
+    - E03
+    - O04
+  F_EFI_GUID:
+    result: efi_guid_t
+    typedef_of: guid_t
+    alignment_spelling: __aligned(__alignof__(u32))
+    variadic_spelling: d...
+    shifts_a_b_c:
+    - 0
+    - 8
+    - 16
+    - 24
+    - 0
+    - 8
+    - 0
+    - 8
+    tail_indexes:
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    evidence:
+    - E04
+    - O05
+  includes:
+  - from: P
+    to_candidate: F
+    spelling: <linux/block/efi.h>
+    evidence: O06
+  - from: F
+    to_candidate: K
+    spelling: <linux/kernel/uuid.h>
+    evidence: O05
+  - from: K
+    to_candidate: U
+    spelling: <uapi/linux/uuid.h>
+    evidence: O01
+  T_candidate_integer_spellings:
+    __u8: unsigned char
+    __u16: unsigned short
+    __u32: unsigned int
+    evidence: O08
+  G_independent_literals:
+    EFIBOOT_PART_GUID_LOW:
+      source_literal: '0x11D2F81FC12A7328'
+      value_hex64: 11d2f81fc12a7328
+      evidence: O07
+    EFIBOOT_PART_GUID_HIGH:
+      source_literal: '0x3BC93EC9A0004BBA'
+      value_hex64: 3bc93ec9a0004bba
+      evidence: O07
+case_number: 7
+array_encoding: b[0] 至 b[15] 的十进制整数。字段值以定宽十六进制字符串存放。
+cases:
+  A01:
+    entry: UUID_INIT
+    macro_path:
+    - UUID_INIT
+    input_label: 00112233-4455-6677-8899-aabbccddeeff
+    input_class: GIVEN
+    source_or_given_field_text:
+    - '00112233'
+    - '4455'
+    - '6677'
+    - '88'
+    - '99'
+    - aa
+    - bb
+    - cc
+    - dd
+    - ee
+    - ff
+    input_fields_hex:
+      a: '00112233'
+      b: '4455'
+      c: '6677'
+      d:
+      - '88'
+      - '99'
+      - aa
+      - bb
+      - cc
+      - dd
+      - ee
+      - ff
+    arithmetic_model: M01
+    source_anchors:
+    - E01
+    - O01
+    - O02
+    - O08
+    source_expression_array:
+    - 0
+    - 17
+    - 34
+    - 51
+    - 68
+    - 85
+    - 102
+    - 119
+    - 136
+    - 153
+    - 170
+    - 187
+    - 204
+    - 221
+    - 238
+    - 255
+    fixed_hex_field_pairs_array:
+    - 0
+    - 17
+    - 34
+    - 51
+    - 68
+    - 85
+    - 102
+    - 119
+    - 136
+    - 153
+    - 170
+    - 187
+    - 204
+    - 221
+    - 238
+    - 255
+    different_indexes_between_methods: []
+    byte_delta_source_minus_reference:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    recovered_fields_hex:
+      a: '00112233'
+      b: '4455'
+      c: '6677'
+      d:
+      - '88'
+      - '99'
+      - aa
+      - bb
+      - cc
+      - dd
+      - ee
+      - ff
+    recovered_label: 00112233-4455-6677-8899-aabbccddeeff
+  A02:
+    entry: UUID_INIT
+    macro_path:
+    - UUID_INIT
+    input_label: 81000081-1200-3434-00ff-102030405060
+    input_class: GIVEN
+    source_or_given_field_text:
+    - '81000081'
+    - '1200'
+    - '3434'
+    - '00'
+    - ff
+    - '10'
+    - '20'
+    - '30'
+    - '40'
+    - '50'
+    - '60'
+    input_fields_hex:
+      a: '81000081'
+      b: '1200'
+      c: '3434'
+      d:
+      - '00'
+      - ff
+      - '10'
+      - '20'
+      - '30'
+      - '40'
+      - '50'
+      - '60'
+    arithmetic_model: M01
+    source_anchors:
+    - E01
+    - O01
+    - O02
+    - O08
+    source_expression_array:
+    - 129
+    - 0
+    - 0
+    - 129
+    - 18
+    - 0
+    - 52
+    - 52
+    - 0
+    - 255
+    - 16
+    - 32
+    - 48
+    - 64
+    - 80
+    - 96
+    fixed_hex_field_pairs_array:
+    - 129
+    - 0
+    - 0
+    - 129
+    - 18
+    - 0
+    - 52
+    - 52
+    - 0
+    - 255
+    - 16
+    - 32
+    - 48
+    - 64
+    - 80
+    - 96
+    different_indexes_between_methods: []
+    byte_delta_source_minus_reference:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    recovered_fields_hex:
+      a: '81000081'
+      b: '1200'
+      c: '3434'
+      d:
+      - '00'
+      - ff
+      - '10'
+      - '20'
+      - '30'
+      - '40'
+      - '50'
+      - '60'
+    recovered_label: 81000081-1200-3434-00ff-102030405060
+  B01:
+    entry: GUID_INIT
+    macro_path:
+    - GUID_INIT
+    input_label: 00112233-4455-6677-8899-aabbccddeeff
+    input_class: GIVEN
+    source_or_given_field_text:
+    - '00112233'
+    - '4455'
+    - '6677'
+    - '88'
+    - '99'
+    - aa
+    - bb
+    - cc
+    - dd
+    - ee
+    - ff
+    input_fields_hex:
+      a: '00112233'
+      b: '4455'
+      c: '6677'
+      d:
+      - '88'
+      - '99'
+      - aa
+      - bb
+      - cc
+      - dd
+      - ee
+      - ff
+    arithmetic_model: M01
+    source_anchors:
+    - E02
+    - O03
+    - O08
+    source_expression_array:
+    - 51
+    - 34
+    - 17
+    - 0
+    - 85
+    - 68
+    - 119
+    - 102
+    - 136
+    - 153
+    - 170
+    - 187
+    - 204
+    - 221
+    - 238
+    - 255
+    fixed_hex_field_pairs_array:
+    - 51
+    - 34
+    - 17
+    - 0
+    - 85
+    - 68
+    - 119
+    - 102
+    - 136
+    - 153
+    - 170
+    - 187
+    - 204
+    - 221
+    - 238
+    - 255
+    different_indexes_between_methods: []
+    byte_delta_source_minus_reference:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    recovered_fields_hex:
+      a: '00112233'
+      b: '4455'
+      c: '6677'
+      d:
+      - '88'
+      - '99'
+      - aa
+      - bb
+      - cc
+      - dd
+      - ee
+      - ff
+    recovered_label: 00112233-4455-6677-8899-aabbccddeeff
+  B02:
+    entry: UUID_LE
+    macro_path:
+    - UUID_LE
+    - GUID_INIT
+    input_label: 81000081-1200-3434-00ff-102030405060
+    input_class: GIVEN
+    source_or_given_field_text:
+    - '81000081'
+    - '1200'
+    - '3434'
+    - '00'
+    - ff
+    - '10'
+    - '20'
+    - '30'
+    - '40'
+    - '50'
+    - '60'
+    input_fields_hex:
+      a: '81000081'
+      b: '1200'
+      c: '3434'
+      d:
+      - '00'
+      - ff
+      - '10'
+      - '20'
+      - '30'
+      - '40'
+      - '50'
+      - '60'
+    arithmetic_model: M01
+    source_anchors:
+    - E03
+    - E02
+    - O03
+    - O04
+    - O08
+    source_expression_array:
+    - 129
+    - 0
+    - 0
+    - 129
+    - 0
+    - 18
+    - 52
+    - 52
+    - 0
+    - 255
+    - 16
+    - 32
+    - 48
+    - 64
+    - 80
+    - 96
+    fixed_hex_field_pairs_array:
+    - 129
+    - 0
+    - 0
+    - 129
+    - 0
+    - 18
+    - 52
+    - 52
+    - 0
+    - 255
+    - 16
+    - 32
+    - 48
+    - 64
+    - 80
+    - 96
+    different_indexes_between_methods: []
+    byte_delta_source_minus_reference:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    recovered_fields_hex:
+      a: '81000081'
+      b: '1200'
+      c: '3434'
+      d:
+      - '00'
+      - ff
+      - '10'
+      - '20'
+      - '30'
+      - '40'
+      - '50'
+      - '60'
+    recovered_label: 81000081-1200-3434-00ff-102030405060
+  B03:
+    entry: NULL_UUID_LE
+    macro_path:
+    - NULL_UUID_LE
+    - UUID_LE
+    - GUID_INIT
+    input_label: 00000000-0000-0000-0000-000000000000
+    input_class: FIXED_SOURCE_LITERAL
+    source_or_given_field_text: *id001
+    input_fields_hex:
+      a: '00000000'
+      b: '0000'
+      c: '0000'
+      d:
+      - '00'
+      - '00'
+      - '00'
+      - '00'
+      - '00'
+      - '00'
+      - '00'
+      - '00'
+    arithmetic_model: M01
+    source_anchors:
+    - O04
+    - E03
+    - E02
+    - O03
+    - O08
+    source_expression_array:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    fixed_hex_field_pairs_array:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    different_indexes_between_methods: []
+    byte_delta_source_minus_reference:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    recovered_fields_hex:
+      a: '00000000'
+      b: '0000'
+      c: '0000'
+      d:
+      - '00'
+      - '00'
+      - '00'
+      - '00'
+      - '00'
+      - '00'
+      - '00'
+      - '00'
+    recovered_label: 00000000-0000-0000-0000-000000000000
+  C01:
+    entry: PARTITION_SYSTEM_GUID
+    macro_path:
+    - PARTITION_SYSTEM_GUID
+    - EFI_GUID
+    input_label: c12a7328-f81f-11d2-ba4b-00a0c93ec93b
+    input_class: FIXED_SOURCE_LITERAL
+    source_or_given_field_text:
+    - C12A7328
+    - F81F
+    - 11d2
+    - BA
+    - 4B
+    - '00'
+    - A0
+    - C9
+    - 3E
+    - C9
+    - 3B
+    input_fields_hex:
+      a: c12a7328
+      b: f81f
+      c: 11d2
+      d:
+      - ba
+      - 4b
+      - '00'
+      - a0
+      - c9
+      - 3e
+      - c9
+      - 3b
+    arithmetic_model: M01
+    source_anchors:
+    - E05
+    - E04
+    - O05
+    - O06
+    - O07
+    - O08
+    source_expression_array:
+    - 40
+    - 115
+    - 42
+    - 193
+    - 31
+    - 248
+    - 210
+    - 17
+    - 186
+    - 75
+    - 0
+    - 160
+    - 201
+    - 62
+    - 201
+    - 59
+    fixed_hex_field_pairs_array:
+    - 40
+    - 115
+    - 42
+    - 193
+    - 31
+    - 248
+    - 210
+    - 17
+    - 186
+    - 75
+    - 0
+    - 160
+    - 201
+    - 62
+    - 201
+    - 59
+    different_indexes_between_methods: []
+    byte_delta_source_minus_reference:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    recovered_fields_hex:
+      a: c12a7328
+      b: f81f
+      c: 11d2
+      d:
+      - ba
+      - 4b
+      - '00'
+      - a0
+      - c9
+      - 3e
+      - c9
+      - 3b
+    recovered_label: c12a7328-f81f-11d2-ba4b-00a0c93ec93b
+    little_endian_math:
+      interpretation: 数组的数学权重值，两个独立半段。
+      low_weighted_terms_hex:
+      - 0000000000000028
+      - '0000000000007300'
+      - 00000000002a0000
+      - 00000000c1000000
+      - 0000001f00000000
+      - 0000f80000000000
+      - 00d2000000000000
+      - '1100000000000000'
+      high_weighted_terms_hex:
+      - 00000000000000ba
+      - 0000000000004b00
+      - '0000000000000000'
+      - 00000000a0000000
+      - 000000c900000000
+      - 00003e0000000000
+      - 00c9000000000000
+      - 3b00000000000000
+      low_array_weight_hex64: 11d2f81fc12a7328
+      high_array_weight_hex64: 3bc93ec9a0004bba
+      low_field_formula_hex64: 11d2f81fc12a7328
+      high_field_formula_hex64: 3bc93ec9a0004bba
+      delta_array_minus_fields:
+      - 0
+      - 0
+      low_equals_EFIBOOT_PART_GUID_LOW: true
+      high_equals_EFIBOOT_PART_GUID_HIGH: true
+      restored_from_halves_array:
+      - 40
+      - 115
+      - 42
+      - 193
+      - 31
+      - 248
+      - 210
+      - 17
+      - 186
+      - 75
+      - 0
+      - 160
+      - 201
+      - 62
+      - 201
+      - 59
+  C02:
+    entry: PARTITION_BASIC_DATA_GUID
+    macro_path:
+    - PARTITION_BASIC_DATA_GUID
+    - EFI_GUID
+    input_label: ebd0a0a2-b9e5-4433-87c0-68b6b72699c7
+    input_class: FIXED_SOURCE_LITERAL
+    source_or_given_field_text:
+    - EBD0A0A2
+    - B9E5
+    - '4433'
+    - '87'
+    - C0
+    - '68'
+    - B6
+    - B7
+    - '26'
+    - '99'
+    - C7
+    input_fields_hex:
+      a: ebd0a0a2
+      b: b9e5
+      c: '4433'
+      d:
+      - '87'
+      - c0
+      - '68'
+      - b6
+      - b7
+      - '26'
+      - '99'
+      - c7
+    arithmetic_model: M01
+    source_anchors:
+    - E06
+    - E04
+    - O05
+    - O06
+    - O07
+    - O08
+    source_expression_array:
+    - 162
+    - 160
+    - 208
+    - 235
+    - 229
+    - 185
+    - 51
+    - 68
+    - 135
+    - 192
+    - 104
+    - 182
+    - 183
+    - 38
+    - 153
+    - 199
+    fixed_hex_field_pairs_array:
+    - 162
+    - 160
+    - 208
+    - 235
+    - 229
+    - 185
+    - 51
+    - 68
+    - 135
+    - 192
+    - 104
+    - 182
+    - 183
+    - 38
+    - 153
+    - 199
+    different_indexes_between_methods: []
+    byte_delta_source_minus_reference:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    recovered_fields_hex:
+      a: ebd0a0a2
+      b: b9e5
+      c: '4433'
+      d:
+      - '87'
+      - c0
+      - '68'
+      - b6
+      - b7
+      - '26'
+      - '99'
+      - c7
+    recovered_label: ebd0a0a2-b9e5-4433-87c0-68b6b72699c7
+    little_endian_math:
+      interpretation: 数组的数学权重值，两个独立半段。
+      low_weighted_terms_hex:
+      - 00000000000000a2
+      - 000000000000a000
+      - 0000000000d00000
+      - 00000000eb000000
+      - 000000e500000000
+      - 0000b90000000000
+      - '0033000000000000'
+      - '4400000000000000'
+      high_weighted_terms_hex:
+      - 0000000000000087
+      - 000000000000c000
+      - 0000000000680000
+      - 00000000b6000000
+      - 000000b700000000
+      - '0000260000000000'
+      - 0099000000000000
+      - c700000000000000
+      low_array_weight_hex64: 4433b9e5ebd0a0a2
+      high_array_weight_hex64: c79926b7b668c087
+      low_field_formula_hex64: 4433b9e5ebd0a0a2
+      high_field_formula_hex64: c79926b7b668c087
+      delta_array_minus_fields:
+      - 0
+      - 0
+      low_equals_EFIBOOT_PART_GUID_LOW: false
+      high_equals_EFIBOOT_PART_GUID_HIGH: false
+      restored_from_halves_array:
+      - 162
+      - 160
+      - 208
+      - 235
+      - 229
+      - 185
+      - 51
+      - 68
+      - 135
+      - 192
+      - 104
+      - 182
+      - 183
+      - 38
+      - 153
+      - 199
+derived_positions:
+  B_index_equals_A_at_pi:
+  - 3
+  - 2
+  - 1
+  - 0
+  - 5
+  - 4
+  - 7
+  - 6
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  inverse_is_same_permutation: true
+  paired_cases:
+    A01/B01:
+      changed_indexes:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      same_tail_indexes:
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      B_perm_A_equals_B: true
+      apply_same_perm_to_B_recovers_A: true
+    A02/B02:
+      changed_indexes:
+      - 4
+      - 5
+      same_tail_indexes:
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      B_perm_A_equals_B: true
+      apply_same_perm_to_B_recovers_A: true
+  B03_zero_fixed_point: true
+graph:
+  nodes:
+  - id: A.fields
+    label: 题给 A01/A02 的 a、b、c、d[8]
+    kind: given_tuple
+  - id: K.UUID_INIT
+    label: UUID_INIT 的字段入口
+    kind: macro
+  - id: A.bytes
+    label: uuid_t.b[0..15] 的值
+    kind: byte_array
+  - id: B.direct
+    label: B01 的 A01 字段
+    kind: given_tuple
+  - id: B.legacy
+    label: B02 的 A02 字段
+    kind: given_tuple
+  - id: U.NULL_UUID_LE
+    label: NULL_UUID_LE 的十一个无后缀零实参
+    kind: source_macro
+  - id: U.UUID_LE
+    label: UUID_LE 的具名参数
+    kind: macro
+  - id: U.GUID_INIT
+    label: GUID_INIT 的字段入口
+    kind: macro
+  - id: B.bytes
+    label: guid_t.b[0..15] 的值
+    kind: byte_array
+  - id: B.permuted_reference
+    label: 按 π 得到的 GUID 参照数组
+    kind: math_reference
+  - id: A.permuted_recovery
+    label: 再次按 π 还原的 UUID 数组
+    kind: math_reference
+  - id: P.PARTITION_SYSTEM_GUID
+    label: PARTITION_SYSTEM_GUID 独立元组
+    kind: source_macro
+  - id: P.PARTITION_BASIC_DATA_GUID
+    label: PARTITION_BASIC_DATA_GUID 独立元组
+    kind: source_macro
+  - id: F.EFI_GUID
+    label: EFI_GUID 的 a、b、c 与具名可变参数 d
+    kind: macro
+  - id: C.bytes
+    label: efi_guid_t 的成员 b[0..15] 值
+    kind: byte_array
+  - id: G.EFIBOOT_PART_GUID_LOW
+    label: EFIBOOT_PART_GUID_LOW 0x11D2F81FC12A7328
+    kind: independent_literal
+  - id: G.EFIBOOT_PART_GUID_HIGH
+    label: EFIBOOT_PART_GUID_HIGH 0x3BC93EC9A0004BBA
+    kind: independent_literal
+  - id: C01.low.decode
+    label: C01 low 数学权重值 0x11d2f81fc12a7328
+    kind: math_integer
+  - id: C01.low.compare
+    label: C01 low 与 GPT 固定字面比较为 true
+    kind: math_comparison
+  - id: C01.high.decode
+    label: C01 high 数学权重值 0x3bc93ec9a0004bba
+    kind: math_integer
+  - id: C01.high.compare
+    label: C01 high 与 GPT 固定字面比较为 true
+    kind: math_comparison
+  - id: C02.low.decode
+    label: C02 low 数学权重值 0x4433b9e5ebd0a0a2
+    kind: math_integer
+  - id: C02.low.compare
+    label: C02 low 与 GPT 固定字面比较为 false
+    kind: math_comparison
+  - id: C02.high.decode
+    label: C02 high 数学权重值 0xc79926b7b668c087
+    kind: math_integer
+  - id: C02.high.compare
+    label: C02 high 与 GPT 固定字面比较为 false
+    kind: math_comparison
+  edges:
+  - id: A.input
+    from: A.fields
+    to: K.UUID_INIT
+    kind: given_arguments
+    condition: A01 或 A02
+    value: (a,b,c,d0,d1,d2,d3,d4,d5,d6,d7)
+    evidence:
+    - E01
+  - id: B.direct_input
+    from: B.direct
+    to: U.GUID_INIT
+    kind: given_arguments
+    condition: B01
+    value: (a,b,c,d0,d1,d2,d3,d4,d5,d6,d7)
+    evidence:
+    - E02
+  - id: B.legacy_input
+    from: B.legacy
+    to: U.UUID_LE
+    kind: given_arguments
+    condition: B02
+    value: (a,b,c,d0,d1,d2,d3,d4,d5,d6,d7)
+    evidence:
+    - E03
+    - O04
+  - id: B03.null_to_uuid_le
+    from: U.NULL_UUID_LE
+    to: U.UUID_LE
+    kind: macro_argument_forwarding
+    condition: B03
+    value: (0x00000000,0x0000,0x0000,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00)
+    evidence:
+    - O04
+  - id: B.uuid_le_to_guid_init
+    from: U.UUID_LE
+    to: U.GUID_INIT
+    kind: macro_argument_forwarding
+    condition: B02 或 B03
+    value: (a,b,c,d0,d1,d2,d3,d4,d5,d6,d7)
+    evidence:
+    - E03
+  - id: C01.partition_to_efi
+    from: P.PARTITION_SYSTEM_GUID
+    to: F.EFI_GUID
+    kind: macro_argument_forwarding
+    condition: C01
+    value: (0xC12A7328,0xF81F,0x11d2,0xBA,0x4B,0x00,0xA0,0xC9,0x3E,0xC9,0x3B)
+    evidence:
+    - E05
+  - id: C02.partition_to_efi
+    from: P.PARTITION_BASIC_DATA_GUID
+    to: F.EFI_GUID
+    kind: macro_argument_forwarding
+    condition: C02
+    value: (0xEBD0A0A2,0xB9E5,0x4433,0x87,0xC0,0x68,0xB6,0xB7,0x26,0x99,0xC7)
+    evidence:
+    - E06
+  - id: A.value.a
+    from: K.UUID_INIT
+    to: A.bytes
+    kind: field_value_to_byte_indexes
+    condition: A01 或 A02
+    value: b[0] = (a >> 24) & 0xff，b[1] = (a >> 16) & 0xff，b[2] = (a >> 8) & 0xff，b[3] = a & 0xff
+    evidence:
+    - E01
+    - O01
+  - id: A.value.b
+    from: K.UUID_INIT
+    to: A.bytes
+    kind: field_value_to_byte_indexes
+    condition: A01 或 A02
+    value: b[4] = (b >> 8) & 0xff，b[5] = b & 0xff
+    evidence:
+    - E01
+    - O01
+  - id: A.value.c
+    from: K.UUID_INIT
+    to: A.bytes
+    kind: field_value_to_byte_indexes
+    condition: A01 或 A02
+    value: b[6] = (c >> 8) & 0xff，b[7] = c & 0xff
+    evidence:
+    - E01
+    - O01
+  - id: A.value.d
+    from: K.UUID_INIT
+    to: A.bytes
+    kind: field_value_to_byte_indexes
+    condition: A01 或 A02
+    value: b[8+i]=d[i]，0≤i<8
+    evidence:
+    - E01
+    - O01
+  - id: B.value.a
+    from: U.GUID_INIT
+    to: B.bytes
+    kind: field_value_to_byte_indexes
+    condition: B01、B02 或 B03
+    value: b[0] = a & 0xff，b[1] = (a >> 8) & 0xff，b[2] = (a >> 16) & 0xff，b[3] = (a >> 24) & 0xff
+    evidence:
+    - E02
+    - O03
+  - id: B.value.b
+    from: U.GUID_INIT
+    to: B.bytes
+    kind: field_value_to_byte_indexes
+    condition: B01、B02 或 B03
+    value: b[4] = b & 0xff，b[5] = (b >> 8) & 0xff
+    evidence:
+    - E02
+    - O03
+  - id: B.value.c
+    from: U.GUID_INIT
+    to: B.bytes
+    kind: field_value_to_byte_indexes
+    condition: B01、B02 或 B03
+    value: b[6] = c & 0xff，b[7] = (c >> 8) & 0xff
+    evidence:
+    - E02
+    - O03
+  - id: B.value.d
+    from: U.GUID_INIT
+    to: B.bytes
+    kind: field_value_to_byte_indexes
+    condition: B01、B02 或 B03
+    value: b[8+i]=d[i]，0≤i<8
+    evidence:
+    - E02
+    - O03
+  - id: C.value.a
+    from: F.EFI_GUID
+    to: C.bytes
+    kind: field_value_to_byte_indexes
+    condition: C01 或 C02
+    value: b[0] = a & 0xff，b[1] = (a >> 8) & 0xff，b[2] = (a >> 16) & 0xff，b[3] = (a >> 24) & 0xff
+    evidence:
+    - E04
+    - O05
+  - id: C.value.b
+    from: F.EFI_GUID
+    to: C.bytes
+    kind: field_value_to_byte_indexes
+    condition: C01 或 C02
+    value: b[4] = b & 0xff，b[5] = (b >> 8) & 0xff
+    evidence:
+    - E04
+    - O05
+  - id: C.value.c
+    from: F.EFI_GUID
+    to: C.bytes
+    kind: field_value_to_byte_indexes
+    condition: C01 或 C02
+    value: b[6] = c & 0xff，b[7] = (c >> 8) & 0xff
+    evidence:
+    - E04
+    - O05
+  - id: C.value.d
+    from: F.EFI_GUID
+    to: C.bytes
+    kind: field_value_to_byte_indexes
+    condition: C01 或 C02
+    value: b[8+i]=d[i]，0≤i<8
+    evidence:
+    - E04
+    - O05
+  - id: AB.forward_permutation
+    from: A.bytes
+    to: B.permuted_reference
+    kind: independent_position_reference
+    condition: A01/B01 或 A02/B02
+    value: B_ref[i]=A[π(i)]，π=[3,2,1,0,5,4,7,6,8,9,10,11,12,13,14,15]
+    evidence:
+    - E01
+    - E02
+  - id: AB.inverse_permutation
+    from: B.bytes
+    to: A.permuted_recovery
+    kind: independent_position_reference
+    condition: A01/B01 或 A02/B02
+    value: A_recovered[i]=B[π(i)]，π=[3,2,1,0,5,4,7,6,8,9,10,11,12,13,14,15]
+    evidence:
+    - E01
+    - E02
+  - id: C01.low.from_bytes
+    from: C.bytes
+    to: C01.low.decode
+    kind: math_little_endian_weight
+    condition: C01
+    value: Σ(i=0..7, b[0+i]×256^i) = 0x11d2f81fc12a7328
+    evidence:
+    - E04
+  - id: C01.low.comparison
+    from: C01.low.decode
+    to: C01.low.compare
+    kind: math_value_comparison
+    condition: C01
+    value: (0x11d2f81fc12a7328 == 0x11D2F81FC12A7328) = true
+    evidence:
+    - E04
+    - O07
+  - id: C01.low.g_constant
+    from: G.EFIBOOT_PART_GUID_LOW
+    to: C01.low.compare
+    kind: independent_literal_operand
+    condition: C01
+    value: '0x11D2F81FC12A7328'
+    evidence:
+    - O07
+  - id: C01.high.from_bytes
+    from: C.bytes
+    to: C01.high.decode
+    kind: math_little_endian_weight
+    condition: C01
+    value: Σ(i=0..7, b[8+i]×256^i) = 0x3bc93ec9a0004bba
+    evidence:
+    - E04
+  - id: C01.high.comparison
+    from: C01.high.decode
+    to: C01.high.compare
+    kind: math_value_comparison
+    condition: C01
+    value: (0x3bc93ec9a0004bba == 0x3BC93EC9A0004BBA) = true
+    evidence:
+    - E04
+    - O07
+  - id: C01.high.g_constant
+    from: G.EFIBOOT_PART_GUID_HIGH
+    to: C01.high.compare
+    kind: independent_literal_operand
+    condition: C01
+    value: '0x3BC93EC9A0004BBA'
+    evidence:
+    - O07
+  - id: C02.low.from_bytes
+    from: C.bytes
+    to: C02.low.decode
+    kind: math_little_endian_weight
+    condition: C02
+    value: Σ(i=0..7, b[0+i]×256^i) = 0x4433b9e5ebd0a0a2
+    evidence:
+    - E04
+  - id: C02.low.comparison
+    from: C02.low.decode
+    to: C02.low.compare
+    kind: math_value_comparison
+    condition: C02
+    value: (0x4433b9e5ebd0a0a2 == 0x11D2F81FC12A7328) = false
+    evidence:
+    - E04
+    - O07
+  - id: C02.low.g_constant
+    from: G.EFIBOOT_PART_GUID_LOW
+    to: C02.low.compare
+    kind: independent_literal_operand
+    condition: C02
+    value: '0x11D2F81FC12A7328'
+    evidence:
+    - O07
+  - id: C02.high.from_bytes
+    from: C.bytes
+    to: C02.high.decode
+    kind: math_little_endian_weight
+    condition: C02
+    value: Σ(i=0..7, b[8+i]×256^i) = 0xc79926b7b668c087
+    evidence:
+    - E04
+  - id: C02.high.comparison
+    from: C02.high.decode
+    to: C02.high.compare
+    kind: math_value_comparison
+    condition: C02
+    value: (0xc79926b7b668c087 == 0x3BC93EC9A0004BBA) = false
+    evidence:
+    - E04
+    - O07
+  - id: C02.high.g_constant
+    from: G.EFIBOOT_PART_GUID_HIGH
+    to: C02.high.compare
+    kind: independent_literal_operand
+    condition: C02
+    value: '0x3BC93EC9A0004BBA'
+    evidence:
+    - O07
+history:
+  prior_D00:
+    round: 178
+    D00_after_adoption: []
+    formal_acceptance: PASS_PENDING_LOCAL
+    technical_acceptance: PASS_BOUNDED_SOURCE_MODEL
+    new_closed_items: []
+    reviewed_exec_short12: 44222d7c168a
+    original_review_sha256_short12: 109071e7cbfc
+    source_ref:
+    - object: review178
+      physical_lines:
+      - - 54
+        - 84
+      - - 363
+        - 369
+    - object: checkpoint178
+      physical_lines:
+      - - 55
+        - 84
+    - object: deferred178
+      physical_lines:
+      - - 242
+        - 260
+  inherited_closed_items:
+  - qualified_id: CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01
+    status: INHERITED_CLOSED
+    closed_in_round: 174
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-174
+    source_ref:
+    - object: review174
+      physical_lines:
+      - - 67
+        - 78
+      - - 252
+        - 279
+    - object: deferred178
+      physical_lines:
+      - - 262
+        - 275
+    - object: deferred177
+      physical_lines:
+      - - 395
+        - 417
+  - qualified_id: CORE-KERNEL-PACKED-BCD-174::R174-01
+    status: CLOSED_BY_ADOPTED_175_REVIEW
+    closed_in_round: 175
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-175
+    source_ref:
+    - object: review175
+      physical_lines:
+      - - 70
+        - 81
+    - object: deferred178
+      physical_lines:
+      - - 276
+        - 289
+    - object: deferred177
+      physical_lines:
+      - - 418
+        - 433
+  - qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01
+    status: CLOSED_BY_ADOPTED_176_REVIEW
+    closed_in_round: 176
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-176
+    source_ref:
+    - object: review176
+      physical_lines:
+      - - 69
+        - 81
+    - object: deferred178
+      physical_lines:
+      - - 290
+        - 303
+    - object: deferred177
+      physical_lines:
+      - - 434
+        - 445
+  - qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02
+    status: CLOSED_BY_ADOPTED_176_REVIEW
+    closed_in_round: 176
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-176
+    source_ref:
+    - object: review176
+      physical_lines:
+      - - 69
+        - 81
+    - object: deferred178
+      physical_lines:
+      - - 304
+        - 317
+    - object: deferred177
+      physical_lines:
+      - - 446
+        - 457
+  - qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-01
+    status: CLOSED_BY_ADOPTED_177_REVIEW
+    closed_in_round: 177
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-177
+    source_ref:
+    - object: review177
+      physical_lines:
+      - - 66
+        - 78
+      - - 335
+        - 347
+    - object: deferred178
+      physical_lines:
+      - - 318
+        - 333
+    - object: deferred177
+      physical_lines:
+      - - 281
+        - 306
+  - qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-02
+    status: CLOSED_BY_ADOPTED_177_REVIEW
+    closed_in_round: 177
+    reviewer: MYOS2-LEAD-002-CODEX-REVIEW-177
+    source_ref:
+    - object: review177
+      physical_lines:
+      - - 66
+        - 78
+      - - 349
+        - 359
+    - object: deferred178
+      physical_lines:
+      - - 334
+        - 349
+    - object: deferred177
+      physical_lines:
+      - - 307
+        - 393
+  prior_technical_boundaries:
+  - qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-01
+    status: needs_evidence
+    source_ref:
+    - object: deferred178
+      physical_lines:
+      - - 351
+        - 365
+    - object: deferred177
+      physical_lines:
+      - - 459
+        - 493
+  - qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-02
+    status: needs_evidence
+    source_ref:
+    - object: deferred178
+      physical_lines:
+      - - 366
+        - 380
+    - object: deferred177
+      physical_lines:
+      - - 494
+        - 526
+  - qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01
+    status: needs_evidence
+    source_ref:
+    - object: deferred178
+      physical_lines:
+      - - 381
+        - 395
+    - object: deferred177
+      physical_lines:
+      - - 527
+        - 606
+  - qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02
+    status: needs_evidence
+    source_ref:
+    - object: deferred178
+      physical_lines:
+      - - 396
+        - 410
+    - object: deferred177
+      physical_lines:
+      - - 607
+        - 699
+  - qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-01
+    status: needs_evidence
+    source_ref:
+    - object: deferred178
+      physical_lines:
+      - - 411
+        - 425
+    - object: deferred177
+      physical_lines:
+      - - 700
+        - 784
+  - qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-02
+    status: needs_evidence
+    source_ref:
+    - object: deferred178
+      physical_lines:
+      - - 426
+        - 440
+    - object: deferred177
+      physical_lines:
+      - - 785
+        - 839
+  - qualified_id: CORE-KERNEL-INTEGER-ROUNDING-177::U177-01
+    status: needs_evidence
+    source_ref:
+    - object: deferred178
+      physical_lines:
+      - - 441
+        - 455
+    - object: deferred177
+      physical_lines:
+      - - 841
+        - 875
+  - qualified_id: CORE-KERNEL-INTEGER-ROUNDING-177::U177-02
+    status: needs_evidence
+    source_ref:
+    - object: deferred178
+      physical_lines:
+      - - 456
+        - 470
+    - object: deferred177
+      physical_lines:
+      - - 876
+        - 898
+  - qualified_id: MyOS2:178:U178-01
+    status: needs_evidence
+    source_ref:
+    - object: deferred178
+      physical_lines:
+      - - 472
+        - 506
+    - object: review178
+      physical_lines:
+      - - 363
+        - 369
+  - qualified_id: MyOS2:178:U178-02
+    status: needs_evidence
+    source_ref:
+    - object: deferred178
+      physical_lines:
+      - - 507
+        - 540
+    - object: review178
+      physical_lines:
+      - - 363
+        - 369
+  - qualified_id: MyOS2:178:U178-03
+    status: needs_evidence
+    source_ref:
+    - object: deferred178
+      physical_lines:
+      - - 541
+        - 569
+    - object: review178
+      physical_lines:
+      - - 363
+        - 369
+  - qualified_id: MyOS2:178:U178-04
+    status: needs_evidence
+    source_ref:
+    - object: deferred178
+      physical_lines:
+      - - 570
+        - 602
+    - object: review178
+      physical_lines:
+      - - 363
+        - 369
+needs_evidence:
+- qualified_id: MyOS2:179:U179-01
+  kind: 工具链与 ABI 证据缺口
+  status: needs_evidence
+  premises: 按 M01 的普通整数类型、固定头原文及精确的宏参数使用约定分析。
+  known: K/U 的数组成员声明、P→F→K→U 的包含原字面、F 的 GNU 具名可变形参 d... 和 efi_guid_t 上的对齐表达式，以及 T 的三种候选别名。
+  unknown: 活动翻译单元／搜索顺序／头与 typedef、编译器版本和语言模式、GNU 形参和属性的实际支持、诊断、实际 ABI／有效对齐、sizeof、填充、对象表示与目标机器端序。
+  impact: 七例和两段数学关系可用。工具链接受状态、真实布局与 ABI 尚待对应的构建证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 取得覆盖相应目标与构建的授权、固定翻译单元／配置／编译器和可核实的活动定义、诊断或产物布局记录。
+  source_ref:
+  - object: contract249
+    physical_lines:
+    - - 186
+      - 194
+    - - 212
+      - 234
+  - object: K
+    physical_lines:
+    - - 11
+      - 11
+    - - 15
+      - 28
+  - object: U
+    physical_lines:
+    - - 13
+      - 36
+  - object: F
+    physical_lines:
+    - - 25
+      - 25
+    - - 65
+      - 73
+  - object: P
+    physical_lines:
+    - - 20
+      - 20
+  - object: T
+    physical_lines:
+    - - 19
+      - 27
+- qualified_id: MyOS2:179:U179-02
+  kind: 题外实参与实际调用边界
+  status: needs_evidence
+  premises: 七例按约定宽度和稳定值，C 的高低半段按显式数学权重解码。
+  known: K/U/F 文本和 P 的两固定元组给出这些数组，C01 与 G 两个具名字面各相等，C02 各不等。
+  unknown: 负值、超域或有副作用实参的调用、实际调用点及输入来源、内存读取／分区解析、磁盘或固件状态、实际启动与设备行为。
+  impact: 可消费给定七例的值关系。题外调用、真实分区、磁盘 I/O 和启动行为仍待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获覆盖确切调用及输入域的分析许可，或另有运行授权和可核实的调用、镜像／设备及观察记录。
+  source_ref:
+  - object: contract249
+    physical_lines:
+    - - 190
+      - 208
+    - - 234
+      - 234
+    - - 255
+      - 255
+  - object: K
+    physical_lines:
+    - - 21
+      - 28
+  - object: U
+    physical_lines:
+    - - 19
+      - 36
+  - object: F
+    physical_lines:
+    - - 67
+      - 73
+  - object: P
+    physical_lines:
+    - - 34
+      - 36
+    - - 43
+      - 45
+  - object: G
+    physical_lines:
+    - - 16
+      - 17
+D00: []
+full_local_P9: NOT_RUN
+actual_runtime: NOT_RUN
+signature: 署名　MYOS2-LEAD-002-CODEX-EXEC-39　·　2026-12-12　上海时间

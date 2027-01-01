@@ -1,0 +1,511 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+record_type: wide_product_scaling_deferred_findings
+evidence_class: 175 主审历史状态、作者补正和证据缺口
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-02'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+phase: 2
+source_pin_short12: a039d9803ade
+lead_release_short12: a2dbc69c5058
+exec_parent_short12: 3221fd6694e9
+direct_master_short12: e8e60cd19540
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-36
+author_instance_id: 01a235e6-b118-7e41-bbda-3a254d9d0298
+author_agent_path: /root/author_176
+client_selected_effort: max
+publisher_designated: MYOS2-A-X14
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+backend_attestation: UNATTESTED
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/246-kernel-wide-product-scaling-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/kernel-rtc-calendar-fields.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/kernel-rtc-calendar-fields-paths.dot
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/deferred-findings.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/evidence.md
+- mykernel/drivers/rtc/lib.c
+- mykernel/include/linux/kernel/math64.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- mykernel/include/linux/kernel/asm-generic/div64.h
+- mykernel/include/linux/kernel/math.h
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/deferred-findings.yaml
+- mykernel/include/linux/kernel/bcd.h
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+input_identities:
+- path: agent-workspace/lead/MYOS2-LEAD-002/246-kernel-wide-product-scaling-contract.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: a2dbc69c5058
+  blob_short12: b826b0f04ff8
+  read_lines:
+  - - 1
+    - 275
+- &id001
+  path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: a2dbc69c5058
+  blob_short12: a4b8ad10abdf
+  read_lines:
+  - - 74
+    - 94
+  - - 251
+    - 274
+  - - 280
+    - 306
+  - - 336
+    - 354
+- path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/kernel-rtc-calendar-fields.md
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: 3221fd6694e9
+  blob_short12: 5e0f29fcbda5
+  read_lines:
+  - - 204
+    - 240
+- path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/facts-and-boundaries.yaml
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: 3221fd6694e9
+  blob_short12: fd7e9221dc2d
+  read_lines:
+  - - 493
+    - 514
+  - - 533
+    - 554
+  - - 613
+    - 634
+  - - 733
+    - 754
+  - - 774
+    - 799
+  - - 800
+    - 825
+  - - 852
+    - 877
+  - - 904
+    - 929
+  - - 1517
+    - 1532
+  - - 1567
+    - 1602
+  - - 1621
+    - 1629
+- path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/kernel-rtc-calendar-fields-paths.dot
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: 3221fd6694e9
+  blob_short12: 7cf9387634c3
+  read_lines:
+  - - 208
+    - 209
+  - - 214
+    - 217
+  - - 220
+    - 220
+- path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/deferred-findings.yaml
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: 3221fd6694e9
+  blob_short12: a66a6c581707
+  read_lines:
+  - - 218
+    - 250
+  - - 507
+    - 562
+- &id003
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/evidence.md
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: 3221fd6694e9
+  blob_short12: 795418c125bc
+  read_lines:
+  - - 232
+    - 256
+  - - 323
+    - 397
+  - - 433
+    - 459
+- path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  read_lines:
+  - - 55
+    - 144
+- path: mykernel/include/linux/kernel/math64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 597ff38492e5
+  read_lines:
+  - - 5
+    - 7
+  - - 55
+    - 59
+  - - 128
+    - 136
+  - - 156
+    - 170
+  - - 188
+    - 277
+- path: mykernel/include/linux/kernel/types.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: ef531baa8317
+  read_lines:
+  - - 46
+    - 46
+  - - 122
+    - 125
+- path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 101d49bbd30f
+  read_lines:
+  - - 11
+    - 21
+- path: mykernel/include/uapi/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 14802a5ae5f4
+  read_lines:
+  - - 26
+    - 35
+- path: mykernel/include/linux/kernel/asm-generic/div64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 0bfc03b66e5f
+  read_lines:
+  - - 26
+    - 27
+  - - 44
+    - 50
+- path: mykernel/include/linux/kernel/math.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: a83a89133d87
+  read_lines:
+  - - 119
+    - 140
+- &id002
+  path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-packed-bcd-174/deferred-findings.yaml
+  branch: claude/dazzling-cori-q0dnyt
+  commit_short12: b1399c949365
+  blob_short12: c81b9a45724b
+  read_lines:
+  - - 51
+    - 82
+- path: mykernel/include/linux/kernel/bcd.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: bd6628b4b74c
+  read_lines:
+  - - 7
+    - 15
+- path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: cdd563294349
+  blob_short12: f50c9a10ec95
+  read_lines:
+  - - 55
+    - 61
+status: final
+open_questions:
+- R175-01、R175-02 待本批独审。
+- 实际构建选路、联合体布局、工具链产物及题外输入待证。
+D00:
+- R175-01
+- R175-02
+closed_by_author: []
+new_D00: []
+supersedes:
+  CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01:
+    scope: 局部 is_leap_year 的两个完整分支值
+    targets:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/kernel-rtc-calendar-fields.md
+      branch: claude/dazzling-cori-q0dnyt
+      commit_short12: 3221fd6694e9
+      blob_short12: 5e0f29fcbda5
+      read_lines:
+      - - 215
+        - 215
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/facts-and-boundaries.yaml
+      branch: claude/dazzling-cori-q0dnyt
+      commit_short12: 3221fd6694e9
+      blob_short12: fd7e9221dc2d
+      read_lines:
+      - - 1517
+        - 1532
+      edge_ids:
+      - year.leap_yoc
+      - year.leap_century
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/kernel-rtc-calendar-fields-paths.dot
+      branch: claude/dazzling-cori-q0dnyt
+      commit_short12: 3221fd6694e9
+      blob_short12: 7cf9387634c3
+      read_lines:
+      - - 208
+        - 209
+      edge_ids:
+      - year.leap_yoc
+      - year.leap_century
+    fixed_source:
+      path: mykernel/drivers/rtc/lib.c
+      branch: time
+      commit_short12: a039d9803ade
+      blob_short12: 7403f071caae
+      read_lines:
+      - - 111
+        - 112
+      definition: rtc_time64_to_tm
+      definition_lines:
+      - 55
+      - 144
+      evidence:
+      - MyOS2:175:E08
+    prior_state: OPEN_AT_176_RELEASE
+    status: CORRECTION_SUBMITTED_PENDING_INDEPENDENT_REVIEW
+    formal_resolution: 待本批独审
+    independent_review_status: PENDING
+    new_carriers:
+    - kernel-wide-product-scaling.md
+    - facts-and-boundaries.yaml
+    - kernel-wide-product-scaling-paths.dot
+    - evidence.md
+    recheck_examples:
+    - T04
+    - T07
+    - T10
+    old_evidence_credit_in_176: 0
+    blocks_static_work: false
+  CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02:
+    scope: 年份加布尔量的数值边及月份／年内日相邻守卫
+    targets:
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/facts-and-boundaries.yaml
+      branch: claude/dazzling-cori-q0dnyt
+      commit_short12: 3221fd6694e9
+      blob_short12: fd7e9221dc2d
+      read_lines:
+      - - 1567
+        - 1602
+      - - 1621
+        - 1629
+      edge_ids:
+      - normalize.year_guard
+      - normalize.month_guard
+      - normalize.yday_guard
+      - normalize.year_jan_feb
+      - normalize.year_mar_dec
+    - path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/kernel-rtc-calendar-fields-paths.dot
+      branch: claude/dazzling-cori-q0dnyt
+      commit_short12: 3221fd6694e9
+      blob_short12: 7cf9387634c3
+      read_lines:
+      - - 214
+        - 217
+      - - 220
+        - 220
+      edge_ids:
+      - normalize.year_guard
+      - normalize.month_guard
+      - normalize.yday_guard
+      - normalize.year_jan_feb
+      - normalize.year_mar_dec
+    fixed_source:
+      path: mykernel/drivers/rtc/lib.c
+      branch: time
+      commit_short12: a039d9803ade
+      blob_short12: 7403f071caae
+      read_lines:
+      - - 122
+        - 122
+      - - 125
+        - 127
+      - - 129
+        - 130
+      - - 133
+        - 136
+      definition: rtc_time64_to_tm
+      definition_lines:
+      - 55
+      - 144
+      evidence:
+      - MyOS2:175:E10
+      - MyOS2:175:E11
+      - MyOS2:175:E12
+      - MyOS2:175:E13
+    prior_state: OPEN_AT_176_RELEASE
+    status: CORRECTION_SUBMITTED_PENDING_INDEPENDENT_REVIEW
+    formal_resolution: 待本批独审
+    independent_review_status: PENDING
+    new_carriers:
+    - kernel-wide-product-scaling.md
+    - facts-and-boundaries.yaml
+    - kernel-wide-product-scaling-paths.dot
+    - evidence.md
+    recheck_examples:
+    - T04
+    - T05
+    old_evidence_credit_in_176: 0
+    blocks_static_work: false
+prior_adoption:
+  source_ref: *id001
+  technical: PASS_BOUNDED_SOURCE_MODEL
+  formal: RETURN_DOCUMENTATION
+  independent_original_sha256_short12: dee71269161b
+  author_P6: 16/16/0
+  review_recheck_P6: 16/16/0
+inherited_closed_items:
+- qualified_id: CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01
+  status: INHERITED_CLOSED
+  source_ref:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: a2dbc69c5058
+    blob_short12: a4b8ad10abdf
+    read_lines:
+    - - 226
+      - 228
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::R174-01
+  status: CLOSED_BY_ADOPTED_175_REVIEW
+  source_ref:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: a2dbc69c5058
+    blob_short12: a4b8ad10abdf
+    read_lines:
+    - - 78
+      - 84
+    - - 251
+      - 274
+inherited_evidence_boundaries:
+- carrier:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/deferred-findings.yaml
+    branch: claude/dazzling-cori-q0dnyt
+    commit_short12: 3221fd6694e9
+    blob_short12: a66a6c581707
+    read_lines:
+    - - 218
+      - 250
+  original_carrier: *id002
+  item_fields:
+  - qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-01
+    kind: 证据缺口
+    status: needs_evidence
+    source_ref:
+      commit_short12: a039d9803ade
+      path: mykernel/include/linux/kernel/bcd.h
+      locators_174:
+      - E01
+      - E02
+      - O05
+      - O06
+    premises: 固定文本和 244 给定的普通类型、位宽与稳定值
+    unknown: 实际活动头、编译器常量探针选择、诊断、产物符号与链接行为
+    impact: 两候选与有界数值仍可从源码分别消费
+    blocks_static_work: false
+    blocks_runtime_claims: true
+    reopen_when: 获得单独授权且有可信固定工具链与产物证据
+  - qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-02
+    kind: 分析边界
+    status: needs_evidence
+    source_ref:
+      commit_short12: cdd563294349
+      path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-RTC-WALL-CLOCK-104-review.md
+      physical_lines:
+      - 55
+      - 61
+    premises: BCD 字节合法与值域只按本批模型判定；三个非法样例只供谓词
+    unknown: 实际 RTC 采样、模式、时间及日历字段有效性；越域与副作用输入行为
+    impact: BCD 数值结论不授权对设备或有副作用的实参外推
+    blocks_static_work: false
+    blocks_runtime_claims: true
+    reopen_when: 另有授权与相应设备、调用场景或扩展域证据
+  comparison: 两份固定 YAML 的条目字段相同
+- carrier:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-rtc-calendar-fields-175/deferred-findings.yaml
+    branch: claude/dazzling-cori-q0dnyt
+    commit_short12: 3221fd6694e9
+    blob_short12: a66a6c581707
+    read_lines:
+    - - 526
+      - 562
+  supporting_evidence: *id003
+  item_fields:
+  - qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01
+    kind: 证据缺口
+    status: needs_evidence
+    source_ref:
+    - MyOS2:175:O01
+    - MyOS2:175:O02
+    - MyOS2:175:O05
+    - MyOS2:175:O07
+    - MyOS2:175:O08
+    - MyOS2:175:O09
+    - MyOS2:175:O10
+    - MyOS2:175:E01
+    - MyOS2:175:E02
+    premises: 245 的十个正常正秒、32 位 int 和 unsigned int、非负数学余数可写进模型。
+    observed: 调用方传 unsigned int *。被调形参为 s32 *（signed int *），返回 s64。
+    unknown: 编译器的诊断、接受状态、预处理的活动声明和生成代码。
+    impact: 十例数学字段可按给定余数核算。工具链与实际结果对象表现待证。
+    blocks_static_work: false
+    blocks_runtime_claims: true
+    reopen_when: 另有授权且取得可核的固定编译器、选项、诊断和产物。
+  - qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02
+    kind: 分析边界
+    status: needs_evidence
+    source_ref:
+    - MyOS2:175:O06
+    - MyOS2:175:O13
+    - MyOS2:175:E02
+    - MyOS2:175:E14
+    - MyOS2:175:E15
+    - MyOS2:175:O20
+    premises: 稳定正常值、普通输出对象、公历、日为 86400 秒、零偏移分解，值域仅限 T01–T10。
+    unknown: 负秒、全域年代映射、时区、设备采样和外部状态变化。
+    impact: 星期／时刻／日期／双方年内日只支持十例的源码模型。tm_isdst=0 是字段赋值。
+    blocks_static_work: false
+    blocks_runtime_claims: true
+    reopen_when: 另获相应范围授权，并给出所涉输入、时区／设备状态或独立证据。
+  historical_namespace: MyOS2:175
+evidence_boundaries:
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-01
+  kind: 证据缺口
+  status: needs_evidence
+  source_ref:
+  - MyOS2:176:O02
+  - MyOS2:176:O03
+  - MyOS2:176:O04
+  - MyOS2:176:O06
+  - MyOS2:176:O07
+  - MyOS2:176:O09
+  - MyOS2:176:O11
+  - MyOS2:176:O12b
+  - MyOS2:176:O13
+  - MyOS2:176:O14
+  premises: 固定定义及所需类型、GNU 语义与数值高低字对应的题设。
+  unknown: 当前工具链活动覆盖门／宏与预处理选路、实际 ABI 的联合体布局、接受、诊断和生成指令。
+  impact: 本批可按固定源码和有限算术消费；真实程序及布局性质需额外证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 获得相应授权及固定工具链、实际构建输入、布局和产物证据。
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-02
+  kind: 分析边界
+  status: needs_evidence
+  source_ref:
+  - MyOS2:176:E05
+  - MyOS2:176:E07
+  - MyOS2:176:E09
+  - MyOS2:176:E11
+  - MyOS2:176:E13
+  premises: 11 个稳定算例，位移 0–127。B 的幅值与缩放结果可由非负 s64 表示；C 正除数且最终商可表示。
+  unknown: 题外位移、s64 最小值、过宽商、零除数及带副作用实参；设备或外界状态无观察。
+  impact: 数值表的结论限于合同样例和明确前提。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获题外输入或运行研究授权，并提供确切调用、输入范围及相应的工具链或设备证据。
+full_local_P9: NOT_RUN
+runtime: NOT_RUN
+owner_decisions_requested_now: []

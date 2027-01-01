@@ -1,0 +1,87 @@
+/*
+---
+task_id: "MYOS2-LEAD-002-CORE-CHECK-01"
+track_id: "MYOS2-LEAD-002"
+followup_id: "CORE-KERNEL-ATA-SATA-FEATURE-VALIDITY-196"
+record_type: "bounded_source_model_dot"
+evidence_class: "固定源码与仓库对象、普通值复算、文档补正"
+role: "author"
+authored_by: "MYOS2-LEAD-002-CODEX-EXEC-56"
+author_task_id: "01a27445-b137-75a0-a88b-cd1e3ae3071f"
+produced_by: "gpt-6.2-sol"
+client_model: "gpt-6.2-sol"
+client_reasoning_effort: "max"
+model_per_owner: "gpt-6.2-sol / max"
+backend_attestation: "UNATTESTED"
+publication_assignment: "MYOS2-A-X15"
+coordinator_task_id: "01a26a95-55c4-74d2-9dcc-b5e70c61629d"
+date: "2026-12-14"
+date_timezone: "Asia/Shanghai"
+phase: 2
+base_snapshot: "time（分支名，短码 a039d9803ade）"
+source_pin_short12: "a039d9803ade"
+status: "final"
+mainline_acceptance: "PENDING"
+post_publication_G04: "PENDING_X15_PUBLICATION"
+full_local_P9: "NOT_RUN"
+project_runtime: "NOT_RUN"
+open_questions: ["R195-01 的十四笔字号补正与 R195-02 的历史图计数补正均待具名独审分别裁定。", "同一设备及同一时点的 IDENTIFY 两字、装入对象或实际展开处、取值顺序与结果仍待证。其他技术待证的完整 ID 和重开条件见延期件。"]
+inputs_read: ["agent-workspace/lead/MYOS2-LEAD-002/266-kernel-ata-sata-feature-validity-contract.md", "agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-DIAGNOSTIC-CAPABILITIES-195-review.md", "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-diagnostic-capabilities-195/kernel-ata-diagnostic-capabilities-paths.dot", "mykernel/include/linux/drivers/ata.h"]
+input_versions:
+  C266: {"path": "agent-workspace/lead/MYOS2-LEAD-002/266-kernel-ata-sata-feature-validity-contract.md", "commit_short12": "caebeb9420c1", "git_blob_short12": "85bdc52dde25", "sha256_short12": "0d010adaba78", "bytes": 89896, "LF": 514, "identity_lines": [7, 16], "identity_fields": "266 具名设计者、实例、可见配置和发表职责", "identity_excerpt_sha256_short12": "30db4f0fc8d2"}
+  R195: {"path": "agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-DIAGNOSTIC-CAPABILITIES-195-review.md", "commit_short12": "caebeb9420c1", "git_blob_short12": "38d8dbf8de5a", "sha256_short12": "589288f04086", "bytes": 38115, "LF": 310, "identity_lines": [94, 101], "identity_fields": "嵌入的 195 独审署名、实例、可见配置和发表职责", "identity_excerpt_sha256_short12": "79fc8489f100"}
+  D195: {"path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-diagnostic-capabilities-195/kernel-ata-diagnostic-capabilities-paths.dot", "commit_short12": "5609a30d6b6b", "git_blob_short12": "ed4afe9e22ac", "sha256_short12": "bf4d80bfc3a6", "bytes": 11806, "LF": 94, "identity_lines": [7, 14], "identity_fields": "EXEC-55、实例、可见配置与发表职责", "identity_excerpt_sha256_short12": "a3d0cbeb21ad"}
+  ATA: {"path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "git_blob_short12": "3914125da6b4", "sha256_short12": "5a395f378934", "bytes": 35708, "LF": 1117, "identity_lines": [1, 5], "identity_fields": "ATA 头文件许可证与版权", "identity_excerpt_sha256_short12": "0f618888dbd9"}
+source_uses:
+  contract_identity: {"source": "C266", "lines": [7, 16], "field": "身份", "data": "作者为 DESIGN-196，X15 为协调发表人。", "excerpt_sha256_short12": "30db4f0fc8d2", "target": "https://github.com/08822407d/MyOS2/blob/caebeb9420c1/agent-workspace/lead/MYOS2-LEAD-002/266-kernel-ata-sata-feature-validity-contract.md#L7-L16"}
+  contract_delivery: {"source": "C266", "lines": [489, 498], "field": "六件", "data": "本件职能、出处和署名。", "excerpt_sha256_short12": "4a91569327ad", "target": "https://github.com/08822407d/MyOS2/blob/caebeb9420c1/agent-workspace/lead/MYOS2-LEAD-002/266-kernel-ata-sata-feature-validity-contract.md#L489-L498"}
+  R195_01_contract: {"source": "C266", "lines": [419, 421], "field": "CORE-KERNEL-ATA-DIAGNOSTIC-CAPABILITIES-195::R195-01", "data": "同笔枚举、14 笔与两个旧图键的判闭条件。", "excerpt_sha256_short12": "24b103337fc0", "target": "https://github.com/08822407d/MyOS2/blob/caebeb9420c1/agent-workspace/lead/MYOS2-LEAD-002/266-kernel-ata-sata-feature-validity-contract.md#L419-L421"}
+  R195_01_original_review: {"source": "R195", "lines": [294, 304], "field": "CORE-KERNEL-ATA-DIAGNOSTIC-CAPABILITIES-195::R195-01", "data": "独审原退回、十四处原位置与独立判闭。", "excerpt_sha256_short12": "2dbd7150357b", "target": "https://github.com/08822407d/MyOS2/blob/caebeb9420c1/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-DIAGNOSTIC-CAPABILITIES-195-review.md#L294-L304"}
+  D195_48: {"source": "D195", "lines": [48, 48], "field": "source_uses.OR", "data": {"original_field": "ata_id_has_read_log_dma_ext", "original_data": "W119、W120 依次按 0xC008 比较 0x4008，短路或，命中返回真。", "original_url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L749-L751"}, "excerpt_sha256_short12": "c6aa15df2813", "target": "https://github.com/08822407d/MyOS2/blob/5609a30d6b6b/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-diagnostic-capabilities-195/kernel-ata-diagnostic-capabilities-paths.dot#L48"}
+  D195_48_old_target: {"source": "ATA", "lines": [749, 751], "field": "ata_id_has_read_log_dma_ext", "data": {"comparison_order": ["ATA_ID_COMMAND_SET_3", "ATA_ID_COMMAND_SET_4"], "operator": "||", "mask": "0xC008", "comparison_value": "0x4008", "hit_return": true}, "excerpt_sha256_short12": "86f82d734a84", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L749-L751"}
+  R195_01_function_OR: {"source": "ATA", "lines": [749, 751], "field": "ata_id_has_read_log_dma_ext", "data": {"comparison_order": ["ATA_ID_COMMAND_SET_3", "ATA_ID_COMMAND_SET_4"], "operator": "||", "mask": "0xC008", "comparison_value": "0x4008", "hit_return": true}, "excerpt_sha256_short12": "86f82d734a84", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L749-L751"}
+  R195_01_N119: {"source": "ATA", "lines": [86, 86], "field": "ATA_ID_COMMAND_SET_3", "data": {"ATA_ID_COMMAND_SET_3": 119}, "excerpt_sha256_short12": "d1cc3e20eeef", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L86"}
+  R195_01_N120: {"source": "ATA", "lines": [87, 87], "field": "ATA_ID_COMMAND_SET_4", "data": {"ATA_ID_COMMAND_SET_4": 120}, "excerpt_sha256_short12": "71d322a4f148", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L87"}
+  D195_74: {"source": "D195", "lines": [74, 74], "field": "graph.evidence_keys.OR", "data": {"original_field": "ata_id_has_read_log_dma_ext", "original_data": "W119、W120 依次按 0xC008 比较 0x4008，短路或，命中返回真。", "original_url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L749-L751"}, "excerpt_sha256_short12": "712892244202", "target": "https://github.com/08822407d/MyOS2/blob/5609a30d6b6b/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-diagnostic-capabilities-195/kernel-ata-diagnostic-capabilities-paths.dot#L74"}
+  D195_74_old_target: {"source": "ATA", "lines": [749, 751], "field": "ata_id_has_read_log_dma_ext", "data": {"comparison_order": ["ATA_ID_COMMAND_SET_3", "ATA_ID_COMMAND_SET_4"], "operator": "||", "mask": "0xC008", "comparison_value": "0x4008", "hit_return": true}, "excerpt_sha256_short12": "86f82d734a84", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L749-L751"}
+  current_graph_schema: {"source": "C266", "lines": [472, 481], "field": "图节点字段、边字段、角色和键序", "data": "六节点六边，名单按原案序，角色分 guard、gated_mask、local_guard_and_mask。", "excerpt_sha256_short12": "54084231d48a", "target": "https://github.com/08822407d/MyOS2/blob/caebeb9420c1/agent-workspace/lead/MYOS2-LEAD-002/266-kernel-ata-sata-feature-validity-contract.md#L472-L481"}
+R195_01_activity:
+  D195_48: {"qualified_id": "CORE-KERNEL-ATA-DIAGNOSTIC-CAPABILITIES-195::R195-01", "original_location": "D195_48", "original_path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-diagnostic-capabilities-195/kernel-ata-diagnostic-capabilities-paths.dot", "original_commit_short12": "5609a30d6b6b", "original_line": 48, "original_namespace": "source_uses", "original_key": "OR", "original_use_verbatim": "W119、W120 依次按 0xC008 比较 0x4008，短路或，命中返回真。", "original_url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L749-L751", "original_line_sha256_short12": "c6aa15df2813", "original_url_provides": {"comparison_order": ["ATA_ID_COMMAND_SET_3", "ATA_ID_COMMAND_SET_4"], "operator": "||", "mask": "0xC008", "comparison_value": "0x4008", "hit_return": true}, "original_url_use": "D195_48_old_target", "amended_use": "先取 ATA_ID_COMMAND_SET_3（W119），再在左比较失败时取 ATA_ID_COMMAND_SET_4（W120）。各自按 0xC008 掩码比较 0x4008，命中返回 true。", "new_direct_uses": ["R195_01_function_OR", "R195_01_N119", "R195_01_N120"], "amended_word_sources": {"N119": {"word": 119, "symbol": "ATA_ID_COMMAND_SET_3", "enum_use": "R195_01_N119"}, "N120": {"word": 120, "symbol": "ATA_ID_COMMAND_SET_4", "enum_use": "R195_01_N120"}}, "status": "CORRECTED_AWAITING_INDEPENDENT_REVIEW"}
+  D195_74: {"qualified_id": "CORE-KERNEL-ATA-DIAGNOSTIC-CAPABILITIES-195::R195-01", "original_location": "D195_74", "original_path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-diagnostic-capabilities-195/kernel-ata-diagnostic-capabilities-paths.dot", "original_commit_short12": "5609a30d6b6b", "original_line": 74, "original_namespace": "graph.evidence_keys", "original_key": "OR", "original_use_verbatim": "W119、W120 依次按 0xC008 比较 0x4008，短路或，命中返回真。", "original_url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L749-L751", "original_line_sha256_short12": "712892244202", "original_url_provides": {"comparison_order": ["ATA_ID_COMMAND_SET_3", "ATA_ID_COMMAND_SET_4"], "operator": "||", "mask": "0xC008", "comparison_value": "0x4008", "hit_return": true}, "original_url_use": "D195_74_old_target", "amended_use": "先取 ATA_ID_COMMAND_SET_3（W119），再在左比较失败时取 ATA_ID_COMMAND_SET_4（W120）。各自按 0xC008 掩码比较 0x4008，命中返回 true。", "new_direct_uses": ["R195_01_function_OR", "R195_01_N119", "R195_01_N120"], "amended_word_sources": {"N119": {"word": 119, "symbol": "ATA_ID_COMMAND_SET_3", "enum_use": "R195_01_N119"}, "N120": {"word": 120, "symbol": "ATA_ID_COMMAND_SET_4", "enum_use": "R195_01_N120"}}, "status": "CORRECTED_AWAITING_INDEPENDENT_REVIEW"}
+node_evidence:
+  w76: ["INPUT", "N76"]
+  w78: ["INPUT", "N78"]
+  an: ["AN"]
+  aa: ["AA"]
+  hipm: ["HIPM"]
+  dipm: ["DIPM"]
+---
+*/
+
+digraph ata_sata_feature_validity_196 {
+  // evidence_keys_begin
+  // evidence_key INPUT {"source": "C266", "lines": [444, 451], "field": "S01–S08", "data": {"field_order": ["case_id", "W76", "W78"], "rows": [["S01", "0000", "002C"], ["S02", "FFFF", "002C"], ["S03", "0200", "0000"], ["S04", "0200", "FFFF"], ["S05", "0200", "0020"], ["S06", "0001", "000C"], ["S07", "0200", "002C"], ["S08", "8201", "802C"]]}, "excerpt_sha256_short12": "00fbed261366", "target": "https://github.com/08822407d/MyOS2/blob/caebeb9420c1/agent-workspace/lead/MYOS2-LEAD-002/266-kernel-ata-sata-feature-validity-contract.md#L444-L451"}
+  // evidence_key N76 {"source": "ATA", "lines": [69, 69], "field": "ATA_ID_SATA_CAPABILITY", "data": {"ATA_ID_SATA_CAPABILITY": 76}, "excerpt_sha256_short12": "24b97764d959", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L69"}
+  // evidence_key N78 {"source": "ATA", "lines": [71, 71], "field": "ATA_ID_FEATURE_SUPP", "data": {"ATA_ID_FEATURE_SUPP": 78}, "excerpt_sha256_short12": "dd29ab6e0833", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L71"}
+  // evidence_key AN {"source": "ATA", "lines": [563, 567], "field": "ata_id_has_atapi_AN", "data": "具名能力字先比较 != 0x0000，再比较 != 0xffff，均真才取具名特性字的第 5 位。外层 && 得整数 0 或 1。", "excerpt_sha256_short12": "69eccd00ad59", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L563-L567"}
+  // evidence_key AA {"source": "ATA", "lines": [568, 572], "field": "ata_id_has_fpdma_aa", "data": "具名能力字先比较 != 0x0000，再比较 != 0xffff，均真才取具名特性字的第 2 位。外层 && 得整数 0 或 1。", "excerpt_sha256_short12": "2d964bd06589", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L568-L572"}
+  // evidence_key HIPM {"source": "ATA", "lines": [592, 597], "field": "ata_id_has_hipm", "data": "const u16 * 形参，读具名能力字到 val。val 等于 0 或 0xffff 时提前返回 false，否则取 val 的第 9 位，经 bool 返回。", "excerpt_sha256_short12": "1c9b6e5f0db5", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L592-L597"}
+  // evidence_key DIPM {"source": "ATA", "lines": [599, 604], "field": "ata_id_has_dipm", "data": "const u16 * 形参，读具名特性字到 val。val 等于 0 或 0xffff 时提前返回 false，否则取 val 的第 3 位，经 bool 返回。", "excerpt_sha256_short12": "85999186c40e", "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L599-L604"}
+  // evidence_keys_end
+  // nodes_begin
+  "w76" [label="W76 (ATA_ID_SATA_CAPABILITY)", kind="input"];
+  "w78" [label="W78 (ATA_ID_FEATURE_SUPP)", kind="input"];
+  "an" [label="ata_id_has_atapi_AN", kind="result"];
+  "aa" [label="ata_id_has_fpdma_aa", kind="result"];
+  "hipm" [label="ata_id_has_hipm", kind="result"];
+  "dipm" [label="ata_id_has_dipm", kind="result"];
+  // nodes_end
+  // edges_begin
+  "w76" -> "an" [id="w76_an", role="guard", word_use="ATA_ID_SATA_CAPABILITY 先比较 != 0x0000，再在首项成立时比较 != 0xffff", mask_use="无末项掩码", read_case_ids="[\"S01\", \"S02\", \"S03\", \"S04\", \"S05\", \"S06\", \"S07\", \"S08\"]", mask_case_ids="[]", evidence_keys="[\"INPUT\", \"N76\", \"AN\"]"];
+  "w78" -> "an" [id="w78_an", role="gated_mask", word_use="ATA_ID_SATA_CAPABILITY 两项比较通过才读 ATA_ID_FEATURE_SUPP", mask_use="id[ATA_ID_FEATURE_SUPP] & (1 << 5)", read_case_ids="[\"S03\", \"S04\", \"S05\", \"S06\", \"S07\", \"S08\"]", mask_case_ids="[\"S03\", \"S04\", \"S05\", \"S06\", \"S07\", \"S08\"]", evidence_keys="[\"INPUT\", \"N76\", \"N78\", \"AN\"]"];
+  "w76" -> "aa" [id="w76_aa", role="guard", word_use="ATA_ID_SATA_CAPABILITY 先比较 != 0x0000，再在首项成立时比较 != 0xffff", mask_use="无末项掩码", read_case_ids="[\"S01\", \"S02\", \"S03\", \"S04\", \"S05\", \"S06\", \"S07\", \"S08\"]", mask_case_ids="[]", evidence_keys="[\"INPUT\", \"N76\", \"AA\"]"];
+  "w78" -> "aa" [id="w78_aa", role="gated_mask", word_use="ATA_ID_SATA_CAPABILITY 两项比较通过才读 ATA_ID_FEATURE_SUPP", mask_use="id[ATA_ID_FEATURE_SUPP] & (1 << 2)", read_case_ids="[\"S03\", \"S04\", \"S05\", \"S06\", \"S07\", \"S08\"]", mask_case_ids="[\"S03\", \"S04\", \"S05\", \"S06\", \"S07\", \"S08\"]", evidence_keys="[\"INPUT\", \"N76\", \"N78\", \"AA\"]"];
+  "w76" -> "hipm" [id="w76_hipm", role="local_guard_and_mask", word_use="读 ATA_ID_SATA_CAPABILITY 到 val，val 等于 0 或 0xffff 时早退", mask_use="val & (1 << 9)", read_case_ids="[\"S01\", \"S02\", \"S03\", \"S04\", \"S05\", \"S06\", \"S07\", \"S08\"]", mask_case_ids="[\"S03\", \"S04\", \"S05\", \"S06\", \"S07\", \"S08\"]", evidence_keys="[\"INPUT\", \"N76\", \"HIPM\"]"];
+  "w78" -> "dipm" [id="w78_dipm", role="local_guard_and_mask", word_use="读 ATA_ID_FEATURE_SUPP 到 val，val 等于 0 或 0xffff 时早退", mask_use="val & (1 << 3)", read_case_ids="[\"S01\", \"S02\", \"S03\", \"S04\", \"S05\", \"S06\", \"S07\", \"S08\"]", mask_case_ids="[\"S01\", \"S02\", \"S05\", \"S06\", \"S07\", \"S08\"]", evidence_keys="[\"INPUT\", \"N78\", \"DIPM\"]"];
+  // edges_end
+}

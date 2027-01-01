@@ -1,0 +1,1042 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188
+record_type: ata_capacity_facts_and_boundaries
+evidence_class: 固定文本、题给普通值、两路整数求值
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-48
+author_task_id: 01a269f9-12ad-77a1-a5f2-760fbd8f70ce
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+publication_status_at_freeze: PENDING
+publication_exec_commit: PENDING_AT_FREEZE
+author_G04: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+release_lead_short12: 831878d0be43
+exec_parent_short12: c7ec472fb901
+status: final
+inputs_read: [agent-workspace/lead/MYOS2-LEAD-002/258-kernel-ata-identify-capacity-contract.md, mykernel/include/linux/drivers/ata.h, mykernel/drivers/ata/libata-core.c,
+  mykernel/include/linux/drivers/libata.h, mykernel/include/linux/kernel/asm-generic/int-ll64.h, mykernel/include/uapi/asm-generic/int-ll64.h]
+input_identities:
+  I258:
+    path: agent-workspace/lead/MYOS2-LEAD-002/258-kernel-ata-identify-capacity-contract.md
+    version: 831878d0be43
+    commit_short12: 831878d0be43
+    blob_short12: fe76ea68b23b
+    sha256_short12: 414671a75c22
+    bytes: 35453
+    identity:
+    - line: 4
+      text: 'followup_id: CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188'
+    use: 题给常量、七案、两种求值方案与图要求
+    use_lines:
+    - - 193
+      - 211
+    - - 219
+      - 227
+    - - 233
+      - 244
+  A:
+    path: mykernel/include/linux/drivers/ata.h
+    version: a039d9803ade
+    commit_short12: a039d9803ade
+    blob_short12: 3914125da6b4
+    sha256_short12: 5a395f378934
+    bytes: 35708
+    identity:
+    - line: 39
+      text: ATA_ID_WORDS
+    - line: 51
+      text: ATA_ID_CAPABILITY
+    - line: 54
+      text: ATA_ID_FIELD_VALID
+    - line: 74
+      text: ATA_ID_COMMAND_SET_2
+    - line: 82
+      text: ATA_ID_LBA_CAPACITY_2
+    - line: 558
+      text: ata_id_has_lba
+    - line: 575
+      text: ata_id_u32
+    - line: 579
+      text: ata_id_u64
+    - line: 686
+      text: ata_id_has_lba48
+    - line: 939
+      text: ata_id_current_chs_valid
+    use: 字下标、能力短路、容量合成及当前几何谓词
+    use_lines:
+    - - 39
+      - 82
+    - - 558
+      - 558
+    - - 575
+      - 584
+    - - 686
+      - 692
+    - - 939
+      - 948
+  C:
+    path: mykernel/drivers/ata/libata-core.c
+    version: a039d9803ade
+    commit_short12: a039d9803ade
+    blob_short12: 7a887ba536b6
+    sha256_short12: 024bf7b1c0ed
+    bytes: 14040
+    identity:
+    - line: 66
+      text: ata_id_n_sectors
+    - line: 220
+      text: ata_dev_configure
+    use: 容量选择、id 来源与字段清零、回填
+    use_lines:
+    - - 66
+      - 81
+    - - 220
+      - 225
+    - - 291
+      - 299
+    - - 333
+      - 333
+  D:
+    path: mykernel/include/linux/drivers/libata.h
+    version: a039d9803ade
+    commit_short12: a039d9803ade
+    blob_short12: 5dc4e0c52afc
+    sha256_short12: 6f97920a0ea2
+    bytes: 72567
+    identity:
+    - line: 953
+      text: n_sectors
+    - line: 979
+      text: id[ATA_ID_WORDS]
+    use: 设备字段类型及识别字数组
+    use_lines:
+    - - 953
+      - 979
+  T:
+    path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+    version: a039d9803ade
+    commit_short12: a039d9803ade
+    blob_short12: 101d49bbd30f
+    sha256_short12: e169e4f1c4f8
+    bytes: 906
+    identity:
+    - line: 17
+      text: u16
+    - line: 19
+      text: u32
+    - line: 21
+      text: u64
+    use: 候选位宽名称
+    use_lines:
+    - - 11
+      - 21
+  U:
+    path: mykernel/include/uapi/asm-generic/int-ll64.h
+    version: a039d9803ade
+    commit_short12: a039d9803ade
+    blob_short12: 14802a5ae5f4
+    sha256_short12: 99eec9bd74a3
+    bytes: 874
+    identity:
+    - line: 24
+      text: __u16
+    - line: 27
+      text: __u32
+    - line: 31
+      text: __u64
+    use: 候选无符号基础类型
+    use_lines:
+    - - 23
+      - 35
+open_questions: [R187-01 的两张补正表已提交作者自检，待本批独审分别判定。, 'MyOS2:188:U188-01，活动头文件、有效整数环境及编译链接证据待取。', 'MyOS2:188:U188-02，实参识别字及设备字段两次写入的运行观察待取。']
+model_assumptions:
+  array_length: 256
+  other_word_value: 0
+  unit: sectors
+  u16_bits: 16
+  u32_bits: 32
+  u64_bits: 64
+  int_bits: 32
+  id_word_model: 有效、足长、静止的已解码普通值
+  chs_multiplications: 按题给可表示的 int 中间值
+  field_history:
+    entry_assumption: 9
+    clear_line: 295
+    after_clear: 0
+    write_line: 333
+  predicate_order: [word49_bit9, word83_valid, word100_103_nonzero, word83_bit10, word53_valid, current_cyl_nonzero, current_head_nonzero, current_heads_limit,
+    current_sectors_nonzero]
+  predicate_meanings:
+    word49_bit9: id[49] 的第 9 位为 1
+    word83_valid: id[83] 的高两位为 01
+    word100_103_nonzero: id[100] 至 id[103] 的四字合成非零
+    word83_bit10: id[83] 的第 10 位为 1
+    word53_valid: id[53] 的第 0 位为 1
+    current_cyl_nonzero: id[54] 非零
+    current_head_nonzero: id[55] 非零
+    current_heads_limit: id[55] 不超过 16
+    current_sectors_nonzero: id[56] 非零
+  unevaluated_value: null
+  counts:
+    combine: 源码的四字探测与四字返回分别计一次
+    chs_return_products: 每个实际返回的三因数表达式计一次
+evidence_index:
+  E01:
+    input_key: A
+    symbol: ata_id_has_lba
+    lines: [558, 558]
+  E02:
+    input_key: A
+    symbol: ata_id_has_lba48
+    lines: [687, 691]
+  E03:
+    input_key: A
+    symbol: ata_id_u32
+    lines: [575, 578]
+  E04:
+    input_key: A
+    symbol: ata_id_u64
+    lines: [580, 583]
+  E05:
+    input_key: A
+    symbol: ata_id_current_chs_valid
+    lines: [943, 947]
+  E06:
+    input_key: C
+    symbol: ata_id_n_sectors
+    lines: [68, 72]
+  E07:
+    input_key: C
+    symbol: ata_id_n_sectors
+    lines: [75, 79]
+  E08:
+    input_key: C
+    symbol: ata_dev_configure
+    lines: [295, 295]
+  E09:
+    input_key: C
+    symbol: ata_dev_configure
+    lines: [333, 333]
+  I258:
+    input_key: I258
+    lines: [193, 211]
+  A:
+    input_key: A
+    lines: [39, 82]
+  C:
+    input_key: C
+    lines: [220, 225]
+  D:
+    input_key: D
+    lines: [953, 979]
+cases:
+  A01:
+    contract_line: 199
+    id_words:
+      1: 20
+      3: 4
+      6: 17
+      49: 512
+      53: 1
+      54: 40
+      55: 16
+      56: 63
+      60: 13398
+      61: 291
+      83: 17408
+      100: 22136
+      101: 4660
+      102: 1
+      103: 0
+    source_model:
+      predicates:
+        word49_bit9: true
+        word83_valid: true
+        word100_103_nonzero: true
+        word83_bit10: true
+        word53_valid: null
+        current_cyl_nonzero: null
+        current_head_nonzero: null
+        current_heads_limit: null
+        current_sectors_nonzero: null
+      evaluated_values:
+        word49_bit9: 512
+        word83_valid: 16384
+        word100_103_nonzero: 4600387192
+        word83_bit10: 1024
+      four_word_test:
+        terms:
+        - word_index: 100
+          word_value: 22136
+          left_shift: 0
+          contribution: 22136
+        - word_index: 101
+          word_value: 4660
+          left_shift: 16
+          contribution: 305397760
+        - word_index: 102
+          word_value: 1
+          left_shift: 32
+          contribution: 4294967296
+        - word_index: 103
+          word_value: 0
+          left_shift: 48
+          contribution: 0
+        bitwise_or_value: 4600387192
+      source: lba4
+      selected_indexes: [100, 101, 102, 103]
+      return_detail:
+        same_terms_as: four_word_test
+        operation: 源返回式再次独立合成四字
+      result_sectors: 4600387192
+      field_history: [9, 0, 4600387192]
+      counts:
+        cases: 1
+        lba_four_word_cases: 1
+        lba_two_word_cases: 0
+        current_chs_cases: 0
+        default_chs_cases: 0
+        four_word_expression_evaluations: 2
+        two_word_expression_evaluations: 0
+        chs_return_products: 0
+        clear_writes: 1
+        result_writes: 1
+    independent_model:
+      table_key: [true, true]
+      source: lba4
+      selected_indexes: [100, 101, 102, 103]
+      operands: [22136, 4660, 1, 0]
+      arithmetic:
+        base: 65536
+        digits_high_to_low: [0, 1, 4660, 22136]
+        accumulators: [0, 1, 70196, 4600387192]
+      result_sectors: 4600387192
+      field_history: [9, 0, 4600387192]
+  A02:
+    contract_line: 200
+    id_words:
+      1: 20
+      3: 4
+      6: 17
+      49: 512
+      53: 1
+      54: 40
+      55: 16
+      56: 63
+      60: 13398
+      61: 291
+      83: 1024
+      100: 22136
+      101: 4660
+      102: 1
+      103: 0
+    source_model:
+      predicates:
+        word49_bit9: true
+        word83_valid: false
+        word100_103_nonzero: null
+        word83_bit10: null
+        word53_valid: null
+        current_cyl_nonzero: null
+        current_head_nonzero: null
+        current_heads_limit: null
+        current_sectors_nonzero: null
+      evaluated_values:
+        word49_bit9: 512
+        word83_valid: 0
+      four_word_test: null
+      source: lba2
+      selected_indexes: [60, 61]
+      return_detail:
+        terms:
+        - word_index: 60
+          word_value: 13398
+          left_shift: 0
+          contribution: 13398
+        - word_index: 61
+          word_value: 291
+          left_shift: 16
+          contribution: 19070976
+        bitwise_or_value: 19084374
+      result_sectors: 19084374
+      field_history: [9, 0, 19084374]
+      counts:
+        cases: 1
+        lba_four_word_cases: 0
+        lba_two_word_cases: 1
+        current_chs_cases: 0
+        default_chs_cases: 0
+        four_word_expression_evaluations: 0
+        two_word_expression_evaluations: 1
+        chs_return_products: 0
+        clear_writes: 1
+        result_writes: 1
+    independent_model:
+      table_key: [true, false]
+      source: lba2
+      selected_indexes: [60, 61]
+      operands: [13398, 291]
+      arithmetic:
+        base: 65536
+        digits_high_to_low: [291, 13398]
+        accumulators: [291, 19084374]
+      result_sectors: 19084374
+      field_history: [9, 0, 19084374]
+  A03:
+    contract_line: 201
+    id_words:
+      1: 20
+      3: 4
+      6: 17
+      49: 512
+      53: 1
+      54: 40
+      55: 16
+      56: 63
+      60: 13398
+      61: 291
+      83: 17408
+      100: 0
+      101: 0
+      102: 0
+      103: 0
+    source_model:
+      predicates:
+        word49_bit9: true
+        word83_valid: true
+        word100_103_nonzero: false
+        word83_bit10: null
+        word53_valid: null
+        current_cyl_nonzero: null
+        current_head_nonzero: null
+        current_heads_limit: null
+        current_sectors_nonzero: null
+      evaluated_values:
+        word49_bit9: 512
+        word83_valid: 16384
+        word100_103_nonzero: 0
+      four_word_test:
+        terms:
+        - word_index: 100
+          word_value: 0
+          left_shift: 0
+          contribution: 0
+        - word_index: 101
+          word_value: 0
+          left_shift: 16
+          contribution: 0
+        - word_index: 102
+          word_value: 0
+          left_shift: 32
+          contribution: 0
+        - word_index: 103
+          word_value: 0
+          left_shift: 48
+          contribution: 0
+        bitwise_or_value: 0
+      source: lba2
+      selected_indexes: [60, 61]
+      return_detail:
+        terms:
+        - word_index: 60
+          word_value: 13398
+          left_shift: 0
+          contribution: 13398
+        - word_index: 61
+          word_value: 291
+          left_shift: 16
+          contribution: 19070976
+        bitwise_or_value: 19084374
+      result_sectors: 19084374
+      field_history: [9, 0, 19084374]
+      counts:
+        cases: 1
+        lba_four_word_cases: 0
+        lba_two_word_cases: 1
+        current_chs_cases: 0
+        default_chs_cases: 0
+        four_word_expression_evaluations: 1
+        two_word_expression_evaluations: 1
+        chs_return_products: 0
+        clear_writes: 1
+        result_writes: 1
+    independent_model:
+      table_key: [true, false]
+      source: lba2
+      selected_indexes: [60, 61]
+      operands: [13398, 291]
+      arithmetic:
+        base: 65536
+        digits_high_to_low: [291, 13398]
+        accumulators: [291, 19084374]
+      result_sectors: 19084374
+      field_history: [9, 0, 19084374]
+  A04:
+    contract_line: 202
+    id_words:
+      1: 20
+      3: 4
+      6: 17
+      49: 512
+      53: 1
+      54: 40
+      55: 16
+      56: 63
+      60: 13398
+      61: 291
+      83: 16384
+      100: 22136
+      101: 4660
+      102: 1
+      103: 0
+    source_model:
+      predicates:
+        word49_bit9: true
+        word83_valid: true
+        word100_103_nonzero: true
+        word83_bit10: false
+        word53_valid: null
+        current_cyl_nonzero: null
+        current_head_nonzero: null
+        current_heads_limit: null
+        current_sectors_nonzero: null
+      evaluated_values:
+        word49_bit9: 512
+        word83_valid: 16384
+        word100_103_nonzero: 4600387192
+        word83_bit10: 0
+      four_word_test:
+        terms:
+        - word_index: 100
+          word_value: 22136
+          left_shift: 0
+          contribution: 22136
+        - word_index: 101
+          word_value: 4660
+          left_shift: 16
+          contribution: 305397760
+        - word_index: 102
+          word_value: 1
+          left_shift: 32
+          contribution: 4294967296
+        - word_index: 103
+          word_value: 0
+          left_shift: 48
+          contribution: 0
+        bitwise_or_value: 4600387192
+      source: lba2
+      selected_indexes: [60, 61]
+      return_detail:
+        terms:
+        - word_index: 60
+          word_value: 13398
+          left_shift: 0
+          contribution: 13398
+        - word_index: 61
+          word_value: 291
+          left_shift: 16
+          contribution: 19070976
+        bitwise_or_value: 19084374
+      result_sectors: 19084374
+      field_history: [9, 0, 19084374]
+      counts:
+        cases: 1
+        lba_four_word_cases: 0
+        lba_two_word_cases: 1
+        current_chs_cases: 0
+        default_chs_cases: 0
+        four_word_expression_evaluations: 1
+        two_word_expression_evaluations: 1
+        chs_return_products: 0
+        clear_writes: 1
+        result_writes: 1
+    independent_model:
+      table_key: [true, false]
+      source: lba2
+      selected_indexes: [60, 61]
+      operands: [13398, 291]
+      arithmetic:
+        base: 65536
+        digits_high_to_low: [291, 13398]
+        accumulators: [291, 19084374]
+      result_sectors: 19084374
+      field_history: [9, 0, 19084374]
+  A05:
+    contract_line: 203
+    id_words:
+      1: 20
+      3: 4
+      6: 17
+      49: 256
+      53: 1
+      54: 40
+      55: 16
+      56: 63
+      60: 13398
+      61: 291
+      83: 17408
+      100: 22136
+      101: 4660
+      102: 1
+      103: 0
+    source_model:
+      predicates:
+        word49_bit9: false
+        word83_valid: null
+        word100_103_nonzero: null
+        word83_bit10: null
+        word53_valid: true
+        current_cyl_nonzero: true
+        current_head_nonzero: true
+        current_heads_limit: true
+        current_sectors_nonzero: true
+      evaluated_values:
+        word49_bit9: 0
+        word53_valid: 1
+        current_cyl_nonzero: 40
+        current_head_nonzero: 16
+        current_heads_limit: 16
+        current_sectors_nonzero: 63
+      four_word_test: null
+      source: current_chs
+      selected_indexes: [54, 55, 56]
+      return_detail:
+        factors: [40, 16, 63]
+        cylinders_times_heads: 640
+        first_product_times_sectors: 40320
+      result_sectors: 40320
+      field_history: [9, 0, 40320]
+      counts:
+        cases: 1
+        lba_four_word_cases: 0
+        lba_two_word_cases: 0
+        current_chs_cases: 1
+        default_chs_cases: 0
+        four_word_expression_evaluations: 0
+        two_word_expression_evaluations: 0
+        chs_return_products: 1
+        clear_writes: 1
+        result_writes: 1
+    independent_model:
+      table_key: [false, true]
+      source: current_chs
+      selected_indexes: [54, 55, 56]
+      operands: [40, 16, 63]
+      arithmetic:
+        tracks_grouped_per_cylinder: 16
+        sectors_per_track: 63
+        sectors_in_one_cylinder: 1008
+        cylinders_grouped: 40
+      result_sectors: 40320
+      field_history: [9, 0, 40320]
+  A06:
+    contract_line: 204
+    id_words:
+      1: 20
+      3: 4
+      6: 17
+      49: 256
+      53: 1
+      54: 40
+      55: 17
+      56: 63
+      60: 13398
+      61: 291
+      83: 17408
+      100: 22136
+      101: 4660
+      102: 1
+      103: 0
+    source_model:
+      predicates:
+        word49_bit9: false
+        word83_valid: null
+        word100_103_nonzero: null
+        word83_bit10: null
+        word53_valid: true
+        current_cyl_nonzero: true
+        current_head_nonzero: true
+        current_heads_limit: false
+        current_sectors_nonzero: null
+      evaluated_values:
+        word49_bit9: 0
+        word53_valid: 1
+        current_cyl_nonzero: 40
+        current_head_nonzero: 17
+        current_heads_limit: 17
+      four_word_test: null
+      source: default_chs
+      selected_indexes: [1, 3, 6]
+      return_detail:
+        factors: [20, 4, 17]
+        cylinders_times_heads: 80
+        first_product_times_sectors: 1360
+      result_sectors: 1360
+      field_history: [9, 0, 1360]
+      counts:
+        cases: 1
+        lba_four_word_cases: 0
+        lba_two_word_cases: 0
+        current_chs_cases: 0
+        default_chs_cases: 1
+        four_word_expression_evaluations: 0
+        two_word_expression_evaluations: 0
+        chs_return_products: 1
+        clear_writes: 1
+        result_writes: 1
+    independent_model:
+      table_key: [false, false]
+      source: default_chs
+      selected_indexes: [1, 3, 6]
+      operands: [20, 4, 17]
+      arithmetic:
+        tracks_grouped_per_cylinder: 4
+        sectors_per_track: 17
+        sectors_in_one_cylinder: 68
+        cylinders_grouped: 20
+      result_sectors: 1360
+      field_history: [9, 0, 1360]
+  A07:
+    contract_line: 205
+    id_words:
+      1: 20
+      3: 4
+      6: 17
+      49: 256
+      53: 0
+      54: 40
+      55: 16
+      56: 63
+      60: 13398
+      61: 291
+      83: 17408
+      100: 22136
+      101: 4660
+      102: 1
+      103: 0
+    source_model:
+      predicates:
+        word49_bit9: false
+        word83_valid: null
+        word100_103_nonzero: null
+        word83_bit10: null
+        word53_valid: false
+        current_cyl_nonzero: null
+        current_head_nonzero: null
+        current_heads_limit: null
+        current_sectors_nonzero: null
+      evaluated_values:
+        word49_bit9: 0
+        word53_valid: 0
+      four_word_test: null
+      source: default_chs
+      selected_indexes: [1, 3, 6]
+      return_detail:
+        factors: [20, 4, 17]
+        cylinders_times_heads: 80
+        first_product_times_sectors: 1360
+      result_sectors: 1360
+      field_history: [9, 0, 1360]
+      counts:
+        cases: 1
+        lba_four_word_cases: 0
+        lba_two_word_cases: 0
+        current_chs_cases: 0
+        default_chs_cases: 1
+        four_word_expression_evaluations: 0
+        two_word_expression_evaluations: 0
+        chs_return_products: 1
+        clear_writes: 1
+        result_writes: 1
+    independent_model:
+      table_key: [false, false]
+      source: default_chs
+      selected_indexes: [1, 3, 6]
+      operands: [20, 4, 17]
+      arithmetic:
+        tracks_grouped_per_cylinder: 4
+        sectors_per_track: 17
+        sectors_in_one_cylinder: 68
+        cylinders_grouped: 20
+      result_sectors: 1360
+      field_history: [9, 0, 1360]
+totals:
+  cases: 7
+  lba_four_word_cases: 1
+  lba_two_word_cases: 3
+  current_chs_cases: 1
+  default_chs_cases: 2
+  four_word_expression_evaluations: 4
+  two_word_expression_evaluations: 3
+  chs_return_products: 3
+  clear_writes: 7
+  result_writes: 7
+graph:
+  nodes:
+  - id: drivers.ata.capacity_entry
+    label: 取 id = dev->id
+    kind: entry
+  - id: drivers.ata.capacity_clear
+    label: n_sectors 清零
+    kind: write
+  - id: drivers.ata.word49_bit9
+    label: id[49] 的第 9 位为 1
+    kind: decision
+  - id: drivers.ata.word83_valid
+    label: id[83] 的高两位为 01
+    kind: decision
+  - id: drivers.ata.word100_103_nonzero
+    label: id[100] 至 id[103] 的四字合成非零
+    kind: decision
+  - id: drivers.ata.word83_bit10
+    label: id[83] 的第 10 位为 1
+    kind: decision
+  - id: drivers.ata.word53_valid
+    label: id[53] 的第 0 位为 1
+    kind: decision
+  - id: drivers.ata.current_cyl_nonzero
+    label: id[54] 非零
+    kind: decision
+  - id: drivers.ata.current_head_nonzero
+    label: id[55] 非零
+    kind: decision
+  - id: drivers.ata.current_heads_limit
+    label: id[55] 不超过 16
+    kind: decision
+  - id: drivers.ata.current_sectors_nonzero
+    label: id[56] 非零
+    kind: decision
+  - id: drivers.ata.lba4
+    label: 四字 · 100/101/102/103
+    kind: return
+  - id: drivers.ata.lba2
+    label: 两字 · 60/61
+    kind: return
+  - id: drivers.ata.current_chs
+    label: 当前 CHS · 54/55/56
+    kind: return
+  - id: drivers.ata.default_chs
+    label: 默认 CHS · 1/3/6
+    kind: return
+  - id: drivers.ata.capacity_write
+    label: 返回的扇区数写入 n_sectors
+    kind: write
+  - id: drivers.ata.capacity_written
+    label: 完成本段回填
+    kind: exit
+  edges:
+  - id: field.entry_clear
+    source: drivers.ata.capacity_entry
+    target: drivers.ata.capacity_clear
+    kind: field_write
+    condition: 进入给定片段
+    value_expr: 'n_sectors: 9 → 0'
+    case_ids: [A01, A02, A03, A04, A05, A06, A07]
+    evidence_keys: [I258, C, D, E08]
+  - id: field.clear_select
+    source: drivers.ata.capacity_clear
+    target: drivers.ata.word49_bit9
+    kind: source_flow
+    condition: 取值前
+    value_expr: n_sectors 已由 L295 清零，L333 先求右侧容量
+    case_ids: [A01, A02, A03, A04, A05, A06, A07]
+    evidence_keys: [E08, E09]
+  - id: word49_bit9.true
+    source: drivers.ata.word49_bit9
+    target: drivers.ata.word83_valid
+    kind: source_branch
+    condition: 真 · id[49] 的第 9 位为 1
+    value_expr: id[49] & (1 << 9)
+    case_ids: [A01, A02, A03, A04]
+    evidence_keys: [A, E01, E06, E07]
+  - id: word49_bit9.false
+    source: drivers.ata.word49_bit9
+    target: drivers.ata.word53_valid
+    kind: source_branch
+    condition: 假 · id[49] 的第 9 位为 1
+    value_expr: id[49] & (1 << 9)
+    case_ids: [A05, A06, A07]
+    evidence_keys: [A, E01, E06, E07]
+  - id: word83_valid.true
+    source: drivers.ata.word83_valid
+    target: drivers.ata.word100_103_nonzero
+    kind: source_branch
+    condition: 真 · id[83] 的高两位为 01
+    value_expr: (id[83] & 0xC000) == 0x4000
+    case_ids: [A01, A03, A04]
+    evidence_keys: [A, E02, E06]
+  - id: word83_valid.false
+    source: drivers.ata.word83_valid
+    target: drivers.ata.lba2
+    kind: source_branch
+    condition: 假 · id[83] 的高两位为 01
+    value_expr: (id[83] & 0xC000) == 0x4000
+    case_ids: [A02]
+    evidence_keys: [A, E02, E06]
+  - id: word100_103_nonzero.true
+    source: drivers.ata.word100_103_nonzero
+    target: drivers.ata.word83_bit10
+    kind: source_branch
+    condition: 真 · id[100] 至 id[103] 的四字合成非零
+    value_expr: u64(id[100..103]) != 0
+    case_ids: [A01, A04]
+    evidence_keys: [A, E02, E04, E06]
+  - id: word100_103_nonzero.false
+    source: drivers.ata.word100_103_nonzero
+    target: drivers.ata.lba2
+    kind: source_branch
+    condition: 假 · id[100] 至 id[103] 的四字合成非零
+    value_expr: u64(id[100..103]) != 0
+    case_ids: [A03]
+    evidence_keys: [A, E02, E04, E06]
+  - id: word83_bit10.true
+    source: drivers.ata.word83_bit10
+    target: drivers.ata.lba4
+    kind: source_branch
+    condition: 真 · id[83] 的第 10 位为 1
+    value_expr: id[83] & (1 << 10)
+    case_ids: [A01]
+    evidence_keys: [A, E02, E06]
+  - id: word83_bit10.false
+    source: drivers.ata.word83_bit10
+    target: drivers.ata.lba2
+    kind: source_branch
+    condition: 假 · id[83] 的第 10 位为 1
+    value_expr: id[83] & (1 << 10)
+    case_ids: [A04]
+    evidence_keys: [A, E02, E06]
+  - id: word53_valid.true
+    source: drivers.ata.word53_valid
+    target: drivers.ata.current_cyl_nonzero
+    kind: source_branch
+    condition: 真 · id[53] 的第 0 位为 1
+    value_expr: id[53] & 1
+    case_ids: [A05, A06]
+    evidence_keys: [A, E05, E07]
+  - id: word53_valid.false
+    source: drivers.ata.word53_valid
+    target: drivers.ata.default_chs
+    kind: source_branch
+    condition: 假 · id[53] 的第 0 位为 1
+    value_expr: id[53] & 1
+    case_ids: [A07]
+    evidence_keys: [A, E05, E07]
+  - id: current_cyl_nonzero.true
+    source: drivers.ata.current_cyl_nonzero
+    target: drivers.ata.current_head_nonzero
+    kind: source_branch
+    condition: 真 · id[54] 非零
+    value_expr: id[54] != 0
+    case_ids: [A05, A06]
+    evidence_keys: [A, E05, E07]
+  - id: current_cyl_nonzero.false
+    source: drivers.ata.current_cyl_nonzero
+    target: drivers.ata.default_chs
+    kind: source_branch
+    condition: 假 · id[54] 非零
+    value_expr: id[54] != 0
+    case_ids: []
+    evidence_keys: [A, E05, E07]
+  - id: current_head_nonzero.true
+    source: drivers.ata.current_head_nonzero
+    target: drivers.ata.current_heads_limit
+    kind: source_branch
+    condition: 真 · id[55] 非零
+    value_expr: id[55] != 0
+    case_ids: [A05, A06]
+    evidence_keys: [A, E05, E07]
+  - id: current_head_nonzero.false
+    source: drivers.ata.current_head_nonzero
+    target: drivers.ata.default_chs
+    kind: source_branch
+    condition: 假 · id[55] 非零
+    value_expr: id[55] != 0
+    case_ids: []
+    evidence_keys: [A, E05, E07]
+  - id: current_heads_limit.true
+    source: drivers.ata.current_heads_limit
+    target: drivers.ata.current_sectors_nonzero
+    kind: source_branch
+    condition: 真 · id[55] 不超过 16
+    value_expr: id[55] <= 16
+    case_ids: [A05]
+    evidence_keys: [A, E05, E07]
+  - id: current_heads_limit.false
+    source: drivers.ata.current_heads_limit
+    target: drivers.ata.default_chs
+    kind: source_branch
+    condition: 假 · id[55] 不超过 16
+    value_expr: id[55] <= 16
+    case_ids: [A06]
+    evidence_keys: [A, E05, E07]
+  - id: current_sectors_nonzero.true
+    source: drivers.ata.current_sectors_nonzero
+    target: drivers.ata.current_chs
+    kind: source_branch
+    condition: 真 · id[56] 非零
+    value_expr: id[56] != 0
+    case_ids: [A05]
+    evidence_keys: [A, E05, E07]
+  - id: current_sectors_nonzero.false
+    source: drivers.ata.current_sectors_nonzero
+    target: drivers.ata.default_chs
+    kind: source_branch
+    condition: 假 · id[56] 非零
+    value_expr: id[56] != 0
+    case_ids: []
+    evidence_keys: [A, E05, E07]
+  - id: return.lba4
+    source: drivers.ata.lba4
+    target: drivers.ata.capacity_write
+    kind: return_value
+    condition: 选择四字
+    value_expr: (u64(id[103]) << 48) | (u64(id[102]) << 32) | (u64(id[101]) << 16) | u64(id[100])
+    case_ids: [A01]
+    evidence_keys: [E04, E06, E09]
+  - id: return.lba2
+    source: drivers.ata.lba2
+    target: drivers.ata.capacity_write
+    kind: return_value
+    condition: 选择两字
+    value_expr: (u32(id[61]) << 16) | u32(id[60])
+    case_ids: [A02, A03, A04]
+    evidence_keys: [E03, E06, E09]
+  - id: return.current_chs
+    source: drivers.ata.current_chs
+    target: drivers.ata.capacity_write
+    kind: return_value
+    condition: 选择当前 CHS
+    value_expr: (id[54] × id[55]) × id[56]
+    case_ids: [A05]
+    evidence_keys: [E07, E09]
+  - id: return.default_chs
+    source: drivers.ata.default_chs
+    target: drivers.ata.capacity_write
+    kind: return_value
+    condition: 选择默认 CHS
+    value_expr: (id[1] × id[3]) × id[6]
+    case_ids: [A06, A07]
+    evidence_keys: [E07, E09]
+  - id: field.write_done
+    source: drivers.ata.capacity_write
+    target: drivers.ata.capacity_written
+    kind: field_write
+    condition: 容量函数返回
+    value_expr: 'n_sectors: 0 → 返回的 u64 扇区数'
+    case_ids: [A01, A02, A03, A04, A05, A06, A07]
+    evidence_keys: [D, E09]
+boundaries:
+  local_value_scope: 容量段止于 ata_dev_configure L333 的字段回填
+  project_runtime: NOT_RUN
+  active_translation: NOT_RUN
+  full_local_P9: NOT_RUN

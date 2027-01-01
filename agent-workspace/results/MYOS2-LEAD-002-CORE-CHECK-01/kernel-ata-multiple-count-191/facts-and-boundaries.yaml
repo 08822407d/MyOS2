@@ -1,0 +1,1201 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-MULTIPLE-COUNT-191
+round: 191
+record_type: ata_multiple_count_facts_and_boundaries
+evidence_class: 固定字节、逐门普通值模型、交叉读取和两类图边
+produced_by: gpt-6.2-sol
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-51
+author_task_id: 01a26f16-0a61-70d0-9ed6-0d30e05884fa
+model_per_owner: gpt-6.2-sol / max
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+date: '2026-12-13'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+contract_release_short12: fd514e880535
+exec_parent_short12: 06c13a4e7176
+read_channel: mixed
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml
+- agent-workspace/lead/MYOS2-LEAD-002/261-kernel-ata-multiple-count-contract.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/kernel-ata-sector-geometry.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/MANIFEST.md
+- mykernel/include/linux/drivers/ata.h
+- mykernel/drivers/ata/libata-core.c
+- mykernel/include/linux/kernel/log2.h
+- mykernel/drivers/ata/libata-sff.c
+- mykernel/include/linux/drivers/libata.h
+- mykernel/include/linux/block/blk_types.h
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/kernel-ata-sector-geometry-paths.dot
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/evidence.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-SECTOR-GEOMETRY-190-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/234-kernel-hex-output-capacity-contract.md
+- mykernel/scripts/options_flags.cmake
+status: final
+publication_assignment: MYOS2-A-X15
+scope: 第 191 批新模型与第 190 批三项补正的机器可读证据
+open_questions:
+- CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-01 等待独立裁定。
+- CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-02 等待独立裁定。
+- CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-03 等待独立裁定。
+- MyOS2:191:U191-01。与固定源码相配的生效配置、头路径和已装入对象待证。
+- MyOS2:191:U191-02。同一设备的原字、配置前后字段及实际传输消费待证。
+input_versions:
+  I260:
+    path: agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md
+    version_short12: ff3b64b53be0
+    blob_short12: e872bb46c59b
+    sha256_short12: 5723a53b89ab
+    bytes: 33869
+    identity_lines:
+    - 4
+    - 7
+    - 8
+    uses:
+    - {data: G01 四个题给字, lines: [199, 199]}
+    - {data: G02 四个题给字, lines: [200, 200]}
+    - {data: G03 四个题给字, lines: [201, 201]}
+    - {data: G04 四个题给字, lines: [202, 202]}
+    - {data: G05 四个题给字, lines: [203, 203]}
+    - {data: G06 四个题给字, lines: [204, 204]}
+    - {data: G07 四个题给字, lines: [205, 205]}
+    - {data: G08 四个题给字, lines: [206, 206]}
+    - {data: 260 的字序、单位、算术和样本前提, lines: [193, 195]}
+    - {data: 两路线六输出和八计数原定义, lines: [208, 212]}
+    - {data: 旧索引的原合同裁取范围, lines: [259, 270]}
+    - {data: 六件规格，六个确切文件名及各自规格, lines: [247, 256]}
+    - {data: 独审核法，8×6、8 个计数、独立解析双图并逐边逐字段复核, lines: [258, 258]}
+    - {data: 发表与回读，唯一发表者、实际后置回读、作者停笔和五批窗以前的七批停点, lines: [260, 268]}
+  Y190:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml
+    version_short12: 06c13a4e7176
+    blob_short12: e40ee1a7e2ab
+    sha256_short12: a9ff17784ffe
+    bytes: 45474
+    identity_lines:
+    - 3
+    - 5
+    - 7
+    uses:
+    - {data: G01 旧机器原字性状, lines: [266, 266]}
+    - {data: G02 旧机器原字性状, lines: [325, 325]}
+    - {data: G03 旧机器原字性状, lines: [384, 384]}
+    - {data: G04 旧机器原字性状, lines: [443, 443]}
+    - {data: G05 旧机器原字性状, lines: [502, 502]}
+    - {data: G06 旧机器原字性状, lines: [561, 561]}
+    - {data: G07 旧机器原字性状, lines: [620, 620]}
+    - {data: G08 旧机器原字性状, lines: [679, 679]}
+    - {data: 旧事实件的两路和最终八计数, lines: [737, 740]}
+    - {data: 190 C_ID 三个参数说法原行, lines: [257, 257]}
+    - {data: 190 C01 原行及有序 evidence_keys, lines: [742, 751]}
+    - {data: 190 C03 原行及有序 evidence_keys, lines: [764, 777]}
+    - {data: 190 YAML cmd.call_identify, lines: [878, 878]}
+    - {data: 190 YAML cmd.resume_fields, lines: [885, 885]}
+    - {data: 190 YAML cmd.write_nbytes, lines: [886, 886]}
+    - {data: 190 全部旧键及其定义体定位, lines: [245, 263]}
+    - {data: 旧 YAML offset.subtract, lines: [871, 871]}
+    - {data: 旧 YAML cmd.reinit_size, lines: [883, 883]}
+  I261:
+    path: agent-workspace/lead/MYOS2-LEAD-002/261-kernel-ata-multiple-count-contract.md
+    version_short12: fd514e880535
+    blob_short12: 45ea815d69e5
+    sha256_short12: c36e5d9bd5ba
+    bytes: 44228
+    identity_lines:
+    - 4
+    - 7
+    - 8
+    - 15
+    uses:
+    - {data: R190-01 全矩阵和判闭门, lines: [194, 208]}
+    - {data: FIXTURE 给定八案、首停、旧值和独立模型范围, lines: [247, 260]}
+    - {data: R190-03 直接取数及判闭要求, lines: [223, 237]}
+    - {data: M01 W47、W59、old, lines: [251, 251]}
+    - {data: M02 W47、W59、old, lines: [252, 252]}
+    - {data: M03 W47、W59、old, lines: [253, 253]}
+    - {data: M04 W47、W59、old, lines: [254, 254]}
+    - {data: M05 W47、W59、old, lines: [255, 255]}
+    - {data: M06 W47、W59、old, lines: [256, 256]}
+    - {data: M07 W47、W59、old, lines: [257, 257]}
+    - {data: M08 W47、W59、old, lines: [258, 258]}
+    - {data: 多扇区边界和固定三集合清点, lines: [239, 243]}
+    - {data: 八案例、七计数及连续配置的题设, lines: [247, 260]}
+    - {data: 七个字段命中及其身份, lines: [262, 262]}
+    - {data: 事实、双图、主表和补正接口, lines: [279, 287]}
+  B190:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/kernel-ata-sector-geometry.md
+    version_short12: 06c13a4e7176
+    blob_short12: 49675a57011f
+    sha256_short12: bf5352226d7f
+    bytes: 21439
+    identity_lines:
+    - 4
+    - 6
+    - 8
+    uses:
+    - {data: 旧作者八案主表与三个具名合计, lines: [269, 286]}
+  M190:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/MANIFEST.md
+    version_short12: 06c13a4e7176
+    blob_short12: 315e56a36454
+    sha256_short12: d5266af9b76c
+    bytes: 33897
+    identity_lines:
+    - 4
+    - 6
+    - 8
+    uses:
+    - {data: 旧作者索引八案和三个合计, lines: [681, 698]}
+    - {data: 190 原合同范围误合并, lines: [94, 95]}
+    - {data: 190 原双图范围误合并, lines: [319, 325]}
+    - {data: 190 原索引的正文入口, lines: [679, 679]}
+  A:
+    path: mykernel/include/linux/drivers/ata.h
+    version_short12: a039d9803ade
+    blob_short12: 3914125da6b4
+    sha256_short12: 5a395f378934
+    bytes: 35708
+    identity_lines:
+    - 39
+    - 48
+    - 58
+    - 645
+    - 656
+    - 676
+    uses:
+    - {data: 默认枚举逻辑字节数, lines: [25, 30]}
+    - {data: 260 的索引与 W117 低字, lines: [82, 86]}
+    - {data: 大小与比例函数体, lines: [645, 664]}
+    - {data: 偏移函数体, lines: [675, 684]}
+    - {data: ATA_WORDS 长度 256，第 47 和第 59 字的具名索引。配置函数使用数字下标。, lines: [39, 58]}
+  C:
+    path: mykernel/drivers/ata/libata-core.c
+    version_short12: a039d9803ade
+    blob_short12: 7a887ba536b6
+    sha256_short12: 024bf7b1c0ed
+    bytes: 14040
+    identity_lines:
+    - 110
+    - 126
+    - 148
+    - 181
+    - 220
+    uses:
+    - {data: E01 四个相邻字段的清零与本字段的行注释, lines: [295, 299]}
+    - {data: E02 外层短路与两个低字节取值, lines: [336, 338]}
+    - {data: E03 两次幂判定、计数上限与写回, lines: [340, 342]}
+    - {data: E06 IDENTIFY 调用的四个有序实参, lines: [143, 143]}
+    - {data: E07 对所选命令设置端口与设备以及调用重置, lines: [115, 117]}
+    - {data: E08 重置返回后的三个目的字段, lines: [119, 121]}
+    - {data: C_ID 初始化局部 tf 后按序传入 dev、&tf、(void *)id、SECTOR_SIZE 四个实参，旧 190 的 C_ID 键由此补正。, lines: [126, 143]}
+    - {data: CORE_PARAMS 四个形参、选命令及端口、设备赋值, lines: [110, 117]}
+    - {data: CORE_FIELDS 返回后的赋值次序及发命令调用点, lines: [119, 124]}
+    - {data: 四实参、参数方向和命令重置前后固定文本, lines: [110, 117]}
+    - {data: 四实参、参数方向和命令重置前后固定文本, lines: [119, 124]}
+    - {data: 四实参、参数方向和命令重置前后固定文本, lines: [126, 143]}
+    - {data: 四实参、参数方向和命令重置前后固定文本, lines: [143, 143]}
+    - {data: 实际调用行及四个有序实参, lines: [143, 143]}
+    - {data: 实参 1 dev, lines: [143, 143]}
+    - {data: 四个形参原行, lines: [110, 110]}
+    - {data: ata_dev_s *dev 的用途与赋值方向, lines: [110, 117]}
+    - {data: 实参 2 &tf, lines: [143, 143]}
+    - {data: ata_tf_s *tf 的用途与赋值方向, lines: [119, 119]}
+    - {data: 实参 3 (void *)id, lines: [143, 143]}
+    - {data: void *buf 的用途与赋值方向, lines: [120, 120]}
+    - {data: 实参 4 SECTOR_SIZE, lines: [143, 143]}
+    - {data: size_t len 的用途与赋值方向, lines: [121, 121]}
+    - {data: ata_dev_config_lba 完整词命中, lines: [175, 175]}
+    - {data: ata_dev_config_lba 命中所在范围, lines: [148, 178]}
+    - {data: ata_dev_config_chs 完整词命中, lines: [202, 202]}
+    - {data: ata_dev_config_chs 命中所在范围, lines: [181, 204]}
+    - {data: ata_dev_configure 完整词命中, lines: [299, 299]}
+    - {data: ata_dev_configure 命中所在范围, lines: [291, 299]}
+    - {data: ata_dev_configure 完整词命中, lines: [342, 342]}
+    - {data: ata_dev_configure 命中所在范围, lines: [335, 343]}
+    - {data: 所选配置函数及 dev 的标识数组, lines: [220, 224]}
+    - {data: 配置字段初始化与多扇区字段原注释, lines: [291, 299]}
+    - {data: 实际计数赋值及完整外层范围, lines: [333, 343]}
+  LOG:
+    path: mykernel/include/linux/kernel/log2.h
+    version_short12: a039d9803ade
+    blob_short12: 2a356cdf8877
+    sha256_short12: 8d8ba1089305
+    bytes: 6968
+    identity_lines:
+    - 39
+    uses:
+    - {data: E04 非零守卫和单一置位判断, lines: [40, 40]}
+    - {data: ulong 参数的幂判定定义, lines: [38, 41]}
+  SFF:
+    path: mykernel/drivers/ata/libata-sff.c
+    version_short12: a039d9803ade
+    blob_short12: 0b4c4c8e3b9a
+    sha256_short12: d8082b7064f9
+    bytes: 14870
+    identity_lines:
+    - 519
+    uses:
+    - {data: E05 零值警告与最小值计算均处于行注释内, lines: [525, 528]}
+    - {data: PIO 函数体中涉及字段的两行注释、注释内的上下文与边界, lines: [519, 535]}
+    - {data: ata_pio_sectors 完整词命中, lines: [525, 525]}
+    - {data: ata_pio_sectors 命中所在范围, lines: [519, 535]}
+    - {data: ata_pio_sectors 完整词命中, lines: [528, 528]}
+  L:
+    path: mykernel/include/linux/drivers/libata.h
+    version_short12: a039d9803ade
+    blob_short12: 5dc4e0c52afc
+    sha256_short12: 6f97920a0ea2
+    bytes: 72567
+    identity_lines:
+    - 587
+    - 932
+    - 963
+    - 1772
+    uses:
+    - {data: FIELD 字段为 unsigned int，注释中的单位为扇区数, lines: [963, 964]}
+    - {data: 四实参、参数方向和命令重置前后固定文本, lines: [587, 613]}
+    - {data: 四实参、参数方向和命令重置前后固定文本, lines: [1772, 1788]}
+    - {data: struct ata_device 完整词命中, lines: [963, 963]}
+    - {data: struct ata_device 命中所在范围, lines: [963, 964]}
+    - {data: 设备结构身份, lines: [932, 932]}
+    - {data: 字段和单位及邻字段边界, lines: [963, 965]}
+  BK:
+    path: mykernel/include/linux/block/blk_types.h
+    version_short12: a039d9803ade
+    blob_short12: a376f0aed591
+    sha256_short12: 7b9303e8ab77
+    bytes: 17648
+    identity_lines:
+    - 33
+    - 36
+    uses:
+    - {data: 四实参、参数方向和命令重置前后固定文本, lines: [32, 37]}
+    - {data: 两个条件宏及长度单位, lines: [32, 37]}
+  T190:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/kernel-ata-sector-geometry-paths.dot
+    version_short12: 06c13a4e7176
+    blob_short12: 95da0963518c
+    sha256_short12: 34ff46611e1f
+    bytes: 16490
+    identity_lines:
+    - 4
+    - 6
+    - 8
+    uses:
+    - {data: 190 DOT cmd.call_identify, lines: [117, 117]}
+    - {data: 190 DOT cmd.resume_fields, lines: [124, 124]}
+    - {data: 190 DOT cmd.write_nbytes, lines: [125, 125]}
+    - {data: 旧 DOT offset.subtract, lines: [110, 110]}
+    - {data: 旧 DOT cmd.reinit_size, lines: [122, 122]}
+  E190:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/evidence.md
+    version_short12: 06c13a4e7176
+    blob_short12: 9acf2b0ed5a7
+    sha256_short12: 6264c640fe9f
+    bytes: 13761
+    identity_lines:
+    - 4
+    - 6
+    - 8
+    uses:
+    - {data: 旧索引的原图汇总裁取范围, lines: [300, 314]}
+    - {data: '旧 YAML 图版本，Git Blob e40ee1a7e2ab、SHA-256 a9ff17784ffe、45,474 B', lines: [46, 51]}
+    - {data: '旧 DOT 图版本，Git Blob 95da0963518c、SHA-256 34ff46611e1f、16,490 B', lines: [70, 75]}
+    - {data: 旧证据键、节点和边，YAML 的证据键、节点、边及 DOT 的节点和边, lines: [302, 305]}
+    - {data: 两条旧抽查边，offset.subtract 的 YAML L871 / DOT L110 与 cmd.reinit_size 的 YAML L883 / DOT L122, lines: [309, 314]}
+  S190:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-SECTOR-GEOMETRY-190-review.md
+    version_short12: fd514e880535
+    blob_short12: 5c9b2e4223ce
+    sha256_short12: a7b09902a249
+    bytes: 28564
+    identity_lines:
+    - 28
+    - 55
+    - 57
+    - 90
+    - 93
+    - 94
+    uses:
+    - {data: R190-01 嵌入原稿 L153–155, lines: [239, 241]}
+    - {data: R190-02 嵌入原稿 L157–159, lines: [243, 245]}
+    - {data: R190-03 嵌入原稿 L161–163, lines: [247, 249]}
+  I234:
+    path: agent-workspace/lead/MYOS2-LEAD-002/234-kernel-hex-output-capacity-contract.md
+    version_short12: ff3b64b53be0
+    blob_short12: fbf32635ad21
+    sha256_short12: e443642265b2
+    bytes: 29650
+    identity_lines:
+    - 4
+    uses:
+    - {data: 历史共用幂判定的格式化用途, lines: [88, 94]}
+  F:
+    path: mykernel/scripts/options_flags.cmake
+    version_short12: a039d9803ade
+    blob_short12: 6019436417ad
+    sha256_short12: 67d64e8ae02f
+    bytes: 2658
+    identity_lines:
+    - 39
+    - 58
+    uses:
+    - {data: Debug 和 Release 候选分支, lines: [16, 23]}
+    - {data: 候选 C 选项, lines: [39, 51]}
+    - {data: 候选配置宏, lines: [58, 70]}
+bounds:
+  method: 固定 time 原字节和题给普通值。活动构建配置、真实标识、活动消费者分别见延期件。
+  word_array: {count: 256, bit_width: 16, index_origin: 0, unspecified_word: 0, representation: 带引号四位十六进制, order: [W47, W59]}
+  count_units: {old: 扇区, max: 扇区, cnt: 扇区, field_after: 扇区}
+  old_type: unsigned int，十进制题给值
+  missing_evaluation: NOT_EVALUATED
+  stage: 选定配置段内的字段状态模型
+  power_parameter: 固定静态定义为 ulong，两个提取值均在 0–255。
+  format_power_set: [1, 2, 4, 8, 16, 32, 64, 128]
+  runtime: NOT_RUN
+  full_local_P9: NOT_RUN
+r19001:
+  qualified_id: CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-01
+  status: OPEN
+  author_disposition: CORRECTED_AWAITING_INDEPENDENT_REVIEW
+  word_encoding: {order: [W106, W117, W118, W209], index_basis: 0, base: 16, length: 4, yaml_type: quoted string, unit: 16 位标识字, W117: 低字, W118: 高字, legacy_reader_rule: 字符串按十六进制解码，读取器返回的整数按其原整数值参与运算}
+  output_units: {logical_bytes: B/逻辑扇区, log2_per_phys: 以二为底的指数, logical_per_physical: 逻辑扇区/物理扇区, physical_bytes: B/物理扇区, offset_logical_sectors: 逻辑扇区, offset_bytes: B}
+  readers:
+    pyyaml_safe_load: {library: PyYAML, version: 6.0.3, operation: safe_load}
+    yaml_1_2_core: {library: yaml, version: 2.8.3, version_option: '1.2', schema: core}
+  typed_difference_cases: [G02, G03, G04, G05, G08]
+  unchanged_type_and_value_cells_old: 27
+  different_type_and_value_cells_old: 5
+  changed_output_cells_old: 4
+  cases:
+    G01:
+      contract_line: 199
+      inputs: {W106: '4000', W117: '0100', W118: '0000', W209: '4003'}
+      fixture_source: {source: I260, lines: [199, 199], data: G01 四个题给字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L199'}
+      old_yaml_inputs: {source: Y190, lines: [266, 266], data: G01 旧机器原字性状, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L266'}
+      old_typed_disagreement: []
+      old_output_disagreement: []
+      old_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '4000', scalar_spelling: '''4000''', decoded_uint16: 16384}, W117: {native_type: string, native_value: '0100', scalar_spelling: '''0100''', decoded_uint16: 256}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4003', scalar_spelling: '''4003''', decoded_uint16: 16387}}
+          source_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '4000', scalar_spelling: '''4000''', decoded_uint16: 16384}, W117: {native_type: string, native_value: '0100', scalar_spelling: '''0100''', decoded_uint16: 256}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4003', scalar_spelling: '''4003''', decoded_uint16: 16387}}
+          source_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+      corrected_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '4000', scalar_spelling: '''4000''', decoded_uint16: 16384}, W117: {native_type: string, native_value: '0100', scalar_spelling: '''0100''', decoded_uint16: 256}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4003', scalar_spelling: '''4003''', decoded_uint16: 16387}}
+          source_route:
+            outputs: &id001 {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '4000', scalar_spelling: '''4000''', decoded_uint16: 16384}, W117: {native_type: string, native_value: '0100', scalar_spelling: '''0100''', decoded_uint16: 256}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4003', scalar_spelling: '''4003''', decoded_uint16: 16387}}
+          source_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+      outputs: *id001
+    G02:
+      contract_line: 200
+      inputs: {W106: '5000', W117: '0800', W118: '0000', W209: '4001'}
+      fixture_source: {source: I260, lines: [200, 200], data: G02 四个题给字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L200'}
+      old_yaml_inputs: {source: Y190, lines: [325, 325], data: G02 旧机器原字性状, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L325'}
+      old_typed_disagreement: [W117]
+      old_output_disagreement: [logical_bytes, physical_bytes]
+      old_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '5000', scalar_spelling: '''5000''', decoded_uint16: 20480}, W117: {native_type: string, native_value: 0800, scalar_spelling: 0800, decoded_uint16: 2048}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: {logical_bytes: 4096, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 4096, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 4096, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 4096, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '5000', scalar_spelling: '''5000''', decoded_uint16: 20480}, W117: {native_type: integer, native_value: 800, scalar_spelling: 0800, decoded_uint16: 800}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: {logical_bytes: 1600, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 1600, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 1600, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 1600, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+      corrected_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '5000', scalar_spelling: '''5000''', decoded_uint16: 20480}, W117: {native_type: string, native_value: 0800, scalar_spelling: '''0800''', decoded_uint16: 2048}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: &id002 {logical_bytes: 4096, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 4096, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 4096, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 4096, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '5000', scalar_spelling: '''5000''', decoded_uint16: 20480}, W117: {native_type: string, native_value: 0800, scalar_spelling: '''0800''', decoded_uint16: 2048}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: {logical_bytes: 4096, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 4096, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 4096, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 4096, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+      outputs: *id002
+    G03:
+      contract_line: 201
+      inputs: {W106: '6003', W117: '0800', W118: '0000', W209: '4001'}
+      fixture_source: {source: I260, lines: [201, 201], data: G03 四个题给字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L201'}
+      old_yaml_inputs: {source: Y190, lines: [384, 384], data: G03 旧机器原字性状, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L384'}
+      old_typed_disagreement: [W117]
+      old_output_disagreement: []
+      old_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '6003', scalar_spelling: '''6003''', decoded_uint16: 24579}, W117: {native_type: string, native_value: 0800, scalar_spelling: 0800, decoded_uint16: 2048}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 4096, offset_logical_sectors: 7, offset_bytes: 3584}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 4096, offset_logical_sectors: 7, offset_bytes: 3584}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '6003', scalar_spelling: '''6003''', decoded_uint16: 24579}, W117: {native_type: integer, native_value: 800, scalar_spelling: 0800, decoded_uint16: 800}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 4096, offset_logical_sectors: 7, offset_bytes: 3584}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 4096, offset_logical_sectors: 7, offset_bytes: 3584}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+      corrected_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '6003', scalar_spelling: '''6003''', decoded_uint16: 24579}, W117: {native_type: string, native_value: 0800, scalar_spelling: '''0800''', decoded_uint16: 2048}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: &id003 {logical_bytes: 512, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 4096, offset_logical_sectors: 7, offset_bytes: 3584}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 4096, offset_logical_sectors: 7, offset_bytes: 3584}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '6003', scalar_spelling: '''6003''', decoded_uint16: 24579}, W117: {native_type: string, native_value: 0800, scalar_spelling: '''0800''', decoded_uint16: 2048}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 4096, offset_logical_sectors: 7, offset_bytes: 3584}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 4096, offset_logical_sectors: 7, offset_bytes: 3584}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+      outputs: *id003
+    G04:
+      contract_line: 202
+      inputs: {W106: '7003', W117: '0800', W118: '0000', W209: '4000'}
+      fixture_source: {source: I260, lines: [202, 202], data: G04 四个题给字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L202'}
+      old_yaml_inputs: {source: Y190, lines: [443, 443], data: G04 旧机器原字性状, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L443'}
+      old_typed_disagreement: [W117]
+      old_output_disagreement: [logical_bytes, physical_bytes]
+      old_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '7003', scalar_spelling: '''7003''', decoded_uint16: 28675}, W117: {native_type: string, native_value: 0800, scalar_spelling: 0800, decoded_uint16: 2048}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4000', scalar_spelling: '''4000''', decoded_uint16: 16384}}
+          source_route:
+            outputs: {logical_bytes: 4096, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 32768, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 4096, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 32768, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: false, offset_zero_outputs: true}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '7003', scalar_spelling: '''7003''', decoded_uint16: 28675}, W117: {native_type: integer, native_value: 800, scalar_spelling: 0800, decoded_uint16: 800}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4000', scalar_spelling: '''4000''', decoded_uint16: 16384}}
+          source_route:
+            outputs: {logical_bytes: 1600, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 12800, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 1600, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 12800, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: false, offset_zero_outputs: true}
+      corrected_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '7003', scalar_spelling: '''7003''', decoded_uint16: 28675}, W117: {native_type: string, native_value: 0800, scalar_spelling: '''0800''', decoded_uint16: 2048}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4000', scalar_spelling: '''4000''', decoded_uint16: 16384}}
+          source_route:
+            outputs: &id004 {logical_bytes: 4096, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 32768, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 4096, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 32768, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: false, offset_zero_outputs: true}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '7003', scalar_spelling: '''7003''', decoded_uint16: 28675}, W117: {native_type: string, native_value: 0800, scalar_spelling: '''0800''', decoded_uint16: 2048}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4000', scalar_spelling: '''4000''', decoded_uint16: 16384}}
+          source_route:
+            outputs: {logical_bytes: 4096, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 32768, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 4096, log2_per_phys: 3, logical_per_physical: 8, physical_bytes: 32768, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: false, offset_zero_outputs: true}
+      outputs: *id004
+    G05:
+      contract_line: 203
+      inputs: {W106: '6001', W117: '0080', W118: '0000', W209: '4001'}
+      fixture_source: {source: I260, lines: [203, 203], data: G05 四个题给字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L203'}
+      old_yaml_inputs: {source: Y190, lines: [502, 502], data: G05 旧机器原字性状, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L502'}
+      old_typed_disagreement: [W117]
+      old_output_disagreement: []
+      old_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '6001', scalar_spelling: '''6001''', decoded_uint16: 24577}, W117: {native_type: string, native_value: 0080, scalar_spelling: 0080, decoded_uint16: 128}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 1, logical_per_physical: 2, physical_bytes: 1024, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 1, logical_per_physical: 2, physical_bytes: 1024, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '6001', scalar_spelling: '''6001''', decoded_uint16: 24577}, W117: {native_type: integer, native_value: 80, scalar_spelling: 0080, decoded_uint16: 80}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 1, logical_per_physical: 2, physical_bytes: 1024, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 1, logical_per_physical: 2, physical_bytes: 1024, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+      corrected_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '6001', scalar_spelling: '''6001''', decoded_uint16: 24577}, W117: {native_type: string, native_value: 0080, scalar_spelling: '''0080''', decoded_uint16: 128}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: &id005 {logical_bytes: 512, log2_per_phys: 1, logical_per_physical: 2, physical_bytes: 1024, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 1, logical_per_physical: 2, physical_bytes: 1024, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '6001', scalar_spelling: '''6001''', decoded_uint16: 24577}, W117: {native_type: string, native_value: 0080, scalar_spelling: '''0080''', decoded_uint16: 128}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 1, logical_per_physical: 2, physical_bytes: 1024, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 1, logical_per_physical: 2, physical_bytes: 1024, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+      outputs: *id005
+    G06:
+      contract_line: 204
+      inputs: {W106: '7002', W117: '0000', W118: '0001', W209: '8001'}
+      fixture_source: {source: I260, lines: [204, 204], data: G06 四个题给字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L204'}
+      old_yaml_inputs: {source: Y190, lines: [561, 561], data: G06 旧机器原字性状, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L561'}
+      old_typed_disagreement: []
+      old_output_disagreement: []
+      old_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '7002', scalar_spelling: '''7002''', decoded_uint16: 28674}, W117: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W118: {native_type: string, native_value: '0001', scalar_spelling: '''0001''', decoded_uint16: 1}, W209: {native_type: string, native_value: '8001', scalar_spelling: '''8001''', decoded_uint16: 32769}}
+          source_route:
+            outputs: {logical_bytes: 131072, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 524288, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 131072, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 524288, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '7002', scalar_spelling: '''7002''', decoded_uint16: 28674}, W117: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W118: {native_type: string, native_value: '0001', scalar_spelling: '''0001''', decoded_uint16: 1}, W209: {native_type: string, native_value: '8001', scalar_spelling: '''8001''', decoded_uint16: 32769}}
+          source_route:
+            outputs: {logical_bytes: 131072, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 524288, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 131072, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 524288, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+      corrected_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '7002', scalar_spelling: '''7002''', decoded_uint16: 28674}, W117: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W118: {native_type: string, native_value: '0001', scalar_spelling: '''0001''', decoded_uint16: 1}, W209: {native_type: string, native_value: '8001', scalar_spelling: '''8001''', decoded_uint16: 32769}}
+          source_route:
+            outputs: &id006 {logical_bytes: 131072, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 524288, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 131072, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 524288, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '7002', scalar_spelling: '''7002''', decoded_uint16: 28674}, W117: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W118: {native_type: string, native_value: '0001', scalar_spelling: '''0001''', decoded_uint16: 1}, W209: {native_type: string, native_value: '8001', scalar_spelling: '''8001''', decoded_uint16: 32769}}
+          source_route:
+            outputs: {logical_bytes: 131072, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 524288, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 131072, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 524288, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+      outputs: *id006
+    G07:
+      contract_line: 205
+      inputs: {W106: '7002', W117: '0200', W118: '0000', W209: '4003'}
+      fixture_source: {source: I260, lines: [205, 205], data: G07 四个题给字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L205'}
+      old_yaml_inputs: {source: Y190, lines: [620, 620], data: G07 旧机器原字性状, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L620'}
+      old_typed_disagreement: []
+      old_output_disagreement: []
+      old_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '7002', scalar_spelling: '''7002''', decoded_uint16: 28674}, W117: {native_type: string, native_value: '0200', scalar_spelling: '''0200''', decoded_uint16: 512}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4003', scalar_spelling: '''4003''', decoded_uint16: 16387}}
+          source_route:
+            outputs: {logical_bytes: 1024, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 4096, offset_logical_sectors: 1, offset_bytes: 1024}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+          format_route:
+            outputs: {logical_bytes: 1024, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 4096, offset_logical_sectors: 1, offset_bytes: 1024}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '7002', scalar_spelling: '''7002''', decoded_uint16: 28674}, W117: {native_type: string, native_value: '0200', scalar_spelling: '''0200''', decoded_uint16: 512}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4003', scalar_spelling: '''4003''', decoded_uint16: 16387}}
+          source_route:
+            outputs: {logical_bytes: 1024, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 4096, offset_logical_sectors: 1, offset_bytes: 1024}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+          format_route:
+            outputs: {logical_bytes: 1024, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 4096, offset_logical_sectors: 1, offset_bytes: 1024}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+      corrected_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '7002', scalar_spelling: '''7002''', decoded_uint16: 28674}, W117: {native_type: string, native_value: '0200', scalar_spelling: '''0200''', decoded_uint16: 512}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4003', scalar_spelling: '''4003''', decoded_uint16: 16387}}
+          source_route:
+            outputs: &id007 {logical_bytes: 1024, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 4096, offset_logical_sectors: 1, offset_bytes: 1024}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+          format_route:
+            outputs: {logical_bytes: 1024, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 4096, offset_logical_sectors: 1, offset_bytes: 1024}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '7002', scalar_spelling: '''7002''', decoded_uint16: 28674}, W117: {native_type: string, native_value: '0200', scalar_spelling: '''0200''', decoded_uint16: 512}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4003', scalar_spelling: '''4003''', decoded_uint16: 16387}}
+          source_route:
+            outputs: {logical_bytes: 1024, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 4096, offset_logical_sectors: 1, offset_bytes: 1024}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+          format_route:
+            outputs: {logical_bytes: 1024, log2_per_phys: 2, logical_per_physical: 4, physical_bytes: 4096, offset_logical_sectors: 1, offset_bytes: 1024}
+            counted: {cases: 1, size_from_words: true, size_default: false, exp_from_word: true, exp_default: false, offset_body: true, offset_subtractions: true, offset_zero_outputs: false}
+      outputs: *id007
+    G08:
+      contract_line: 206
+      inputs: {W106: '3003', W117: '0800', W118: '0000', W209: '4001'}
+      fixture_source: {source: I260, lines: [206, 206], data: G08 四个题给字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L206'}
+      old_yaml_inputs: {source: Y190, lines: [679, 679], data: G08 旧机器原字性状, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L679'}
+      old_typed_disagreement: [W117]
+      old_output_disagreement: []
+      old_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '3003', scalar_spelling: '''3003''', decoded_uint16: 12291}, W117: {native_type: string, native_value: 0800, scalar_spelling: 0800, decoded_uint16: 2048}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '3003', scalar_spelling: '''3003''', decoded_uint16: 12291}, W117: {native_type: integer, native_value: 800, scalar_spelling: 0800, decoded_uint16: 800}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+      corrected_readback:
+        pyyaml_safe_load:
+          cells: {W106: {native_type: string, native_value: '3003', scalar_spelling: '''3003''', decoded_uint16: 12291}, W117: {native_type: string, native_value: 0800, scalar_spelling: '''0800''', decoded_uint16: 2048}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: &id008 {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+        yaml_1_2_core:
+          cells: {W106: {native_type: string, native_value: '3003', scalar_spelling: '''3003''', decoded_uint16: 12291}, W117: {native_type: string, native_value: 0800, scalar_spelling: '''0800''', decoded_uint16: 2048}, W118: {native_type: string, native_value: '0000', scalar_spelling: '''0000''', decoded_uint16: 0}, W209: {native_type: string, native_value: '4001', scalar_spelling: '''4001''', decoded_uint16: 16385}}
+          source_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+          format_route:
+            outputs: {logical_bytes: 512, log2_per_phys: 0, logical_per_physical: 1, physical_bytes: 512, offset_logical_sectors: 0, offset_bytes: 0}
+            counted: {cases: 1, size_from_words: false, size_default: true, exp_from_word: false, exp_default: true, offset_body: false, offset_subtractions: false, offset_zero_outputs: true}
+      outputs: *id008
+  old_totals_by_reader:
+    pyyaml_safe_load:
+      source_route: {cases: 8, size_from_words: 4, size_default: 4, exp_from_word: 5, exp_default: 3, offset_body: 3, offset_subtractions: 2, offset_zero_outputs: 6}
+      format_route: {cases: 8, size_from_words: 4, size_default: 4, exp_from_word: 5, exp_default: 3, offset_body: 3, offset_subtractions: 2, offset_zero_outputs: 6}
+    yaml_1_2_core:
+      source_route: {cases: 8, size_from_words: 4, size_default: 4, exp_from_word: 5, exp_default: 3, offset_body: 3, offset_subtractions: 2, offset_zero_outputs: 6}
+      format_route: {cases: 8, size_from_words: 4, size_default: 4, exp_from_word: 5, exp_default: 3, offset_body: 3, offset_subtractions: 2, offset_zero_outputs: 6}
+  corrected_totals_by_reader:
+    pyyaml_safe_load:
+      source_route: &id009 {cases: 8, size_from_words: 4, size_default: 4, exp_from_word: 5, exp_default: 3, offset_body: 3, offset_subtractions: 2, offset_zero_outputs: 6}
+      format_route: {cases: 8, size_from_words: 4, size_default: 4, exp_from_word: 5, exp_default: 3, offset_body: 3, offset_subtractions: 2, offset_zero_outputs: 6}
+    yaml_1_2_core:
+      source_route: {cases: 8, size_from_words: 4, size_default: 4, exp_from_word: 5, exp_default: 3, offset_body: 3, offset_subtractions: 2, offset_zero_outputs: 6}
+      format_route: {cases: 8, size_from_words: 4, size_default: 4, exp_from_word: 5, exp_default: 3, offset_body: 3, offset_subtractions: 2, offset_zero_outputs: 6}
+  totals: *id009
+r19002:
+  qualified_id: CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-02
+  status: OPEN
+  author_disposition: CORRECTED_AWAITING_INDEPENDENT_REVIEW
+  old_C_ID:
+    input_key: C
+    symbol: myos_ata_dev_read_id
+    lines:
+    - 126
+    - 143
+    role: plain
+    purpose: 函数形参及初始化局部 tf 后传入的三个参数。
+    url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L126-L143
+  corrected_C_ID: &id010 {input_key: C, symbol: myos_ata_dev_read_id → myos_ata_exec_internal, lines: [126, 143], role: ordinary_locator, purpose: 初始化局部 tf 后按序传入 dev、&tf、(void *)id、SECTOR_SIZE 四个实参，旧 190 的 C_ID 键由此补正。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L126-L143'}
+  caller: myos_ata_dev_read_id
+  callee: myos_ata_exec_internal
+  call_source: {source: C, lines: [143, 143], data: 实际调用行及四个有序实参, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L143'}
+  call_text: "\tmyos_ata_exec_internal(dev, &tf, (void *)id, SECTOR_SIZE);"
+  parameters_in_order:
+  - {position: 1, argument: dev, parameter: ata_dev_s *dev, destination: 读取 dev->ap，按 ATA_TAG_INTERNAL 选择 qc，给 qc->dev 赋原设备。, actual_argument: {source: C, lines: [143, 143], data: 实参 1 dev, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L143'}, formal_parameters: {source: C, lines: [110, 110], data: 四个形参原行, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L110'}, destination_source: {source: C, lines: [110, 117], data: ata_dev_s *dev 的用途与赋值方向, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L110-L117'}}
+  - {position: 2, argument: '&tf', parameter: ata_tf_s *tf, destination: 调用者局部 tf 的地址。重置返回后把 *tf 复制到 qc->tf。, actual_argument: {source: C, lines: [143, 143], data: 实参 2 &tf, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L143'}, formal_parameters: {source: C, lines: [110, 110], data: 四个形参原行, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L110'}, destination_source: {source: C, lines: [119, 119], data: ata_tf_s *tf 的用途与赋值方向, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L119'}}
+  - {position: 3, argument: (void *)id, parameter: void *buf, destination: 以调用者的 id 指针作为缓冲。重置返回后把 buf 写入 qc->buf。, actual_argument: {source: C, lines: [143, 143], data: 实参 3 (void *)id, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L143'}, formal_parameters: {source: C, lines: [110, 110], data: 四个形参原行, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L110'}, destination_source: {source: C, lines: [120, 120], data: void *buf 的用途与赋值方向, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L120'}}
+  - {position: 4, argument: SECTOR_SIZE, parameter: size_t len, destination: 重置返回后把 len 写入 qc->nbytes。, actual_argument: {source: C, lines: [143, 143], data: 实参 4 SECTOR_SIZE, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L143'}, formal_parameters: {source: C, lines: [110, 110], data: 四个形参原行, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L110'}, destination_source: {source: C, lines: [121, 121], data: size_t len 的用途与赋值方向, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L121'}}
+  default_length: {expression: 1 << SECTOR_SHIFT，缺省 SECTOR_SHIFT = 9, bytes_if_both_defaults: 512, condition: '两个 #ifndef 守卫都允许应用相应缺省宏', unit: B, source: {source: BK, lines: [32, 37], data: 两个条件宏及长度单位, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/block/blk_types.h#L32-L37'}}
+  old_command_rows:
+    C01:
+      original_range: {source: Y190, lines: [742, 751], data: 190 C01 原行及有序 evidence_keys, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L742-L751'}
+      entry:
+        id: C01
+        stage: 读标识与传参
+        function: myos_ata_dev_read_id
+        effect: 初始化局部 ata_tf_s tf；调用 myos_ata_exec_internal(dev, &tf, (void *)id, SECTOR_SIZE)。第三实参是调用方标识数组 id 的缓冲引用，第四实参保留 SECTOR_SIZE。
+        value_source: 仅当两个默认宏都适用时，SECTOR_SHIFT = 9 且 SECTOR_SIZE = (1 << SECTOR_SHIFT)，据此为 512 B。
+        sources:
+        - source: C
+          lines:
+          - 126
+          - 143
+          key: C01 选参及调用
+          url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L126-L143
+        - source: B
+          lines:
+          - 32
+          - 37
+          key: C01 分别受保护的两个宏
+          url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/block/blk_types.h#L32-L37
+        evidence_keys:
+        - C_ID
+        - E05
+        - B_SHIFT
+        - B_SIZE
+    C03:
+      original_range: {source: Y190, lines: [764, 777], data: 190 C03 原行及有序 evidence_keys, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L764-L777'}
+      entry:
+        id: C03
+        stage: 重置返回后填长度
+        function: myos_ata_exec_internal
+        effect: 拷贝 *tf 到 qc->tf，将 buf 赋给 qc->buf，再执行 qc->nbytes = len，随后源码调用 myos_ata_qc_issue(qc)。
+        value_source: 在 C01 的调用里，*tf 对应调用方局部任务文件，buf 对应 (void *)id，len 来自 SECTOR_SIZE。两个默认宏适用时此处写入 512 B。
+        sources:
+        - source: C
+          lines:
+          - 110
+          - 113
+          key: C03 参数类型与同一 qc
+          url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L110-L113
+        - source: C
+          lines:
+          - 119
+          - 124
+          key: C03 写入顺序及发命令调用
+          url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L119-L124
+        - source: C
+          lines:
+          - 126
+          - 129
+          key: C03 调用方局部 tf 和 id
+          url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L126-L129
+        - source: C
+          lines:
+          - 143
+          - 143
+          key: C03 实参与长度起点
+          url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L143
+        - source: L
+          lines:
+          - 587
+          - 613
+          key: C03 三个目的字段声明
+          url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L587-L613
+        - source: B
+          lines:
+          - 32
+          - 37
+          key: C03 长度取值前提
+          url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/block/blk_types.h#L32-L37
+        evidence_keys:
+        - C_QC
+        - E08
+        - C_ISSUE
+        - C_ID
+        - E05
+        - L_STRUCT
+        - B_SHIFT
+        - B_SIZE
+  old_edges:
+    cmd.call_identify:
+      yaml_line: 878
+      dot_line: 117
+      fields: {id: cmd.call_identify, source: drivers.ata.identify, target: drivers.ata.internal, kind: static_call, condition: 到达 myos_ata_dev_read_id 的调用语句, value_expr: 'dev, &tf, (void *)id, SECTOR_SIZE → myos_ata_exec_internal', case_ids: [], evidence_keys: [C_ID, E05]}
+      yaml_raw_sha256_short12: eee0dd7758e4
+      dot_raw_sha256_short12: 3537c4b81127
+      yaml_origin: {source: Y190, lines: [878, 878], data: 190 YAML cmd.call_identify, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L878'}
+      dot_origin: {source: T190, lines: [117, 117], data: 190 DOT cmd.call_identify, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/kernel-ata-sector-geometry-paths.dot#L117'}
+    cmd.resume_fields:
+      yaml_line: 885
+      dot_line: 124
+      fields: {id: cmd.resume_fields, source: drivers.ata.reset_sector, target: drivers.ata.write_fields, kind: static_assignment, condition: ata_qc_reinit(qc) 返回外层后, value_expr: qc->tf = *tf; qc->buf = buf, case_ids: [], evidence_keys: [E06, L_RESET, E08, C_ID]}
+      yaml_raw_sha256_short12: 1e86bd6174c9
+      dot_raw_sha256_short12: 2a6b10668473
+      yaml_origin: {source: Y190, lines: [885, 885], data: 190 YAML cmd.resume_fields, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L885'}
+      dot_origin: {source: T190, lines: [124, 124], data: 190 DOT cmd.resume_fields, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/kernel-ata-sector-geometry-paths.dot#L124'}
+    cmd.write_nbytes:
+      yaml_line: 886
+      dot_line: 125
+      fields: {id: cmd.write_nbytes, source: drivers.ata.write_fields, target: drivers.ata.write_length, kind: static_assignment, condition: 外层完成 tf 和 buf 赋值, value_expr: qc->nbytes = len; IDENTIFY 的 len 来自 SECTOR_SIZE, case_ids: [], evidence_keys: [E08, C_QC, E05, L_STRUCT, B_SHIFT, B_SIZE]}
+      yaml_raw_sha256_short12: 1818dad146e2
+      dot_raw_sha256_short12: 3bcaaeede0fb
+      yaml_origin: {source: Y190, lines: [886, 886], data: 190 YAML cmd.write_nbytes, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L886'}
+      dot_origin: {source: T190, lines: [125, 125], data: 190 DOT cmd.write_nbytes, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/kernel-ata-sector-geometry-paths.dot#L125'}
+  old_evidence_key_namespace: 190 图和命令行的 E05、E06、E08 等使用 190 的证据键。191 的 E06 是当前同一调用行。
+  old_evidence_key_table: {source: Y190, lines: [245, 263], data: 190 全部旧键及其定义体定位, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L245-L263'}
+r19003:
+  qualified_id: CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-03
+  status: OPEN
+  author_disposition: CORRECTED_AWAITING_INDEPENDENT_REVIEW
+  old_mislocated_contract_name_hits: 0
+  old_mislocated_graph_digest_hits: 0
+  old_yaml_version_measured:
+    blob_short12: e40ee1a7e2ab
+    sha256_short12: a9ff17784ffe
+    bytes: 45474
+  old_dot_version_measured:
+    blob_short12: 95da0963518c
+    sha256_short12: 34ff46611e1f
+    bytes: 16490
+  direct_extractions:
+  - {source: I260, lines: [247, 256], data: 六件规格，六个确切文件名及各自规格, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L247-L256'}
+  - {source: I260, lines: [258, 258], data: 独审核法，8×6、8 个计数、独立解析双图并逐边逐字段复核, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L258'}
+  - {source: I260, lines: [260, 268], data: 发表与回读，唯一发表者、实际后置回读、作者停笔和五批窗以前的七批停点, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L260-L268'}
+  - {source: E190, lines: [46, 51], data: '旧 YAML 图版本，Git Blob e40ee1a7e2ab、SHA-256 a9ff17784ffe、45,474 B', url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/evidence.md#L46-L51'}
+  - {source: E190, lines: [70, 75], data: '旧 DOT 图版本，Git Blob 95da0963518c、SHA-256 34ff46611e1f、16,490 B', url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/evidence.md#L70-L75'}
+  - {source: E190, lines: [302, 305], data: 旧证据键、节点和边，YAML 的证据键、节点、边及 DOT 的节点和边, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/evidence.md#L302-L305'}
+  - {source: E190, lines: [309, 314], data: 两条旧抽查边，offset.subtract 的 YAML L871 / DOT L110 与 cmd.reinit_size 的 YAML L883 / DOT L122, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/evidence.md#L309-L314'}
+  two_old_sampled_edges:
+    offset.subtract:
+      yaml_line: 871
+      dot_line: 110
+      fields: {id: offset.subtract, source: drivers.ata.offset_first, target: drivers.ata.offset_sub, kind: helper_branch, condition: first > 0, value_expr: return (1 << e) - first, case_ids: [G03, G07], evidence_keys: [E03, E04]}
+      yaml_raw_sha256_short12: b70b808f3918
+      dot_raw_sha256_short12: a1db2dbf18c4
+      yaml_origin: {source: Y190, lines: [871, 871], data: 旧 YAML offset.subtract, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L871'}
+      dot_origin: {source: T190, lines: [110, 110], data: 旧 DOT offset.subtract, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/kernel-ata-sector-geometry-paths.dot#L110'}
+    cmd.reinit_size:
+      yaml_line: 883
+      dot_line: 122
+      fields: {id: cmd.reinit_size, source: drivers.ata.reset_counts, target: drivers.ata.reset_sector, kind: static_assignment, condition: 重置已清零三个长度字段, value_expr: qc->sect_size = ATA_SECT_SIZE, case_ids: [], evidence_keys: [L_RESET, E07, A_SIZE, L_STRUCT]}
+      yaml_raw_sha256_short12: 4772dcb40139
+      dot_raw_sha256_short12: 0a2748d506d0
+      yaml_origin: {source: Y190, lines: [883, 883], data: 旧 YAML cmd.reinit_size, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/facts-and-boundaries.yaml#L883'}
+      dot_origin: {source: T190, lines: [122, 122], data: 旧 DOT cmd.reinit_size, url: 'https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/kernel-ata-sector-geometry-paths.dot#L122'}
+evidence_index:
+  E01: {input_key: C, symbol: ata_dev_configure, lines: [295, 299], role: P2, purpose: 四个相邻字段的清零与本字段的行注释, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L295-L299'}
+  E02: {input_key: C, symbol: ata_dev_configure, lines: [336, 338], role: P2, purpose: 外层短路与两个低字节取值, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L336-L338'}
+  E03: {input_key: C, symbol: ata_dev_configure, lines: [340, 342], role: P2, purpose: 两次幂判定、计数上限与写回, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L340-L342'}
+  E04: {input_key: LOG, symbol: is_power_of_2, lines: [40, 40], role: P2, purpose: 非零守卫和单一置位判断, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/kernel/log2.h#L40'}
+  E05: {input_key: SFF, symbol: ata_pio_sectors, lines: [525, 528], role: P2, purpose: 零值警告与最小值计算均处于行注释内, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-sff.c#L525-L528'}
+  E06: {input_key: C, symbol: myos_ata_dev_read_id, lines: [143, 143], role: P2, purpose: IDENTIFY 调用的四个有序实参, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L143'}
+  E07: {input_key: C, symbol: myos_ata_exec_internal, lines: [115, 117], role: P2, purpose: 对所选命令设置端口与设备以及调用重置, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L115-L117'}
+  E08: {input_key: C, symbol: myos_ata_exec_internal, lines: [119, 121], role: P2, purpose: 重置返回后的三个目的字段, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L119-L121'}
+  FIXTURE: {input_key: I261, symbol: M01–M08, lines: [247, 260], role: fixture, purpose: 给定八案、首停、旧值和独立模型范围, url: 'https://github.com/08822407d/MyOS2/blob/fd514e880535/agent-workspace/lead/MYOS2-LEAD-002/261-kernel-ata-multiple-count-contract.md#L247-L260'}
+  FIELD: {input_key: L, symbol: ata_device.multi_count, lines: [963, 964], role: declaration, purpose: 字段为 unsigned int，注释中的单位为扇区数, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L963-L964'}
+  ATA_WORDS: {input_key: A, symbol: ATA_ID_WORDS / ATA_ID_MAX_MULTSECT / ATA_ID_MULTSECT, lines: [39, 58], role: declaration, purpose: 长度 256，第 47 和第 59 字的具名索引。配置函数使用数字下标。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L39-L58'}
+  PIO: {input_key: SFF, symbol: ata_pio_sectors, lines: [519, 535], role: line_comment, purpose: 函数体中涉及字段的两行注释、注释内的上下文与边界, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-sff.c#L519-L535'}
+  C_ID: *id010
+  CORE_PARAMS: {input_key: C, symbol: myos_ata_exec_internal, lines: [110, 117], role: ordinary_locator, purpose: 四个形参、选命令及端口、设备赋值, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L110-L117'}
+  CORE_FIELDS: {input_key: C, symbol: myos_ata_exec_internal, lines: [119, 124], role: ordinary_locator, purpose: 返回后的赋值次序及发命令调用点, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L119-L124'}
+cases:
+  M01:
+    contract_line: 251
+    inputs: {W47: '8108', W59: '0104', old: 9}
+    source_route:
+      gates: {w47_high: 129, w47_high_equals_0x80: false, w59_bit8_mask: NOT_EVALUATED, w59_bit8_set: NOT_EVALUATED, max_low_byte: NOT_EVALUATED, cnt_low_byte: NOT_EVALUATED, max_power: NOT_EVALUATED, cnt_power: NOT_EVALUATED, cnt_le_max: NOT_EVALUATED}
+      outputs: &id011 {max: NOT_EVALUATED, cnt: NOT_EVALUATED, first_stop: W47_HIGH, store_performed: false, field_after: 9, value_changed: false}
+      counted: {cases: 1, low_bytes_read: false, cnt_power_checked: false, limit_checked: false, stores: false, retained_without_store: true, equal_value_stores: false}
+    format_route:
+      decomposition: {w47_quotient: 129, w47_remainder: 8, w59_quotient: 1, w59_remainder: 4}
+      gates: {w47_high_equals_128: false, w59_high_is_odd: NOT_EVALUATED, low_bytes_selected: false, max_in_finite_powers: NOT_EVALUATED, cnt_in_finite_powers: NOT_EVALUATED, cnt_le_max: NOT_EVALUATED}
+      outputs: {max: NOT_EVALUATED, cnt: NOT_EVALUATED, first_stop: W47_HIGH, store_performed: false, field_after: 9, value_changed: false}
+      counted: {cases: 1, low_bytes_read: false, cnt_power_checked: false, limit_checked: false, stores: false, retained_without_store: true, equal_value_stores: false}
+    outputs: *id011
+    edge_itinerary: [count.entry, count.w47_fail, count.retain]
+    fixture_source: {source: I261, lines: [251, 251], data: M01 W47、W59、old, url: 'https://github.com/08822407d/MyOS2/blob/fd514e880535/agent-workspace/lead/MYOS2-LEAD-002/261-kernel-ata-multiple-count-contract.md#L251'}
+  M02:
+    contract_line: 252
+    inputs: {W47: '8008', W59: '0204', old: 5}
+    source_route:
+      gates: {w47_high: 128, w47_high_equals_0x80: true, w59_bit8_mask: 0, w59_bit8_set: false, max_low_byte: NOT_EVALUATED, cnt_low_byte: NOT_EVALUATED, max_power: NOT_EVALUATED, cnt_power: NOT_EVALUATED, cnt_le_max: NOT_EVALUATED}
+      outputs: &id012 {max: NOT_EVALUATED, cnt: NOT_EVALUATED, first_stop: W59_BIT8, store_performed: false, field_after: 5, value_changed: false}
+      counted: {cases: 1, low_bytes_read: false, cnt_power_checked: false, limit_checked: false, stores: false, retained_without_store: true, equal_value_stores: false}
+    format_route:
+      decomposition: {w47_quotient: 128, w47_remainder: 8, w59_quotient: 2, w59_remainder: 4}
+      gates: {w47_high_equals_128: true, w59_high_is_odd: false, low_bytes_selected: false, max_in_finite_powers: NOT_EVALUATED, cnt_in_finite_powers: NOT_EVALUATED, cnt_le_max: NOT_EVALUATED}
+      outputs: {max: NOT_EVALUATED, cnt: NOT_EVALUATED, first_stop: W59_BIT8, store_performed: false, field_after: 5, value_changed: false}
+      counted: {cases: 1, low_bytes_read: false, cnt_power_checked: false, limit_checked: false, stores: false, retained_without_store: true, equal_value_stores: false}
+    outputs: *id012
+    edge_itinerary: [count.entry, count.w47_pass, count.w59_fail, count.retain]
+    fixture_source: {source: I261, lines: [252, 252], data: M02 W47、W59、old, url: 'https://github.com/08822407d/MyOS2/blob/fd514e880535/agent-workspace/lead/MYOS2-LEAD-002/261-kernel-ata-multiple-count-contract.md#L252'}
+  M03:
+    contract_line: 253
+    inputs: {W47: '8000', W59: '0104', old: 6}
+    source_route:
+      gates: {w47_high: 128, w47_high_equals_0x80: true, w59_bit8_mask: 256, w59_bit8_set: true, max_low_byte: 0, cnt_low_byte: 4, max_power: {nonzero: false, minus_one: NOT_EVALUATED, bit_and: NOT_EVALUATED, passed: false}, cnt_power: NOT_EVALUATED, cnt_le_max: NOT_EVALUATED}
+      outputs: &id013 {max: 0, cnt: 4, first_stop: MAX_POWER, store_performed: false, field_after: 6, value_changed: false}
+      counted: {cases: 1, low_bytes_read: true, cnt_power_checked: false, limit_checked: false, stores: false, retained_without_store: true, equal_value_stores: false}
+    format_route:
+      decomposition: {w47_quotient: 128, w47_remainder: 0, w59_quotient: 1, w59_remainder: 4}
+      gates: {w47_high_equals_128: true, w59_high_is_odd: true, low_bytes_selected: true, max_in_finite_powers: false, cnt_in_finite_powers: NOT_EVALUATED, cnt_le_max: NOT_EVALUATED}
+      outputs: {max: 0, cnt: 4, first_stop: MAX_POWER, store_performed: false, field_after: 6, value_changed: false}
+      counted: {cases: 1, low_bytes_read: true, cnt_power_checked: false, limit_checked: false, stores: false, retained_without_store: true, equal_value_stores: false}
+    outputs: *id013
+    edge_itinerary: [count.entry, count.w47_pass, count.low_bytes, count.max_fail, count.retain]
+    fixture_source: {source: I261, lines: [253, 253], data: M03 W47、W59、old, url: 'https://github.com/08822407d/MyOS2/blob/fd514e880535/agent-workspace/lead/MYOS2-LEAD-002/261-kernel-ata-multiple-count-contract.md#L253'}
+  M04:
+    contract_line: 254
+    inputs: {W47: '8006', W59: '0104', old: 7}
+    source_route:
+      gates: {w47_high: 128, w47_high_equals_0x80: true, w59_bit8_mask: 256, w59_bit8_set: true, max_low_byte: 6, cnt_low_byte: 4, max_power: {nonzero: true, minus_one: 5, bit_and: 4, passed: false}, cnt_power: NOT_EVALUATED, cnt_le_max: NOT_EVALUATED}
+      outputs: &id014 {max: 6, cnt: 4, first_stop: MAX_POWER, store_performed: false, field_after: 7, value_changed: false}
+      counted: {cases: 1, low_bytes_read: true, cnt_power_checked: false, limit_checked: false, stores: false, retained_without_store: true, equal_value_stores: false}
+    format_route:
+      decomposition: {w47_quotient: 128, w47_remainder: 6, w59_quotient: 1, w59_remainder: 4}
+      gates: {w47_high_equals_128: true, w59_high_is_odd: true, low_bytes_selected: true, max_in_finite_powers: false, cnt_in_finite_powers: NOT_EVALUATED, cnt_le_max: NOT_EVALUATED}
+      outputs: {max: 6, cnt: 4, first_stop: MAX_POWER, store_performed: false, field_after: 7, value_changed: false}
+      counted: {cases: 1, low_bytes_read: true, cnt_power_checked: false, limit_checked: false, stores: false, retained_without_store: true, equal_value_stores: false}
+    outputs: *id014
+    edge_itinerary: [count.entry, count.w47_pass, count.low_bytes, count.max_fail, count.retain]
+    fixture_source: {source: I261, lines: [254, 254], data: M04 W47、W59、old, url: 'https://github.com/08822407d/MyOS2/blob/fd514e880535/agent-workspace/lead/MYOS2-LEAD-002/261-kernel-ata-multiple-count-contract.md#L254'}
+  M05:
+    contract_line: 255
+    inputs: {W47: '8008', W59: '0103', old: 11}
+    source_route:
+      gates: {w47_high: 128, w47_high_equals_0x80: true, w59_bit8_mask: 256, w59_bit8_set: true, max_low_byte: 8, cnt_low_byte: 3, max_power: {nonzero: true, minus_one: 7, bit_and: 0, passed: true}, cnt_power: {nonzero: true, minus_one: 2, bit_and: 2, passed: false}, cnt_le_max: NOT_EVALUATED}
+      outputs: &id015 {max: 8, cnt: 3, first_stop: CNT_POWER, store_performed: false, field_after: 11, value_changed: false}
+      counted: {cases: 1, low_bytes_read: true, cnt_power_checked: true, limit_checked: false, stores: false, retained_without_store: true, equal_value_stores: false}
+    format_route:
+      decomposition: {w47_quotient: 128, w47_remainder: 8, w59_quotient: 1, w59_remainder: 3}
+      gates: {w47_high_equals_128: true, w59_high_is_odd: true, low_bytes_selected: true, max_in_finite_powers: true, cnt_in_finite_powers: false, cnt_le_max: NOT_EVALUATED}
+      outputs: {max: 8, cnt: 3, first_stop: CNT_POWER, store_performed: false, field_after: 11, value_changed: false}
+      counted: {cases: 1, low_bytes_read: true, cnt_power_checked: true, limit_checked: false, stores: false, retained_without_store: true, equal_value_stores: false}
+    outputs: *id015
+    edge_itinerary: [count.entry, count.w47_pass, count.low_bytes, count.max_pass, count.cnt_fail, count.retain]
+    fixture_source: {source: I261, lines: [255, 255], data: M05 W47、W59、old, url: 'https://github.com/08822407d/MyOS2/blob/fd514e880535/agent-workspace/lead/MYOS2-LEAD-002/261-kernel-ata-multiple-count-contract.md#L255'}
+  M06:
+    contract_line: 256
+    inputs: {W47: '8004', W59: '0108', old: 2}
+    source_route:
+      gates: {w47_high: 128, w47_high_equals_0x80: true, w59_bit8_mask: 256, w59_bit8_set: true, max_low_byte: 4, cnt_low_byte: 8, max_power: {nonzero: true, minus_one: 3, bit_and: 0, passed: true}, cnt_power: {nonzero: true, minus_one: 7, bit_and: 0, passed: true}, cnt_le_max: false}
+      outputs: &id016 {max: 4, cnt: 8, first_stop: CNT_LIMIT, store_performed: false, field_after: 2, value_changed: false}
+      counted: {cases: 1, low_bytes_read: true, cnt_power_checked: true, limit_checked: true, stores: false, retained_without_store: true, equal_value_stores: false}
+    format_route:
+      decomposition: {w47_quotient: 128, w47_remainder: 4, w59_quotient: 1, w59_remainder: 8}
+      gates: {w47_high_equals_128: true, w59_high_is_odd: true, low_bytes_selected: true, max_in_finite_powers: true, cnt_in_finite_powers: true, cnt_le_max: false}
+      outputs: {max: 4, cnt: 8, first_stop: CNT_LIMIT, store_performed: false, field_after: 2, value_changed: false}
+      counted: {cases: 1, low_bytes_read: true, cnt_power_checked: true, limit_checked: true, stores: false, retained_without_store: true, equal_value_stores: false}
+    outputs: *id016
+    edge_itinerary: [count.entry, count.w47_pass, count.low_bytes, count.max_pass, count.cnt_pass, count.limit_fail, count.retain]
+    fixture_source: {source: I261, lines: [256, 256], data: M06 W47、W59、old, url: 'https://github.com/08822407d/MyOS2/blob/fd514e880535/agent-workspace/lead/MYOS2-LEAD-002/261-kernel-ata-multiple-count-contract.md#L256'}
+  M07:
+    contract_line: 257
+    inputs: {W47: '8008', W59: '0108', old: 3}
+    source_route:
+      gates: {w47_high: 128, w47_high_equals_0x80: true, w59_bit8_mask: 256, w59_bit8_set: true, max_low_byte: 8, cnt_low_byte: 8, max_power: {nonzero: true, minus_one: 7, bit_and: 0, passed: true}, cnt_power: {nonzero: true, minus_one: 7, bit_and: 0, passed: true}, cnt_le_max: true}
+      outputs: &id017 {max: 8, cnt: 8, first_stop: STORE, store_performed: true, field_after: 8, value_changed: true}
+      counted: {cases: 1, low_bytes_read: true, cnt_power_checked: true, limit_checked: true, stores: true, retained_without_store: false, equal_value_stores: false}
+    format_route:
+      decomposition: {w47_quotient: 128, w47_remainder: 8, w59_quotient: 1, w59_remainder: 8}
+      gates: {w47_high_equals_128: true, w59_high_is_odd: true, low_bytes_selected: true, max_in_finite_powers: true, cnt_in_finite_powers: true, cnt_le_max: true}
+      outputs: {max: 8, cnt: 8, first_stop: STORE, store_performed: true, field_after: 8, value_changed: true}
+      counted: {cases: 1, low_bytes_read: true, cnt_power_checked: true, limit_checked: true, stores: true, retained_without_store: false, equal_value_stores: false}
+    outputs: *id017
+    edge_itinerary: [count.entry, count.w47_pass, count.low_bytes, count.max_pass, count.cnt_pass, count.write, count.changed]
+    fixture_source: {source: I261, lines: [257, 257], data: M07 W47、W59、old, url: 'https://github.com/08822407d/MyOS2/blob/fd514e880535/agent-workspace/lead/MYOS2-LEAD-002/261-kernel-ata-multiple-count-contract.md#L257'}
+  M08:
+    contract_line: 258
+    inputs: {W47: '8010', W59: '0304', old: 4}
+    source_route:
+      gates: {w47_high: 128, w47_high_equals_0x80: true, w59_bit8_mask: 256, w59_bit8_set: true, max_low_byte: 16, cnt_low_byte: 4, max_power: {nonzero: true, minus_one: 15, bit_and: 0, passed: true}, cnt_power: {nonzero: true, minus_one: 3, bit_and: 0, passed: true}, cnt_le_max: true}
+      outputs: &id018 {max: 16, cnt: 4, first_stop: STORE, store_performed: true, field_after: 4, value_changed: false}
+      counted: {cases: 1, low_bytes_read: true, cnt_power_checked: true, limit_checked: true, stores: true, retained_without_store: false, equal_value_stores: true}
+    format_route:
+      decomposition: {w47_quotient: 128, w47_remainder: 16, w59_quotient: 3, w59_remainder: 4}
+      gates: {w47_high_equals_128: true, w59_high_is_odd: true, low_bytes_selected: true, max_in_finite_powers: true, cnt_in_finite_powers: true, cnt_le_max: true}
+      outputs: {max: 16, cnt: 4, first_stop: STORE, store_performed: true, field_after: 4, value_changed: false}
+      counted: {cases: 1, low_bytes_read: true, cnt_power_checked: true, limit_checked: true, stores: true, retained_without_store: false, equal_value_stores: true}
+    outputs: *id018
+    edge_itinerary: [count.entry, count.w47_pass, count.low_bytes, count.max_pass, count.cnt_pass, count.write, count.equal]
+    fixture_source: {source: I261, lines: [258, 258], data: M08 W47、W59、old, url: 'https://github.com/08822407d/MyOS2/blob/fd514e880535/agent-workspace/lead/MYOS2-LEAD-002/261-kernel-ata-multiple-count-contract.md#L258'}
+totals_by_route:
+  source_route: &id019 {cases: 8, low_bytes_read: 6, cnt_power_checked: 4, limit_checked: 3, stores: 2, retained_without_store: 6, equal_value_stores: 1}
+  format_route: {cases: 8, low_bytes_read: 6, cnt_power_checked: 4, limit_checked: 3, stores: 2, retained_without_store: 6, equal_value_stores: 1}
+totals: *id019
+consecutive_configuration_not_in_totals:
+- step: 1
+  input_case: M07
+  inputs: {W47: '8008', W59: '0108', old: 3}
+  source_route:
+    gates: {w47_high: 128, w47_high_equals_0x80: true, w59_bit8_mask: 256, w59_bit8_set: true, max_low_byte: 8, cnt_low_byte: 8, max_power: {nonzero: true, minus_one: 7, bit_and: 0, passed: true}, cnt_power: {nonzero: true, minus_one: 7, bit_and: 0, passed: true}, cnt_le_max: true}
+    outputs: &id020 {max: 8, cnt: 8, first_stop: STORE, store_performed: true, field_after: 8, value_changed: true}
+    counted: {cases: 1, low_bytes_read: true, cnt_power_checked: true, limit_checked: true, stores: true, retained_without_store: false, equal_value_stores: false}
+  format_route:
+    decomposition: {w47_quotient: 128, w47_remainder: 8, w59_quotient: 1, w59_remainder: 8}
+    gates: {w47_high_equals_128: true, w59_high_is_odd: true, low_bytes_selected: true, max_in_finite_powers: true, cnt_in_finite_powers: true, cnt_le_max: true}
+    outputs: {max: 8, cnt: 8, first_stop: STORE, store_performed: true, field_after: 8, value_changed: true}
+    counted: {cases: 1, low_bytes_read: true, cnt_power_checked: true, limit_checked: true, stores: true, retained_without_store: false, equal_value_stores: false}
+  outputs: *id020
+- step: 2
+  input_case: M02
+  inputs: {W47: '8008', W59: '0204', old: 8}
+  source_route:
+    gates: {w47_high: 128, w47_high_equals_0x80: true, w59_bit8_mask: 0, w59_bit8_set: false, max_low_byte: NOT_EVALUATED, cnt_low_byte: NOT_EVALUATED, max_power: NOT_EVALUATED, cnt_power: NOT_EVALUATED, cnt_le_max: NOT_EVALUATED}
+    outputs: &id021 {max: NOT_EVALUATED, cnt: NOT_EVALUATED, first_stop: W59_BIT8, store_performed: false, field_after: 8, value_changed: false}
+    counted: {cases: 1, low_bytes_read: false, cnt_power_checked: false, limit_checked: false, stores: false, retained_without_store: true, equal_value_stores: false}
+  format_route:
+    decomposition: {w47_quotient: 128, w47_remainder: 8, w59_quotient: 2, w59_remainder: 4}
+    gates: {w47_high_equals_128: true, w59_high_is_odd: false, low_bytes_selected: false, max_in_finite_powers: NOT_EVALUATED, cnt_in_finite_powers: NOT_EVALUATED, cnt_le_max: NOT_EVALUATED}
+    outputs: {max: NOT_EVALUATED, cnt: NOT_EVALUATED, first_stop: W59_BIT8, store_performed: false, field_after: 8, value_changed: false}
+    counted: {cases: 1, low_bytes_read: false, cnt_power_checked: false, limit_checked: false, stores: false, retained_without_store: true, equal_value_stores: false}
+  outputs: *id021
+multi_count_occurrences:
+- {source: C, line: 175, definition: ata_dev_config_lba, kind: line_comment, meaning: LBA 调试信息中的字段文本, source_line: "\t// \t\t     dev->multi_count, lba_desc, ncq_desc);", range: {source: C, lines: [148, 178], data: ata_dev_config_lba, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L148-L178'}}
+- {source: C, line: 202, definition: ata_dev_config_chs, kind: line_comment, meaning: CHS 调试信息中的字段文本, source_line: "\t// \t\t     dev->multi_count, dev->cylinders,", range: {source: C, lines: [181, 204], data: ata_dev_config_chs, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L181-L204'}}
+- {source: C, line: 299, definition: ata_dev_configure, kind: line_comment, meaning: 拟清零本字段，当前文字带 // 前缀, source_line: "\t// dev->multi_count\t= 0;", range: {source: C, lines: [291, 299], data: ata_dev_configure, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L291-L299'}}
+- {source: C, line: 342, definition: ata_dev_configure, kind: active_source_assignment, meaning: 通过短路守卫后将 cnt 写入本字段, source_line: "\t\t\t\t\tdev->multi_count = cnt;", range: {source: C, lines: [335, 343], data: ata_dev_configure, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L335-L343'}}
+- {source: SFF, line: 525, definition: ata_pio_sectors, kind: line_comment, meaning: 注释中的零值警告条件, source_line: "\t// \tWARN_ON_ONCE(qc->dev->multi_count == 0);", range: {source: SFF, lines: [519, 535], data: ata_pio_sectors, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-sff.c#L519-L535'}}
+- {source: SFF, line: 528, definition: ata_pio_sectors, kind: line_comment, meaning: 注释中的 min 第二实参, source_line: "\t// \t\t    qc->dev->multi_count);", range: {source: SFF, lines: [519, 535], data: ata_pio_sectors, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-sff.c#L519-L535'}}
+- {source: L, line: 963, definition: struct ata_device, kind: declaration, meaning: 字段类型与 READ/WRITE MULTIPLE 的扇区数单位, source_line: "\t\tunsigned int\tmulti_count;\t/* sectors count for", range: {source: L, lines: [963, 964], data: struct ata_device, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L963-L964'}}
+symbol_census:
+  lead_history:
+    version_short12: ff3b64b53be0
+    directory: agent-workspace/lead/MYOS2-LEAD-002/
+    suffix_counts:
+      .md: 806
+      .yaml: 3
+      .dot: 0
+    file_count: 809
+    file_set_sha256_short12: 1ed9cedaf2dc
+    search_method: LC_ALL=C git grep -I -n -w -E，按完整标识符逐物理行计一次
+    match_line_counts:
+      multi_count: 0
+      ATA_ID_MAX_MULTSECT: 0
+      ATA_ID_MULTSECT: 0
+      ata_pio_sectors: 0
+      is_power_of_2: 7
+    locations:
+      multi_count: []
+      ATA_ID_MAX_MULTSECT: []
+      ATA_ID_MULTSECT: []
+      ata_pio_sectors: []
+      is_power_of_2:
+      - {path: agent-workspace/lead/MYOS2-LEAD-002/234-kernel-hex-output-capacity-contract.md, lines: [91, 94], blob_short12: fbf32635ad21, sha256_short12: e443642265b2, bytes: 29650}
+      - {path: agent-workspace/lead/MYOS2-LEAD-002/238-kernel-hex-grouped-format-contract.md, lines: [169], blob_short12: 3f400f4ebdc1, sha256_short12: cb3770614899, bytes: 17493}
+      - {path: agent-workspace/lead/MYOS2-LEAD-002/checkpoints/2026-11-30-printhex168-reviewed-grouphex169.md, lines: [102], blob_short12: 307765ee84d7, sha256_short12: 0aa97da381d7, bytes: 31629}
+      - {path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-HEX-GROUPED-FORMAT-169-review.md, lines: [102, 186, 217], blob_short12: fbd027ce2a66, sha256_short12: a2ab57fb7a74, bytes: 42742}
+  exec_history:
+    version_short12: 06c13a4e7176
+    directory: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/
+    suffix_counts:
+      .md: 584
+      .yaml: 381
+      .dot: 182
+    file_count: 1147
+    file_set_sha256_short12: 1170ae13c51f
+    search_method: LC_ALL=C git grep -I -n -w -E，按完整标识符逐物理行计一次
+    match_line_counts:
+      multi_count: 0
+      ATA_ID_MAX_MULTSECT: 0
+      ATA_ID_MULTSECT: 0
+      ata_pio_sectors: 0
+      is_power_of_2: 145
+    locations:
+      multi_count: []
+      ATA_ID_MAX_MULTSECT: []
+      ATA_ID_MULTSECT: []
+      ata_pio_sectors: []
+      is_power_of_2:
+      - {path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/evidence.md, lines: [526], blob_short12: 50cfa2b6bf1a, sha256_short12: 2e9916aea79c, bytes: 34308}
+      - {path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-byteorder-24-48-170/facts-and-boundaries.yaml, lines: [4235], blob_short12: 00c6b9d720ff, sha256_short12: 8e55f4f797c3, bytes: 156727}
+      - {path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/MANIFEST.md, lines: [362], blob_short12: 0d15accfa20d, sha256_short12: adbce730faeb, bytes: 22076}
+      - {path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/evidence.md, lines: [52, 530], blob_short12: f72d67511ffb, sha256_short12: b9c25a6f21ef, bytes: 41256}
+      - {path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/facts-and-boundaries.yaml, lines: [2685, 3100, 3986], blob_short12: 667109dead37, sha256_short12: 4292e3addc25, bytes: 148096}
+      - {path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format-paths.dot, lines: [31], blob_short12: 6fb38eec4c5f, sha256_short12: 3531f2b2f7fa, bytes: 11276}
+      - {path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-grouped-format-169/kernel-hex-grouped-format.md, lines: [41], blob_short12: 4464711bcdd8, sha256_short12: e6440f39585e, bytes: 12556}
+      - {path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-output-capacity-167-continuation-exec31/continuation-verification.md, lines: [218], blob_short12: f973b2437104, sha256_short12: 508c90e2631d, bytes: 25551}
+      - {path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-output-capacity-167/evidence.md, lines: [133, 285, 288], blob_short12: 195fd4ecdba2, sha256_short12: 344a9b5a0c5f, bytes: 20490}
+      - {path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-output-capacity-167/facts-and-boundaries.yaml, lines: [490, 1959, 1985, 1986, 2002, 2008, 2171, 2179, 2205, 2206, 2222, 2228, 2385, 2393, 2419, 2420, 2436, 2442, 2697, 2705, 2731, 2732, 2748, 2754, 3081, 3089, 3115, 3116, 3132, 3138, 3521, 3529, 3555, 3556, 3572, 3578, 4028, 4036, 4062, 4063, 4079, 4085, 4663, 4671, 4697, 4698, 4714, 4720, 5337, 5345, 5376, 5377, 5384, 5387, 5998, 6006, 6032, 6033, 6049, 6055, 9338, 9346, 9372, 9373, 9389, 9395, 12480, 12488, 12517, 12518, 12534, 12540, 13166, 13174, 13203, 13204, 13220, 13226, 13381], blob_short12: 410046bc72be, sha256_short12: f26bee685490, bytes: 846886}
+      - {path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-hex-output-capacity-167/kernel-hex-output-capacity-paths.dot, lines: [786, 787, 803, 809, 992, 993, 1009, 1015, 1192, 1193, 1209, 1215, 1490, 1491, 1507, 1513, 1860, 1861, 1877, 1883, 2286, 2287, 2303, 2309, 2779, 2780, 2796, 2802, 3400, 3401, 3417, 3423, 4065, 4066, 4073, 4076, 4707, 4708, 4724, 4730, 8033, 8034, 8050, 8056, 11164, 11165, 11181, 11187, 11836, 11837, 11853, 11859], blob_short12: 6beed587925b, sha256_short12: b6e871379794, bytes: 699834}
+  source_time:
+    version_short12: a039d9803ade
+    directory: mykernel/
+    suffix_counts:
+      .c: 205
+      .h: 632
+    file_count: 837
+    file_set_sha256_short12: 1ab40b894e07
+    search_method: LC_ALL=C git grep -I -n -w -E，按完整标识符逐物理行计一次
+    match_line_counts:
+      multi_count: 7
+      ATA_ID_MAX_MULTSECT: 2
+      ATA_ID_MULTSECT: 2
+      ata_pio_sectors: 2
+      is_power_of_2: 10
+    locations:
+      multi_count:
+      - {path: mykernel/drivers/ata/libata-core.c, lines: [175, 202, 299, 342], blob_short12: 7a887ba536b6, sha256_short12: 024bf7b1c0ed, bytes: 14040}
+      - {path: mykernel/drivers/ata/libata-sff.c, lines: [525, 528], blob_short12: 0b4c4c8e3b9a, sha256_short12: d8082b7064f9, bytes: 14870}
+      - {path: mykernel/include/linux/drivers/libata.h, lines: [963], blob_short12: 5dc4e0c52afc, sha256_short12: 6f97920a0ea2, bytes: 72567}
+      ATA_ID_MAX_MULTSECT:
+      - {path: mykernel/include/linux/drivers/ata.h, lines: [48, 1078], blob_short12: 3914125da6b4, sha256_short12: 5a395f378934, bytes: 35708}
+      ATA_ID_MULTSECT:
+      - {path: mykernel/include/linux/drivers/ata.h, lines: [58, 1082], blob_short12: 3914125da6b4, sha256_short12: 5a395f378934, bytes: 35708}
+      ata_pio_sectors:
+      - {path: mykernel/drivers/ata/libata-sff.c, lines: [510, 519], blob_short12: 0b4c4c8e3b9a, sha256_short12: d8082b7064f9, bytes: 14870}
+      is_power_of_2:
+      - {path: mykernel/drivers/ata/libata-core.c, lines: [340], blob_short12: 7a887ba536b6, sha256_short12: 024bf7b1c0ed, bytes: 14040}
+      - {path: mykernel/fs/fat/inode.c, lines: [389, 394], blob_short12: bd107a4e31a2, sha256_short12: df61f4e8397e, bytes: 16649}
+      - {path: mykernel/fs/vfs/binfmt_elf.c, lines: [447], blob_short12: 579fb4e9fadd, sha256_short12: 9c1bf9d91b41, bytes: 34415}
+      - {path: mykernel/include/linux/block/blkdev.h, lines: [26, 651], blob_short12: 2bf5d205c993, sha256_short12: 91f5d842c6f9, bytes: 42329}
+      - {path: mykernel/include/linux/kernel/log2.h, lines: [31, 39, 221], blob_short12: 2a356cdf8877, sha256_short12: 8d8ba1089305, bytes: 6968}
+      - {path: mykernel/lib/digit/hexdump.c, lines: [145], blob_short12: 44e5a2adf92a, sha256_short12: fa603e5ca8fd, bytes: 8661}
+graph:
+  nodes:
+  - {id: drivers.ata.multi_before, label: 配置段入口的 multi_count 旧值, kind: scenario_input}
+  - {id: drivers.ata.multi_w47, label: 比较 W47 高字节, kind: source_gate}
+  - {id: drivers.ata.multi_w59, label: 检查 W59 的位 8, kind: source_gate}
+  - {id: drivers.ata.multi_max_power, label: 已提取 max、cnt，先判 max 的幂, kind: source_gate}
+  - {id: drivers.ata.multi_cnt_power, label: 再判 cnt 的幂, kind: source_gate}
+  - {id: drivers.ata.multi_limit, label: 检查 cnt <= max, kind: source_gate}
+  - {id: drivers.ata.multi_skip, label: 本段跳过写入, kind: scenario_step}
+  - {id: drivers.ata.multi_retained, label: 段末字段保留旧值, kind: scenario_output}
+  - {id: drivers.ata.multi_written, label: 已执行 multi_count 赋值, kind: source_assignment}
+  - {id: drivers.ata.multi_changed, label: 新值与旧值不同, kind: scenario_output}
+  - {id: drivers.ata.multi_equal, label: 新值与旧值相等, kind: scenario_output}
+  - {id: drivers.ata.multi_declaration, label: 结构声明中的字段和单位, kind: declaration}
+  - {id: drivers.ata.multi_pio_text, label: ata_pio_sectors 的注释文字, kind: line_comment}
+  - {id: drivers.ata.multi_warn_text, label: 检查零计数的注释, kind: line_comment}
+  - {id: drivers.ata.multi_min_text, label: 限制扇区数的注释, kind: line_comment}
+  edges:
+  - {id: count.entry, source: drivers.ata.multi_before, target: drivers.ata.multi_w47, kind: source_path, condition: 到达所选配置段, value_expr: 本段入口 old 仍保留，四个相邻字段清零, case_ids: [M01, M02, M03, M04, M05, M06, M07, M08], evidence_keys: [E01, E02]}
+  - {id: count.w47_fail, source: drivers.ata.multi_w47, target: drivers.ata.multi_skip, kind: source_branch, condition: (W47 >> 8) != 0x80, value_expr: W59 位 8 和两个低字节未求值, case_ids: [M01], evidence_keys: [E02]}
+  - {id: count.w47_pass, source: drivers.ata.multi_w47, target: drivers.ata.multi_w59, kind: source_branch, condition: (W47 >> 8) == 0x80, value_expr: 求 W59 & 0x100, case_ids: [M02, M03, M04, M05, M06, M07, M08], evidence_keys: [E02]}
+  - {id: count.w59_fail, source: drivers.ata.multi_w59, target: drivers.ata.multi_skip, kind: source_branch, condition: (W59 & 0x100) == 0, value_expr: 两个低字节未求值, case_ids: [M02], evidence_keys: [E02]}
+  - {id: count.low_bytes, source: drivers.ata.multi_w59, target: drivers.ata.multi_max_power, kind: source_step, condition: (W59 & 0x100) != 0, value_expr: max = W47 & 0xff，cnt = W59 & 0xff, case_ids: [M03, M04, M05, M06, M07, M08], evidence_keys: [E02, E03]}
+  - {id: count.max_fail, source: drivers.ata.multi_max_power, target: drivers.ata.multi_skip, kind: source_branch, condition: is_power_of_2(max) 为假, value_expr: cnt 的幂和上限未求值, case_ids: [M03, M04], evidence_keys: [E03, E04]}
+  - {id: count.max_pass, source: drivers.ata.multi_max_power, target: drivers.ata.multi_cnt_power, kind: source_branch, condition: is_power_of_2(max) 为真, value_expr: 计算 is_power_of_2(cnt), case_ids: [M05, M06, M07, M08], evidence_keys: [E03, E04]}
+  - {id: count.cnt_fail, source: drivers.ata.multi_cnt_power, target: drivers.ata.multi_skip, kind: source_branch, condition: is_power_of_2(cnt) 为假, value_expr: cnt <= max 未求值, case_ids: [M05], evidence_keys: [E03, E04]}
+  - {id: count.cnt_pass, source: drivers.ata.multi_cnt_power, target: drivers.ata.multi_limit, kind: source_branch, condition: is_power_of_2(cnt) 为真, value_expr: 计算 cnt <= max, case_ids: [M06, M07, M08], evidence_keys: [E03, E04]}
+  - {id: count.limit_fail, source: drivers.ata.multi_limit, target: drivers.ata.multi_skip, kind: source_branch, condition: cnt > max, value_expr: 跳过 dev->multi_count = cnt, case_ids: [M06], evidence_keys: [E03]}
+  - {id: count.retain, source: drivers.ata.multi_skip, target: drivers.ata.multi_retained, kind: model_retention, condition: 首个守卫失败且本段未写入, value_expr: field_after = old, case_ids: [M01, M02, M03, M04, M05, M06], evidence_keys: [FIXTURE, E01, E02, E03, E04]}
+  - {id: count.write, source: drivers.ata.multi_limit, target: drivers.ata.multi_written, kind: static_assignment, condition: 前置门均通过且 cnt <= max, value_expr: dev->multi_count = cnt, case_ids: [M07, M08], evidence_keys: [E03, FIELD]}
+  - {id: count.changed, source: drivers.ata.multi_written, target: drivers.ata.multi_changed, kind: model_comparison, condition: cnt != old, value_expr: store_performed = true，value_changed = true, case_ids: [M07], evidence_keys: [FIXTURE, E03]}
+  - {id: count.equal, source: drivers.ata.multi_written, target: drivers.ata.multi_equal, kind: model_comparison, condition: cnt == old, value_expr: store_performed = true，value_changed = false, case_ids: [M08], evidence_keys: [FIXTURE, E03]}
+  - {id: text.pio_warn, source: drivers.ata.multi_pio_text, target: drivers.ata.multi_warn_text, kind: line_comment, condition: 仅源码注释定位, value_expr: // WARN_ON_ONCE 对 multi_count == 0 的文字, case_ids: [], evidence_keys: [E05, PIO]}
+  - {id: text.pio_min, source: drivers.ata.multi_pio_text, target: drivers.ata.multi_min_text, kind: line_comment, condition: 仅源码注释定位, value_expr: // min 的第二实参文字 qc->dev->multi_count, case_ids: [], evidence_keys: [E05, PIO]}
+  - {id: text.field_decl, source: drivers.ata.multi_declaration, target: drivers.ata.multi_before, kind: source_declaration, condition: 仅单位和类型, value_expr: unsigned int，单位为 READ/WRITE MULTIPLE 的扇区数, case_ids: [], evidence_keys: [FIELD]}

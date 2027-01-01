@@ -1,0 +1,887 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-SECTOR-GEOMETRY-190
+batch: 190
+record_type: ata_sector_geometry_facts
+evidence_class: 普通字数组两路计算、固定源码分支、三步赋值和双图数据
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-50
+author_task_id: 01a26a51-9738-7491-aa06-ec0c749115fd
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+read_channel: mixed
+status: final
+actual_author_G04: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+full_local_P9: NOT_RUN
+project_runtime: NOT_RUN
+preprocessing: NOT_RUN
+compile_and_link: NOT_RUN
+project_programs_and_scripts: NOT_RUN
+graphviz: NOT_RUN
+VM: NOT_RUN
+real_io: NOT_RUN
+safety_tests: NOT_RUN
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md
+- mykernel/include/linux/drivers/ata.h
+- mykernel/drivers/ata/libata-core.c
+- mykernel/include/linux/drivers/libata.h
+- mykernel/include/linux/block/blk_types.h
+- mykernel/scripts/options_flags.cmake
+open_questions:
+- MyOS2:190:U190-01 的活动配置、实际头文件、翻译和链接证据待取。
+- MyOS2:190:U190-02 的实际设备标识、调用、命令字段与观测时点待取。
+- 36 笔继承技术待证按原对象和重开条件接续。
+input_versions:
+  I260:
+    path: agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md
+    commit_short12: ff3b64b53be0
+    blob_short12: e872bb46c59b
+    sha256_short12: 5723a53b89ab
+    bytes: 33869
+    identity:
+    - line: 4
+      text: 'followup_id: CORE-KERNEL-ATA-SECTOR-GEOMETRY-190'
+    - line: 7
+      text: 'authored_by: MYOS2-LEAD-002-CODEX-DESIGN-190'
+    uses:
+    - data: 题设类型与数组
+      lines: [195, 195]
+    - data: 两路、六项输出与八项计数
+      lines: [208, 212]
+    - data: 静态三行合同
+      lines: [216, 216]
+    - data: 搜索三个完整标识符的固定作用域
+      lines: [185, 185]
+    - data: CASE
+      lines: [193, 212]
+    - data: G01 四个标识字
+      lines: [199, 199]
+    - data: G02 四个标识字
+      lines: [200, 200]
+    - data: G03 四个标识字
+      lines: [201, 201]
+    - data: G04 四个标识字
+      lines: [202, 202]
+    - data: G05 四个标识字
+      lines: [203, 203]
+    - data: G06 四个标识字
+      lines: [204, 204]
+    - data: G07 四个标识字
+      lines: [205, 205]
+    - data: G08 四个标识字
+      lines: [206, 206]
+  A:
+    path: mykernel/include/linux/drivers/ata.h
+    commit_short12: a039d9803ade
+    blob_short12: 3914125da6b4
+    sha256_short12: 5a395f378934
+    bytes: 35708
+    identity:
+    - line: 30
+      text: "\t\tATA_SECT_SIZE\t\t\t\t= 512,"
+    - line: 83
+      text: "\t\tATA_ID_SECTOR_SIZE\t\t\t= 106,"
+    - line: 85
+      text: "\t\tATA_ID_LOGICAL_SECTOR_SIZE\t= 117,\t/* and 118 */"
+    - line: 645
+      text: "\tstatic inline u32 ata_id_logical_sector_size(const u16 *id) {"
+    - line: 656
+      text: "\tstatic inline u8 ata_id_log2_per_physical_sector(const u16 *id) {"
+    - line: 676
+      text: "\tata_id_logical_sector_offset(const u16 *id, u8 log2_per_phys) {"
+    uses:
+    - data: E01
+      lines: [650, 653]
+    - data: E02
+      lines: [661, 663]
+    - data: E03
+      lines: [677, 679]
+    - data: E04
+      lines: [680, 683]
+    - data: A_SIZE
+      lines: [25, 31]
+    - data: A_WORDS
+      lines: [82, 86]
+    - data: C02 枚举成员
+      lines: [25, 31]
+    - data: 完整词命中与大小函数定义
+      lines: [645, 645]
+    - data: 完整词命中与比例指数函数定义
+      lines: [656, 656]
+    - data: 完整词命中与偏移函数定义
+      lines: [676, 676]
+  C:
+    path: mykernel/drivers/ata/libata-core.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a887ba536b6
+    sha256_short12: 024bf7b1c0ed
+    bytes: 14040
+    identity:
+    - line: 110
+      text: unsigned myos_ata_exec_internal(ata_dev_s *dev, ata_tf_s *tf, void *buf ,size_t len)
+    - line: 126
+      text: int myos_ata_dev_read_id(ata_dev_s *dev, u16 *id)
+    uses:
+    - data: E05
+      lines: [143, 143]
+    - data: E06
+      lines: [115, 117]
+    - data: E08
+      lines: [119, 121]
+    - data: C_ID
+      lines: [126, 143]
+    - data: C_QC
+      lines: [110, 117]
+    - data: C_ISSUE
+      lines: [119, 124]
+    - data: C01 选参及调用
+      lines: [126, 143]
+    - data: C02 选中 qc 并调用重置
+      lines: [110, 117]
+    - data: C03 参数类型与同一 qc
+      lines: [110, 113]
+    - data: C03 写入顺序及发命令调用
+      lines: [119, 124]
+    - data: C03 调用方局部 tf 和 id
+      lines: [126, 129]
+    - data: C03 实参与长度起点
+      lines: [143, 143]
+  L:
+    path: mykernel/include/linux/drivers/libata.h
+    commit_short12: a039d9803ade
+    blob_short12: 5dc4e0c52afc
+    sha256_short12: 6f97920a0ea2
+    bytes: 72567
+    identity:
+    - line: 587
+      text: "\ttypedef struct ata_queued_cmd {"
+    - line: 609
+      text: "\t\tunsigned int\t\tsect_size;"
+    - line: 611
+      text: "\t\tunsigned int\t\tnbytes;"
+    - line: 1772
+      text: "\tstatic inline void ata_qc_reinit(ata_q_cmd_s *qc) {"
+    uses:
+    - data: E07
+      lines: [1781, 1781]
+    - data: L_STRUCT
+      lines: [587, 613]
+    - data: L_RESET
+      lines: [1772, 1788]
+    - data: C02 重置赋值与范围
+      lines: [1772, 1788]
+    - data: C02 目的字段声明
+      lines: [587, 613]
+    - data: C03 三个目的字段声明
+      lines: [587, 613]
+  B:
+    path: mykernel/include/linux/block/blk_types.h
+    commit_short12: a039d9803ade
+    blob_short12: a376f0aed591
+    sha256_short12: 7b9303e8ab77
+    bytes: 17648
+    identity:
+    - line: 33
+      text: "\t#\tdefine SECTOR_SHIFT\t\t9"
+    - line: 36
+      text: "\t#\tdefine SECTOR_SIZE\t\t(1 << SECTOR_SHIFT)"
+    uses:
+    - data: B_SHIFT
+      lines: [32, 34]
+    - data: B_SIZE
+      lines: [35, 37]
+    - data: C01 分别受保护的两个宏
+      lines: [32, 37]
+    - data: C03 长度取值前提
+      lines: [32, 37]
+  F:
+    path: mykernel/scripts/options_flags.cmake
+    commit_short12: a039d9803ade
+    blob_short12: 6019436417ad
+    sha256_short12: 67d64e8ae02f
+    bytes: 2658
+    identity:
+    - line: 39
+      text: set(CMAKE_C_FLAGS
+    - line: 58
+      text: set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${UNUSED_MACRO} \
+    uses:
+    - data: 候选 Debug 或 Release 选项文本
+      lines: [16, 23]
+    - data: 候选 C 选项文本
+      lines: [39, 51]
+    - data: 候选配置宏文本
+      lines: [58, 70]
+model_scope:
+  id_words: 256
+  word_index_starts_at: 0
+  unlisted_words: 0
+  byte_bits: 8
+  u16_bits: 16
+  int_bits: 32
+  sizeof_u16_bytes: 2
+  W118_allowed: [0, 1]
+  arithmetic_scope: 给定案例的各结果可表示。减法路径满足 0 < first < 2^e。
+  offset_argument_scope: 同一组普通值的题设组合，由题设把第二个辅助函数的 e 传给第三个。
+  source_order: id[209] 先读。e > 1 才测 W209 标识，标识成立才取 first，first 为正才做减法。
+outputs_order: [logical_bytes, log2_per_phys, logical_per_physical, physical_bytes, offset_logical_sectors, offset_bytes]
+output_units:
+  logical_bytes: B/逻辑扇区
+  log2_per_phys: 指数
+  logical_per_physical: 逻辑扇区/物理扇区
+  physical_bytes: B/物理扇区
+  offset_logical_sectors: 逻辑扇区
+  offset_bytes: B
+evidence_index:
+  E01: {input_key: A, symbol: ata_id_logical_sector_size, lines: [650, 653], role: P2, purpose: 大小门成立才读取高低字并转字节，其余路径返回 ATA_SECT_SIZE。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L650-L653'}
+  E02: {input_key: A, symbol: ata_id_log2_per_physical_sector, lines: [661, 663], role: P2, purpose: 比例门成立才返回 W106 的低四位，其余路径返回 0。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L661-L663'}
+  E03: {input_key: A, symbol: ata_id_logical_sector_offset, lines: [677, 679], role: P2, purpose: 先读 W209，指数大于 1 才求标识，标识合格才取 first。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L677-L679'}
+  E04: {input_key: A, symbol: ata_id_logical_sector_offset, lines: [680, 683], role: P2, purpose: first 正值走减法返回，其余路径走末尾的 0。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L680-L683'}
+  E05: {input_key: C, symbol: myos_ata_dev_read_id, lines: [143, 143], role: P2, purpose: 外层把 &tf、(void *)id 和 SECTOR_SIZE 送入命令函数。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L143'}
+  E06: {input_key: C, symbol: myos_ata_exec_internal, lines: [115, 117], role: P2, purpose: 端口及设备先给已选 qc，再调用 ata_qc_reinit(qc)。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L115-L117'}
+  E07: {input_key: L, symbol: ata_qc_reinit, lines: [1781, 1781], role: P2, purpose: 重置对 qc->sect_size 赋枚举常量 ATA_SECT_SIZE。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1781'}
+  E08: {input_key: C, symbol: myos_ata_exec_internal, lines: [119, 121], role: P2, purpose: 重置返回后依序复制任务文件、设置缓冲引用并把 len 写入 nbytes。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L119-L121'}
+  CASE: {input_key: I260, symbol: 八组普通标识字与单位约定, lines: [193, 212], role: fixture, purpose: 只在给定数组上组合函数与复算输出。, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L193-L212'}
+  A_SIZE: {input_key: A, symbol: ATA_SECT_SIZE, lines: [25, 31], role: plain, purpose: 候选枚举成员的固定值为 512。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L25-L31'}
+  A_WORDS: {input_key: A, symbol: ATA_ID_SECTOR_SIZE 与 ATA_ID_LOGICAL_SECTOR_SIZE, lines: [82, 86], role: plain, purpose: W106 是门控字，W117 是低字，下一 W118 是高字。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L82-L86'}
+  C_ID: {input_key: C, symbol: myos_ata_dev_read_id, lines: [126, 143], role: plain, purpose: 函数形参及初始化局部 tf 后传入的三个参数。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L126-L143'}
+  C_QC: {input_key: C, symbol: myos_ata_exec_internal, lines: [110, 117], role: plain, purpose: len、tf、buf 的形参与内置 tag 对象选择。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L110-L117'}
+  C_ISSUE: {input_key: C, symbol: myos_ata_exec_internal, lines: [119, 124], role: plain, purpose: 字段写入后源码继续到发命令调用。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L119-L124'}
+  L_STRUCT: {input_key: L, symbol: ata_queued_cmd, lines: [587, 613], role: plain, purpose: buf、tf、sect_size、nbytes、extrabytes 和 curbytes 的声明。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L587-L613'}
+  L_RESET: {input_key: L, symbol: ata_qc_reinit, lines: [1772, 1788], role: plain, purpose: 重置中的先写零、sect_size 常量赋值与返回范围。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1772-L1788'}
+  B_SHIFT: {input_key: B, symbol: SECTOR_SHIFT, lines: [32, 34], role: plain, purpose: 无先前定义时 SECTOR_SHIFT 才用 9。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/block/blk_types.h#L32-L34'}
+  B_SIZE: {input_key: B, symbol: SECTOR_SIZE, lines: [35, 37], role: plain, purpose: 无先前定义时 SECTOR_SIZE 才用 (1 << SECTOR_SHIFT)。, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/block/blk_types.h#L35-L37'}
+cases:
+  G01:
+    inputs: {W106: '4000', W117: '0100', W118: '0000', W209: '4003'}
+    contract_input: {source: I260, lines: [199, 199], key: G01 四个标识字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L199'}
+    source_route:
+      size:
+        mask: '0x4000'
+        equality: false
+        branch: ATA_SECT_SIZE
+        w118: 未求值
+        w117: 未求值
+        combined_words: 未求值
+        return_bytes: 512
+      exponent:
+        mask: '0x4000'
+        equality: false
+        branch: zero
+        low_nibble: 未求值
+        return_log2: 0
+        logical_sectors_per_physical_sector: 1
+      offset:
+        w209_read_on_entry: '4003'
+        exponent_test_e_gt_1: false
+        validity_mask: 未求值
+        validity_test_eq_4000: 未求值
+        first: 未求值
+        first_positive: 未求值
+        first_assigned: false
+        subtract_taken: false
+        return_logical_sectors: 0
+      outputs:
+        logical_bytes: 512
+        log2_per_phys: 0
+        logical_per_physical: 1
+        physical_bytes: 512
+        offset_logical_sectors: 0
+        offset_bytes: 0
+    format_route:
+      w106_tag: 1
+      w106_remainder: 0
+      feature_pair: 0
+      payload: 0
+      length_feature: 0
+      exponent_feature: 0
+      size_from_words: false
+      logical_words: 256
+      exp_from_word: false
+      w209_tag: 1
+      w209_remainder: 3
+      eligible_for_alignment: false
+      uses_positive_remainder: false
+      distance_to_first_boundary: 0
+      outputs:
+        logical_bytes: 512
+        log2_per_phys: 0
+        logical_per_physical: 1
+        physical_bytes: 512
+        offset_logical_sectors: 0
+        offset_bytes: 0
+    edge_itinerary: [case.size, size.default, size.result_default, case.exp, exp.zero, exp.result_zero, case.offset_words, case.offset_exponent, offset.read_first, offset.exp_fail, offset.result_zero, case.derive_size, case.derive_ratio, case.derive_offset]
+  G02:
+    inputs: {W106: '5000', W117: 0800, W118: '0000', W209: '4001'}
+    contract_input: {source: I260, lines: [200, 200], key: G02 四个标识字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L200'}
+    source_route:
+      size:
+        mask: '0x5000'
+        equality: true
+        branch: words
+        w118: 0
+        w117: 2048
+        combined_words: 2048
+        return_bytes: 4096
+      exponent:
+        mask: '0x4000'
+        equality: false
+        branch: zero
+        low_nibble: 未求值
+        return_log2: 0
+        logical_sectors_per_physical_sector: 1
+      offset:
+        w209_read_on_entry: '4001'
+        exponent_test_e_gt_1: false
+        validity_mask: 未求值
+        validity_test_eq_4000: 未求值
+        first: 未求值
+        first_positive: 未求值
+        first_assigned: false
+        subtract_taken: false
+        return_logical_sectors: 0
+      outputs:
+        logical_bytes: 4096
+        log2_per_phys: 0
+        logical_per_physical: 1
+        physical_bytes: 4096
+        offset_logical_sectors: 0
+        offset_bytes: 0
+    format_route:
+      w106_tag: 1
+      w106_remainder: 4096
+      feature_pair: 1
+      payload: 0
+      length_feature: 1
+      exponent_feature: 0
+      size_from_words: true
+      logical_words: 2048
+      exp_from_word: false
+      w209_tag: 1
+      w209_remainder: 1
+      eligible_for_alignment: false
+      uses_positive_remainder: false
+      distance_to_first_boundary: 0
+      outputs:
+        logical_bytes: 4096
+        log2_per_phys: 0
+        logical_per_physical: 1
+        physical_bytes: 4096
+        offset_logical_sectors: 0
+        offset_bytes: 0
+    edge_itinerary: [case.size, size.words, size.result_words, case.exp, exp.zero, exp.result_zero, case.offset_words, case.offset_exponent, offset.read_first, offset.exp_fail, offset.result_zero, case.derive_size, case.derive_ratio, case.derive_offset]
+  G03:
+    inputs: {W106: '6003', W117: 0800, W118: '0000', W209: '4001'}
+    contract_input: {source: I260, lines: [201, 201], key: G03 四个标识字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L201'}
+    source_route:
+      size:
+        mask: '0x4000'
+        equality: false
+        branch: ATA_SECT_SIZE
+        w118: 未求值
+        w117: 未求值
+        combined_words: 未求值
+        return_bytes: 512
+      exponent:
+        mask: '0x6000'
+        equality: true
+        branch: low_4_bits
+        low_nibble: 3
+        return_log2: 3
+        logical_sectors_per_physical_sector: 8
+      offset:
+        w209_read_on_entry: '4001'
+        exponent_test_e_gt_1: true
+        validity_mask: '0x4000'
+        validity_test_eq_4000: true
+        first: 1
+        first_positive: true
+        first_assigned: true
+        subtract_taken: true
+        return_logical_sectors: 7
+      outputs:
+        logical_bytes: 512
+        log2_per_phys: 3
+        logical_per_physical: 8
+        physical_bytes: 4096
+        offset_logical_sectors: 7
+        offset_bytes: 3584
+    format_route:
+      w106_tag: 1
+      w106_remainder: 8195
+      feature_pair: 2
+      payload: 3
+      length_feature: 0
+      exponent_feature: 1
+      size_from_words: false
+      logical_words: 256
+      exp_from_word: true
+      w209_tag: 1
+      w209_remainder: 1
+      eligible_for_alignment: true
+      uses_positive_remainder: true
+      distance_to_first_boundary: 7
+      outputs:
+        logical_bytes: 512
+        log2_per_phys: 3
+        logical_per_physical: 8
+        physical_bytes: 4096
+        offset_logical_sectors: 7
+        offset_bytes: 3584
+    edge_itinerary: [case.size, size.default, size.result_default, case.exp, exp.bits, exp.result_bits, case.offset_words, case.offset_exponent, offset.read_first, offset.exp_pass, offset.tag_pass, offset.subtract, offset.result_sub, case.derive_size, case.derive_ratio, case.derive_offset]
+  G04:
+    inputs: {W106: '7003', W117: 0800, W118: '0000', W209: '4000'}
+    contract_input: {source: I260, lines: [202, 202], key: G04 四个标识字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L202'}
+    source_route:
+      size:
+        mask: '0x5000'
+        equality: true
+        branch: words
+        w118: 0
+        w117: 2048
+        combined_words: 2048
+        return_bytes: 4096
+      exponent:
+        mask: '0x6000'
+        equality: true
+        branch: low_4_bits
+        low_nibble: 3
+        return_log2: 3
+        logical_sectors_per_physical_sector: 8
+      offset:
+        w209_read_on_entry: '4000'
+        exponent_test_e_gt_1: true
+        validity_mask: '0x4000'
+        validity_test_eq_4000: true
+        first: 0
+        first_positive: false
+        first_assigned: true
+        subtract_taken: false
+        return_logical_sectors: 0
+      outputs:
+        logical_bytes: 4096
+        log2_per_phys: 3
+        logical_per_physical: 8
+        physical_bytes: 32768
+        offset_logical_sectors: 0
+        offset_bytes: 0
+    format_route:
+      w106_tag: 1
+      w106_remainder: 12291
+      feature_pair: 3
+      payload: 3
+      length_feature: 1
+      exponent_feature: 1
+      size_from_words: true
+      logical_words: 2048
+      exp_from_word: true
+      w209_tag: 1
+      w209_remainder: 0
+      eligible_for_alignment: true
+      uses_positive_remainder: false
+      distance_to_first_boundary: 0
+      outputs:
+        logical_bytes: 4096
+        log2_per_phys: 3
+        logical_per_physical: 8
+        physical_bytes: 32768
+        offset_logical_sectors: 0
+        offset_bytes: 0
+    edge_itinerary: [case.size, size.words, size.result_words, case.exp, exp.bits, exp.result_bits, case.offset_words, case.offset_exponent, offset.read_first, offset.exp_pass, offset.tag_pass, offset.first_zero, offset.result_zero, case.derive_size, case.derive_ratio, case.derive_offset]
+  G05:
+    inputs: {W106: '6001', W117: 0080, W118: '0000', W209: '4001'}
+    contract_input: {source: I260, lines: [203, 203], key: G05 四个标识字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L203'}
+    source_route:
+      size:
+        mask: '0x4000'
+        equality: false
+        branch: ATA_SECT_SIZE
+        w118: 未求值
+        w117: 未求值
+        combined_words: 未求值
+        return_bytes: 512
+      exponent:
+        mask: '0x6000'
+        equality: true
+        branch: low_4_bits
+        low_nibble: 1
+        return_log2: 1
+        logical_sectors_per_physical_sector: 2
+      offset:
+        w209_read_on_entry: '4001'
+        exponent_test_e_gt_1: false
+        validity_mask: 未求值
+        validity_test_eq_4000: 未求值
+        first: 未求值
+        first_positive: 未求值
+        first_assigned: false
+        subtract_taken: false
+        return_logical_sectors: 0
+      outputs:
+        logical_bytes: 512
+        log2_per_phys: 1
+        logical_per_physical: 2
+        physical_bytes: 1024
+        offset_logical_sectors: 0
+        offset_bytes: 0
+    format_route:
+      w106_tag: 1
+      w106_remainder: 8193
+      feature_pair: 2
+      payload: 1
+      length_feature: 0
+      exponent_feature: 1
+      size_from_words: false
+      logical_words: 256
+      exp_from_word: true
+      w209_tag: 1
+      w209_remainder: 1
+      eligible_for_alignment: false
+      uses_positive_remainder: false
+      distance_to_first_boundary: 0
+      outputs:
+        logical_bytes: 512
+        log2_per_phys: 1
+        logical_per_physical: 2
+        physical_bytes: 1024
+        offset_logical_sectors: 0
+        offset_bytes: 0
+    edge_itinerary: [case.size, size.default, size.result_default, case.exp, exp.bits, exp.result_bits, case.offset_words, case.offset_exponent, offset.read_first, offset.exp_fail, offset.result_zero, case.derive_size, case.derive_ratio, case.derive_offset]
+  G06:
+    inputs: {W106: '7002', W117: '0000', W118: '0001', W209: '8001'}
+    contract_input: {source: I260, lines: [204, 204], key: G06 四个标识字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L204'}
+    source_route:
+      size:
+        mask: '0x5000'
+        equality: true
+        branch: words
+        w118: 1
+        w117: 0
+        combined_words: 65536
+        return_bytes: 131072
+      exponent:
+        mask: '0x6000'
+        equality: true
+        branch: low_4_bits
+        low_nibble: 2
+        return_log2: 2
+        logical_sectors_per_physical_sector: 4
+      offset:
+        w209_read_on_entry: '8001'
+        exponent_test_e_gt_1: true
+        validity_mask: '0x8000'
+        validity_test_eq_4000: false
+        first: 未求值
+        first_positive: 未求值
+        first_assigned: false
+        subtract_taken: false
+        return_logical_sectors: 0
+      outputs:
+        logical_bytes: 131072
+        log2_per_phys: 2
+        logical_per_physical: 4
+        physical_bytes: 524288
+        offset_logical_sectors: 0
+        offset_bytes: 0
+    format_route:
+      w106_tag: 1
+      w106_remainder: 12290
+      feature_pair: 3
+      payload: 2
+      length_feature: 1
+      exponent_feature: 1
+      size_from_words: true
+      logical_words: 65536
+      exp_from_word: true
+      w209_tag: 2
+      w209_remainder: 1
+      eligible_for_alignment: false
+      uses_positive_remainder: false
+      distance_to_first_boundary: 0
+      outputs:
+        logical_bytes: 131072
+        log2_per_phys: 2
+        logical_per_physical: 4
+        physical_bytes: 524288
+        offset_logical_sectors: 0
+        offset_bytes: 0
+    edge_itinerary: [case.size, size.words, size.result_words, case.exp, exp.bits, exp.result_bits, case.offset_words, case.offset_exponent, offset.read_first, offset.exp_pass, offset.tag_fail, offset.result_zero, case.derive_size, case.derive_ratio, case.derive_offset]
+  G07:
+    inputs: {W106: '7002', W117: '0200', W118: '0000', W209: '4003'}
+    contract_input: {source: I260, lines: [205, 205], key: G07 四个标识字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L205'}
+    source_route:
+      size:
+        mask: '0x5000'
+        equality: true
+        branch: words
+        w118: 0
+        w117: 512
+        combined_words: 512
+        return_bytes: 1024
+      exponent:
+        mask: '0x6000'
+        equality: true
+        branch: low_4_bits
+        low_nibble: 2
+        return_log2: 2
+        logical_sectors_per_physical_sector: 4
+      offset:
+        w209_read_on_entry: '4003'
+        exponent_test_e_gt_1: true
+        validity_mask: '0x4000'
+        validity_test_eq_4000: true
+        first: 3
+        first_positive: true
+        first_assigned: true
+        subtract_taken: true
+        return_logical_sectors: 1
+      outputs:
+        logical_bytes: 1024
+        log2_per_phys: 2
+        logical_per_physical: 4
+        physical_bytes: 4096
+        offset_logical_sectors: 1
+        offset_bytes: 1024
+    format_route:
+      w106_tag: 1
+      w106_remainder: 12290
+      feature_pair: 3
+      payload: 2
+      length_feature: 1
+      exponent_feature: 1
+      size_from_words: true
+      logical_words: 512
+      exp_from_word: true
+      w209_tag: 1
+      w209_remainder: 3
+      eligible_for_alignment: true
+      uses_positive_remainder: true
+      distance_to_first_boundary: 1
+      outputs:
+        logical_bytes: 1024
+        log2_per_phys: 2
+        logical_per_physical: 4
+        physical_bytes: 4096
+        offset_logical_sectors: 1
+        offset_bytes: 1024
+    edge_itinerary: [case.size, size.words, size.result_words, case.exp, exp.bits, exp.result_bits, case.offset_words, case.offset_exponent, offset.read_first, offset.exp_pass, offset.tag_pass, offset.subtract, offset.result_sub, case.derive_size, case.derive_ratio, case.derive_offset]
+  G08:
+    inputs: {W106: '3003', W117: 0800, W118: '0000', W209: '4001'}
+    contract_input: {source: I260, lines: [206, 206], key: G08 四个标识字, url: 'https://github.com/08822407d/MyOS2/blob/ff3b64b53be0/agent-workspace/lead/MYOS2-LEAD-002/260-kernel-ata-sector-geometry-contract.md#L206'}
+    source_route:
+      size:
+        mask: '0x1000'
+        equality: false
+        branch: ATA_SECT_SIZE
+        w118: 未求值
+        w117: 未求值
+        combined_words: 未求值
+        return_bytes: 512
+      exponent:
+        mask: '0x2000'
+        equality: false
+        branch: zero
+        low_nibble: 未求值
+        return_log2: 0
+        logical_sectors_per_physical_sector: 1
+      offset:
+        w209_read_on_entry: '4001'
+        exponent_test_e_gt_1: false
+        validity_mask: 未求值
+        validity_test_eq_4000: 未求值
+        first: 未求值
+        first_positive: 未求值
+        first_assigned: false
+        subtract_taken: false
+        return_logical_sectors: 0
+      outputs:
+        logical_bytes: 512
+        log2_per_phys: 0
+        logical_per_physical: 1
+        physical_bytes: 512
+        offset_logical_sectors: 0
+        offset_bytes: 0
+    format_route:
+      w106_tag: 0
+      w106_remainder: 12291
+      feature_pair: 3
+      payload: 3
+      length_feature: 1
+      exponent_feature: 1
+      size_from_words: false
+      logical_words: 256
+      exp_from_word: false
+      w209_tag: 1
+      w209_remainder: 1
+      eligible_for_alignment: false
+      uses_positive_remainder: false
+      distance_to_first_boundary: 0
+      outputs:
+        logical_bytes: 512
+        log2_per_phys: 0
+        logical_per_physical: 1
+        physical_bytes: 512
+        offset_logical_sectors: 0
+        offset_bytes: 0
+    edge_itinerary: [case.size, size.default, size.result_default, case.exp, exp.zero, exp.result_zero, case.offset_words, case.offset_exponent, offset.read_first, offset.exp_fail, offset.result_zero, case.derive_size, case.derive_ratio, case.derive_offset]
+totals_by_route:
+  source_route: {cases: 8, size_from_words: 4, size_default: 4, exp_from_word: 5, exp_default: 3, offset_body: 3, offset_subtractions: 2, offset_zero_outputs: 6}
+  format_route: {cases: 8, size_from_words: 4, size_default: 4, exp_from_word: 5, exp_default: 3, offset_body: 3, offset_subtractions: 2, offset_zero_outputs: 6}
+totals: {cases: 8, size_from_words: 4, size_default: 4, exp_from_word: 5, exp_default: 3, offset_body: 3, offset_subtractions: 2, offset_zero_outputs: 6}
+command_rows:
+  C01:
+    id: C01
+    stage: 读标识与传参
+    function: myos_ata_dev_read_id
+    effect: 初始化局部 ata_tf_s tf；调用 myos_ata_exec_internal(dev, &tf, (void *)id, SECTOR_SIZE)。第三实参是调用方标识数组 id 的缓冲引用，第四实参保留 SECTOR_SIZE。
+    value_source: 仅当两个默认宏都适用时，SECTOR_SHIFT = 9 且 SECTOR_SIZE = (1 << SECTOR_SHIFT)，据此为 512 B。
+    sources:
+    - {source: C, lines: [126, 143], key: C01 选参及调用, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L126-L143'}
+    - {source: B, lines: [32, 37], key: C01 分别受保护的两个宏, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/block/blk_types.h#L32-L37'}
+    evidence_keys: [C_ID, E05, B_SHIFT, B_SIZE]
+  C02:
+    id: C02
+    stage: 选命令并重置
+    function: myos_ata_exec_internal → ata_qc_reinit
+    effect: 取 dev->ap 和 &(ap->qcmd[ATA_TAG_INTERNAL])，先写 qc->ap 与 qc->dev，再调用 ata_qc_reinit(qc)。重置先把 nbytes / extrabytes / curbytes 清零，再向同一 qc 的 sect_size 写 ATA_SECT_SIZE。
+    value_source: ATA_SECT_SIZE 是 ata.h 的枚举成员，值固定为 512 B，目的字段由 ata_queued_cmd 声明。
+    sources:
+    - {source: C, lines: [110, 117], key: C02 选中 qc 并调用重置, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L110-L117'}
+    - {source: L, lines: [1772, 1788], key: C02 重置赋值与范围, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1772-L1788'}
+    - {source: L, lines: [587, 613], key: C02 目的字段声明, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L587-L613'}
+    - {source: A, lines: [25, 31], key: C02 枚举成员, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L25-L31'}
+    evidence_keys: [C_QC, E06, L_RESET, E07, L_STRUCT, A_SIZE]
+  C03:
+    id: C03
+    stage: 重置返回后填长度
+    function: myos_ata_exec_internal
+    effect: 拷贝 *tf 到 qc->tf，将 buf 赋给 qc->buf，再执行 qc->nbytes = len，随后源码调用 myos_ata_qc_issue(qc)。
+    value_source: 在 C01 的调用里，*tf 对应调用方局部任务文件，buf 对应 (void *)id，len 来自 SECTOR_SIZE。两个默认宏适用时此处写入 512 B。
+    sources:
+    - {source: C, lines: [110, 113], key: C03 参数类型与同一 qc, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L110-L113'}
+    - {source: C, lines: [119, 124], key: C03 写入顺序及发命令调用, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L119-L124'}
+    - {source: C, lines: [126, 129], key: C03 调用方局部 tf 和 id, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L126-L129'}
+    - {source: C, lines: [143, 143], key: C03 实参与长度起点, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L143'}
+    - {source: L, lines: [587, 613], key: C03 三个目的字段声明, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L587-L613'}
+    - {source: B, lines: [32, 37], key: C03 长度取值前提, url: 'https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/block/blk_types.h#L32-L37'}
+    evidence_keys: [C_QC, E08, C_ISSUE, C_ID, E05, L_STRUCT, B_SHIFT, B_SIZE]
+symbol_census:
+  lead_history:
+    commit_short12: 476080339aea
+    directory: agent-workspace/lead/MYOS2-LEAD-002
+    files_by_suffix:
+      .md: 803
+      .yaml: 3
+    method: 固定树内按后缀选文件，LC_ALL=C 的 Git grep -I -F -w 逐个完整词匹配
+    hits_by_symbol:
+      ata_id_logical_sector_size: []
+      ata_id_log2_per_physical_sector: []
+      ata_id_logical_sector_offset: []
+  exec_history:
+    commit_short12: e8a607809191
+    directory: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01
+    files_by_suffix:
+      .md: 581
+      .yaml: 379
+      .dot: 181
+    method: 固定树内按后缀选文件，LC_ALL=C 的 Git grep -I -F -w 逐个完整词匹配
+    hits_by_symbol:
+      ata_id_logical_sector_size: []
+      ata_id_log2_per_physical_sector: []
+      ata_id_logical_sector_offset: []
+  source_time:
+    commit_short12: a039d9803ade
+    directory: mykernel
+    files_by_suffix:
+      .c: 205
+      .h: 632
+    method: 固定树内按后缀选文件，LC_ALL=C 的 Git grep -I -F -w 逐个完整词匹配
+    hits_by_symbol:
+      ata_id_logical_sector_size:
+      - path: mykernel/include/linux/drivers/ata.h
+        line: 645
+        source_text: "\tstatic inline u32 ata_id_logical_sector_size(const u16 *id) {"
+      ata_id_log2_per_physical_sector:
+      - path: mykernel/include/linux/drivers/ata.h
+        line: 656
+        source_text: "\tstatic inline u8 ata_id_log2_per_physical_sector(const u16 *id) {"
+      ata_id_logical_sector_offset:
+      - path: mykernel/include/linux/drivers/ata.h
+        line: 676
+        source_text: "\tata_id_logical_sector_offset(const u16 *id, u8 log2_per_phys) {"
+config_boundary: 固定配置选项文本只说明有界文本清点的前提。活动头、翻译单元、链接及实际调用待证。
+graph:
+  nodes:
+  - {id: drivers.ata.input, label: 合同给出的 256 字数组, kind: scenario}
+  - {id: drivers.ata.size_gate, label: W106 & 0xd000, kind: helper_gate}
+  - {id: drivers.ata.size_words, label: 以 W118、W117 组成字数并折成字节, kind: helper_step}
+  - {id: drivers.ata.size_default, label: 返回 ATA_SECT_SIZE, kind: helper_return}
+  - {id: drivers.ata.size_return, label: 每逻辑扇区字节数, kind: helper_output}
+  - {id: drivers.ata.exp_gate, label: W106 & 0xe000, kind: helper_gate}
+  - {id: drivers.ata.exp_bits, label: 返回 W106 的低四位, kind: helper_return}
+  - {id: drivers.ata.exp_zero, label: 返回指数 0, kind: helper_return}
+  - {id: drivers.ata.exp_return, label: 比例指数 e, kind: helper_output}
+  - {id: drivers.ata.offset_read, label: '进入时先读 id[209]', kind: helper_step}
+  - {id: drivers.ata.offset_exp, label: e > 1, kind: helper_gate}
+  - {id: drivers.ata.offset_tag, label: W209 & 0xc000, kind: helper_gate}
+  - {id: drivers.ata.offset_first, label: first = W209 & 0x3fff, kind: helper_gate}
+  - {id: drivers.ata.offset_sub, label: 返回 (1 << e) - first, kind: helper_return}
+  - {id: drivers.ata.offset_zero, label: 返回偏移 0, kind: helper_return}
+  - {id: drivers.ata.offset_return, label: 对齐偏移的逻辑扇区数, kind: helper_output}
+  - {id: drivers.ata.geometry, label: 同一用例中计算比例、物理字节和偏移字节, kind: scenario_output}
+  - {id: drivers.ata.identify, label: myos_ata_dev_read_id 的局部任务文件和输入缓冲, kind: function}
+  - {id: drivers.ata.identify_size, label: SECTOR_SIZE 在两个默认宏成立时为 1 << 9, kind: macro}
+  - {id: drivers.ata.internal, label: 'myos_ata_exec_internal(dev, &tf, (void *)id, SECTOR_SIZE)', kind: function}
+  - {id: drivers.ata.selected_qc, label: 内部 tag 选 qc，设置端口及设备, kind: command}
+  - {id: drivers.ata.reinit, label: ata_qc_reinit(qc), kind: function}
+  - {id: drivers.ata.reset_counts, label: 重置 nbytes、extrabytes 和 curbytes, kind: command}
+  - {id: drivers.ata.ata_constant, label: ATA_SECT_SIZE 枚举值 512, kind: constant}
+  - {id: drivers.ata.reset_sector, label: 所选 qc 的 sect_size, kind: command}
+  - {id: drivers.ata.write_fields, label: 重置返回后写 qc 的 tf、buf, kind: command}
+  - {id: drivers.ata.write_length, label: 外部 len 写入 qc->nbytes, kind: command}
+  - {id: drivers.ata.issue, label: 源码中的 myos_ata_qc_issue(qc) 调用点, kind: function}
+  edges:
+  - {id: case.size, source: drivers.ata.input, target: drivers.ata.size_gate, kind: scenario_input, condition: 调用大小辅助函数的题设输入, value_expr: 'id[106]', case_ids: [G01, G02, G03, G04, G05, G06, G07, G08], evidence_keys: [CASE, A_WORDS, E01]}
+  - {id: size.words, source: drivers.ata.size_gate, target: drivers.ata.size_words, kind: helper_branch, condition: (W106 & 0xd000) == 0x5000, value_expr: ((W118 << 16) + W117) * sizeof(u16), case_ids: [G02, G04, G06, G07], evidence_keys: [E01, A_WORDS]}
+  - {id: size.default, source: drivers.ata.size_gate, target: drivers.ata.size_default, kind: helper_branch, condition: (W106 & 0xd000) != 0x5000, value_expr: return ATA_SECT_SIZE, case_ids: [G01, G03, G05, G08], evidence_keys: [E01, A_SIZE]}
+  - {id: size.result_words, source: drivers.ata.size_words, target: drivers.ata.size_return, kind: helper_value, condition: 扩展字段已求值, value_expr: logical_bytes = returned bytes, case_ids: [G02, G04, G06, G07], evidence_keys: [E01]}
+  - {id: size.result_default, source: drivers.ata.size_default, target: drivers.ata.size_return, kind: helper_value, condition: 默认返回, value_expr: logical_bytes = 512 B, case_ids: [G01, G03, G05, G08], evidence_keys: [E01, A_SIZE]}
+  - {id: case.exp, source: drivers.ata.input, target: drivers.ata.exp_gate, kind: scenario_input, condition: 调用比例辅助函数的题设输入, value_expr: 'id[106]', case_ids: [G01, G02, G03, G04, G05, G06, G07, G08], evidence_keys: [CASE, A_WORDS, E02]}
+  - {id: exp.bits, source: drivers.ata.exp_gate, target: drivers.ata.exp_bits, kind: helper_branch, condition: (W106 & 0xe000) == 0x6000, value_expr: return W106 & 0xf, case_ids: [G03, G04, G05, G06, G07], evidence_keys: [E02]}
+  - {id: exp.zero, source: drivers.ata.exp_gate, target: drivers.ata.exp_zero, kind: helper_branch, condition: (W106 & 0xe000) != 0x6000, value_expr: return 0, case_ids: [G01, G02, G08], evidence_keys: [E02]}
+  - {id: exp.result_bits, source: drivers.ata.exp_bits, target: drivers.ata.exp_return, kind: helper_value, condition: 比例门成立, value_expr: e = W106 & 0xf, case_ids: [G03, G04, G05, G06, G07], evidence_keys: [E02]}
+  - {id: exp.result_zero, source: drivers.ata.exp_zero, target: drivers.ata.exp_return, kind: helper_value, condition: 比例门不成立, value_expr: e = 0, case_ids: [G01, G02, G08], evidence_keys: [E02]}
+  - {id: case.offset_words, source: drivers.ata.input, target: drivers.ata.offset_read, kind: scenario_input, condition: 偏移辅助函数的题设数组, value_expr: same id, case_ids: [G01, G02, G03, G04, G05, G06, G07, G08], evidence_keys: [CASE, E03]}
+  - {id: case.offset_exponent, source: drivers.ata.exp_return, target: drivers.ata.offset_read, kind: scenario_input, condition: 偏移辅助函数的题设指数实参, value_expr: log2_per_phys = e, case_ids: [G01, G02, G03, G04, G05, G06, G07, G08], evidence_keys: [CASE, E02, E03]}
+  - {id: offset.read_first, source: drivers.ata.offset_read, target: drivers.ata.offset_exp, kind: helper_value, condition: 进入偏移辅助函数, value_expr: 'word_209 = id[209]', case_ids: [G01, G02, G03, G04, G05, G06, G07, G08], evidence_keys: [E03]}
+  - {id: offset.exp_pass, source: drivers.ata.offset_exp, target: drivers.ata.offset_tag, kind: helper_branch, condition: e > 1, value_expr: evaluate W209 & 0xc000, case_ids: [G03, G04, G06, G07], evidence_keys: [E03]}
+  - {id: offset.exp_fail, source: drivers.ata.offset_exp, target: drivers.ata.offset_zero, kind: helper_branch, condition: e <= 1, value_expr: skip validity and return 0, case_ids: [G01, G02, G05, G08], evidence_keys: [E03, E04]}
+  - {id: offset.tag_pass, source: drivers.ata.offset_tag, target: drivers.ata.offset_first, kind: helper_branch, condition: (W209 & 0xc000) == 0x4000, value_expr: first = W209 & 0x3fff, case_ids: [G03, G04, G07], evidence_keys: [E03]}
+  - {id: offset.tag_fail, source: drivers.ata.offset_tag, target: drivers.ata.offset_zero, kind: helper_branch, condition: (W209 & 0xc000) != 0x4000, value_expr: skip first and return 0, case_ids: [G06], evidence_keys: [E03, E04]}
+  - {id: offset.subtract, source: drivers.ata.offset_first, target: drivers.ata.offset_sub, kind: helper_branch, condition: first > 0, value_expr: return (1 << e) - first, case_ids: [G03, G07], evidence_keys: [E03, E04]}
+  - {id: offset.first_zero, source: drivers.ata.offset_first, target: drivers.ata.offset_zero, kind: helper_branch, condition: first == 0, value_expr: return 0, case_ids: [G04], evidence_keys: [E03, E04]}
+  - {id: offset.result_sub, source: drivers.ata.offset_sub, target: drivers.ata.offset_return, kind: helper_value, condition: 正值分支已执行减法, value_expr: offset_logical_sectors = (1 << e) - first, case_ids: [G03, G07], evidence_keys: [E04]}
+  - {id: offset.result_zero, source: drivers.ata.offset_zero, target: drivers.ata.offset_return, kind: helper_value, condition: 进入末尾零返回, value_expr: offset_logical_sectors = 0, case_ids: [G01, G02, G04, G05, G06, G08], evidence_keys: [E04]}
+  - {id: case.derive_size, source: drivers.ata.size_return, target: drivers.ata.geometry, kind: scenario_derivation, condition: 从题给值派生, value_expr: logical_bytes × logical_per_physical = physical_bytes, case_ids: [G01, G02, G03, G04, G05, G06, G07, G08], evidence_keys: [CASE, E01, E02]}
+  - {id: case.derive_ratio, source: drivers.ata.exp_return, target: drivers.ata.geometry, kind: scenario_derivation, condition: 从题给值派生, value_expr: logical_per_physical = 2^e, case_ids: [G01, G02, G03, G04, G05, G06, G07, G08], evidence_keys: [CASE, E02]}
+  - {id: case.derive_offset, source: drivers.ata.offset_return, target: drivers.ata.geometry, kind: scenario_derivation, condition: 从题给值派生, value_expr: logical_bytes × offset_logical_sectors = offset_bytes, case_ids: [G01, G02, G03, G04, G05, G06, G07, G08], evidence_keys: [CASE, E01, E04]}
+  - {id: cmd.call_identify, source: drivers.ata.identify, target: drivers.ata.internal, kind: static_call, condition: 到达 myos_ata_dev_read_id 的调用语句, value_expr: 'dev, &tf, (void *)id, SECTOR_SIZE → myos_ata_exec_internal', case_ids: [], evidence_keys: [C_ID, E05]}
+  - {id: cmd.argument_default, source: drivers.ata.identify_size, target: drivers.ata.internal, kind: static_argument, condition: SECTOR_SHIFT 和 SECTOR_SIZE 两个默认宏均适用, value_expr: (1 << 9) → SECTOR_SIZE → len, case_ids: [], evidence_keys: [B_SHIFT, B_SIZE, E05, C_QC]}
+  - {id: cmd.select, source: drivers.ata.internal, target: drivers.ata.selected_qc, kind: static_assignment, condition: 进入 myos_ata_exec_internal, value_expr: 'dev->ap; qc = &(ap->qcmd[ATA_TAG_INTERNAL]); qc->ap = ap; qc->dev = dev', case_ids: [], evidence_keys: [C_QC, E06]}
+  - {id: cmd.call_reinit, source: drivers.ata.selected_qc, target: drivers.ata.reinit, kind: static_call, condition: 设置 qc->ap 与 qc->dev 后, value_expr: ata_qc_reinit(qc), case_ids: [], evidence_keys: [E06, L_RESET]}
+  - {id: cmd.reset_counts, source: drivers.ata.reinit, target: drivers.ata.reset_counts, kind: static_assignment, condition: 到达重置的清零语句, value_expr: qc->nbytes = qc->extrabytes = qc->curbytes = 0, case_ids: [], evidence_keys: [L_RESET, L_STRUCT]}
+  - {id: cmd.reinit_size, source: drivers.ata.reset_counts, target: drivers.ata.reset_sector, kind: static_assignment, condition: 重置已清零三个长度字段, value_expr: qc->sect_size = ATA_SECT_SIZE, case_ids: [], evidence_keys: [L_RESET, E07, A_SIZE, L_STRUCT]}
+  - {id: cmd.enum_size, source: drivers.ata.ata_constant, target: drivers.ata.reset_sector, kind: static_constant, condition: 执行 sect_size 赋值, value_expr: ATA_SECT_SIZE = 512 B, case_ids: [], evidence_keys: [A_SIZE, E07]}
+  - {id: cmd.resume_fields, source: drivers.ata.reset_sector, target: drivers.ata.write_fields, kind: static_assignment, condition: ata_qc_reinit(qc) 返回外层后, value_expr: qc->tf = *tf; qc->buf = buf, case_ids: [], evidence_keys: [E06, L_RESET, E08, C_ID]}
+  - {id: cmd.write_nbytes, source: drivers.ata.write_fields, target: drivers.ata.write_length, kind: static_assignment, condition: 外层完成 tf 和 buf 赋值, value_expr: qc->nbytes = len; IDENTIFY 的 len 来自 SECTOR_SIZE, case_ids: [], evidence_keys: [E08, C_QC, E05, L_STRUCT, B_SHIFT, B_SIZE]}
+  - {id: cmd.issue, source: drivers.ata.write_length, target: drivers.ata.issue, kind: static_call, condition: 外层写 nbytes 后到达下一调用点, value_expr: myos_ata_qc_issue(qc), case_ids: [], evidence_keys: [C_ISSUE]}

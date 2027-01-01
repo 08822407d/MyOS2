@@ -1,0 +1,76 @@
+{
+  "task_id": "MYOS2-LEAD-002-CORE-CHECK-01",
+  "track_id": "MYOS2-LEAD-002",
+  "executor_identity": "MYOS2-LEAD-002-CHAT-EXEC-28",
+  "followup_id": "CORE-KERNEL-STRING-SEARCH-CONSUMPTION-162",
+  "source_pin_short12": "a039d9803ade",
+  "read_channel": "GitHub connector；自写有限字节/整数/文本模型",
+  "D00": [
+    "R161-01",
+    "R161-02"
+  ],
+  "actual_G04": "PENDING_POST_PUBLICATION",
+  "mainline_acceptance": "PENDING",
+  "full_local_P9": "NOT_RUN",
+  "record_type": "deferred_findings_and_D00",
+  "D00_correction": {
+    "R161_01": "SUBMITTED_PENDING_MAINLINE",
+    "R161_02": "SUBMITTED_PENDING_MAINLINE",
+    "reference": "facts-and-boundaries.yaml::D00_correction",
+    "original_161": "RETURN; technical PASS_BOUNDED_SOURCE_MODEL",
+    "old_P6": [
+      32,
+      32,
+      0
+    ],
+    "composite_P6": [
+      32,
+      32,
+      0
+    ]
+  },
+  "prior_closures": {
+    "R159_01": "CLOSED_DOCUMENTATION_ONLY_WITH_C12_RECONSTRUCTION_NOTE",
+    "R123_01": "PRESERVED",
+    "R152": "PRESERVED",
+    "R155": "PRESERVED",
+    "R158": "PRESERVED"
+  },
+  "items": [
+    {
+      "qualified_id": "CORE-USER-FAT-DIRECTORY-MUTATION-57::DM57-U01",
+      "status": "needs_evidence",
+      "source": "https://github.com/08822407d/MyOS2/blob/d58674459758/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-fat-directory-mutation-57/deferred-findings.yaml#L319-L325",
+      "new_bounded_evidence": [
+        "B162_01–03"
+      ],
+      "limitation": "旧qstr最终长度/NUL可读范围/实际字符集/前置查重未穷尽；未证真实strrchr绑定，未重做FAT；不关闭旧项",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-USER-DIRECTORY-ENUMERATION-59::DE59-F07",
+      "status": "needs_evidence",
+      "classification": "source_conditional_candidate_only",
+      "source": "https://github.com/08822407d/MyOS2/blob/d58674459758/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-directory-enumeration-59/deferred-findings.yaml#L217-L236",
+      "review": "https://github.com/08822407d/MyOS2/blob/927023af4093/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-USER-DIRECTORY-ENUMERATION-59-review.md#L83-L92",
+      "new_bounded_evidence": [
+        "C162_05",
+        "C162_06"
+      ],
+      "limitation": "旧count转换和reclen预验证算术边界保持；仅直接有效helper输入，内嵌NUL未拒绝的旧结论不算新根因，不证明实际可达或任何写入",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-KERNEL-STRING-SEARCH-CONSUMPTION-162::KS162-BINDING",
+      "status": "needs_evidence",
+      "limitation": "generic条件编译选择、真实链接/ABI/字符集/运行 UNKNOWN；不推断宏未定义或实际路径启用",
+      "owner_action_now": "none"
+    },
+    {
+      "qualified_id": "CORE-KERNEL-STRING-SEARCH-CONSUMPTION-162::KS162-CONSUMER-INPUT",
+      "status": "needs_evidence",
+      "limitation": "两helper入口均GIVEN，不证明外部真实调用者、name/NUL生产或有效性；无filldir64写入模型",
+      "owner_action_now": "none"
+    }
+  ]
+}

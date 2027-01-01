@@ -1,0 +1,498 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-FLUSH-CAPABILITY-193
+role: author
+product: facts-and-boundaries.yaml
+record_type: ordinary_value_facts_and_configuration_paths
+evidence_class: 固定源码、合同输入、双路普通值推导及作用边界
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-53
+author_task_id: 01a26f88-aeea-7cc2-85c2-c59ab2e87268
+produced_by: gpt-6.2-sol
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+model_per_owner: gpt-6.2-sol / max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X15
+coordinator_task_id: 01a26a95-55c4-74d2-9dcc-b5e70c61629d
+date: '2026-12-13'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+status: final
+open_questions:
+- R192-01 与 R192-02 均已补正，交回时保持 OPEN，等待具名独审。
+- MyOS2:193:U193-01 仍需与固定源对应的装入对象及同一设备的配置原字和标志证据。
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md
+- mykernel/include/linux/drivers/ata.h
+- mykernel/include/linux/drivers/libata.h
+- mykernel/drivers/ata/libata-core.c
+full_local_P9: NOT_RUN
+project_runtime: NOT_RUN
+project_programs_and_scripts: NOT_RUN
+preprocess: NOT_RUN
+build: NOT_RUN
+link: NOT_RUN
+graphviz: NOT_RUN
+vm: NOT_RUN
+real_io: NOT_RUN
+security_tests: NOT_RUN
+input_versions:
+  I:
+    path: "agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md"
+    commit_short12: "6187c9b07a86"
+    git_blob_short12: "3f9a4b965f09"
+    sha256_short12: "225b855c0fbb"
+    bytes: 57863
+    source_identity_lines: [2, 4, 7, 8, 12, 13, 14]
+    uses:
+    - {"source": "I", "lines": [594, 598], "data": "双路算法、字段、汇总与成对对照要求", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L594-L598"}
+    - {"source": "I", "lines": [600, 600], "data": "五词查重固定版本、路径范围、后缀和每词每行口径", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L600"}
+    - {"source": "I", "lines": [581, 592], "data": "十案 W83、W86、W87、V 和列头", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L581-L592"}
+    - {"source": "I", "lines": [579, 579], "data": "到段前提、其他字、旧 flags 和返回取点", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L579"}
+    - {"source": "I", "lines": [585, 586], "data": "合同原行范围中的 F03、F04", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L585-L586"}
+    - {"source": "I", "lines": [587, 589], "data": "合同原行范围中的 F05、F07", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L587-L589"}
+    - {"source": "I", "lines": [588, 589], "data": "合同原行范围中的 F06、F07", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L588-L589"}
+    - {"source": "I", "lines": [591, 591], "data": "合同原行范围中的 F09", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L591"}
+    - {"source": "I", "lines": [592, 592], "data": "合同原行范围中的 F10", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L592"}
+  A:
+    path: "mykernel/include/linux/drivers/ata.h"
+    commit_short12: "a039d9803ade"
+    git_blob_short12: "3914125da6b4"
+    sha256_short12: "5a395f378934"
+    bytes: 35708
+    source_identity_lines: [1, 3, 4, 5]
+    symbol: "ata_id_* 静态内联定义、ATA_ID 枚举和取字宏"
+    uses:
+    - {"source": "A", "lines": [39, 39], "data": "IDENTIFY 数组 256 字", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L39"}
+    - {"source": "A", "lines": [51, 59], "data": "能力字 W49 和备用容量起始字 W60", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L51-L59"}
+    - {"source": "A", "lines": [73, 78], "data": "W83、W86、W87 的枚举位置", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L73-L78"}
+    - {"source": "A", "lines": [82, 82], "data": "四字容量起始位置 W100", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L82"}
+    - {"source": "A", "lines": [558, 558], "data": "W49 位 9 的 LBA 门", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L558"}
+    - {"source": "A", "lines": [575, 584], "data": "W60 和 W100 两个容量宏的宽度及顺序", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L575-L584"}
+    - {"source": "A", "lines": [613, 643], "data": "四个 bool helper 的定义原序", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L613-L643"}
+    - {"source": "A", "lines": [686, 692], "data": "LBA48 的有效性、容量和位 10", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L686-L692"}
+    - {"source": "A", "lines": [613, 613], "data": "ata_id_has_flush 的 definition 命中", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L613"}
+    - {"source": "A", "lines": [619, 619], "data": "ata_id_flush_enabled 的 definition 命中", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L619"}
+    - {"source": "A", "lines": [620, 620], "data": "ata_id_has_flush 的 function_body_call 命中", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L620"}
+    - {"source": "A", "lines": [627, 627], "data": "ata_id_has_flush_ext 的 definition 命中", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L627"}
+    - {"source": "A", "lines": [633, 633], "data": "ata_id_flush_ext_enabled 的 definition 命中", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L633"}
+    - {"source": "A", "lines": [634, 634], "data": "ata_id_has_flush_ext 的 function_body_call 命中", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L634"}
+    - {"source": "A", "lines": [628, 630], "data": "ata_id_has_flush_ext。W83 的 15∶14 不为 01 时返回假。通过后以 W83 位 13 的掩码值为末行返回表达式。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L628-L630"}
+    - {"source": "A", "lines": [687, 691], "data": "ata_id_has_lba48。依次检查 W83 高两位、从容量字聚合的非零值、W83 位 10。前两项任一失败即返回假。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L687-L691"}
+  H:
+    path: "mykernel/include/linux/drivers/libata.h"
+    commit_short12: "a039d9803ade"
+    git_blob_short12: "5dc4e0c52afc"
+    sha256_short12: "6f97920a0ea2"
+    bytes: 72567
+    source_identity_lines: [1, 2, 3, 4]
+    symbol: "ATA_DFLAG 枚举、ata_dev_s 及既有注释"
+    uses:
+    - {"source": "H", "lines": [939, 941], "data": "flags 字段类型 unsigned long", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L939-L941"}
+    - {"source": "H", "lines": [951, 954], "data": "n_sectors 字段类型 u64", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L951-L954"}
+    - {"source": "H", "lines": [978, 982], "data": "设备对象中的 u16 IDENTIFY 数组", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L978-L982"}
+    - {"source": "H", "lines": [88, 88], "data": "ATA_DFLAG_FLUSH_EXT 的 enum_member 命中", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L88"}
+    - {"source": "H", "lines": [1792, 1792], "data": "ata_id_has_flush 的 comment 命中", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1792"}
+    - {"source": "H", "lines": [1793, 1793], "data": "ata_id_has_flush_ext 的 comment 命中", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1793"}
+    - {"source": "H", "lines": [1790, 1794], "data": "ata_try_flush_cache 是注释中的旧接口文字", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1790-L1794"}
+    - {"source": "H", "lines": [84, 94], "data": "LBA 位 0、LBA48 位 1、FLUSH_EXT 位 4 以及低 12 配置位的掩码", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L84-L94"}
+  C:
+    path: "mykernel/drivers/ata/libata-core.c"
+    commit_short12: "a039d9803ade"
+    git_blob_short12: "7a887ba536b6"
+    sha256_short12: "024bf7b1c0ed"
+    bytes: 14040
+    source_identity_lines: [1, 3, 5, 6]
+    symbol: "ata_id_n_sectors、ata_dev_configure、ata_dev_config_lba、myos_ata_exec_internal"
+    uses:
+    - {"source": "C", "lines": [148, 165], "data": "配置内取 id、置位和短路", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L148-L165"}
+    - {"source": "C", "lines": [163, 178], "data": "配置函数收束与 return ret", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L163-L178"}
+    - {"source": "C", "lines": [291, 295], "data": "先清 flags 配置位并初始化扇区数", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L291-L295"}
+    - {"source": "C", "lines": [333, 333], "data": "再次从 IDENTIFY 计算 n_sectors", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L333"}
+    - {"source": "C", "lines": [351, 357], "data": "设备配置中按 W49 条件进入 LBA 路径", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L351-L357"}
+    - {"source": "C", "lines": [161, 161], "data": "ata_id_has_flush_ext 的 function_body_call 命中", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L161"}
+    - {"source": "C", "lines": [162, 162], "data": "ATA_DFLAG_FLUSH_EXT 的 function_body_flag_write 命中", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L162"}
+    - {"source": "C", "lines": [66, 73], "data": "LBA 下按 LBA48 条件选 W100–W103 或 W60–W61 容量路径", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L66-L73"}
+    - {"source": "C", "lines": [155, 159], "data": "ata_dev_config_lba。函数先置 LBA 位，LBA48 判据为真时再置 LBA48 位。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L155-L159"}
+    - {"source": "C", "lines": [160, 162], "data": "ata_dev_config_lba。先比较逻辑扇区数与 2²⁸，达到阈值才求扩展支持，两个条件为真才置扩展刷新位。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L160-L162"}
+
+evidence_classes:
+  fixtures: 合同模型输入
+  field_map: 固定源码普通定位
+  derived: 普通值静态推导
+reader_profiles:
+  source_yaml:
+    library: PyYAML
+    version: 6.0.3
+    mode: safe_load
+  independent_yaml:
+    library: yaml (Node.js)
+    version: 2.8.3
+    mode: YAML 1.2 Core
+field_sources:
+- source: I
+  lines:
+  - 594
+  - 598
+  data: 双路算法、字段、汇总与成对对照要求
+  url: https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L594-L598
+- source: A
+  lines:
+  - 39
+  - 39
+  data: IDENTIFY 数组 256 字
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L39
+- source: A
+  lines:
+  - 51
+  - 59
+  data: 能力字 W49 和备用容量起始字 W60
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L51-L59
+- source: A
+  lines:
+  - 73
+  - 78
+  data: W83、W86、W87 的枚举位置
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L73-L78
+- source: A
+  lines:
+  - 82
+  - 82
+  data: 四字容量起始位置 W100
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L82
+- source: A
+  lines:
+  - 558
+  - 558
+  data: W49 位 9 的 LBA 门
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L558
+- source: A
+  lines:
+  - 575
+  - 584
+  data: W60 和 W100 两个容量宏的宽度及顺序
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L575-L584
+- source: A
+  lines:
+  - 613
+  - 643
+  data: 四个 bool helper 的定义原序
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L613-L643
+- source: A
+  lines:
+  - 686
+  - 692
+  data: LBA48 的有效性、容量和位 10
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L686-L692
+- source: H
+  lines:
+  - 939
+  - 941
+  data: flags 字段类型 unsigned long
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L939-L941
+- source: H
+  lines:
+  - 951
+  - 954
+  data: n_sectors 字段类型 u64
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L951-L954
+- source: H
+  lines:
+  - 978
+  - 982
+  data: 设备对象中的 u16 IDENTIFY 数组
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L978-L982
+- source: C
+  lines:
+  - 148
+  - 165
+  data: 配置内取 id、置位和短路
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L148-L165
+- source: C
+  lines:
+  - 163
+  - 178
+  data: 配置函数收束与 return ret
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L163-L178
+- source: C
+  lines:
+  - 291
+  - 295
+  data: 先清 flags 配置位并初始化扇区数
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L291-L295
+- source: C
+  lines:
+  - 333
+  - 333
+  data: 再次从 IDENTIFY 计算 n_sectors
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L333
+- source: C
+  lines:
+  - 351
+  - 357
+  data: 设备配置中按 W49 条件进入 LBA 路径
+  url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L351-L357
+word_and_flag_map:
+  array:
+    element_type: u16
+    words: 256
+    bit_numbering: LSB = 0
+  w83:
+    index: 83
+    high_two_mask: C000
+    valid_masked_value: '4000'
+    normal_support_bit: 12
+    extended_support_bit: 13
+    lba48_bit: 10
+  w86:
+    index: 86
+    normal_enable_bit: 12
+    extended_enable_bits:
+    - 13
+    - 10
+    extended_enable_mask: '2400'
+  w87:
+    index: 87
+    high_two_mask: C000
+    valid_masked_value: '4000'
+  return_values: 四个 helper 的返回类型为 bool。u16 源字的位掩码先经 C 整数提升后参与运算，非零位值转为 true；扩展启用使用相等比较。
+  capacity:
+    lba_use: W49 位 9 为 1
+    lba48_use: W83 有效后先查 W100–W103 非零，再查 W83 位 10
+    if_lba48_true: 从低位到高位合成 W100–W103，为 V
+    if_lba48_false: 从低位到高位合成 W60–W61，此题为 32
+    unit: 逻辑扇区
+  flag_projection:
+    type: unsigned long
+    before: 301F
+    config_mask: 0FFF
+    after_clear: '3000'
+    preserved_set_bits:
+    - 12
+    - 13
+    lba_bit: 0
+    lba48_bit: 1
+    flush_ext_bit: 4
+    config_ext_condition: LBA48 成立且容量不低于 268435456，随后由扩展支持的布尔值决定
+    return_point: ata_dev_config_lba 的 return ret 前 flags 值
+fixture_presets:
+  W49: '0200'
+  W60: '0020'
+  W61: '0000'
+  W100_to_W103: V 的低字在前，其余未指定字为零
+  flags_before_clear: 301F
+  lba_config_reached: true
+
+fixture_inputs:
+- {"id": "F01", "W83": "B400", "W86": "3400", "W87": "4000", "V": 268435456}
+- {"id": "F02", "W83": "5400", "W86": "1000", "W87": "4000", "V": 268435456}
+- {"id": "F03", "W83": "6400", "W86": "2000", "W87": "4000", "V": 268435456}
+- {"id": "F04", "W83": "6400", "W86": "2400", "W87": "4000", "V": 268435456}
+- {"id": "F05", "W83": "7400", "W86": "3400", "W87": "C000", "V": 268435456}
+- {"id": "F06", "W83": "7400", "W86": "3400", "W87": "4000", "V": 268435455}
+- {"id": "F07", "W83": "7400", "W86": "3400", "W87": "4000", "V": 268435456}
+- {"id": "F08", "W83": "7400", "W86": "1400", "W87": "4000", "V": 268435457}
+- {"id": "F09", "W83": "7000", "W86": "3400", "W87": "4000", "V": 268435456}
+- {"id": "F10", "W83": "7400", "W86": "3400", "W87": "4000", "V": 0}
+
+results:
+  source_route:
+    F01: {"normal_support": false, "normal_enabled": false, "ext_support": false, "ext_enabled": false, "lba48": false, "n_sectors": 32, "threshold_test": "SKIPPED", "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3001"}
+    F02: {"normal_support": true, "normal_enabled": true, "ext_support": false, "ext_enabled": false, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": false, "cfg_ext_set": false, "flags_after": "3003"}
+    F03: {"normal_support": false, "normal_enabled": false, "ext_support": true, "ext_enabled": false, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F04: {"normal_support": false, "normal_enabled": false, "ext_support": true, "ext_enabled": true, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F05: {"normal_support": true, "normal_enabled": false, "ext_support": true, "ext_enabled": false, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F06: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": true, "n_sectors": 268435455, "threshold_test": false, "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3003"}
+    F07: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F08: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": false, "lba48": true, "n_sectors": 268435457, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F09: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": false, "n_sectors": 32, "threshold_test": "SKIPPED", "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3001"}
+    F10: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": false, "n_sectors": 32, "threshold_test": "SKIPPED", "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3001"}
+  independent_route:
+    F01: {"normal_support": false, "normal_enabled": false, "ext_support": false, "ext_enabled": false, "lba48": false, "n_sectors": 32, "threshold_test": "SKIPPED", "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3001"}
+    F02: {"normal_support": true, "normal_enabled": true, "ext_support": false, "ext_enabled": false, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": false, "cfg_ext_set": false, "flags_after": "3003"}
+    F03: {"normal_support": false, "normal_enabled": false, "ext_support": true, "ext_enabled": false, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F04: {"normal_support": false, "normal_enabled": false, "ext_support": true, "ext_enabled": true, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F05: {"normal_support": true, "normal_enabled": false, "ext_support": true, "ext_enabled": false, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F06: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": true, "n_sectors": 268435455, "threshold_test": false, "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3003"}
+    F07: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F08: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": false, "lba48": true, "n_sectors": 268435457, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F09: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": false, "n_sectors": 32, "threshold_test": "SKIPPED", "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3001"}
+    F10: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": false, "n_sectors": 32, "threshold_test": "SKIPPED", "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3001"}
+  final:
+    F01: {"normal_support": false, "normal_enabled": false, "ext_support": false, "ext_enabled": false, "lba48": false, "n_sectors": 32, "threshold_test": "SKIPPED", "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3001"}
+    F02: {"normal_support": true, "normal_enabled": true, "ext_support": false, "ext_enabled": false, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": false, "cfg_ext_set": false, "flags_after": "3003"}
+    F03: {"normal_support": false, "normal_enabled": false, "ext_support": true, "ext_enabled": false, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F04: {"normal_support": false, "normal_enabled": false, "ext_support": true, "ext_enabled": true, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F05: {"normal_support": true, "normal_enabled": false, "ext_support": true, "ext_enabled": false, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F06: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": true, "n_sectors": 268435455, "threshold_test": false, "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3003"}
+    F07: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F08: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": false, "lba48": true, "n_sectors": 268435457, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}
+    F09: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": false, "n_sectors": 32, "threshold_test": "SKIPPED", "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3001"}
+    F10: {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": false, "n_sectors": 32, "threshold_test": "SKIPPED", "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3001"}
+
+traces:
+  source_trace:
+    F01: {"w83_valid_mask": "8000", "normal_w83_mask": "SKIPPED", "ext_w83_mask": "SKIPPED", "normal_w87_mask": "SKIPPED", "ext_w87_mask": "SKIPPED", "normal_w86_mask": "SKIPPED", "ext_w86_mask": "SKIPPED", "lba48_capacity_nonzero": "SKIPPED", "w100_to_w103": ["0000", "1000", "0000", "0000"], "capacity_words": "W60–W61"}
+    F02: {"w83_valid_mask": "4000", "normal_w83_mask": "1000", "ext_w83_mask": "0000", "normal_w87_mask": "4000", "ext_w87_mask": "SKIPPED", "normal_w86_mask": "1000", "ext_w86_mask": "SKIPPED", "lba48_capacity_nonzero": true, "w100_to_w103": ["0000", "1000", "0000", "0000"], "capacity_words": "W100–W103"}
+    F03: {"w83_valid_mask": "4000", "normal_w83_mask": "0000", "ext_w83_mask": "2000", "normal_w87_mask": "SKIPPED", "ext_w87_mask": "4000", "normal_w86_mask": "SKIPPED", "ext_w86_mask": "2000", "lba48_capacity_nonzero": true, "w100_to_w103": ["0000", "1000", "0000", "0000"], "capacity_words": "W100–W103"}
+    F04: {"w83_valid_mask": "4000", "normal_w83_mask": "0000", "ext_w83_mask": "2000", "normal_w87_mask": "SKIPPED", "ext_w87_mask": "4000", "normal_w86_mask": "SKIPPED", "ext_w86_mask": "2400", "lba48_capacity_nonzero": true, "w100_to_w103": ["0000", "1000", "0000", "0000"], "capacity_words": "W100–W103"}
+    F05: {"w83_valid_mask": "4000", "normal_w83_mask": "1000", "ext_w83_mask": "2000", "normal_w87_mask": "C000", "ext_w87_mask": "C000", "normal_w86_mask": "SKIPPED", "ext_w86_mask": "SKIPPED", "lba48_capacity_nonzero": true, "w100_to_w103": ["0000", "1000", "0000", "0000"], "capacity_words": "W100–W103"}
+    F06: {"w83_valid_mask": "4000", "normal_w83_mask": "1000", "ext_w83_mask": "2000", "normal_w87_mask": "4000", "ext_w87_mask": "4000", "normal_w86_mask": "1000", "ext_w86_mask": "2400", "lba48_capacity_nonzero": true, "w100_to_w103": ["FFFF", "0FFF", "0000", "0000"], "capacity_words": "W100–W103"}
+    F07: {"w83_valid_mask": "4000", "normal_w83_mask": "1000", "ext_w83_mask": "2000", "normal_w87_mask": "4000", "ext_w87_mask": "4000", "normal_w86_mask": "1000", "ext_w86_mask": "2400", "lba48_capacity_nonzero": true, "w100_to_w103": ["0000", "1000", "0000", "0000"], "capacity_words": "W100–W103"}
+    F08: {"w83_valid_mask": "4000", "normal_w83_mask": "1000", "ext_w83_mask": "2000", "normal_w87_mask": "4000", "ext_w87_mask": "4000", "normal_w86_mask": "1000", "ext_w86_mask": "0400", "lba48_capacity_nonzero": true, "w100_to_w103": ["0001", "1000", "0000", "0000"], "capacity_words": "W100–W103"}
+    F09: {"w83_valid_mask": "4000", "normal_w83_mask": "1000", "ext_w83_mask": "2000", "normal_w87_mask": "4000", "ext_w87_mask": "4000", "normal_w86_mask": "1000", "ext_w86_mask": "2400", "lba48_capacity_nonzero": true, "w100_to_w103": ["0000", "1000", "0000", "0000"], "capacity_words": "W60–W61"}
+    F10: {"w83_valid_mask": "4000", "normal_w83_mask": "1000", "ext_w83_mask": "2000", "normal_w87_mask": "4000", "ext_w87_mask": "4000", "normal_w86_mask": "1000", "ext_w86_mask": "2400", "lba48_capacity_nonzero": false, "w100_to_w103": ["0000", "0000", "0000", "0000"], "capacity_words": "W60–W61"}
+  independent_trace:
+    F01: {"w83_b15_b14": [1, 0], "w87_b15_b14": [0, 1], "w83_b12_b13_b10": [1, 1, 1], "w86_b12_b13_b10": [1, 1, 1], "configuration_leaf": "lba48_false", "set_bits": [0], "w100_to_w103": ["0000", "1000", "0000", "0000"]}
+    F02: {"w83_b15_b14": [0, 1], "w87_b15_b14": [0, 1], "w83_b12_b13_b10": [1, 0, 1], "w86_b12_b13_b10": [1, 0, 0], "configuration_leaf": "support_false", "set_bits": [0, 1], "w100_to_w103": ["0000", "1000", "0000", "0000"]}
+    F03: {"w83_b15_b14": [0, 1], "w87_b15_b14": [0, 1], "w83_b12_b13_b10": [0, 1, 1], "w86_b12_b13_b10": [0, 1, 0], "configuration_leaf": "ext_set", "set_bits": [0, 1, 4], "w100_to_w103": ["0000", "1000", "0000", "0000"]}
+    F04: {"w83_b15_b14": [0, 1], "w87_b15_b14": [0, 1], "w83_b12_b13_b10": [0, 1, 1], "w86_b12_b13_b10": [0, 1, 1], "configuration_leaf": "ext_set", "set_bits": [0, 1, 4], "w100_to_w103": ["0000", "1000", "0000", "0000"]}
+    F05: {"w83_b15_b14": [0, 1], "w87_b15_b14": [1, 1], "w83_b12_b13_b10": [1, 1, 1], "w86_b12_b13_b10": [1, 1, 1], "configuration_leaf": "ext_set", "set_bits": [0, 1, 4], "w100_to_w103": ["0000", "1000", "0000", "0000"]}
+    F06: {"w83_b15_b14": [0, 1], "w87_b15_b14": [0, 1], "w83_b12_b13_b10": [1, 1, 1], "w86_b12_b13_b10": [1, 1, 1], "configuration_leaf": "threshold_false", "set_bits": [0, 1], "w100_to_w103": ["FFFF", "0FFF", "0000", "0000"]}
+    F07: {"w83_b15_b14": [0, 1], "w87_b15_b14": [0, 1], "w83_b12_b13_b10": [1, 1, 1], "w86_b12_b13_b10": [1, 1, 1], "configuration_leaf": "ext_set", "set_bits": [0, 1, 4], "w100_to_w103": ["0000", "1000", "0000", "0000"]}
+    F08: {"w83_b15_b14": [0, 1], "w87_b15_b14": [0, 1], "w83_b12_b13_b10": [1, 1, 1], "w86_b12_b13_b10": [1, 0, 1], "configuration_leaf": "ext_set", "set_bits": [0, 1, 4], "w100_to_w103": ["0001", "1000", "0000", "0000"]}
+    F09: {"w83_b15_b14": [0, 1], "w87_b15_b14": [0, 1], "w83_b12_b13_b10": [1, 1, 0], "w86_b12_b13_b10": [1, 1, 1], "configuration_leaf": "lba48_false", "set_bits": [0], "w100_to_w103": ["0000", "1000", "0000", "0000"]}
+    F10: {"w83_b15_b14": [0, 1], "w87_b15_b14": [0, 1], "w83_b12_b13_b10": [1, 1, 1], "w86_b12_b13_b10": [1, 1, 1], "configuration_leaf": "lba48_false", "set_bits": [0], "w100_to_w103": ["0000", "0000", "0000", "0000"]}
+
+totals:
+  source_route: {"cases": 10, "normal_support": 7, "normal_enabled": 6, "ext_support": 8, "ext_enabled": 5, "threshold_tested": 7, "cfg_ext_support_tested": 6, "cfg_ext_set": 5}
+  independent_route: {"cases": 10, "normal_support": 7, "normal_enabled": 6, "ext_support": 8, "ext_enabled": 5, "threshold_tested": 7, "cfg_ext_support_tested": 6, "cfg_ext_set": 5}
+  final: {"cases": 10, "normal_support": 7, "normal_enabled": 6, "ext_support": 8, "ext_enabled": 5, "threshold_tested": 7, "cfg_ext_support_tested": 6, "cfg_ext_set": 5}
+
+contrasts_and_blocking:
+  F03_F04: {"case_ids": ["F03", "F04"], "changed_input": "W86", "result": "只翻转 W86 位 10。扩展启用 false → true，两案都置扩展刷新配置位。", "rows": {"F03": {"normal_support": false, "normal_enabled": false, "ext_support": true, "ext_enabled": false, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}, "F04": {"normal_support": false, "normal_enabled": false, "ext_support": true, "ext_enabled": true, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}}, "input_ref": {"source": "I", "lines": [585, 586], "data": "合同原行范围中的 F03、F04", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L585-L586"}}
+  F05_F07: {"case_ids": ["F05", "F07"], "changed_input": "W87", "result": "W87 有效性由 11 变为 01。两个支持均为 true，两个启用由 false 变 true，配置位置位保持 true。", "rows": {"F05": {"normal_support": true, "normal_enabled": false, "ext_support": true, "ext_enabled": false, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}, "F07": {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}}, "input_ref": {"source": "I", "lines": [587, 589], "data": "合同原行范围中的 F05、F07", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L587-L589"}}
+  F06_F07: {"case_ids": ["F06", "F07"], "changed_input": "V", "result": "容量由阈值以下一扇区到恰等。扩展支持独立读数均为 true，配置中的扩展支持求值由 SKIPPED 变为 true，扩展刷新配置位随之置上。", "rows": {"F06": {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": true, "n_sectors": 268435455, "threshold_test": false, "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3003"}, "F07": {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": true, "n_sectors": 268435456, "threshold_test": true, "cfg_ext_support_test": true, "cfg_ext_set": true, "flags_after": "3013"}}, "input_ref": {"source": "I", "lines": [588, 589], "data": "合同原行范围中的 F06、F07", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L588-L589"}}
+  F09: {"case_ids": ["F09"], "changed_input": null, "result": "W83 高两位有效且四字容量非零，W83 位 10 为 0；随后选两字容量 32，阈值 SKIPPED。", "rows": {"F09": {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": false, "n_sectors": 32, "threshold_test": "SKIPPED", "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3001"}}, "input_ref": {"source": "I", "lines": [591, 591], "data": "合同原行范围中的 F09", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L591"}}
+  F10: {"case_ids": ["F10"], "changed_input": null, "result": "W83 高两位有效，四字容量为 0，先于位 10 返回 false；随后选两字容量 32，阈值 SKIPPED。", "rows": {"F10": {"normal_support": true, "normal_enabled": true, "ext_support": true, "ext_enabled": true, "lba48": false, "n_sectors": 32, "threshold_test": "SKIPPED", "cfg_ext_support_test": "SKIPPED", "cfg_ext_set": false, "flags_after": "3001"}}, "input_ref": {"source": "I", "lines": [592, 592], "data": "合同原行范围中的 F10", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L592"}}
+
+duplicate_scan:
+  method: 大小写敏感，ASCII 字母、数字、下划线为标识符边界，每词每 LF 物理行至多计一。
+  terms:
+  - ata_id_has_flush
+  - ata_id_flush_enabled
+  - ata_id_has_flush_ext
+  - ata_id_flush_ext_enabled
+  - ATA_DFLAG_FLUSH_EXT
+  scopes:
+    lead_history:
+      commit_short12: 5390b44ae1b7
+      prefix: agent-workspace/lead/MYOS2-LEAD-002/
+      suffix_counts:
+        .md: 812
+        .yaml: 3
+        .dot: 0
+      count_by_complete_term:
+        ata_id_has_flush: 0
+        ata_id_flush_enabled: 0
+        ata_id_has_flush_ext: 0
+        ata_id_flush_ext_enabled: 0
+        ATA_DFLAG_FLUSH_EXT: 0
+      hits: []
+    exec_history:
+      commit_short12: 5d728b2a17cd
+      prefix: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/
+      suffix_counts:
+        .md: 590
+        .yaml: 385
+        .dot: 184
+      count_by_complete_term:
+        ata_id_has_flush: 0
+        ata_id_flush_enabled: 0
+        ata_id_has_flush_ext: 0
+        ata_id_flush_ext_enabled: 0
+        ATA_DFLAG_FLUSH_EXT: 0
+      hits: []
+    source_time:
+      commit_short12: a039d9803ade
+      prefix: mykernel/
+      suffix_counts:
+        .c: 205
+        .h: 632
+      count_by_complete_term:
+        ata_id_has_flush: 3
+        ata_id_flush_enabled: 1
+        ata_id_has_flush_ext: 4
+        ata_id_flush_ext_enabled: 1
+        ATA_DFLAG_FLUSH_EXT: 2
+      hits:
+      - term: ata_id_has_flush_ext
+        source: C
+        line: 161
+        kind: function_body_call
+      - term: ATA_DFLAG_FLUSH_EXT
+        source: C
+        line: 162
+        kind: function_body_flag_write
+      - term: ata_id_has_flush
+        source: A
+        line: 613
+        kind: definition
+      - term: ata_id_flush_enabled
+        source: A
+        line: 619
+        kind: definition
+      - term: ata_id_has_flush
+        source: A
+        line: 620
+        kind: function_body_call
+      - term: ata_id_has_flush_ext
+        source: A
+        line: 627
+        kind: definition
+      - term: ata_id_flush_ext_enabled
+        source: A
+        line: 633
+        kind: definition
+      - term: ata_id_has_flush_ext
+        source: A
+        line: 634
+        kind: function_body_call
+      - term: ATA_DFLAG_FLUSH_EXT
+        source: H
+        line: 88
+        kind: enum_member
+      - term: ata_id_has_flush
+        source: H
+        line: 1792
+        kind: comment
+      - term: ata_id_has_flush_ext
+        source: H
+        line: 1793
+        kind: comment
+
+evidence_keys:
+  INPUT: {"evidence_class": "合同模型输入", "source": "I", "lines": [581, 592], "data": "十案 W83、W86、W87、V 和列头", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L581-L592"}
+  PRESET: {"evidence_class": "合同模型输入", "source": "I", "lines": [579, 579], "data": "到段前提、其他字、旧 flags 和返回取点", "url": "https://github.com/08822407d/MyOS2/blob/6187c9b07a86/agent-workspace/lead/MYOS2-LEAD-002/263-kernel-ata-flush-capability-contract.md#L579"}
+  CAPACITY: {"evidence_class": "固定源普通定位", "source": "C", "lines": [66, 73], "data": "LBA 下按 LBA48 条件选 W100–W103 或 W60–W61 容量路径", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L66-L73"}
+  FLAGS: {"evidence_class": "固定源普通定位", "source": "H", "lines": [84, 94], "data": "LBA 位 0、LBA48 位 1、FLUSH_EXT 位 4 以及低 12 配置位的掩码", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L84-L94"}
+  E03: {"evidence_class": "固定源定义体短窗", "source": "A", "lines": [628, 630], "data": "ata_id_has_flush_ext。W83 的 15∶14 不为 01 时返回假。通过后以 W83 位 13 的掩码值为末行返回表达式。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L628-L630"}
+  E06: {"evidence_class": "固定源定义体短窗", "source": "A", "lines": [687, 691], "data": "ata_id_has_lba48。依次检查 W83 高两位、从容量字聚合的非零值、W83 位 10。前两项任一失败即返回假。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L687-L691"}
+  E07: {"evidence_class": "固定源定义体短窗", "source": "C", "lines": [155, 159], "data": "ata_dev_config_lba。函数先置 LBA 位，LBA48 判据为真时再置 LBA48 位。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L155-L159"}
+  E08: {"evidence_class": "固定源定义体短窗", "source": "C", "lines": [160, 162], "data": "ata_dev_config_lba。先比较逻辑扇区数与 2²⁸，达到阈值才求扩展支持，两个条件为真才置扩展刷新位。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L160-L162"}
+
+graph:
+  evidence_class: 配置定义体和普通值合成路径
+  node_fields: ["id", "label", "kind"]
+  edge_fields: ["id", "source", "target", "kind", "condition", "value_expr", "case_ids", "evidence_keys"]
+  nodes:
+    - {"id": "drivers.ata.flush_entry", "label": "进入 LBA 配置", "kind": "scenario_entry"}
+    - {"id": "drivers.ata.flush_lba48", "label": "判定 LBA48", "kind": "source_gate"}
+    - {"id": "drivers.ata.flush_threshold", "label": "比较逻辑扇区容量", "kind": "source_gate"}
+    - {"id": "drivers.ata.flush_ext_support", "label": "求扩展刷新支持", "kind": "source_gate"}
+    - {"id": "drivers.ata.flush_lba48_false", "label": "LBA48 不成立", "kind": "model_leaf"}
+    - {"id": "drivers.ata.flush_threshold_false", "label": "容量低于阈值", "kind": "model_leaf"}
+    - {"id": "drivers.ata.flush_support_false", "label": "扩展支持为假", "kind": "model_leaf"}
+    - {"id": "drivers.ata.flush_ext_set", "label": "置扩展刷新配置位", "kind": "model_leaf"}
+  edges:
+    - {"id": "cfg.check_lba48", "source": "drivers.ata.flush_entry", "target": "drivers.ata.flush_lba48", "kind": "source_assignment", "condition": "按题设进入 ata_dev_config_lba", "value_expr": "flags |= 0x0001，再求 ata_id_has_lba48(id)", "case_ids": ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F10"], "evidence_keys": ["INPUT", "PRESET", "E07"]}
+    - {"id": "cfg.lba48_false", "source": "drivers.ata.flush_lba48", "target": "drivers.ata.flush_lba48_false", "kind": "model_leaf", "condition": "ata_id_has_lba48(id) 为假", "value_expr": "threshold_test 与 cfg_ext_support_test 为 SKIPPED，flags_after 为 3001", "case_ids": ["F01", "F09", "F10"], "evidence_keys": ["INPUT", "E06", "E07", "CAPACITY"]}
+    - {"id": "cfg.lba48_true", "source": "drivers.ata.flush_lba48", "target": "drivers.ata.flush_threshold", "kind": "source_assignment", "condition": "ata_id_has_lba48(id) 为真", "value_expr": "flags |= 0x0002，进入 n_sectors >= 268435456 比较", "case_ids": ["F02", "F03", "F04", "F05", "F06", "F07", "F08"], "evidence_keys": ["INPUT", "E06", "E07", "CAPACITY"]}
+    - {"id": "cfg.below_threshold", "source": "drivers.ata.flush_threshold", "target": "drivers.ata.flush_threshold_false", "kind": "model_leaf", "condition": "n_sectors < 268435456", "value_expr": "threshold_test 为 false，cfg_ext_support_test 为 SKIPPED，flags_after 为 3003", "case_ids": ["F06"], "evidence_keys": ["INPUT", "E08", "CAPACITY", "FLAGS"]}
+    - {"id": "cfg.at_or_above_threshold", "source": "drivers.ata.flush_threshold", "target": "drivers.ata.flush_ext_support", "kind": "source_short_circuit", "condition": "n_sectors >= 268435456", "value_expr": "threshold_test 为 true，求 ata_id_has_flush_ext(id)", "case_ids": ["F02", "F03", "F04", "F05", "F07", "F08"], "evidence_keys": ["INPUT", "E08", "CAPACITY"]}
+    - {"id": "cfg.support_false", "source": "drivers.ata.flush_ext_support", "target": "drivers.ata.flush_support_false", "kind": "model_leaf", "condition": "ata_id_has_flush_ext(id) 为假", "value_expr": "cfg_ext_support_test 为 false，flags_after 为 3003", "case_ids": ["F02"], "evidence_keys": ["INPUT", "E08", "E03", "FLAGS"]}
+    - {"id": "cfg.ext_set", "source": "drivers.ata.flush_ext_support", "target": "drivers.ata.flush_ext_set", "kind": "source_assignment_and_model_leaf", "condition": "ata_id_has_flush_ext(id) 为真", "value_expr": "cfg_ext_support_test 为 true，flags |= 0x0010，flags_after 为 3013", "case_ids": ["F03", "F04", "F05", "F07", "F08"], "evidence_keys": ["INPUT", "E08", "E03", "FLAGS"]}
+
+boundary: 只观察题设条件下本次配置函数返回处，设备实际能力、刷新动作、命令发出及数据持久性待证。

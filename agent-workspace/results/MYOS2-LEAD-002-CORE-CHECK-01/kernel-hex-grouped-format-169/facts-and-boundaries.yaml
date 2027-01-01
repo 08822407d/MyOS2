@@ -1,0 +1,4560 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-HEX-GROUPED-FORMAT-169
+record_type: bounded_facts_and_boundaries_169
+conversation_display_name: MYOS2-A-X14a 代码分析执行
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-33
+produced_by: Codex／gpt-6.2-sol／max（客户端派发）
+model_per_owner: Sol／Max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+date: '2026-12-01'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+status: final
+inputs_read:
+- mykernel/lib/digit/hexdump.c
+- mykernel/include/linux/kernel/asm-generic/unaligned.h
+- mykernel/lib/printf/vsprintf.c
+- mykernel/include/linux/kernel/log2.h
+- mykernel/include/linux/kernel/ctype.h
+- mykernel/lib/ctype.c
+- mykernel/include/linux/kernel/kernel.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- mykernel/include/uapi/linux/types.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/scripts/options_flags.cmake
+- mykernel/debug/panic.c
+- mykernel/include/linux/kernel/hex.h
+- mykernel/include/linux/lib/stdarg.h
+- mykernel/include/linux/compiler/compiler_attributes.h
+- mykernel/include/linux/compiler/compiler.h
+- mykernel/include/linux/kernel/err.h
+- mykernel/include/linux/kernel/asm-generic/bug.h
+- agent-workspace/lead/MYOS2-LEAD-002/238-kernel-hex-grouped-format-contract.md
+open_questions: []
+evidence_class: SOURCE_WINDOWS_AND_CONDITIONAL_STATIC_MODEL
+GIVEN:
+  source_scope: 238 §3 十二行，独立重置且具有有效对象
+  byte_model:
+    encoding: ASCII
+    native_byte_order: little-endian
+    byte_bits: 8
+    int_bits: 32
+    long_size_t_pointer_bits: 64
+    u8: unsigned char
+    u16: unsigned short
+    u32: unsigned int
+    u64: unsigned long long
+  input:
+    formula: IN[k] = 0x41+k, 0 <= k < len_input
+    min_base_alignment_bytes: 8
+    lifetime: covers each case
+    object_spans_all_reads: true
+    nonalias_with_out: true
+    packed_access_and_ptrN_formation_given: true
+  output:
+    object: OUT
+    type: char[131]
+    initial_byte_hex: 7e
+    B_role: 许可上界，作为 linebuflen 传入
+    reset_per_case: true
+    logical_position_role: 从同一 OUT 起点数，包含游标终点和许可 end
+  string_literals:
+    values:
+    - ''
+    - ' '
+    readable_through_nul: true
+    selected_addresses_pass_check_pointer_msg: true
+  numeric_type_value_conditions_given: true
+unverified_bindings:
+- id: U169-01
+  earliest_gate: H 159–187，组指针形成与其后的成员读
+  given: 健在、至少 8 字节对齐、不别名的行输入可覆盖逐组跨度，选定 packed 语义有效
+  open: 实际指针形成、有效类型／别名、GNU typeof／statement expression、packed 编译与硬件语义
+  disposition: CONDITIONAL_ONLY
+- id: U169-02
+  earliest_gate: 定位 H/U/V 到选用的工具链定义
+  given: 按已读的定义、给定 u8/u16/u32/u64 表示和局部 ABI 模型消费
+  open: 头文件解析、同名头的选择、活动属性及宏分支、真实预处理、编译链接和符号绑定
+  disposition: CONDITIONAL_ONLY
+- id: U169-03
+  earliest_gate: V 2709–2711 与 2739–2776 的取参
+  given: 字面量衰变为 char *，整数提升及对应有符号／无符号双方都可表示时的消费条件成立
+  open: 真实 ABI／变参实现与诊断。64 位例子仅覆盖小于 LLONG_MAX 的值
+  disposition: CONDITIONAL_ONLY
+- id: U169-04
+  earliest_gate: V 604–626 的地址门，先于 V 553–557
+  given: 两个选定字面量均可读至 NUL 且选定地址通过检查
+  open: 真实地址表示及分类。只给出可读性时本门保持未证
+  disposition: CONDITIONAL_ONLY
+- id: U169-05
+  earliest_gate: V 2651–2666，许可 end 和同一 OUT 的游标
+  given: 给定 OUT[131] 内所示相对位置与 end、游标比较和偏移计算均有效
+  open: 实际调用方、编译／链接、运行与设备 I/O
+  disposition: CONDITIONAL_ONLY
+validation_exclusions:
+  full_local_P9: NOT_RUN
+  preprocessing: NOT_RUN
+  compile: NOT_RUN
+  link: NOT_RUN
+  repository_programs_and_scripts: NOT_RUN
+  Graphviz: NOT_RUN
+  QEMU: NOT_RUN
+  hardware: NOT_RUN
+  actual_IO: NOT_RUN
+model_columns:
+  physical_writes:
+  - seq
+  - out_offset
+  - previous_byte_hex
+  - new_byte_hex
+  - previously_written_offset
+  - source_step
+  fallback_steps:
+  - in_offset
+  - in_byte_hex
+  - high_index
+  - low_index
+  - first_out_write_seq
+  - last_out_write_seq
+  ascii_padding_steps:
+  - out_offset
+  - out_write_seq
+  ascii_steps:
+  - in_offset
+  - in_byte_hex
+  - isascii
+  - ctype_table_byte_hex
+  - ctype_mask_result_hex
+  - out_offset
+  - out_write_seq
+  skip_atoi_steps:
+  - digit
+  - value_before
+  - times_ten
+  - add_character_encoding
+  - subtract_ascii_zero
+  spans: 所有 span 为半开区间。quote 的行范围首尾均含。
+format_profiles:
+  g2:
+    format: '%s%4.4x'
+    byte_count_excluding_literal_nul: 7
+    string_token:
+      spelling: '%s'
+      format_bytes_consumed: 2
+      type: FORMAT_TYPE_STR
+      width: -1
+      precision: -1
+      flags: 0
+      base: 10
+      variadic_type: char *
+      fetch_type: char *
+      string_formal_type: const char *
+    numeric_token:
+      spelling: '%4.4x'
+      format_bytes_consumed: 5
+      width: 4
+      precision: 4
+      flags:
+      - SMALL
+      flags_value: 32
+      base: 16
+      source_qualifier: 无
+      decoder_qualifier: '0'
+      type: FORMAT_TYPE_UINT
+      source_base_type: unsigned short
+      variadic_type: int
+      fetch_type: unsigned int
+      correspondence: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      number_parameter_type: unsigned long long
+      width_skip_atoi:
+      - ['4', 0, 0, 52, 4]
+      precision_skip_atoi:
+      - ['4', 0, 0, 52, 4]
+  g4:
+    format: '%s%8.8x'
+    byte_count_excluding_literal_nul: 7
+    string_token:
+      spelling: '%s'
+      format_bytes_consumed: 2
+      type: FORMAT_TYPE_STR
+      width: -1
+      precision: -1
+      flags: 0
+      base: 10
+      variadic_type: char *
+      fetch_type: char *
+      string_formal_type: const char *
+    numeric_token:
+      spelling: '%8.8x'
+      format_bytes_consumed: 5
+      width: 8
+      precision: 8
+      flags:
+      - SMALL
+      flags_value: 32
+      base: 16
+      source_qualifier: 无
+      decoder_qualifier: '0'
+      type: FORMAT_TYPE_UINT
+      source_base_type: unsigned int
+      variadic_type: unsigned int
+      fetch_type: unsigned int
+      correspondence: COMPATIBLE_TYPE
+      number_parameter_type: unsigned long long
+      width_skip_atoi:
+      - ['8', 0, 0, 56, 8]
+      precision_skip_atoi:
+      - ['8', 0, 0, 56, 8]
+  g8:
+    format: '%s%16.16llx'
+    byte_count_excluding_literal_nul: 11
+    string_token:
+      spelling: '%s'
+      format_bytes_consumed: 2
+      type: FORMAT_TYPE_STR
+      width: -1
+      precision: -1
+      flags: 0
+      base: 10
+      variadic_type: char *
+      fetch_type: char *
+      string_formal_type: const char *
+    numeric_token:
+      spelling: '%16.16llx'
+      format_bytes_consumed: 9
+      width: 16
+      precision: 16
+      flags:
+      - SMALL
+      flags_value: 32
+      base: 16
+      source_qualifier: ll
+      decoder_qualifier: L
+      type: FORMAT_TYPE_LONG_LONG
+      source_base_type: unsigned long long
+      variadic_type: unsigned long long
+      fetch_type: long long
+      correspondence: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      number_parameter_type: unsigned long long
+      width_skip_atoi:
+      - ['1', 0, 0, 49, 1]
+      - ['6', 1, 10, 64, 16]
+      precision_skip_atoi:
+      - ['1', 0, 0, 49, 1]
+      - ['6', 1, 10, 64, 16]
+cases:
+- id: A169_01
+  len_input: 4
+  len_effective: 4
+  rowsize_input: 16
+  rowsize_effective: 16
+  group_input: 2
+  group_initial_selection_valid: true
+  group_divides_len: true
+  group_effective: 2
+  ngroups: 2
+  ascii: false
+  ascii_column: 41
+  B: 10
+  real_out_capacity: 131
+  input_size: 4
+  input_hex: 41 42 43 44
+  GIVEN_min_input_base_alignment_bytes: 8
+  grouped_call_count: 2
+  grouped_calls:
+  - call: 1
+    j: 0
+    format_profile: g2
+    format: '%s%4.4x'
+    macro_read:
+      expression: get_unaligned(ptr2 + 0)
+      source_pointer_type: const u16 *
+      typeof_pointed_to: const u16
+      input_span_half_open: [0, 2]
+      input_bytes_hex: 41 42
+      native_byte_order_given: little-endian
+      value_integer: 16961
+      value_hex: '4241'
+    argument_types:
+      prefix_c_array_type: char[1]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned short
+      numeric_passed_after_promotions: int
+      numeric_va_arg: unsigned int
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ''
+    prefix_literal_reads_hex_in_order: '00'
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 0
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [1, 4, 2, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 31 34 32 34
+      digits_text: '4241'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 0
+    dest_offset: 0
+    remaining_capacity: 10
+    end_offset: 10
+    str_after_string_offset: 0
+    str_after_number_offset: 4
+    logical_format_text: '4241'
+    logical_number_span_half_open: [0, 4]
+    suppressed_character_stores: 0
+    ret: 4
+    nul_offset: 4
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [1, 2, 3, 4, 5]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 4
+    max_out_pointer_offset: 10
+  - call: 2
+    j: 1
+    format_profile: g2
+    format: '%s%4.4x'
+    macro_read:
+      expression: get_unaligned(ptr2 + 1)
+      source_pointer_type: const u16 *
+      typeof_pointed_to: const u16
+      input_span_half_open: [2, 4]
+      input_bytes_hex: 43 44
+      native_byte_order_given: little-endian
+      value_integer: 17475
+      value_hex: '4443'
+    argument_types:
+      prefix_c_array_type: char[2]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned short
+      numeric_passed_after_promotions: int
+      numeric_va_arg: unsigned int
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ' '
+    prefix_literal_reads_hex_in_order: 20 00
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 1
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [3, 4, 4, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 33 34 34 34
+      digits_text: '4443'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 4
+    dest_offset: 4
+    remaining_capacity: 6
+    end_offset: 10
+    str_after_string_offset: 5
+    str_after_number_offset: 9
+    logical_format_text: ' 4443'
+    logical_number_span_half_open: [5, 9]
+    suppressed_character_stores: 0
+    ret: 5
+    nul_offset: 9
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [6, 7, 8, 9, 10, 11]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 9
+    max_out_pointer_offset: 10
+  fallback_input_read_count: 0
+  fallback_steps: []
+  fallback_lx_decrement_executed: false
+  ascii_padding_count: 0
+  ascii_padding_steps: []
+  ascii_read_count: 0
+  ctype_read_count: 0
+  ascii_steps: []
+  exit: nil
+  first_failed_gate:
+    kind: none
+  final_lx: 9
+  helper_return: 9
+  helper_length_demand: 9
+  nul_index: 9
+  visible_string: 4241 4443
+  out_prefix_through_nul_hex: 34 32 34 31 20 34 34 34 33 00
+  out_untouched_suffix:
+    start: 10
+    exclusive_end: 131
+    byte_hex: 7e
+  out_untouched_at_or_above_B: true
+  max_out_logical_cursor_offset: 9
+  max_out_pointer_offset_including_end: 10
+  highest_out_physical_store_offset: 9
+  out_offsets_in_live_object: true
+  physical_write_count: 12
+  physical_writes:
+  - [1, 0, 7e, '34', false, number_digits]
+  - [2, 1, 7e, '32', false, number_digits]
+  - [3, 2, 7e, '34', false, number_digits]
+  - [4, 3, 7e, '31', false, number_digits]
+  - [5, 4, 7e, '00', false, snprintf_nul]
+  - [6, 4, '00', '20', true, string]
+  - [7, 5, 7e, '34', false, number_digits]
+  - [8, 6, 7e, '34', false, number_digits]
+  - [9, 7, 7e, '34', false, number_digits]
+  - [10, 8, 7e, '33', false, number_digits]
+  - [11, 9, 7e, '00', false, snprintf_nul]
+  - [12, 9, '00', '00', true, helper_nil_nul]
+  previously_written_offset_count: 2
+- id: A169_02
+  len_input: 8
+  len_effective: 8
+  rowsize_input: 16
+  rowsize_effective: 16
+  group_input: 4
+  group_initial_selection_valid: true
+  group_divides_len: true
+  group_effective: 4
+  ngroups: 2
+  ascii: false
+  ascii_column: 37
+  B: 18
+  real_out_capacity: 131
+  input_size: 8
+  input_hex: 41 42 43 44 45 46 47 48
+  GIVEN_min_input_base_alignment_bytes: 8
+  grouped_call_count: 2
+  grouped_calls:
+  - call: 1
+    j: 0
+    format_profile: g4
+    format: '%s%8.8x'
+    macro_read:
+      expression: get_unaligned(ptr4 + 0)
+      source_pointer_type: const u32 *
+      typeof_pointed_to: const u32
+      input_span_half_open: [0, 4]
+      input_bytes_hex: 41 42 43 44
+      native_byte_order_given: little-endian
+      value_integer: 1145258561
+      value_hex: '44434241'
+    argument_types:
+      prefix_c_array_type: char[1]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned int
+      numeric_passed_after_promotions: unsigned int
+      numeric_va_arg: unsigned int
+      numeric_fetch_under_given: COMPATIBLE_TYPE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ''
+    prefix_literal_reads_hex_in_order: '00'
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 0
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [1, 4, 2, 4, 3, 4, 4, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 31 34 32 34 33 34 34 34
+      digits_text: '44434241'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 0
+    dest_offset: 0
+    remaining_capacity: 18
+    end_offset: 18
+    str_after_string_offset: 0
+    str_after_number_offset: 8
+    logical_format_text: '44434241'
+    logical_number_span_half_open: [0, 8]
+    suppressed_character_stores: 0
+    ret: 8
+    nul_offset: 8
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 8
+    max_out_pointer_offset: 18
+  - call: 2
+    j: 1
+    format_profile: g4
+    format: '%s%8.8x'
+    macro_read:
+      expression: get_unaligned(ptr4 + 1)
+      source_pointer_type: const u32 *
+      typeof_pointed_to: const u32
+      input_span_half_open: [4, 8]
+      input_bytes_hex: 45 46 47 48
+      native_byte_order_given: little-endian
+      value_integer: 1212630597
+      value_hex: '48474645'
+    argument_types:
+      prefix_c_array_type: char[2]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned int
+      numeric_passed_after_promotions: unsigned int
+      numeric_va_arg: unsigned int
+      numeric_fetch_under_given: COMPATIBLE_TYPE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ' '
+    prefix_literal_reads_hex_in_order: 20 00
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 1
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [5, 4, 6, 4, 7, 4, 8, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 35 34 36 34 37 34 38 34
+      digits_text: '48474645'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 8
+    dest_offset: 8
+    remaining_capacity: 10
+    end_offset: 18
+    str_after_string_offset: 9
+    str_after_number_offset: 17
+    logical_format_text: ' 48474645'
+    logical_number_span_half_open: [9, 17]
+    suppressed_character_stores: 0
+    ret: 9
+    nul_offset: 17
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 17
+    max_out_pointer_offset: 18
+  fallback_input_read_count: 0
+  fallback_steps: []
+  fallback_lx_decrement_executed: false
+  ascii_padding_count: 0
+  ascii_padding_steps: []
+  ascii_read_count: 0
+  ctype_read_count: 0
+  ascii_steps: []
+  exit: nil
+  first_failed_gate:
+    kind: none
+  final_lx: 17
+  helper_return: 17
+  helper_length_demand: 17
+  nul_index: 17
+  visible_string: 44434241 48474645
+  out_prefix_through_nul_hex: 34 34 34 33 34 32 34 31 20 34 38 34 37 34 36 34 35 00
+  out_untouched_suffix:
+    start: 18
+    exclusive_end: 131
+    byte_hex: 7e
+  out_untouched_at_or_above_B: true
+  max_out_logical_cursor_offset: 17
+  max_out_pointer_offset_including_end: 18
+  highest_out_physical_store_offset: 17
+  out_offsets_in_live_object: true
+  physical_write_count: 20
+  physical_writes:
+  - [1, 0, 7e, '34', false, number_digits]
+  - [2, 1, 7e, '34', false, number_digits]
+  - [3, 2, 7e, '34', false, number_digits]
+  - [4, 3, 7e, '33', false, number_digits]
+  - [5, 4, 7e, '34', false, number_digits]
+  - [6, 5, 7e, '32', false, number_digits]
+  - [7, 6, 7e, '34', false, number_digits]
+  - [8, 7, 7e, '31', false, number_digits]
+  - [9, 8, 7e, '00', false, snprintf_nul]
+  - [10, 8, '00', '20', true, string]
+  - [11, 9, 7e, '34', false, number_digits]
+  - [12, 10, 7e, '38', false, number_digits]
+  - [13, 11, 7e, '34', false, number_digits]
+  - [14, 12, 7e, '37', false, number_digits]
+  - [15, 13, 7e, '34', false, number_digits]
+  - [16, 14, 7e, '36', false, number_digits]
+  - [17, 15, 7e, '34', false, number_digits]
+  - [18, 16, 7e, '35', false, number_digits]
+  - [19, 17, 7e, '00', false, snprintf_nul]
+  - [20, 17, '00', '00', true, helper_nil_nul]
+  previously_written_offset_count: 2
+- id: A169_03
+  len_input: 16
+  len_effective: 16
+  rowsize_input: 16
+  rowsize_effective: 16
+  group_input: 8
+  group_initial_selection_valid: true
+  group_divides_len: true
+  group_effective: 8
+  ngroups: 2
+  ascii: false
+  ascii_column: 35
+  B: 34
+  real_out_capacity: 131
+  input_size: 16
+  input_hex: 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d 4e 4f 50
+  GIVEN_min_input_base_alignment_bytes: 8
+  grouped_call_count: 2
+  grouped_calls:
+  - call: 1
+    j: 0
+    format_profile: g8
+    format: '%s%16.16llx'
+    macro_read:
+      expression: get_unaligned(ptr8 + 0)
+      source_pointer_type: const u64 *
+      typeof_pointed_to: const u64
+      input_span_half_open: [0, 8]
+      input_bytes_hex: 41 42 43 44 45 46 47 48
+      native_byte_order_given: little-endian
+      value_integer: 5208208757389214273
+      value_hex: '4847464544434241'
+    argument_types:
+      prefix_c_array_type: char[1]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned long long
+      numeric_passed_after_promotions: unsigned long long
+      numeric_va_arg: long long
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ''
+    prefix_literal_reads_hex_in_order: '00'
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 0
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [1, 4, 2, 4, 3, 4, 4, 4, 5, 4, 6, 4, 7, 4, 8, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 31 34 32 34 33 34 34 34 35 34 36 34 37 34 38 34
+      digits_text: '4847464544434241'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 0
+    dest_offset: 0
+    remaining_capacity: 34
+    end_offset: 34
+    str_after_string_offset: 0
+    str_after_number_offset: 16
+    logical_format_text: '4847464544434241'
+    logical_number_span_half_open: [0, 16]
+    suppressed_character_stores: 0
+    ret: 16
+    nul_offset: 16
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 16
+    max_out_pointer_offset: 34
+  - call: 2
+    j: 1
+    format_profile: g8
+    format: '%s%16.16llx'
+    macro_read:
+      expression: get_unaligned(ptr8 + 1)
+      source_pointer_type: const u64 *
+      typeof_pointed_to: const u64
+      input_span_half_open: [8, 16]
+      input_bytes_hex: 49 4a 4b 4c 4d 4e 4f 50
+      native_byte_order_given: little-endian
+      value_integer: 5786930140093827657
+      value_hex: 504f4e4d4c4b4a49
+    argument_types:
+      prefix_c_array_type: char[2]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned long long
+      numeric_passed_after_promotions: unsigned long long
+      numeric_va_arg: long long
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ' '
+    prefix_literal_reads_hex_in_order: 20 00
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 1
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [9, 4, 10, 4, 11, 4, 12, 4, 13, 4, 14, 4, 15, 4, 0, 5]
+      tmp_bytes_written_at_ascending_indices_hex: 39 34 61 34 62 34 63 34 64 34 65 34 66 34 30 35
+      digits_text: 504f4e4d4c4b4a49
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 16
+    dest_offset: 16
+    remaining_capacity: 18
+    end_offset: 34
+    str_after_string_offset: 17
+    str_after_number_offset: 33
+    logical_format_text: ' 504f4e4d4c4b4a49'
+    logical_number_span_half_open: [17, 33]
+    suppressed_character_stores: 0
+    ret: 17
+    nul_offset: 33
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 33
+    max_out_pointer_offset: 34
+  fallback_input_read_count: 0
+  fallback_steps: []
+  fallback_lx_decrement_executed: false
+  ascii_padding_count: 0
+  ascii_padding_steps: []
+  ascii_read_count: 0
+  ctype_read_count: 0
+  ascii_steps: []
+  exit: nil
+  first_failed_gate:
+    kind: none
+  final_lx: 33
+  helper_return: 33
+  helper_length_demand: 33
+  nul_index: 33
+  visible_string: 4847464544434241 504f4e4d4c4b4a49
+  out_prefix_through_nul_hex: 34 38 34 37 34 36 34 35 34 34 34 33 34 32 34 31 20 35 30 34 66 34 65 34 64 34 63 34 62 34 61 34 39 00
+  out_untouched_suffix:
+    start: 34
+    exclusive_end: 131
+    byte_hex: 7e
+  out_untouched_at_or_above_B: true
+  max_out_logical_cursor_offset: 33
+  max_out_pointer_offset_including_end: 34
+  highest_out_physical_store_offset: 33
+  out_offsets_in_live_object: true
+  physical_write_count: 36
+  physical_writes:
+  - [1, 0, 7e, '34', false, number_digits]
+  - [2, 1, 7e, '38', false, number_digits]
+  - [3, 2, 7e, '34', false, number_digits]
+  - [4, 3, 7e, '37', false, number_digits]
+  - [5, 4, 7e, '34', false, number_digits]
+  - [6, 5, 7e, '36', false, number_digits]
+  - [7, 6, 7e, '34', false, number_digits]
+  - [8, 7, 7e, '35', false, number_digits]
+  - [9, 8, 7e, '34', false, number_digits]
+  - [10, 9, 7e, '34', false, number_digits]
+  - [11, 10, 7e, '34', false, number_digits]
+  - [12, 11, 7e, '33', false, number_digits]
+  - [13, 12, 7e, '34', false, number_digits]
+  - [14, 13, 7e, '32', false, number_digits]
+  - [15, 14, 7e, '34', false, number_digits]
+  - [16, 15, 7e, '31', false, number_digits]
+  - [17, 16, 7e, '00', false, snprintf_nul]
+  - [18, 16, '00', '20', true, string]
+  - [19, 17, 7e, '35', false, number_digits]
+  - [20, 18, 7e, '30', false, number_digits]
+  - [21, 19, 7e, '34', false, number_digits]
+  - [22, 20, 7e, '66', false, number_digits]
+  - [23, 21, 7e, '34', false, number_digits]
+  - [24, 22, 7e, '65', false, number_digits]
+  - [25, 23, 7e, '34', false, number_digits]
+  - [26, 24, 7e, '64', false, number_digits]
+  - [27, 25, 7e, '34', false, number_digits]
+  - [28, 26, 7e, '63', false, number_digits]
+  - [29, 27, 7e, '34', false, number_digits]
+  - [30, 28, 7e, '62', false, number_digits]
+  - [31, 29, 7e, '34', false, number_digits]
+  - [32, 30, 7e, '61', false, number_digits]
+  - [33, 31, 7e, '34', false, number_digits]
+  - [34, 32, 7e, '39', false, number_digits]
+  - [35, 33, 7e, '00', false, snprintf_nul]
+  - [36, 33, '00', '00', true, helper_nil_nul]
+  previously_written_offset_count: 2
+- id: B169_01
+  len_input: 4
+  len_effective: 4
+  rowsize_input: 16
+  rowsize_effective: 16
+  group_input: 2
+  group_initial_selection_valid: true
+  group_divides_len: true
+  group_effective: 2
+  ngroups: 2
+  ascii: false
+  ascii_column: 41
+  B: 4
+  real_out_capacity: 131
+  input_size: 4
+  input_hex: 41 42 43 44
+  GIVEN_min_input_base_alignment_bytes: 8
+  grouped_call_count: 1
+  grouped_calls:
+  - call: 1
+    j: 0
+    format_profile: g2
+    format: '%s%4.4x'
+    macro_read:
+      expression: get_unaligned(ptr2 + 0)
+      source_pointer_type: const u16 *
+      typeof_pointed_to: const u16
+      input_span_half_open: [0, 2]
+      input_bytes_hex: 41 42
+      native_byte_order_given: little-endian
+      value_integer: 16961
+      value_hex: '4241'
+    argument_types:
+      prefix_c_array_type: char[1]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned short
+      numeric_passed_after_promotions: int
+      numeric_va_arg: unsigned int
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ''
+    prefix_literal_reads_hex_in_order: '00'
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 0
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [1, 4, 2, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 31 34 32 34
+      digits_text: '4241'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 0
+    dest_offset: 0
+    remaining_capacity: 4
+    end_offset: 4
+    str_after_string_offset: 0
+    str_after_number_offset: 4
+    logical_format_text: '4241'
+    logical_number_span_half_open: [0, 4]
+    suppressed_character_stores: 0
+    ret: 4
+    nul_offset: 3
+    nul_store_expression: end[-1]
+    physical_write_sequence_ids: [1, 2, 3, 4, 5]
+    gate_ret_ge_remaining: true
+    lx_advanced: false
+    lx_after: 0
+    max_out_pointer_offset: 4
+  fallback_input_read_count: 0
+  fallback_steps: []
+  fallback_lx_decrement_executed: false
+  ascii_padding_count: 0
+  ascii_padding_steps: []
+  ascii_read_count: 0
+  ctype_read_count: 0
+  ascii_steps: []
+  exit: overflow1
+  first_failed_gate:
+    kind: group_ret_ge_remaining
+    j: 0
+    lx: 0
+    ret: 4
+    remaining_capacity: 4
+  final_lx: 0
+  helper_return: 9
+  helper_length_demand: 9
+  nul_index: 3
+  visible_string: '424'
+  out_prefix_through_nul_hex: 34 32 34 00
+  out_untouched_suffix:
+    start: 4
+    exclusive_end: 131
+    byte_hex: 7e
+  out_untouched_at_or_above_B: true
+  max_out_logical_cursor_offset: 4
+  max_out_pointer_offset_including_end: 4
+  highest_out_physical_store_offset: 3
+  out_offsets_in_live_object: true
+  physical_write_count: 5
+  physical_writes:
+  - [1, 0, 7e, '34', false, number_digits]
+  - [2, 1, 7e, '32', false, number_digits]
+  - [3, 2, 7e, '34', false, number_digits]
+  - [4, 3, 7e, '31', false, number_digits]
+  - [5, 3, '31', '00', true, snprintf_nul]
+  previously_written_offset_count: 1
+- id: B169_02
+  len_input: 4
+  len_effective: 4
+  rowsize_input: 16
+  rowsize_effective: 16
+  group_input: 2
+  group_initial_selection_valid: true
+  group_divides_len: true
+  group_effective: 2
+  ngroups: 2
+  ascii: false
+  ascii_column: 41
+  B: 5
+  real_out_capacity: 131
+  input_size: 4
+  input_hex: 41 42 43 44
+  GIVEN_min_input_base_alignment_bytes: 8
+  grouped_call_count: 2
+  grouped_calls:
+  - call: 1
+    j: 0
+    format_profile: g2
+    format: '%s%4.4x'
+    macro_read:
+      expression: get_unaligned(ptr2 + 0)
+      source_pointer_type: const u16 *
+      typeof_pointed_to: const u16
+      input_span_half_open: [0, 2]
+      input_bytes_hex: 41 42
+      native_byte_order_given: little-endian
+      value_integer: 16961
+      value_hex: '4241'
+    argument_types:
+      prefix_c_array_type: char[1]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned short
+      numeric_passed_after_promotions: int
+      numeric_va_arg: unsigned int
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ''
+    prefix_literal_reads_hex_in_order: '00'
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 0
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [1, 4, 2, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 31 34 32 34
+      digits_text: '4241'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 0
+    dest_offset: 0
+    remaining_capacity: 5
+    end_offset: 5
+    str_after_string_offset: 0
+    str_after_number_offset: 4
+    logical_format_text: '4241'
+    logical_number_span_half_open: [0, 4]
+    suppressed_character_stores: 0
+    ret: 4
+    nul_offset: 4
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [1, 2, 3, 4, 5]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 4
+    max_out_pointer_offset: 5
+  - call: 2
+    j: 1
+    format_profile: g2
+    format: '%s%4.4x'
+    macro_read:
+      expression: get_unaligned(ptr2 + 1)
+      source_pointer_type: const u16 *
+      typeof_pointed_to: const u16
+      input_span_half_open: [2, 4]
+      input_bytes_hex: 43 44
+      native_byte_order_given: little-endian
+      value_integer: 17475
+      value_hex: '4443'
+    argument_types:
+      prefix_c_array_type: char[2]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned short
+      numeric_passed_after_promotions: int
+      numeric_va_arg: unsigned int
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ' '
+    prefix_literal_reads_hex_in_order: 20 00
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 1
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [3, 4, 4, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 33 34 34 34
+      digits_text: '4443'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 4
+    dest_offset: 4
+    remaining_capacity: 1
+    end_offset: 5
+    str_after_string_offset: 5
+    str_after_number_offset: 9
+    logical_format_text: ' 4443'
+    logical_number_span_half_open: [5, 9]
+    suppressed_character_stores: 4
+    ret: 5
+    nul_offset: 4
+    nul_store_expression: end[-1]
+    physical_write_sequence_ids: [6, 7]
+    gate_ret_ge_remaining: true
+    lx_advanced: false
+    lx_after: 4
+    max_out_pointer_offset: 9
+  fallback_input_read_count: 0
+  fallback_steps: []
+  fallback_lx_decrement_executed: false
+  ascii_padding_count: 0
+  ascii_padding_steps: []
+  ascii_read_count: 0
+  ctype_read_count: 0
+  ascii_steps: []
+  exit: overflow1
+  first_failed_gate:
+    kind: group_ret_ge_remaining
+    j: 1
+    lx: 4
+    ret: 5
+    remaining_capacity: 1
+  final_lx: 4
+  helper_return: 9
+  helper_length_demand: 9
+  nul_index: 4
+  visible_string: '4241'
+  out_prefix_through_nul_hex: 34 32 34 31 00
+  out_untouched_suffix:
+    start: 5
+    exclusive_end: 131
+    byte_hex: 7e
+  out_untouched_at_or_above_B: true
+  max_out_logical_cursor_offset: 9
+  max_out_pointer_offset_including_end: 9
+  highest_out_physical_store_offset: 4
+  out_offsets_in_live_object: true
+  physical_write_count: 7
+  physical_writes:
+  - [1, 0, 7e, '34', false, number_digits]
+  - [2, 1, 7e, '32', false, number_digits]
+  - [3, 2, 7e, '34', false, number_digits]
+  - [4, 3, 7e, '31', false, number_digits]
+  - [5, 4, 7e, '00', false, snprintf_nul]
+  - [6, 4, '00', '20', true, string]
+  - [7, 4, '20', '00', true, snprintf_nul]
+  previously_written_offset_count: 2
+- id: B169_03
+  len_input: 4
+  len_effective: 4
+  rowsize_input: 16
+  rowsize_effective: 16
+  group_input: 2
+  group_initial_selection_valid: true
+  group_divides_len: true
+  group_effective: 2
+  ngroups: 2
+  ascii: false
+  ascii_column: 41
+  B: 9
+  real_out_capacity: 131
+  input_size: 4
+  input_hex: 41 42 43 44
+  GIVEN_min_input_base_alignment_bytes: 8
+  grouped_call_count: 2
+  grouped_calls:
+  - call: 1
+    j: 0
+    format_profile: g2
+    format: '%s%4.4x'
+    macro_read:
+      expression: get_unaligned(ptr2 + 0)
+      source_pointer_type: const u16 *
+      typeof_pointed_to: const u16
+      input_span_half_open: [0, 2]
+      input_bytes_hex: 41 42
+      native_byte_order_given: little-endian
+      value_integer: 16961
+      value_hex: '4241'
+    argument_types:
+      prefix_c_array_type: char[1]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned short
+      numeric_passed_after_promotions: int
+      numeric_va_arg: unsigned int
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ''
+    prefix_literal_reads_hex_in_order: '00'
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 0
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [1, 4, 2, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 31 34 32 34
+      digits_text: '4241'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 0
+    dest_offset: 0
+    remaining_capacity: 9
+    end_offset: 9
+    str_after_string_offset: 0
+    str_after_number_offset: 4
+    logical_format_text: '4241'
+    logical_number_span_half_open: [0, 4]
+    suppressed_character_stores: 0
+    ret: 4
+    nul_offset: 4
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [1, 2, 3, 4, 5]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 4
+    max_out_pointer_offset: 9
+  - call: 2
+    j: 1
+    format_profile: g2
+    format: '%s%4.4x'
+    macro_read:
+      expression: get_unaligned(ptr2 + 1)
+      source_pointer_type: const u16 *
+      typeof_pointed_to: const u16
+      input_span_half_open: [2, 4]
+      input_bytes_hex: 43 44
+      native_byte_order_given: little-endian
+      value_integer: 17475
+      value_hex: '4443'
+    argument_types:
+      prefix_c_array_type: char[2]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned short
+      numeric_passed_after_promotions: int
+      numeric_va_arg: unsigned int
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ' '
+    prefix_literal_reads_hex_in_order: 20 00
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 1
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [3, 4, 4, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 33 34 34 34
+      digits_text: '4443'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 4
+    dest_offset: 4
+    remaining_capacity: 5
+    end_offset: 9
+    str_after_string_offset: 5
+    str_after_number_offset: 9
+    logical_format_text: ' 4443'
+    logical_number_span_half_open: [5, 9]
+    suppressed_character_stores: 0
+    ret: 5
+    nul_offset: 8
+    nul_store_expression: end[-1]
+    physical_write_sequence_ids: [6, 7, 8, 9, 10, 11]
+    gate_ret_ge_remaining: true
+    lx_advanced: false
+    lx_after: 4
+    max_out_pointer_offset: 9
+  fallback_input_read_count: 0
+  fallback_steps: []
+  fallback_lx_decrement_executed: false
+  ascii_padding_count: 0
+  ascii_padding_steps: []
+  ascii_read_count: 0
+  ctype_read_count: 0
+  ascii_steps: []
+  exit: overflow1
+  first_failed_gate:
+    kind: group_ret_ge_remaining
+    j: 1
+    lx: 4
+    ret: 5
+    remaining_capacity: 5
+  final_lx: 4
+  helper_return: 9
+  helper_length_demand: 9
+  nul_index: 8
+  visible_string: 4241 444
+  out_prefix_through_nul_hex: 34 32 34 31 20 34 34 34 00
+  out_untouched_suffix:
+    start: 9
+    exclusive_end: 131
+    byte_hex: 7e
+  out_untouched_at_or_above_B: true
+  max_out_logical_cursor_offset: 9
+  max_out_pointer_offset_including_end: 9
+  highest_out_physical_store_offset: 8
+  out_offsets_in_live_object: true
+  physical_write_count: 11
+  physical_writes:
+  - [1, 0, 7e, '34', false, number_digits]
+  - [2, 1, 7e, '32', false, number_digits]
+  - [3, 2, 7e, '34', false, number_digits]
+  - [4, 3, 7e, '31', false, number_digits]
+  - [5, 4, 7e, '00', false, snprintf_nul]
+  - [6, 4, '00', '20', true, string]
+  - [7, 5, 7e, '34', false, number_digits]
+  - [8, 6, 7e, '34', false, number_digits]
+  - [9, 7, 7e, '34', false, number_digits]
+  - [10, 8, 7e, '33', false, number_digits]
+  - [11, 8, '33', '00', true, snprintf_nul]
+  previously_written_offset_count: 2
+- id: C169_01
+  len_input: 16
+  len_effective: 16
+  rowsize_input: 16
+  rowsize_effective: 16
+  group_input: 8
+  group_initial_selection_valid: true
+  group_divides_len: true
+  group_effective: 8
+  ngroups: 2
+  ascii: true
+  ascii_column: 35
+  B: 34
+  real_out_capacity: 131
+  input_size: 16
+  input_hex: 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d 4e 4f 50
+  GIVEN_min_input_base_alignment_bytes: 8
+  grouped_call_count: 2
+  grouped_calls:
+  - call: 1
+    j: 0
+    format_profile: g8
+    format: '%s%16.16llx'
+    macro_read:
+      expression: get_unaligned(ptr8 + 0)
+      source_pointer_type: const u64 *
+      typeof_pointed_to: const u64
+      input_span_half_open: [0, 8]
+      input_bytes_hex: 41 42 43 44 45 46 47 48
+      native_byte_order_given: little-endian
+      value_integer: 5208208757389214273
+      value_hex: '4847464544434241'
+    argument_types:
+      prefix_c_array_type: char[1]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned long long
+      numeric_passed_after_promotions: unsigned long long
+      numeric_va_arg: long long
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ''
+    prefix_literal_reads_hex_in_order: '00'
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 0
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [1, 4, 2, 4, 3, 4, 4, 4, 5, 4, 6, 4, 7, 4, 8, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 31 34 32 34 33 34 34 34 35 34 36 34 37 34 38 34
+      digits_text: '4847464544434241'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 0
+    dest_offset: 0
+    remaining_capacity: 34
+    end_offset: 34
+    str_after_string_offset: 0
+    str_after_number_offset: 16
+    logical_format_text: '4847464544434241'
+    logical_number_span_half_open: [0, 16]
+    suppressed_character_stores: 0
+    ret: 16
+    nul_offset: 16
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 16
+    max_out_pointer_offset: 34
+  - call: 2
+    j: 1
+    format_profile: g8
+    format: '%s%16.16llx'
+    macro_read:
+      expression: get_unaligned(ptr8 + 1)
+      source_pointer_type: const u64 *
+      typeof_pointed_to: const u64
+      input_span_half_open: [8, 16]
+      input_bytes_hex: 49 4a 4b 4c 4d 4e 4f 50
+      native_byte_order_given: little-endian
+      value_integer: 5786930140093827657
+      value_hex: 504f4e4d4c4b4a49
+    argument_types:
+      prefix_c_array_type: char[2]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned long long
+      numeric_passed_after_promotions: unsigned long long
+      numeric_va_arg: long long
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ' '
+    prefix_literal_reads_hex_in_order: 20 00
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 1
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [9, 4, 10, 4, 11, 4, 12, 4, 13, 4, 14, 4, 15, 4, 0, 5]
+      tmp_bytes_written_at_ascending_indices_hex: 39 34 61 34 62 34 63 34 64 34 65 34 66 34 30 35
+      digits_text: 504f4e4d4c4b4a49
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 16
+    dest_offset: 16
+    remaining_capacity: 18
+    end_offset: 34
+    str_after_string_offset: 17
+    str_after_number_offset: 33
+    logical_format_text: ' 504f4e4d4c4b4a49'
+    logical_number_span_half_open: [17, 33]
+    suppressed_character_stores: 0
+    ret: 17
+    nul_offset: 33
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 33
+    max_out_pointer_offset: 34
+  fallback_input_read_count: 0
+  fallback_steps: []
+  fallback_lx_decrement_executed: false
+  ascii_padding_count: 0
+  ascii_padding_steps: []
+  ascii_read_count: 0
+  ctype_read_count: 0
+  ascii_steps: []
+  exit: overflow2
+  first_failed_gate:
+    kind: ascii_padding_gate
+    lx: 33
+    minimum_capacity: 35
+  final_lx: 34
+  helper_return: 51
+  helper_length_demand: 51
+  nul_index: 33
+  visible_string: 4847464544434241 504f4e4d4c4b4a49
+  out_prefix_through_nul_hex: 34 38 34 37 34 36 34 35 34 34 34 33 34 32 34 31 20 35 30 34 66 34 65 34 64 34 63 34 62 34 61 34 39 00
+  out_untouched_suffix:
+    start: 34
+    exclusive_end: 131
+    byte_hex: 7e
+  out_untouched_at_or_above_B: true
+  max_out_logical_cursor_offset: 34
+  max_out_pointer_offset_including_end: 34
+  highest_out_physical_store_offset: 33
+  out_offsets_in_live_object: true
+  physical_write_count: 36
+  physical_writes:
+  - [1, 0, 7e, '34', false, number_digits]
+  - [2, 1, 7e, '38', false, number_digits]
+  - [3, 2, 7e, '34', false, number_digits]
+  - [4, 3, 7e, '37', false, number_digits]
+  - [5, 4, 7e, '34', false, number_digits]
+  - [6, 5, 7e, '36', false, number_digits]
+  - [7, 6, 7e, '34', false, number_digits]
+  - [8, 7, 7e, '35', false, number_digits]
+  - [9, 8, 7e, '34', false, number_digits]
+  - [10, 9, 7e, '34', false, number_digits]
+  - [11, 10, 7e, '34', false, number_digits]
+  - [12, 11, 7e, '33', false, number_digits]
+  - [13, 12, 7e, '34', false, number_digits]
+  - [14, 13, 7e, '32', false, number_digits]
+  - [15, 14, 7e, '34', false, number_digits]
+  - [16, 15, 7e, '31', false, number_digits]
+  - [17, 16, 7e, '00', false, snprintf_nul]
+  - [18, 16, '00', '20', true, string]
+  - [19, 17, 7e, '35', false, number_digits]
+  - [20, 18, 7e, '30', false, number_digits]
+  - [21, 19, 7e, '34', false, number_digits]
+  - [22, 20, 7e, '66', false, number_digits]
+  - [23, 21, 7e, '34', false, number_digits]
+  - [24, 22, 7e, '65', false, number_digits]
+  - [25, 23, 7e, '34', false, number_digits]
+  - [26, 24, 7e, '64', false, number_digits]
+  - [27, 25, 7e, '34', false, number_digits]
+  - [28, 26, 7e, '63', false, number_digits]
+  - [29, 27, 7e, '34', false, number_digits]
+  - [30, 28, 7e, '62', false, number_digits]
+  - [31, 29, 7e, '34', false, number_digits]
+  - [32, 30, 7e, '61', false, number_digits]
+  - [33, 31, 7e, '34', false, number_digits]
+  - [34, 32, 7e, '39', false, number_digits]
+  - [35, 33, 7e, '00', false, snprintf_nul]
+  - [36, 33, '00', '00', true, helper_overflow2_nul]
+  previously_written_offset_count: 2
+- id: C169_02
+  len_input: 16
+  len_effective: 16
+  rowsize_input: 16
+  rowsize_effective: 16
+  group_input: 8
+  group_initial_selection_valid: true
+  group_divides_len: true
+  group_effective: 8
+  ngroups: 2
+  ascii: true
+  ascii_column: 35
+  B: 36
+  real_out_capacity: 131
+  input_size: 16
+  input_hex: 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d 4e 4f 50
+  GIVEN_min_input_base_alignment_bytes: 8
+  grouped_call_count: 2
+  grouped_calls:
+  - call: 1
+    j: 0
+    format_profile: g8
+    format: '%s%16.16llx'
+    macro_read:
+      expression: get_unaligned(ptr8 + 0)
+      source_pointer_type: const u64 *
+      typeof_pointed_to: const u64
+      input_span_half_open: [0, 8]
+      input_bytes_hex: 41 42 43 44 45 46 47 48
+      native_byte_order_given: little-endian
+      value_integer: 5208208757389214273
+      value_hex: '4847464544434241'
+    argument_types:
+      prefix_c_array_type: char[1]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned long long
+      numeric_passed_after_promotions: unsigned long long
+      numeric_va_arg: long long
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ''
+    prefix_literal_reads_hex_in_order: '00'
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 0
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [1, 4, 2, 4, 3, 4, 4, 4, 5, 4, 6, 4, 7, 4, 8, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 31 34 32 34 33 34 34 34 35 34 36 34 37 34 38 34
+      digits_text: '4847464544434241'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 0
+    dest_offset: 0
+    remaining_capacity: 36
+    end_offset: 36
+    str_after_string_offset: 0
+    str_after_number_offset: 16
+    logical_format_text: '4847464544434241'
+    logical_number_span_half_open: [0, 16]
+    suppressed_character_stores: 0
+    ret: 16
+    nul_offset: 16
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 16
+    max_out_pointer_offset: 36
+  - call: 2
+    j: 1
+    format_profile: g8
+    format: '%s%16.16llx'
+    macro_read:
+      expression: get_unaligned(ptr8 + 1)
+      source_pointer_type: const u64 *
+      typeof_pointed_to: const u64
+      input_span_half_open: [8, 16]
+      input_bytes_hex: 49 4a 4b 4c 4d 4e 4f 50
+      native_byte_order_given: little-endian
+      value_integer: 5786930140093827657
+      value_hex: 504f4e4d4c4b4a49
+    argument_types:
+      prefix_c_array_type: char[2]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned long long
+      numeric_passed_after_promotions: unsigned long long
+      numeric_va_arg: long long
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ' '
+    prefix_literal_reads_hex_in_order: 20 00
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 1
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [9, 4, 10, 4, 11, 4, 12, 4, 13, 4, 14, 4, 15, 4, 0, 5]
+      tmp_bytes_written_at_ascending_indices_hex: 39 34 61 34 62 34 63 34 64 34 65 34 66 34 30 35
+      digits_text: 504f4e4d4c4b4a49
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 16
+    dest_offset: 16
+    remaining_capacity: 20
+    end_offset: 36
+    str_after_string_offset: 17
+    str_after_number_offset: 33
+    logical_format_text: ' 504f4e4d4c4b4a49'
+    logical_number_span_half_open: [17, 33]
+    suppressed_character_stores: 0
+    ret: 17
+    nul_offset: 33
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 33
+    max_out_pointer_offset: 36
+  fallback_input_read_count: 0
+  fallback_steps: []
+  fallback_lx_decrement_executed: false
+  ascii_padding_count: 2
+  ascii_padding_steps:
+  - [33, 36]
+  - [34, 37]
+  ascii_read_count: 0
+  ctype_read_count: 0
+  ascii_steps: []
+  exit: overflow2
+  first_failed_gate:
+    kind: ascii_read_gate
+    j: 0
+    lx: 35
+    minimum_capacity: 37
+  final_lx: 36
+  helper_return: 51
+  helper_length_demand: 51
+  nul_index: 35
+  visible_string: '4847464544434241 504f4e4d4c4b4a49  '
+  out_prefix_through_nul_hex: 34 38 34 37 34 36 34 35 34 34 34 33 34 32 34 31 20 35 30 34 66 34 65 34 64 34 63 34 62 34 61 34 39 20 20 00
+  out_untouched_suffix:
+    start: 36
+    exclusive_end: 131
+    byte_hex: 7e
+  out_untouched_at_or_above_B: true
+  max_out_logical_cursor_offset: 36
+  max_out_pointer_offset_including_end: 36
+  highest_out_physical_store_offset: 35
+  out_offsets_in_live_object: true
+  physical_write_count: 38
+  physical_writes:
+  - [1, 0, 7e, '34', false, number_digits]
+  - [2, 1, 7e, '38', false, number_digits]
+  - [3, 2, 7e, '34', false, number_digits]
+  - [4, 3, 7e, '37', false, number_digits]
+  - [5, 4, 7e, '34', false, number_digits]
+  - [6, 5, 7e, '36', false, number_digits]
+  - [7, 6, 7e, '34', false, number_digits]
+  - [8, 7, 7e, '35', false, number_digits]
+  - [9, 8, 7e, '34', false, number_digits]
+  - [10, 9, 7e, '34', false, number_digits]
+  - [11, 10, 7e, '34', false, number_digits]
+  - [12, 11, 7e, '33', false, number_digits]
+  - [13, 12, 7e, '34', false, number_digits]
+  - [14, 13, 7e, '32', false, number_digits]
+  - [15, 14, 7e, '34', false, number_digits]
+  - [16, 15, 7e, '31', false, number_digits]
+  - [17, 16, 7e, '00', false, snprintf_nul]
+  - [18, 16, '00', '20', true, string]
+  - [19, 17, 7e, '35', false, number_digits]
+  - [20, 18, 7e, '30', false, number_digits]
+  - [21, 19, 7e, '34', false, number_digits]
+  - [22, 20, 7e, '66', false, number_digits]
+  - [23, 21, 7e, '34', false, number_digits]
+  - [24, 22, 7e, '65', false, number_digits]
+  - [25, 23, 7e, '34', false, number_digits]
+  - [26, 24, 7e, '64', false, number_digits]
+  - [27, 25, 7e, '34', false, number_digits]
+  - [28, 26, 7e, '63', false, number_digits]
+  - [29, 27, 7e, '34', false, number_digits]
+  - [30, 28, 7e, '62', false, number_digits]
+  - [31, 29, 7e, '34', false, number_digits]
+  - [32, 30, 7e, '61', false, number_digits]
+  - [33, 31, 7e, '34', false, number_digits]
+  - [34, 32, 7e, '39', false, number_digits]
+  - [35, 33, 7e, '00', false, snprintf_nul]
+  - [36, 33, '00', '20', true, ascii_padding]
+  - [37, 34, 7e, '20', false, ascii_padding]
+  - [38, 35, 7e, '00', false, helper_overflow2_nul]
+  previously_written_offset_count: 2
+- id: C169_03
+  len_input: 16
+  len_effective: 16
+  rowsize_input: 16
+  rowsize_effective: 16
+  group_input: 8
+  group_initial_selection_valid: true
+  group_divides_len: true
+  group_effective: 8
+  ngroups: 2
+  ascii: true
+  ascii_column: 35
+  B: 51
+  real_out_capacity: 131
+  input_size: 16
+  input_hex: 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d 4e 4f 50
+  GIVEN_min_input_base_alignment_bytes: 8
+  grouped_call_count: 2
+  grouped_calls:
+  - call: 1
+    j: 0
+    format_profile: g8
+    format: '%s%16.16llx'
+    macro_read:
+      expression: get_unaligned(ptr8 + 0)
+      source_pointer_type: const u64 *
+      typeof_pointed_to: const u64
+      input_span_half_open: [0, 8]
+      input_bytes_hex: 41 42 43 44 45 46 47 48
+      native_byte_order_given: little-endian
+      value_integer: 5208208757389214273
+      value_hex: '4847464544434241'
+    argument_types:
+      prefix_c_array_type: char[1]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned long long
+      numeric_passed_after_promotions: unsigned long long
+      numeric_va_arg: long long
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ''
+    prefix_literal_reads_hex_in_order: '00'
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 0
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [1, 4, 2, 4, 3, 4, 4, 4, 5, 4, 6, 4, 7, 4, 8, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 31 34 32 34 33 34 34 34 35 34 36 34 37 34 38 34
+      digits_text: '4847464544434241'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 0
+    dest_offset: 0
+    remaining_capacity: 51
+    end_offset: 51
+    str_after_string_offset: 0
+    str_after_number_offset: 16
+    logical_format_text: '4847464544434241'
+    logical_number_span_half_open: [0, 16]
+    suppressed_character_stores: 0
+    ret: 16
+    nul_offset: 16
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 16
+    max_out_pointer_offset: 51
+  - call: 2
+    j: 1
+    format_profile: g8
+    format: '%s%16.16llx'
+    macro_read:
+      expression: get_unaligned(ptr8 + 1)
+      source_pointer_type: const u64 *
+      typeof_pointed_to: const u64
+      input_span_half_open: [8, 16]
+      input_bytes_hex: 49 4a 4b 4c 4d 4e 4f 50
+      native_byte_order_given: little-endian
+      value_integer: 5786930140093827657
+      value_hex: 504f4e4d4c4b4a49
+    argument_types:
+      prefix_c_array_type: char[2]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned long long
+      numeric_passed_after_promotions: unsigned long long
+      numeric_va_arg: long long
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ' '
+    prefix_literal_reads_hex_in_order: 20 00
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 1
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [9, 4, 10, 4, 11, 4, 12, 4, 13, 4, 14, 4, 15, 4, 0, 5]
+      tmp_bytes_written_at_ascending_indices_hex: 39 34 61 34 62 34 63 34 64 34 65 34 66 34 30 35
+      digits_text: 504f4e4d4c4b4a49
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 16
+    dest_offset: 16
+    remaining_capacity: 35
+    end_offset: 51
+    str_after_string_offset: 17
+    str_after_number_offset: 33
+    logical_format_text: ' 504f4e4d4c4b4a49'
+    logical_number_span_half_open: [17, 33]
+    suppressed_character_stores: 0
+    ret: 17
+    nul_offset: 33
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 33
+    max_out_pointer_offset: 51
+  fallback_input_read_count: 0
+  fallback_steps: []
+  fallback_lx_decrement_executed: false
+  ascii_padding_count: 2
+  ascii_padding_steps:
+  - [33, 36]
+  - [34, 37]
+  ascii_read_count: 15
+  ctype_read_count: 15
+  ascii_steps:
+  - [0, '41', true, '41', '01', 35, 38]
+  - [1, '42', true, '41', '01', 36, 39]
+  - [2, '43', true, '41', '01', 37, 40]
+  - [3, '44', true, '41', '01', 38, 41]
+  - [4, '45', true, '41', '01', 39, 42]
+  - [5, '46', true, '41', '01', 40, 43]
+  - [6, '47', true, '01', '01', 41, 44]
+  - [7, '48', true, '01', '01', 42, 45]
+  - [8, '49', true, '01', '01', 43, 46]
+  - [9, 4a, true, '01', '01', 44, 47]
+  - [10, 4b, true, '01', '01', 45, 48]
+  - [11, 4c, true, '01', '01', 46, 49]
+  - [12, 4d, true, '01', '01', 47, 50]
+  - [13, 4e, true, '01', '01', 48, 51]
+  - [14, 4f, true, '01', '01', 49, 52]
+  exit: overflow2
+  first_failed_gate:
+    kind: ascii_read_gate
+    j: 15
+    lx: 50
+    minimum_capacity: 52
+  final_lx: 51
+  helper_return: 51
+  helper_length_demand: 51
+  nul_index: 50
+  visible_string: 4847464544434241 504f4e4d4c4b4a49  ABCDEFGHIJKLMNO
+  out_prefix_through_nul_hex: 34 38 34 37 34 36 34 35 34 34 34 33 34 32 34 31 20 35 30 34 66 34 65 34 64 34 63 34 62 34 61 34 39 20 20 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d
+    4e 4f 00
+  out_untouched_suffix:
+    start: 51
+    exclusive_end: 131
+    byte_hex: 7e
+  out_untouched_at_or_above_B: true
+  max_out_logical_cursor_offset: 51
+  max_out_pointer_offset_including_end: 51
+  highest_out_physical_store_offset: 50
+  out_offsets_in_live_object: true
+  physical_write_count: 53
+  physical_writes:
+  - [1, 0, 7e, '34', false, number_digits]
+  - [2, 1, 7e, '38', false, number_digits]
+  - [3, 2, 7e, '34', false, number_digits]
+  - [4, 3, 7e, '37', false, number_digits]
+  - [5, 4, 7e, '34', false, number_digits]
+  - [6, 5, 7e, '36', false, number_digits]
+  - [7, 6, 7e, '34', false, number_digits]
+  - [8, 7, 7e, '35', false, number_digits]
+  - [9, 8, 7e, '34', false, number_digits]
+  - [10, 9, 7e, '34', false, number_digits]
+  - [11, 10, 7e, '34', false, number_digits]
+  - [12, 11, 7e, '33', false, number_digits]
+  - [13, 12, 7e, '34', false, number_digits]
+  - [14, 13, 7e, '32', false, number_digits]
+  - [15, 14, 7e, '34', false, number_digits]
+  - [16, 15, 7e, '31', false, number_digits]
+  - [17, 16, 7e, '00', false, snprintf_nul]
+  - [18, 16, '00', '20', true, string]
+  - [19, 17, 7e, '35', false, number_digits]
+  - [20, 18, 7e, '30', false, number_digits]
+  - [21, 19, 7e, '34', false, number_digits]
+  - [22, 20, 7e, '66', false, number_digits]
+  - [23, 21, 7e, '34', false, number_digits]
+  - [24, 22, 7e, '65', false, number_digits]
+  - [25, 23, 7e, '34', false, number_digits]
+  - [26, 24, 7e, '64', false, number_digits]
+  - [27, 25, 7e, '34', false, number_digits]
+  - [28, 26, 7e, '63', false, number_digits]
+  - [29, 27, 7e, '34', false, number_digits]
+  - [30, 28, 7e, '62', false, number_digits]
+  - [31, 29, 7e, '34', false, number_digits]
+  - [32, 30, 7e, '61', false, number_digits]
+  - [33, 31, 7e, '34', false, number_digits]
+  - [34, 32, 7e, '39', false, number_digits]
+  - [35, 33, 7e, '00', false, snprintf_nul]
+  - [36, 33, '00', '20', true, ascii_padding]
+  - [37, 34, 7e, '20', false, ascii_padding]
+  - [38, 35, 7e, '41', false, ascii_character]
+  - [39, 36, 7e, '42', false, ascii_character]
+  - [40, 37, 7e, '43', false, ascii_character]
+  - [41, 38, 7e, '44', false, ascii_character]
+  - [42, 39, 7e, '45', false, ascii_character]
+  - [43, 40, 7e, '46', false, ascii_character]
+  - [44, 41, 7e, '47', false, ascii_character]
+  - [45, 42, 7e, '48', false, ascii_character]
+  - [46, 43, 7e, '49', false, ascii_character]
+  - [47, 44, 7e, 4a, false, ascii_character]
+  - [48, 45, 7e, 4b, false, ascii_character]
+  - [49, 46, 7e, 4c, false, ascii_character]
+  - [50, 47, 7e, 4d, false, ascii_character]
+  - [51, 48, 7e, 4e, false, ascii_character]
+  - [52, 49, 7e, 4f, false, ascii_character]
+  - [53, 50, 7e, '00', false, helper_overflow2_nul]
+  previously_written_offset_count: 2
+- id: C169_04
+  len_input: 16
+  len_effective: 16
+  rowsize_input: 16
+  rowsize_effective: 16
+  group_input: 8
+  group_initial_selection_valid: true
+  group_divides_len: true
+  group_effective: 8
+  ngroups: 2
+  ascii: true
+  ascii_column: 35
+  B: 52
+  real_out_capacity: 131
+  input_size: 16
+  input_hex: 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d 4e 4f 50
+  GIVEN_min_input_base_alignment_bytes: 8
+  grouped_call_count: 2
+  grouped_calls:
+  - call: 1
+    j: 0
+    format_profile: g8
+    format: '%s%16.16llx'
+    macro_read:
+      expression: get_unaligned(ptr8 + 0)
+      source_pointer_type: const u64 *
+      typeof_pointed_to: const u64
+      input_span_half_open: [0, 8]
+      input_bytes_hex: 41 42 43 44 45 46 47 48
+      native_byte_order_given: little-endian
+      value_integer: 5208208757389214273
+      value_hex: '4847464544434241'
+    argument_types:
+      prefix_c_array_type: char[1]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned long long
+      numeric_passed_after_promotions: unsigned long long
+      numeric_va_arg: long long
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ''
+    prefix_literal_reads_hex_in_order: '00'
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 0
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [1, 4, 2, 4, 3, 4, 4, 4, 5, 4, 6, 4, 7, 4, 8, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 31 34 32 34 33 34 34 34 35 34 36 34 37 34 38 34
+      digits_text: '4847464544434241'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 0
+    dest_offset: 0
+    remaining_capacity: 52
+    end_offset: 52
+    str_after_string_offset: 0
+    str_after_number_offset: 16
+    logical_format_text: '4847464544434241'
+    logical_number_span_half_open: [0, 16]
+    suppressed_character_stores: 0
+    ret: 16
+    nul_offset: 16
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 16
+    max_out_pointer_offset: 52
+  - call: 2
+    j: 1
+    format_profile: g8
+    format: '%s%16.16llx'
+    macro_read:
+      expression: get_unaligned(ptr8 + 1)
+      source_pointer_type: const u64 *
+      typeof_pointed_to: const u64
+      input_span_half_open: [8, 16]
+      input_bytes_hex: 49 4a 4b 4c 4d 4e 4f 50
+      native_byte_order_given: little-endian
+      value_integer: 5786930140093827657
+      value_hex: 504f4e4d4c4b4a49
+    argument_types:
+      prefix_c_array_type: char[2]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned long long
+      numeric_passed_after_promotions: unsigned long long
+      numeric_va_arg: long long
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ' '
+    prefix_literal_reads_hex_in_order: 20 00
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 1
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [9, 4, 10, 4, 11, 4, 12, 4, 13, 4, 14, 4, 15, 4, 0, 5]
+      tmp_bytes_written_at_ascending_indices_hex: 39 34 61 34 62 34 63 34 64 34 65 34 66 34 30 35
+      digits_text: 504f4e4d4c4b4a49
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 16
+    dest_offset: 16
+    remaining_capacity: 36
+    end_offset: 52
+    str_after_string_offset: 17
+    str_after_number_offset: 33
+    logical_format_text: ' 504f4e4d4c4b4a49'
+    logical_number_span_half_open: [17, 33]
+    suppressed_character_stores: 0
+    ret: 17
+    nul_offset: 33
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 33
+    max_out_pointer_offset: 52
+  fallback_input_read_count: 0
+  fallback_steps: []
+  fallback_lx_decrement_executed: false
+  ascii_padding_count: 2
+  ascii_padding_steps:
+  - [33, 36]
+  - [34, 37]
+  ascii_read_count: 16
+  ctype_read_count: 16
+  ascii_steps:
+  - [0, '41', true, '41', '01', 35, 38]
+  - [1, '42', true, '41', '01', 36, 39]
+  - [2, '43', true, '41', '01', 37, 40]
+  - [3, '44', true, '41', '01', 38, 41]
+  - [4, '45', true, '41', '01', 39, 42]
+  - [5, '46', true, '41', '01', 40, 43]
+  - [6, '47', true, '01', '01', 41, 44]
+  - [7, '48', true, '01', '01', 42, 45]
+  - [8, '49', true, '01', '01', 43, 46]
+  - [9, 4a, true, '01', '01', 44, 47]
+  - [10, 4b, true, '01', '01', 45, 48]
+  - [11, 4c, true, '01', '01', 46, 49]
+  - [12, 4d, true, '01', '01', 47, 50]
+  - [13, 4e, true, '01', '01', 48, 51]
+  - [14, 4f, true, '01', '01', 49, 52]
+  - [15, '50', true, '01', '01', 50, 53]
+  exit: nil
+  first_failed_gate:
+    kind: none
+  final_lx: 51
+  helper_return: 51
+  helper_length_demand: 51
+  nul_index: 51
+  visible_string: 4847464544434241 504f4e4d4c4b4a49  ABCDEFGHIJKLMNOP
+  out_prefix_through_nul_hex: 34 38 34 37 34 36 34 35 34 34 34 33 34 32 34 31 20 35 30 34 66 34 65 34 64 34 63 34 62 34 61 34 39 20 20 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d
+    4e 4f 50 00
+  out_untouched_suffix:
+    start: 52
+    exclusive_end: 131
+    byte_hex: 7e
+  out_untouched_at_or_above_B: true
+  max_out_logical_cursor_offset: 51
+  max_out_pointer_offset_including_end: 52
+  highest_out_physical_store_offset: 51
+  out_offsets_in_live_object: true
+  physical_write_count: 54
+  physical_writes:
+  - [1, 0, 7e, '34', false, number_digits]
+  - [2, 1, 7e, '38', false, number_digits]
+  - [3, 2, 7e, '34', false, number_digits]
+  - [4, 3, 7e, '37', false, number_digits]
+  - [5, 4, 7e, '34', false, number_digits]
+  - [6, 5, 7e, '36', false, number_digits]
+  - [7, 6, 7e, '34', false, number_digits]
+  - [8, 7, 7e, '35', false, number_digits]
+  - [9, 8, 7e, '34', false, number_digits]
+  - [10, 9, 7e, '34', false, number_digits]
+  - [11, 10, 7e, '34', false, number_digits]
+  - [12, 11, 7e, '33', false, number_digits]
+  - [13, 12, 7e, '34', false, number_digits]
+  - [14, 13, 7e, '32', false, number_digits]
+  - [15, 14, 7e, '34', false, number_digits]
+  - [16, 15, 7e, '31', false, number_digits]
+  - [17, 16, 7e, '00', false, snprintf_nul]
+  - [18, 16, '00', '20', true, string]
+  - [19, 17, 7e, '35', false, number_digits]
+  - [20, 18, 7e, '30', false, number_digits]
+  - [21, 19, 7e, '34', false, number_digits]
+  - [22, 20, 7e, '66', false, number_digits]
+  - [23, 21, 7e, '34', false, number_digits]
+  - [24, 22, 7e, '65', false, number_digits]
+  - [25, 23, 7e, '34', false, number_digits]
+  - [26, 24, 7e, '64', false, number_digits]
+  - [27, 25, 7e, '34', false, number_digits]
+  - [28, 26, 7e, '63', false, number_digits]
+  - [29, 27, 7e, '34', false, number_digits]
+  - [30, 28, 7e, '62', false, number_digits]
+  - [31, 29, 7e, '34', false, number_digits]
+  - [32, 30, 7e, '61', false, number_digits]
+  - [33, 31, 7e, '34', false, number_digits]
+  - [34, 32, 7e, '39', false, number_digits]
+  - [35, 33, 7e, '00', false, snprintf_nul]
+  - [36, 33, '00', '20', true, ascii_padding]
+  - [37, 34, 7e, '20', false, ascii_padding]
+  - [38, 35, 7e, '41', false, ascii_character]
+  - [39, 36, 7e, '42', false, ascii_character]
+  - [40, 37, 7e, '43', false, ascii_character]
+  - [41, 38, 7e, '44', false, ascii_character]
+  - [42, 39, 7e, '45', false, ascii_character]
+  - [43, 40, 7e, '46', false, ascii_character]
+  - [44, 41, 7e, '47', false, ascii_character]
+  - [45, 42, 7e, '48', false, ascii_character]
+  - [46, 43, 7e, '49', false, ascii_character]
+  - [47, 44, 7e, 4a, false, ascii_character]
+  - [48, 45, 7e, 4b, false, ascii_character]
+  - [49, 46, 7e, 4c, false, ascii_character]
+  - [50, 47, 7e, 4d, false, ascii_character]
+  - [51, 48, 7e, 4e, false, ascii_character]
+  - [52, 49, 7e, 4f, false, ascii_character]
+  - [53, 50, 7e, '50', false, ascii_character]
+  - [54, 51, 7e, '00', false, helper_nil_nul]
+  previously_written_offset_count: 2
+- id: D169_01
+  len_input: 32
+  len_effective: 32
+  rowsize_input: 32
+  rowsize_effective: 32
+  group_input: 8
+  group_initial_selection_valid: true
+  group_divides_len: true
+  group_effective: 8
+  ngroups: 4
+  ascii: true
+  ascii_column: 69
+  B: 102
+  real_out_capacity: 131
+  input_size: 32
+  input_hex: 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d 4e 4f 50 51 52 53 54 55 56 57 58 59 5a 5b 5c 5d 5e 5f 60
+  GIVEN_min_input_base_alignment_bytes: 8
+  grouped_call_count: 4
+  grouped_calls:
+  - call: 1
+    j: 0
+    format_profile: g8
+    format: '%s%16.16llx'
+    macro_read:
+      expression: get_unaligned(ptr8 + 0)
+      source_pointer_type: const u64 *
+      typeof_pointed_to: const u64
+      input_span_half_open: [0, 8]
+      input_bytes_hex: 41 42 43 44 45 46 47 48
+      native_byte_order_given: little-endian
+      value_integer: 5208208757389214273
+      value_hex: '4847464544434241'
+    argument_types:
+      prefix_c_array_type: char[1]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned long long
+      numeric_passed_after_promotions: unsigned long long
+      numeric_va_arg: long long
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ''
+    prefix_literal_reads_hex_in_order: '00'
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 0
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [1, 4, 2, 4, 3, 4, 4, 4, 5, 4, 6, 4, 7, 4, 8, 4]
+      tmp_bytes_written_at_ascending_indices_hex: 31 34 32 34 33 34 34 34 35 34 36 34 37 34 38 34
+      digits_text: '4847464544434241'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 0
+    dest_offset: 0
+    remaining_capacity: 102
+    end_offset: 102
+    str_after_string_offset: 0
+    str_after_number_offset: 16
+    logical_format_text: '4847464544434241'
+    logical_number_span_half_open: [0, 16]
+    suppressed_character_stores: 0
+    ret: 16
+    nul_offset: 16
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 16
+    max_out_pointer_offset: 102
+  - call: 2
+    j: 1
+    format_profile: g8
+    format: '%s%16.16llx'
+    macro_read:
+      expression: get_unaligned(ptr8 + 1)
+      source_pointer_type: const u64 *
+      typeof_pointed_to: const u64
+      input_span_half_open: [8, 16]
+      input_bytes_hex: 49 4a 4b 4c 4d 4e 4f 50
+      native_byte_order_given: little-endian
+      value_integer: 5786930140093827657
+      value_hex: 504f4e4d4c4b4a49
+    argument_types:
+      prefix_c_array_type: char[2]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned long long
+      numeric_passed_after_promotions: unsigned long long
+      numeric_va_arg: long long
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ' '
+    prefix_literal_reads_hex_in_order: 20 00
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 1
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [9, 4, 10, 4, 11, 4, 12, 4, 13, 4, 14, 4, 15, 4, 0, 5]
+      tmp_bytes_written_at_ascending_indices_hex: 39 34 61 34 62 34 63 34 64 34 65 34 66 34 30 35
+      digits_text: 504f4e4d4c4b4a49
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 16
+    dest_offset: 16
+    remaining_capacity: 86
+    end_offset: 102
+    str_after_string_offset: 17
+    str_after_number_offset: 33
+    logical_format_text: ' 504f4e4d4c4b4a49'
+    logical_number_span_half_open: [17, 33]
+    suppressed_character_stores: 0
+    ret: 17
+    nul_offset: 33
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 33
+    max_out_pointer_offset: 102
+  - call: 3
+    j: 2
+    format_profile: g8
+    format: '%s%16.16llx'
+    macro_read:
+      expression: get_unaligned(ptr8 + 2)
+      source_pointer_type: const u64 *
+      typeof_pointed_to: const u64
+      input_span_half_open: [16, 24]
+      input_bytes_hex: 51 52 53 54 55 56 57 58
+      native_byte_order_given: little-endian
+      value_integer: 6365651522798441041
+      value_hex: '5857565554535251'
+    argument_types:
+      prefix_c_array_type: char[2]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned long long
+      numeric_passed_after_promotions: unsigned long long
+      numeric_va_arg: long long
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ' '
+    prefix_literal_reads_hex_in_order: 20 00
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 1
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [1, 5, 2, 5, 3, 5, 4, 5, 5, 5, 6, 5, 7, 5, 8, 5]
+      tmp_bytes_written_at_ascending_indices_hex: 31 35 32 35 33 35 34 35 35 35 36 35 37 35 38 35
+      digits_text: '5857565554535251'
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 33
+    dest_offset: 33
+    remaining_capacity: 69
+    end_offset: 102
+    str_after_string_offset: 34
+    str_after_number_offset: 50
+    logical_format_text: ' 5857565554535251'
+    logical_number_span_half_open: [34, 50]
+    suppressed_character_stores: 0
+    ret: 17
+    nul_offset: 50
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 50
+    max_out_pointer_offset: 102
+  - call: 4
+    j: 3
+    format_profile: g8
+    format: '%s%16.16llx'
+    macro_read:
+      expression: get_unaligned(ptr8 + 3)
+      source_pointer_type: const u64 *
+      typeof_pointed_to: const u64
+      input_span_half_open: [24, 32]
+      input_bytes_hex: 59 5a 5b 5c 5d 5e 5f 60
+      native_byte_order_given: little-endian
+      value_integer: 6944372905503054425
+      value_hex: 605f5e5d5c5b5a59
+    argument_types:
+      prefix_c_array_type: char[2]
+      prefix_after_decay: char *
+      prefix_va_arg: char *
+      numeric_source_base_type: unsigned long long
+      numeric_passed_after_promotions: unsigned long long
+      numeric_va_arg: long long
+      numeric_fetch_under_given: CORRESPONDING_SIGNED_UNSIGNED_VALUE
+      value_representable_in_passed_and_fetched_types: true
+    prefix_text: ' '
+    prefix_literal_reads_hex_in_order: 20 00
+    prefix_address_gate_under_given:
+      check_pointer_msg: 'NULL'
+      check_pointer_return: 0
+    widen_string_under_given:
+      length: 1
+      width: -1
+      returns_same_cursor: true
+    numeric_workspace:
+      capacity_given: 24
+      in_order_low_nibble_indices: [9, 5, 10, 5, 11, 5, 12, 5, 13, 5, 14, 5, 15, 5, 0, 6]
+      tmp_bytes_written_at_ascending_indices_hex: 39 35 61 35 62 35 63 35 64 35 65 35 66 35 30 36
+      digits_text: 605f5e5d5c5b5a59
+      leading_spaces: 0
+      sign_bytes: 0
+      alternative_prefix_bytes: 0
+      zero_pad_bytes: 0
+      trailing_spaces: 0
+    lx_before: 50
+    dest_offset: 50
+    remaining_capacity: 52
+    end_offset: 102
+    str_after_string_offset: 51
+    str_after_number_offset: 67
+    logical_format_text: ' 605f5e5d5c5b5a59'
+    logical_number_span_half_open: [51, 67]
+    suppressed_character_stores: 0
+    ret: 17
+    nul_offset: 67
+    nul_store_expression: '*str'
+    physical_write_sequence_ids: [54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]
+    gate_ret_ge_remaining: false
+    lx_advanced: true
+    lx_after: 67
+    max_out_pointer_offset: 102
+  fallback_input_read_count: 0
+  fallback_steps: []
+  fallback_lx_decrement_executed: false
+  ascii_padding_count: 2
+  ascii_padding_steps:
+  - [67, 72]
+  - [68, 73]
+  ascii_read_count: 32
+  ctype_read_count: 32
+  ascii_steps:
+  - [0, '41', true, '41', '01', 69, 74]
+  - [1, '42', true, '41', '01', 70, 75]
+  - [2, '43', true, '41', '01', 71, 76]
+  - [3, '44', true, '41', '01', 72, 77]
+  - [4, '45', true, '41', '01', 73, 78]
+  - [5, '46', true, '41', '01', 74, 79]
+  - [6, '47', true, '01', '01', 75, 80]
+  - [7, '48', true, '01', '01', 76, 81]
+  - [8, '49', true, '01', '01', 77, 82]
+  - [9, 4a, true, '01', '01', 78, 83]
+  - [10, 4b, true, '01', '01', 79, 84]
+  - [11, 4c, true, '01', '01', 80, 85]
+  - [12, 4d, true, '01', '01', 81, 86]
+  - [13, 4e, true, '01', '01', 82, 87]
+  - [14, 4f, true, '01', '01', 83, 88]
+  - [15, '50', true, '01', '01', 84, 89]
+  - [16, '51', true, '01', '01', 85, 90]
+  - [17, '52', true, '01', '01', 86, 91]
+  - [18, '53', true, '01', '01', 87, 92]
+  - [19, '54', true, '01', '01', 88, 93]
+  - [20, '55', true, '01', '01', 89, 94]
+  - [21, '56', true, '01', '01', 90, 95]
+  - [22, '57', true, '01', '01', 91, 96]
+  - [23, '58', true, '01', '01', 92, 97]
+  - [24, '59', true, '01', '01', 93, 98]
+  - [25, 5a, true, '01', '01', 94, 99]
+  - [26, 5b, true, '10', '10', 95, 100]
+  - [27, 5c, true, '10', '10', 96, 101]
+  - [28, 5d, true, '10', '10', 97, 102]
+  - [29, 5e, true, '10', '10', 98, 103]
+  - [30, 5f, true, '10', '10', 99, 104]
+  - [31, '60', true, '10', '10', 100, 105]
+  exit: nil
+  first_failed_gate:
+    kind: none
+  final_lx: 101
+  helper_return: 101
+  helper_length_demand: 101
+  nul_index: 101
+  visible_string: 4847464544434241 504f4e4d4c4b4a49 5857565554535251 605f5e5d5c5b5a59  ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`
+  out_prefix_through_nul_hex: 34 38 34 37 34 36 34 35 34 34 34 33 34 32 34 31 20 35 30 34 66 34 65 34 64 34 63 34 62 34 61 34 39 20 35 38 35 37 35 36 35 35 35 34 35 33 35 32
+    35 31 20 36 30 35 66 35 65 35 64 35 63 35 62 35 61 35 39 20 20 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d 4e 4f 50 51 52 53 54 55 56 57 58 59 5a 5b 5c 5d 5e 5f 60 00
+  out_untouched_suffix:
+    start: 102
+    exclusive_end: 131
+    byte_hex: 7e
+  out_untouched_at_or_above_B: true
+  max_out_logical_cursor_offset: 101
+  max_out_pointer_offset_including_end: 102
+  highest_out_physical_store_offset: 101
+  out_offsets_in_live_object: true
+  physical_write_count: 106
+  physical_writes:
+  - [1, 0, 7e, '34', false, number_digits]
+  - [2, 1, 7e, '38', false, number_digits]
+  - [3, 2, 7e, '34', false, number_digits]
+  - [4, 3, 7e, '37', false, number_digits]
+  - [5, 4, 7e, '34', false, number_digits]
+  - [6, 5, 7e, '36', false, number_digits]
+  - [7, 6, 7e, '34', false, number_digits]
+  - [8, 7, 7e, '35', false, number_digits]
+  - [9, 8, 7e, '34', false, number_digits]
+  - [10, 9, 7e, '34', false, number_digits]
+  - [11, 10, 7e, '34', false, number_digits]
+  - [12, 11, 7e, '33', false, number_digits]
+  - [13, 12, 7e, '34', false, number_digits]
+  - [14, 13, 7e, '32', false, number_digits]
+  - [15, 14, 7e, '34', false, number_digits]
+  - [16, 15, 7e, '31', false, number_digits]
+  - [17, 16, 7e, '00', false, snprintf_nul]
+  - [18, 16, '00', '20', true, string]
+  - [19, 17, 7e, '35', false, number_digits]
+  - [20, 18, 7e, '30', false, number_digits]
+  - [21, 19, 7e, '34', false, number_digits]
+  - [22, 20, 7e, '66', false, number_digits]
+  - [23, 21, 7e, '34', false, number_digits]
+  - [24, 22, 7e, '65', false, number_digits]
+  - [25, 23, 7e, '34', false, number_digits]
+  - [26, 24, 7e, '64', false, number_digits]
+  - [27, 25, 7e, '34', false, number_digits]
+  - [28, 26, 7e, '63', false, number_digits]
+  - [29, 27, 7e, '34', false, number_digits]
+  - [30, 28, 7e, '62', false, number_digits]
+  - [31, 29, 7e, '34', false, number_digits]
+  - [32, 30, 7e, '61', false, number_digits]
+  - [33, 31, 7e, '34', false, number_digits]
+  - [34, 32, 7e, '39', false, number_digits]
+  - [35, 33, 7e, '00', false, snprintf_nul]
+  - [36, 33, '00', '20', true, string]
+  - [37, 34, 7e, '35', false, number_digits]
+  - [38, 35, 7e, '38', false, number_digits]
+  - [39, 36, 7e, '35', false, number_digits]
+  - [40, 37, 7e, '37', false, number_digits]
+  - [41, 38, 7e, '35', false, number_digits]
+  - [42, 39, 7e, '36', false, number_digits]
+  - [43, 40, 7e, '35', false, number_digits]
+  - [44, 41, 7e, '35', false, number_digits]
+  - [45, 42, 7e, '35', false, number_digits]
+  - [46, 43, 7e, '34', false, number_digits]
+  - [47, 44, 7e, '35', false, number_digits]
+  - [48, 45, 7e, '33', false, number_digits]
+  - [49, 46, 7e, '35', false, number_digits]
+  - [50, 47, 7e, '32', false, number_digits]
+  - [51, 48, 7e, '35', false, number_digits]
+  - [52, 49, 7e, '31', false, number_digits]
+  - [53, 50, 7e, '00', false, snprintf_nul]
+  - [54, 50, '00', '20', true, string]
+  - [55, 51, 7e, '36', false, number_digits]
+  - [56, 52, 7e, '30', false, number_digits]
+  - [57, 53, 7e, '35', false, number_digits]
+  - [58, 54, 7e, '66', false, number_digits]
+  - [59, 55, 7e, '35', false, number_digits]
+  - [60, 56, 7e, '65', false, number_digits]
+  - [61, 57, 7e, '35', false, number_digits]
+  - [62, 58, 7e, '64', false, number_digits]
+  - [63, 59, 7e, '35', false, number_digits]
+  - [64, 60, 7e, '63', false, number_digits]
+  - [65, 61, 7e, '35', false, number_digits]
+  - [66, 62, 7e, '62', false, number_digits]
+  - [67, 63, 7e, '35', false, number_digits]
+  - [68, 64, 7e, '61', false, number_digits]
+  - [69, 65, 7e, '35', false, number_digits]
+  - [70, 66, 7e, '39', false, number_digits]
+  - [71, 67, 7e, '00', false, snprintf_nul]
+  - [72, 67, '00', '20', true, ascii_padding]
+  - [73, 68, 7e, '20', false, ascii_padding]
+  - [74, 69, 7e, '41', false, ascii_character]
+  - [75, 70, 7e, '42', false, ascii_character]
+  - [76, 71, 7e, '43', false, ascii_character]
+  - [77, 72, 7e, '44', false, ascii_character]
+  - [78, 73, 7e, '45', false, ascii_character]
+  - [79, 74, 7e, '46', false, ascii_character]
+  - [80, 75, 7e, '47', false, ascii_character]
+  - [81, 76, 7e, '48', false, ascii_character]
+  - [82, 77, 7e, '49', false, ascii_character]
+  - [83, 78, 7e, 4a, false, ascii_character]
+  - [84, 79, 7e, 4b, false, ascii_character]
+  - [85, 80, 7e, 4c, false, ascii_character]
+  - [86, 81, 7e, 4d, false, ascii_character]
+  - [87, 82, 7e, 4e, false, ascii_character]
+  - [88, 83, 7e, 4f, false, ascii_character]
+  - [89, 84, 7e, '50', false, ascii_character]
+  - [90, 85, 7e, '51', false, ascii_character]
+  - [91, 86, 7e, '52', false, ascii_character]
+  - [92, 87, 7e, '53', false, ascii_character]
+  - [93, 88, 7e, '54', false, ascii_character]
+  - [94, 89, 7e, '55', false, ascii_character]
+  - [95, 90, 7e, '56', false, ascii_character]
+  - [96, 91, 7e, '57', false, ascii_character]
+  - [97, 92, 7e, '58', false, ascii_character]
+  - [98, 93, 7e, '59', false, ascii_character]
+  - [99, 94, 7e, 5a, false, ascii_character]
+  - [100, 95, 7e, 5b, false, ascii_character]
+  - [101, 96, 7e, 5c, false, ascii_character]
+  - [102, 97, 7e, 5d, false, ascii_character]
+  - [103, 98, 7e, 5e, false, ascii_character]
+  - [104, 99, 7e, 5f, false, ascii_character]
+  - [105, 100, 7e, '60', false, ascii_character]
+  - [106, 101, 7e, '00', false, helper_nil_nul]
+  previously_written_offset_count: 4
+- id: D169_02
+  len_input: 6
+  len_effective: 6
+  rowsize_input: 16
+  rowsize_effective: 16
+  group_input: 4
+  group_initial_selection_valid: true
+  group_divides_len: false
+  group_effective: 1
+  ngroups: 6
+  ascii: false
+  ascii_column: 49
+  B: 18
+  real_out_capacity: 131
+  input_size: 6
+  input_hex: 41 42 43 44 45 46
+  GIVEN_min_input_base_alignment_bytes: 8
+  grouped_call_count: 0
+  grouped_calls: []
+  fallback_input_read_count: 6
+  fallback_steps:
+  - [0, '41', 4, 1, 1, 3]
+  - [1, '42', 4, 2, 4, 6]
+  - [2, '43', 4, 3, 7, 9]
+  - [3, '44', 4, 4, 10, 12]
+  - [4, '45', 4, 5, 13, 15]
+  - [5, '46', 4, 6, 16, 17]
+  fallback_lx_decrement_executed: false
+  ascii_padding_count: 0
+  ascii_padding_steps: []
+  ascii_read_count: 0
+  ctype_read_count: 0
+  ascii_steps: []
+  exit: overflow2
+  first_failed_gate:
+    kind: scalar_space_gate
+    j: 5
+    lx: 17
+    minimum_capacity: 19
+  final_lx: 18
+  helper_return: 17
+  helper_length_demand: 17
+  nul_index: 17
+  visible_string: 41 42 43 44 45 46
+  out_prefix_through_nul_hex: 34 31 20 34 32 20 34 33 20 34 34 20 34 35 20 34 36 00
+  out_untouched_suffix:
+    start: 18
+    exclusive_end: 131
+    byte_hex: 7e
+  out_untouched_at_or_above_B: true
+  max_out_logical_cursor_offset: 18
+  max_out_pointer_offset_including_end: 18
+  highest_out_physical_store_offset: 17
+  out_offsets_in_live_object: true
+  physical_write_count: 18
+  physical_writes:
+  - [1, 0, 7e, '34', false, scalar_hi]
+  - [2, 1, 7e, '31', false, scalar_lo]
+  - [3, 2, 7e, '20', false, scalar_space]
+  - [4, 3, 7e, '34', false, scalar_hi]
+  - [5, 4, 7e, '32', false, scalar_lo]
+  - [6, 5, 7e, '20', false, scalar_space]
+  - [7, 6, 7e, '34', false, scalar_hi]
+  - [8, 7, 7e, '33', false, scalar_lo]
+  - [9, 8, 7e, '20', false, scalar_space]
+  - [10, 9, 7e, '34', false, scalar_hi]
+  - [11, 10, 7e, '34', false, scalar_lo]
+  - [12, 11, 7e, '20', false, scalar_space]
+  - [13, 12, 7e, '34', false, scalar_hi]
+  - [14, 13, 7e, '35', false, scalar_lo]
+  - [15, 14, 7e, '20', false, scalar_space]
+  - [16, 15, 7e, '34', false, scalar_hi]
+  - [17, 16, 7e, '36', false, scalar_lo]
+  - [18, 17, 7e, '00', false, helper_overflow2_nul]
+  previously_written_offset_count: 0
+summary:
+  cases: 12
+  snprintf: 23
+  get_unaligned: 23
+  out_store_events: 396
+  out_stores_over_previously_written_offset: 23
+  ascii_padding_stores: 8
+  ascii_input_reads: 63
+  ctype_table_reads: 63
+  fallback_input_reads: 6
+  out_nul_events: 32
+  exit_counts:
+    nil: 5
+    overflow1: 3
+    overflow2: 4
+graph:
+  scope: 共享定义及十二个给定案例实际相关路径，循环节点可复用
+  nodes:
+  - id: lib.digit.entry
+    label: hex_dump_to_buffer
+    kind: function
+  - id: lib.digit.normalize
+    label: rowsize / len / groupsize
+    kind: control
+  - id: lib.digit.group_ok
+    label: is_power_of_2
+    kind: function
+  - id: lib.digit.select
+    label: grouped 2 / 4 / 8 or scalar 1
+    kind: control
+  - id: lib.digit.group_span
+    label: Given group span and ptrN + j
+    kind: data
+  - id: lib.digit.get_unaligned
+    label: get_unaligned
+    kind: macro
+  - id: lib.digit.packed_member
+    label: __get_unaligned_t
+    kind: macro
+  - id: lib.digit.group_call
+    label: Grouped formatter callsite
+    kind: control
+  - id: lib.digit.group_gate
+    label: ret >= B - lx
+    kind: control
+  - id: lib.digit.group_advance
+    label: lx += ret
+    kind: control
+  - id: lib.digit.scalar_gates
+    label: Bounded high / low / space gates
+    kind: control
+  - id: lib.digit.scalar_digits
+    label: hex_asc_hi / hex_asc_lo
+    kind: macro
+  - id: lib.digit.after_hex
+    label: ascii flag
+    kind: control
+  - id: lib.digit.pad_gate
+    label: ASCII padding gate
+    kind: control
+  - id: lib.digit.ascii_gate
+    label: ASCII character gate before input read
+    kind: control
+  - id: lib.digit.ascii_value
+    label: Given input character
+    kind: data
+  - id: lib.digit.isascii
+    label: isascii
+    kind: macro
+  - id: lib.digit.isprint
+    label: isprint
+    kind: macro
+  - id: lib.digit.ismask
+    label: __ismask and _ctype class lookup
+    kind: macro
+  - id: lib.digit.out
+    label: OUT[131] initial 7e and ordered byte events
+    kind: data
+  - id: lib.digit.nil
+    label: 'nil: NUL then return lx'
+    kind: control
+  - id: lib.digit.overflow2
+    label: 'overflow2: NUL, then lx++'
+    kind: control
+  - id: lib.digit.overflow1
+    label: 'overflow1: full length demand'
+    kind: control
+  - id: lib.digit.return
+    label: Helper return
+    kind: result
+  - id: lib.printf.snprintf
+    label: snprintf and va_list setup
+    kind: function
+  - id: lib.printf.vsnprintf
+    label: 'vsnprintf: start and permission end'
+    kind: function
+  - id: lib.printf.format_decode
+    label: format_decode, per token
+    kind: function
+  - id: lib.printf.skip_atoi
+    label: 'skip_atoi: width and precision'
+    kind: function
+  - id: lib.printf.isdigit
+    label: isdigit
+    kind: function
+  - id: lib.printf.tolower
+    label: _tolower
+    kind: function
+  - id: lib.printf.dispatch
+    label: '%s then %x or %llx'
+    kind: control
+  - id: lib.printf.string
+    label: string
+    kind: function
+  - id: lib.printf.check_pointer
+    label: check_pointer
+    kind: function
+  - id: lib.printf.check_pointer_msg
+    label: check_pointer_msg
+    kind: function
+  - id: lib.printf.literal_pass
+    label: Given literal passes address screen
+    kind: condition
+  - id: lib.printf.string_nocheck
+    label: string_nocheck
+    kind: function
+  - id: lib.printf.widen_string
+    label: widen_string returns early
+    kind: function
+  - id: lib.printf.numeric_fetch
+    label: actual variadic consumption
+    kind: macro
+  - id: lib.printf.number
+    label: 'number: lowercase hex, backwards workspace'
+    kind: function
+  - id: lib.printf.formatted_end
+    label: vsnprintf ending NUL and logical ret
+    kind: control
+  - id: lib.printf.bindings
+    label: Given type, object and macro bindings
+    kind: condition
+  edges:
+  - from: lib.digit.entry
+    to: lib.digit.normalize
+    kind: LOCAL_CONTROL
+    label: start
+  - from: lib.digit.normalize
+    to: lib.digit.group_ok
+    kind: DIRECT_CALL
+    label: validate groupsize
+  - from: lib.digit.group_ok
+    to: lib.digit.normalize
+    kind: RETURN_DATA
+    label: power of two boolean
+  - from: lib.digit.normalize
+    to: lib.digit.select
+    kind: LOCAL_CONTROL
+    label: set group and ASCII column
+  - from: lib.digit.select
+    to: lib.digit.group_span
+    kind: LOCAL_CONTROL
+    label: group is 2, 4 or 8
+  - from: lib.digit.group_span
+    to: lib.digit.get_unaligned
+    kind: EXPRESSION_DATA
+    label: sizeof(*ptrN) scale
+  - from: lib.digit.get_unaligned
+    to: lib.digit.packed_member
+    kind: MACRO_EXPANSION
+    label: typeof(*(ptr)), packed member
+  - from: lib.digit.packed_member
+    to: lib.digit.group_call
+    kind: EXPRESSION_DATA
+    label: native integer
+  - from: lib.digit.group_call
+    to: lib.printf.snprintf
+    kind: DIRECT_CALL
+    label: format and two variadic arguments
+  - from: lib.printf.snprintf
+    to: lib.printf.vsnprintf
+    kind: DIRECT_CALL
+    label: forward va_list
+  - from: lib.printf.vsnprintf
+    to: lib.printf.format_decode
+    kind: DIRECT_CALL
+    label: decode the next token
+  - from: lib.printf.format_decode
+    to: lib.printf.skip_atoi
+    kind: DIRECT_CALL
+    label: numeric field width and precision
+  - from: lib.printf.skip_atoi
+    to: lib.printf.format_decode
+    kind: RETURN_DATA
+    label: parsed small integer
+  - from: lib.printf.format_decode
+    to: lib.printf.isdigit
+    kind: DIRECT_CALL
+    label: test format characters
+  - from: lib.printf.skip_atoi
+    to: lib.printf.isdigit
+    kind: DIRECT_CALL
+    label: continue decimal parsing
+  - from: lib.printf.format_decode
+    to: lib.printf.tolower
+    kind: DIRECT_CALL
+    label: qualifier recognition
+  - from: lib.printf.format_decode
+    to: lib.printf.dispatch
+    kind: RETURN_DATA
+    label: consumed format bytes
+  - from: lib.printf.format_decode
+    to: lib.printf.dispatch
+    kind: EXPRESSION_DATA
+    label: decoded fields via spec out-parameter
+  - from: lib.printf.dispatch
+    to: lib.printf.string
+    kind: DIRECT_CALL
+    label: first conversion
+  - from: lib.printf.string
+    to: lib.printf.check_pointer
+    kind: DIRECT_CALL
+    label: address gate with buf out-parameter
+  - from: lib.printf.check_pointer
+    to: lib.printf.check_pointer_msg
+    kind: DIRECT_CALL
+    label: query literal admission
+  - from: lib.printf.literal_pass
+    to: lib.printf.check_pointer_msg
+    kind: CONDITIONAL_BINDING
+    label: selected normal addresses
+  - from: lib.printf.check_pointer_msg
+    to: lib.printf.check_pointer
+    kind: RETURN_DATA
+    label: NULL in fixed rows
+  - from: lib.printf.check_pointer
+    to: lib.printf.string
+    kind: RETURN_DATA
+    label: integer zero
+  - from: lib.printf.string
+    to: lib.printf.string_nocheck
+    kind: DIRECT_CALL
+    label: admitted string
+  - from: lib.printf.string_nocheck
+    to: lib.digit.out
+    kind: DATA_WRITE
+    label: separator when admitted by end
+  - from: lib.printf.string_nocheck
+    to: lib.printf.widen_string
+    kind: DIRECT_CALL
+    label: width is -1
+  - from: lib.printf.widen_string
+    to: lib.printf.string_nocheck
+    kind: RETURN_DATA
+    label: same cursor
+  - from: lib.printf.string_nocheck
+    to: lib.printf.string
+    kind: RETURN_DATA
+    label: cursor after separator scan
+  - from: lib.printf.string
+    to: lib.printf.vsnprintf
+    kind: RETURN_DATA
+    label: cursor to next token
+  - from: lib.printf.dispatch
+    to: lib.printf.numeric_fetch
+    kind: MACRO_EXPANSION
+    label: va_arg selected by decoded type
+  - from: lib.printf.numeric_fetch
+    to: lib.printf.number
+    kind: EXPRESSION_DATA
+    label: convert to unsigned long long num
+  - from: lib.printf.dispatch
+    to: lib.printf.number
+    kind: DIRECT_CALL
+    label: second conversion
+  - from: lib.printf.number
+    to: lib.digit.out
+    kind: DATA_WRITE
+    label: digits while cursor < end
+  - from: lib.printf.number
+    to: lib.printf.vsnprintf
+    kind: RETURN_DATA
+    label: logical cursor, including suppressed stores
+  - from: lib.printf.vsnprintf
+    to: lib.printf.formatted_end
+    kind: LOCAL_CONTROL
+    label: both conversions completed
+  - from: lib.printf.formatted_end
+    to: lib.digit.out
+    kind: DATA_WRITE
+    label: NUL at str or end[-1]
+  - from: lib.printf.formatted_end
+    to: lib.printf.snprintf
+    kind: RETURN_DATA
+    label: logical str - start
+  - from: lib.printf.snprintf
+    to: lib.digit.group_gate
+    kind: RETURN_DATA
+    label: logical ret
+  - from: lib.printf.bindings
+    to: lib.digit.packed_member
+    kind: CONDITIONAL_BINDING
+    label: given packed access and native byte order
+  - from: lib.printf.bindings
+    to: lib.printf.numeric_fetch
+    kind: CONDITIONAL_BINDING
+    label: given promotions and value correspondence
+  - from: lib.printf.bindings
+    to: lib.printf.vsnprintf
+    kind: CONDITIONAL_BINDING
+    label: both cursor and end within OUT
+  - from: lib.digit.group_gate
+    to: lib.digit.overflow1
+    kind: LOCAL_CONTROL
+    label: ret >= remaining
+  - from: lib.digit.group_gate
+    to: lib.digit.group_advance
+    kind: LOCAL_CONTROL
+    label: ret < remaining
+  - from: lib.digit.group_advance
+    to: lib.digit.group_span
+    kind: LOCAL_CONTROL
+    label: next group exists
+  - from: lib.digit.group_advance
+    to: lib.digit.after_hex
+    kind: LOCAL_CONTROL
+    label: groups complete
+  - from: lib.digit.select
+    to: lib.digit.scalar_gates
+    kind: LOCAL_CONTROL
+    label: effective group is 1
+  - from: lib.digit.scalar_gates
+    to: lib.digit.scalar_digits
+    kind: MACRO_EXPANSION
+    label: within the permitted output bound
+  - from: lib.digit.scalar_digits
+    to: lib.digit.out
+    kind: DATA_WRITE
+    label: high and low digits
+  - from: lib.digit.scalar_gates
+    to: lib.digit.out
+    kind: DATA_WRITE
+    label: separator when permitted
+  - from: lib.digit.scalar_gates
+    to: lib.digit.overflow2
+    kind: LOCAL_CONTROL
+    label: gate fails before trailing space in D169_02
+  - from: lib.digit.after_hex
+    to: lib.digit.nil
+    kind: LOCAL_CONTROL
+    label: ASCII false
+  - from: lib.digit.after_hex
+    to: lib.digit.pad_gate
+    kind: LOCAL_CONTROL
+    label: ASCII true
+  - from: lib.digit.pad_gate
+    to: lib.digit.out
+    kind: DATA_WRITE
+    label: permitted alignment space
+  - from: lib.digit.pad_gate
+    to: lib.digit.ascii_gate
+    kind: LOCAL_CONTROL
+    label: ASCII column reached
+  - from: lib.digit.pad_gate
+    to: lib.digit.overflow2
+    kind: LOCAL_CONTROL
+    label: capacity gate fails before padding
+  - from: lib.digit.ascii_gate
+    to: lib.digit.ascii_value
+    kind: LOCAL_CONTROL
+    label: capacity checked before fetching byte
+  - from: lib.digit.ascii_gate
+    to: lib.digit.overflow2
+    kind: LOCAL_CONTROL
+    label: capacity insufficient for next character
+  - from: lib.digit.ascii_value
+    to: lib.digit.isascii
+    kind: EXPRESSION_DATA
+    label: byte consumed by ASCII test
+  - from: lib.digit.isascii
+    to: lib.digit.isprint
+    kind: SHORT_CIRCUIT_CONTROL
+    label: in range in all modeled ASCII reads
+  - from: lib.digit.isprint
+    to: lib.digit.ismask
+    kind: MACRO_EXPANSION
+    label: ctype mask and table index
+  - from: lib.digit.ismask
+    to: lib.digit.out
+    kind: DATA_WRITE
+    label: given character printable by table/mask
+  - from: lib.digit.ascii_value
+    to: lib.digit.ascii_gate
+    kind: LOCAL_CONTROL
+    label: next character exists
+  - from: lib.digit.ascii_value
+    to: lib.digit.nil
+    kind: LOCAL_CONTROL
+    label: all ASCII characters written
+  - from: lib.digit.nil
+    to: lib.digit.out
+    kind: DATA_WRITE
+    label: write NUL without postincrement
+  - from: lib.digit.nil
+    to: lib.digit.return
+    kind: RETURN_DATA
+    label: return current lx
+  - from: lib.digit.overflow2
+    to: lib.digit.out
+    kind: DATA_WRITE
+    label: write NUL at old lx
+  - from: lib.digit.overflow2
+    to: lib.digit.overflow1
+    kind: LOCAL_CONTROL
+    label: postincrement then fall through
+  - from: lib.digit.overflow1
+    to: lib.digit.return
+    kind: RETURN_DATA
+    label: return full demand
+formal_windows:
+- id: G001
+  symbol: hex_dump_to_buffer
+  definition_type: function
+  definition_lines:
+  - 130
+  - 229
+  definition_body_lines:
+  - 133
+  - 228
+  purpose: group归一
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 145
+  last_line: 148
+  quote_bytes: 139
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [145, 146, 147, 148]
+  blank_lines: []
+  quote: "\tif (!is_power_of_2(groupsize) || groupsize > 8)\n\t\tgroupsize = 1;\n\tif ((len % groupsize) != 0)\t/* no mixed size output */\n\t\tgroupsize = 1;\n"
+- id: G002
+  symbol: hex_dump_to_buffer
+  definition_type: function
+  definition_lines:
+  - 130
+  - 229
+  definition_body_lines:
+  - 133
+  - 228
+  purpose: 组数、ASCII列与零容量门
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 150
+  last_line: 154
+  quote_bytes: 120
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [150, 151, 153, 154]
+  blank_lines: [152]
+  quote: "\tngroups = len / groupsize;\n\tascii_column = rowsize * 2 + rowsize / groupsize + 1;\n\n\tif (!linebuflen)\n\t\tgoto overflow1;\n"
+- id: G003
+  symbol: hex_dump_to_buffer
+  definition_type: function
+  definition_lines:
+  - 130
+  - 229
+  definition_body_lines:
+  - 133
+  - 228
+  purpose: group8调用及截断
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 163
+  last_line: 167
+  quote_bytes: 171
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [163, 164, 165, 166, 167]
+  blank_lines: []
+  quote: "\t\t\tret = snprintf(linebuf + lx, linebuflen - lx,\n\t\t\t\t\t   \"%s%16.16llx\", j ? \" \" : \"\",\n\t\t\t\t\t   get_unaligned(ptr8 + j));\n\t\t\tif (ret >= linebuflen\
+    \ - lx)\n\t\t\t\tgoto overflow1;\n"
+- id: G004
+  symbol: hex_dump_to_buffer
+  definition_type: function
+  definition_lines:
+  - 130
+  - 229
+  definition_body_lines:
+  - 133
+  - 228
+  purpose: group8推进
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 168
+  last_line: 169
+  quote_bytes: 18
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [168, 169]
+  blank_lines: []
+  quote: "\t\t\tlx += ret;\n\t\t}\n"
+- id: G005
+  symbol: hex_dump_to_buffer
+  definition_type: function
+  definition_lines:
+  - 130
+  - 229
+  definition_body_lines:
+  - 133
+  - 228
+  purpose: group4调用及截断
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 174
+  last_line: 178
+  quote_bytes: 167
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [174, 175, 176, 177, 178]
+  blank_lines: []
+  quote: "\t\t\tret = snprintf(linebuf + lx, linebuflen - lx,\n\t\t\t\t\t   \"%s%8.8x\", j ? \" \" : \"\",\n\t\t\t\t\t   get_unaligned(ptr4 + j));\n\t\t\tif (ret >= linebuflen\
+    \ - lx)\n\t\t\t\tgoto overflow1;\n"
+- id: G006
+  symbol: hex_dump_to_buffer
+  definition_type: function
+  definition_lines:
+  - 130
+  - 229
+  definition_body_lines:
+  - 133
+  - 228
+  purpose: group4推进
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 179
+  last_line: 180
+  quote_bytes: 18
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [179, 180]
+  blank_lines: []
+  quote: "\t\t\tlx += ret;\n\t\t}\n"
+- id: G007
+  symbol: hex_dump_to_buffer
+  definition_type: function
+  definition_lines:
+  - 130
+  - 229
+  definition_body_lines:
+  - 133
+  - 228
+  purpose: group2调用及截断
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 185
+  last_line: 189
+  quote_bytes: 167
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [185, 186, 187, 188, 189]
+  blank_lines: []
+  quote: "\t\t\tret = snprintf(linebuf + lx, linebuflen - lx,\n\t\t\t\t\t   \"%s%4.4x\", j ? \" \" : \"\",\n\t\t\t\t\t   get_unaligned(ptr2 + j));\n\t\t\tif (ret >= linebuflen\
+    \ - lx)\n\t\t\t\tgoto overflow1;\n"
+- id: G008
+  symbol: hex_dump_to_buffer
+  definition_type: function
+  definition_lines:
+  - 130
+  - 229
+  definition_body_lines:
+  - 133
+  - 228
+  purpose: group2推进
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 190
+  last_line: 191
+  quote_bytes: 18
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [190, 191]
+  blank_lines: []
+  quote: "\t\t\tlx += ret;\n\t\t}\n"
+- id: G009
+  symbol: hex_dump_to_buffer
+  definition_type: function
+  definition_lines:
+  - 130
+  - 229
+  definition_body_lines:
+  - 133
+  - 228
+  purpose: 逐字节尾空格门
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 199
+  last_line: 203
+  quote_bytes: 127
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [199, 200, 201, 202, 203]
+  blank_lines: []
+  quote: "\t\t\t\tgoto overflow2;\n\t\t\tlinebuf[lx++] = hex_asc_lo(ch);\n\t\t\tif (linebuflen < lx + 2)\n\t\t\t\tgoto overflow2;\n\t\t\tlinebuf[lx++] = ' ';\n"
+- id: G010
+  symbol: hex_dump_to_buffer
+  definition_type: function
+  definition_lines:
+  - 130
+  - 229
+  definition_body_lines:
+  - 133
+  - 228
+  purpose: ASCII前补齐
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 211
+  last_line: 215
+  quote_bytes: 101
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [211, 212, 213, 214, 215]
+  blank_lines: []
+  quote: "\twhile (lx < ascii_column) {\n\t\tif (linebuflen < lx + 2)\n\t\t\tgoto overflow2;\n\t\tlinebuf[lx++] = ' ';\n\t}\n"
+- id: G011
+  symbol: hex_dump_to_buffer
+  definition_type: function
+  definition_lines:
+  - 130
+  - 229
+  definition_body_lines:
+  - 133
+  - 228
+  purpose: ASCII读取门
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 216
+  last_line: 220
+  quote_bytes: 149
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [216, 217, 218, 219, 220]
+  blank_lines: []
+  quote: "\tfor (j = 0; j < len; j++) {\n\t\tif (linebuflen < lx + 2)\n\t\t\tgoto overflow2;\n\t\tch = ptr[j];\n\t\tlinebuf[lx++] = (isascii(ch) && isprint(ch)) ? ch : '.';\n"
+- id: G012
+  symbol: hex_dump_to_buffer
+  definition_type: function
+  definition_lines:
+  - 130
+  - 229
+  definition_body_lines:
+  - 133
+  - 228
+  purpose: nil与overflow2
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 222
+  last_line: 226
+  quote_bytes: 72
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [223, 224, 226]
+  blank_lines: []
+  quote: "nil:\n\tlinebuf[lx] = '\\0';\n\treturn lx;\noverflow2:\n\tlinebuf[lx++] = '\\0';\n"
+- id: G013
+  symbol: hex_dump_to_buffer
+  definition_type: function
+  definition_lines:
+  - 130
+  - 229
+  definition_body_lines:
+  - 133
+  - 228
+  purpose: overflow1
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 227
+  last_line: 228
+  quote_bytes: 83
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [228]
+  blank_lines: []
+  quote: "overflow1:\n\treturn ascii ? ascii_column + len : (groupsize * 2 + 1) * ngroups - 1;\n"
+- id: G014
+  symbol: __get_unaligned_t
+  definition_type: macro
+  definition_lines:
+  - 12
+  - 15
+  definition_body_lines:
+  - 12
+  - 15
+  purpose: packed原生取值
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 7afeb6f4eb15
+  first_line: 12
+  last_line: 15
+  quote_bytes: 145
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [12, 13, 14, 15]
+  blank_lines: []
+  quote: "\t#define __get_unaligned_t(type, ptr) ({\t\t\t\t\t\t\\\n\t\tconst struct { type x; } __packed *__pptr = (typeof(__pptr))(ptr);\t\\\n\t\t__pptr->x;\t\t\t\t\t\t\t\t\
+    \\\n\t})\n"
+- id: G015
+  symbol: get_unaligned
+  definition_type: macro
+  definition_lines:
+  - 22
+  - 22
+  definition_body_lines:
+  - 22
+  - 22
+  purpose: 类型选择
+  path: mykernel/include/linux/kernel/asm-generic/unaligned.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 7afeb6f4eb15
+  first_line: 22
+  last_line: 22
+  quote_bytes: 69
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [22]
+  blank_lines: []
+  quote: "\t#define get_unaligned(ptr)\t__get_unaligned_t(typeof(*(ptr)), (ptr))\n"
+- id: G016
+  symbol: snprintf
+  definition_type: function
+  definition_lines:
+  - 2837
+  - 2847
+  definition_body_lines:
+  - 2839
+  - 2846
+  purpose: 包装返回
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2842
+  last_line: 2846
+  quote_bytes: 87
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2842, 2843, 2844, 2846]
+  blank_lines: [2845]
+  quote: "\tva_start(args, fmt);\n\ti = vsnprintf(buf, size, fmt, args);\n\tva_end(args);\n\n\treturn i;\n"
+- id: G017
+  symbol: vsnprintf
+  definition_type: function
+  definition_lines:
+  - 2640
+  - 2791
+  definition_body_lines:
+  - 2642
+  - 2790
+  purpose: 逻辑边界
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2651
+  last_line: 2652
+  quote_bytes: 31
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2651, 2652]
+  blank_lines: []
+  quote: "\tstr = buf;\n\tend = buf + size;\n"
+- id: G018
+  symbol: vsnprintf
+  definition_type: function
+  definition_lines:
+  - 2640
+  - 2791
+  definition_body_lines:
+  - 2642
+  - 2790
+  purpose: 字符串取参
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2709
+  last_line: 2711
+  quote_bytes: 89
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2709, 2710, 2711]
+  blank_lines: []
+  quote: "\t\tcase FORMAT_TYPE_STR:\n\t\t\tstr = string(str, end, va_arg(args, char *), spec);\n\t\t\tbreak;\n"
+- id: G019
+  symbol: vsnprintf
+  definition_type: function
+  definition_lines:
+  - 2640
+  - 2791
+  definition_body_lines:
+  - 2642
+  - 2790
+  purpose: long long取参
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2739
+  last_line: 2741
+  quote_bytes: 77
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2739, 2740, 2741]
+  blank_lines: []
+  quote: "\t\t\tcase FORMAT_TYPE_LONG_LONG:\n\t\t\t\tnum = va_arg(args, long long);\n\t\t\t\tbreak;\n"
+- id: G020
+  symbol: vsnprintf
+  definition_type: function
+  definition_lines:
+  - 2640
+  - 2791
+  definition_body_lines:
+  - 2642
+  - 2790
+  purpose: unsigned int取参与number
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2772
+  last_line: 2776
+  quote_bytes: 94
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2772, 2773, 2774, 2776]
+  blank_lines: [2775]
+  quote: "\t\t\tdefault:\n\t\t\t\tnum = va_arg(args, unsigned int);\n\t\t\t}\n\n\t\t\tstr = number(str, end, num, spec);\n"
+- id: G021
+  symbol: vsnprintf
+  definition_type: function
+  definition_lines:
+  - 2640
+  - 2791
+  definition_body_lines:
+  - 2642
+  - 2790
+  purpose: 终止写
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2781
+  last_line: 2785
+  quote_bytes: 76
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2781, 2782, 2783, 2784, 2785]
+  blank_lines: []
+  quote: "\tif (size > 0) {\n\t\tif (str < end)\n\t\t\t*str = '\\0';\n\t\telse\n\t\t\tend[-1] = '\\0';\n"
+- id: G022
+  symbol: vsnprintf
+  definition_type: function
+  definition_lines:
+  - 2640
+  - 2791
+  definition_body_lines:
+  - 2642
+  - 2790
+  purpose: 需求返回
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2788
+  last_line: 2789
+  quote_bytes: 79
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2788, 2789]
+  blank_lines: []
+  quote: "\t/* the trailing null byte doesn't count towards the total */\n\treturn str-buf;\n"
+- id: G023
+  symbol: format_decode
+  definition_type: function
+  definition_lines:
+  - 2416
+  - 2592
+  definition_body_lines:
+  - 2419
+  - 2591
+  purpose: width
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2475
+  last_line: 2478
+  quote_bytes: 85
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2475, 2477, 2478]
+  blank_lines: [2476]
+  quote: "\tspec->field_width = -1;\n\n\tif (isdigit(*fmt))\n\t\tspec->field_width = skip_atoi(&fmt);\n"
+- id: G024
+  symbol: format_decode
+  definition_type: function
+  definition_lines:
+  - 2416
+  - 2592
+  definition_body_lines:
+  - 2419
+  - 2591
+  purpose: precision
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2487
+  last_line: 2491
+  quote_bytes: 113
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2487, 2488, 2489, 2490, 2491]
+  blank_lines: []
+  quote: "\tspec->precision = -1;\n\tif (*fmt == '.') {\n\t\t++fmt;\n\t\tif (isdigit(*fmt)) {\n\t\t\tspec->precision = skip_atoi(&fmt);\n"
+- id: G025
+  symbol: format_decode
+  definition_type: function
+  definition_lines:
+  - 2416
+  - 2592
+  definition_body_lines:
+  - 2419
+  - 2591
+  purpose: ll资格
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2507
+  last_line: 2511
+  quote_bytes: 130
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2507, 2508, 2509, 2510, 2511]
+  blank_lines: []
+  quote: "\t\tif (unlikely(qualifier == *fmt)) {\n\t\t\tif (qualifier == 'l') {\n\t\t\t\tqualifier = 'L';\n\t\t\t\t++fmt;\n\t\t\t} else if (qualifier == 'h') {\n"
+- id: G026
+  symbol: format_decode
+  definition_type: function
+  definition_lines:
+  - 2416
+  - 2592
+  definition_body_lines:
+  - 2419
+  - 2591
+  purpose: s分派
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2525
+  last_line: 2527
+  quote_bytes: 67
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2525, 2526, 2527]
+  blank_lines: []
+  quote: "\tcase 's':\n\t\tspec->type = FORMAT_TYPE_STR;\n\t\treturn ++fmt - start;\n"
+- id: G027
+  symbol: format_decode
+  definition_type: function
+  definition_lines:
+  - 2416
+  - 2592
+  definition_body_lines:
+  - 2419
+  - 2591
+  purpose: 小写x
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2542
+  last_line: 2544
+  quote_bytes: 50
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2542, 2543, 2544]
+  blank_lines: []
+  quote: "\tcase 'x':\n\t\tspec->flags |= SMALL;\n\t\tfallthrough;\n"
+- id: G028
+  symbol: format_decode
+  definition_type: function
+  definition_lines:
+  - 2416
+  - 2592
+  definition_body_lines:
+  - 2419
+  - 2591
+  purpose: base16
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2546
+  last_line: 2548
+  quote_bytes: 39
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2546, 2547, 2548]
+  blank_lines: []
+  quote: "\tcase 'X':\n\t\tspec->base = 16;\n\t\tbreak;\n"
+- id: G029
+  symbol: format_decode
+  definition_type: function
+  definition_lines:
+  - 2416
+  - 2592
+  definition_body_lines:
+  - 2419
+  - 2591
+  purpose: LL类型
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2571
+  last_line: 2572
+  quote_bytes: 61
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2571, 2572]
+  blank_lines: []
+  quote: "\tif (qualifier == 'L')\n\t\tspec->type = FORMAT_TYPE_LONG_LONG;\n"
+- id: G030
+  symbol: format_decode
+  definition_type: function
+  definition_lines:
+  - 2416
+  - 2592
+  definition_body_lines:
+  - 2419
+  - 2591
+  purpose: 默认UINT
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 2586
+  last_line: 2589
+  quote_bytes: 129
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [2586, 2587, 2588, 2589]
+  blank_lines: []
+  quote: "\t} else {\n\t\tBUILD_BUG_ON(FORMAT_TYPE_UINT + SIGN != FORMAT_TYPE_INT);\n\t\tspec->type = FORMAT_TYPE_UINT + (spec->flags & SIGN);\n\t}\n"
+- id: G031
+  symbol: number
+  definition_type: function
+  definition_lines:
+  - 367
+  - 484
+  definition_body_lines:
+  - 369
+  - 483
+  purpose: 四位取数
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 413
+  last_line: 417
+  quote_bytes: 131
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [413, 414, 415, 416, 417]
+  blank_lines: []
+  quote: "\t\tif (spec.base == 16)\n\t\t\tshift = 4;\n\t\tdo {\n\t\t\ttmp[i++] = (hex_asc_upper[((unsigned char)num) & mask] | locase);\n\t\t\tnum >>= shift;\n"
+- id: G032
+  symbol: number
+  definition_type: function
+  definition_lines:
+  - 367
+  - 484
+  definition_body_lines:
+  - 369
+  - 483
+  purpose: 条件写与推进
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 471
+  last_line: 475
+  quote_bytes: 67
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [471, 472, 473, 474, 475]
+  blank_lines: []
+  quote: "\twhile (--i >= 0) {\n\t\tif (buf < end)\n\t\t\t*buf = tmp[i];\n\t\t++buf;\n\t}\n"
+- id: G033
+  symbol: string
+  definition_type: function
+  definition_lines:
+  - 629
+  - 637
+  definition_body_lines:
+  - 633
+  - 636
+  purpose: 指针门与下游
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 633
+  last_line: 636
+  quote_bytes: 98
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [633, 634, 636]
+  blank_lines: [635]
+  quote: "\tif (check_pointer(&buf, end, s, spec))\n\t\treturn buf;\n\n\treturn string_nocheck(buf, end, s, spec);\n"
+- id: G034
+  symbol: string_nocheck
+  definition_type: function
+  definition_lines:
+  - 547
+  - 563
+  definition_body_lines:
+  - 550
+  - 562
+  purpose: 源读取
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 553
+  last_line: 557
+  quote_bytes: 71
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [553, 554, 555, 556, 557]
+  blank_lines: []
+  quote: "\twhile (lim--) {\n\t\tchar c = *s++;\n\t\tif (!c)\n\t\t\tbreak;\n\t\tif (buf < end)\n"
+- id: G035
+  symbol: string_nocheck
+  definition_type: function
+  definition_lines:
+  - 547
+  - 563
+  definition_body_lines:
+  - 550
+  - 562
+  purpose: 输出及widen
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 558
+  last_line: 562
+  quote_bytes: 77
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [558, 559, 560, 561, 562]
+  blank_lines: []
+  quote: "\t\t\t*buf = c;\n\t\t++buf;\n\t\t++len;\n\t}\n\treturn widen_string(buf, len, end, spec);\n"
+- id: G036
+  symbol: widen_string
+  definition_type: function
+  definition_lines:
+  - 526
+  - 544
+  definition_body_lines:
+  - 528
+  - 543
+  purpose: 无补齐早返
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 530
+  last_line: 531
+  quote_bytes: 50
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [530, 531]
+  blank_lines: []
+  quote: "\tif (likely(n >= spec.field_width))\n\t\treturn buf;\n"
+- id: G037
+  symbol: check_pointer
+  definition_type: function
+  definition_lines:
+  - 615
+  - 627
+  definition_body_lines:
+  - 618
+  - 626
+  purpose: 错误门
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 620
+  last_line: 624
+  quote_bytes: 121
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [620, 621, 622, 623, 624]
+  blank_lines: []
+  quote: "\terr_msg = check_pointer_msg(ptr);\n\tif (err_msg) {\n\t\t*buf = error_string(*buf, end, err_msg, spec);\n\t\treturn -EFAULT;\n\t}\n"
+- id: G038
+  symbol: check_pointer
+  definition_type: function
+  definition_lines:
+  - 615
+  - 627
+  definition_body_lines:
+  - 618
+  - 626
+  purpose: 正常门
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 626
+  last_line: 626
+  quote_bytes: 11
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [626]
+  blank_lines: []
+  quote: "\treturn 0;\n"
+- id: G039
+  symbol: check_pointer_msg
+  definition_type: function
+  definition_lines:
+  - 604
+  - 613
+  definition_body_lines:
+  - 606
+  - 612
+  purpose: 地址筛查
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 606
+  last_line: 610
+  quote_bytes: 102
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [606, 607, 609, 610]
+  blank_lines: [608]
+  quote: "\tif (!ptr)\n\t\treturn \"(null)\";\n\n\tif ((ulong)ptr < PAGE_SIZE || IS_ERR_VALUE(ptr))\n\t\treturn \"(efault)\";\n"
+- id: G040
+  symbol: check_pointer_msg
+  definition_type: function
+  definition_lines:
+  - 604
+  - 613
+  definition_body_lines:
+  - 606
+  - 612
+  purpose: 正常NULL
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 612
+  last_line: 612
+  quote_bytes: 14
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [612]
+  blank_lines: []
+  quote: "\treturn NULL;\n"
+- id: G041
+  symbol: skip_atoi
+  definition_type: function
+  definition_lines:
+  - 150
+  - 159
+  definition_body_lines:
+  - 152
+  - 158
+  purpose: 小字面解析
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 154
+  last_line: 156
+  quote_bytes: 61
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [154, 155, 156]
+  blank_lines: []
+  quote: "\tdo {\n\t\ti = i*10 + *((*s)++) - '0';\n\t} while (isdigit(**s));\n"
+- id: G042
+  symbol: is_power_of_2
+  definition_type: function
+  definition_lines:
+  - 38
+  - 41
+  definition_body_lines:
+  - 40
+  - 40
+  purpose: group合法性
+  path: mykernel/include/linux/kernel/log2.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 2a356cdf8877
+  first_line: 40
+  last_line: 40
+  quote_bytes: 43
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [40]
+  blank_lines: []
+  quote: "\t\treturn (n != 0 && ((n & (n - 1)) == 0));\n"
+- id: G043
+  symbol: isascii
+  definition_type: macro
+  definition_lines:
+  - 37
+  - 37
+  definition_body_lines:
+  - 37
+  - 37
+  purpose: ASCII门
+  path: mykernel/include/linux/kernel/ctype.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 52d748164a42
+  first_line: 37
+  last_line: 37
+  quote_bytes: 49
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [37]
+  blank_lines: []
+  quote: "\t#define isascii(c) (((unsigned char)(c))<=0x7f)\n"
+- id: G044
+  symbol: isprint
+  definition_type: macro
+  definition_lines:
+  - 30
+  - 30
+  definition_body_lines:
+  - 30
+  - 30
+  purpose: 可打印分类
+  path: mykernel/include/linux/kernel/ctype.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 52d748164a42
+  first_line: 30
+  last_line: 30
+  quote_bytes: 59
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [30]
+  blank_lines: []
+  quote: "\t#define isprint(c)\t((__ismask(c)&(_P|_U|_L|_D|_SP)) != 0)\n"
+- id: G045
+  symbol: __ismask
+  definition_type: macro
+  definition_lines:
+  - 23
+  - 23
+  definition_body_lines:
+  - 23
+  - 23
+  purpose: 表索引
+  path: mykernel/include/linux/kernel/ctype.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 52d748164a42
+  first_line: 23
+  last_line: 23
+  quote_bytes: 55
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [23]
+  blank_lines: []
+  quote: "\t#define __ismask(x) (_ctype[(int)(unsigned char)(x)])\n"
+ordinary_locators:
+- id: O01
+  purpose: 活动函数签名及 linebuf 许可长度
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 130
+  last_line: 132
+  quote_bytes: 130
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [132]
+  blank_lines: []
+  quote: "int\nhex_dump_to_buffer(const void *buf, size_t len, int rowsize,\n\t\tint groupsize, char *linebuf, size_t linebuflen, bool ascii) {\n"
+- id: O02
+  purpose: include 和十六进制字符表
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 1
+  last_line: 20
+  quote_bytes: 473
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: []
+  blank_lines: [5, 13, 14, 16]
+  quote: "// SPDX-License-Identifier: GPL-2.0-only\n/*\n * lib/hexdump.c\n */\n\n#include <linux/kernel/types.h>\n#include <linux/kernel/ctype.h>\n#include <linux/lib/errno.h>\n\
+    #include <linux/kernel/kernel.h>\n#include <linux/kernel/minmax.h>\n#include <linux/kernel/export.h>\n#include <asm-generic/unaligned.h>\n\n\n#include <linux/kernel/log2.h>\n\
+    \nconst char hex_asc[] = \"0123456789abcdef\";\nEXPORT_SYMBOL(hex_asc);\nconst char hex_asc_upper[] = \"0123456789ABCDEF\";\nEXPORT_SYMBOL(hex_asc_upper);\n"
+- id: O03
+  purpose: 活动 snprintf 和 vsnprintf 声明
+  path: mykernel/include/linux/kernel/kernel.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 427f61c87a95
+  first_line: 210
+  last_line: 213
+  quote_bytes: 178
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: false
+  leading_tab_lines: [210, 211, 212, 213]
+  blank_lines: []
+  quote: "\textern __printf(3, 4)\n\tint snprintf(char *buf, size_t size, const char *fmt, ...);\n\textern __printf(3, 0)\n\tint vsnprintf(char *buf, size_t size, const char\
+    \ *fmt, va_list args);\n"
+- id: O04
+  purpose: 基础 __u* typedef 的候选背景
+  path: mykernel/include/uapi/asm-generic/int-ll64.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 14802a5ae5f4
+  first_line: 20
+  last_line: 34
+  quote_bytes: 353
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: false
+  leading_tab_lines: [20, 21, 23, 24, 26, 27, 29, 30, 31, 32, 33, 34]
+  blank_lines: [22, 25, 28]
+  quote: "\t\ttypedef signed char\t\t__s8;\n\t\ttypedef unsigned char\t__u8;\n\n\t\ttypedef signed short\t__s16;\n\t\ttypedef unsigned short\t__u16;\n\n\t\ttypedef signed int\t\
+    \t__s32;\n\t\ttypedef unsigned int\t__u32;\n\n\t\t#ifdef __GNUC__\n\t\t\ttypedef signed long long\t__s64;\n\t\t\ttypedef unsigned long long\t__u64;\n\t\t#else\n\t\t\ttypedef\
+    \ signed long long\t__s64;\n\t\t\ttypedef unsigned long long\t__u64;\n"
+- id: O05
+  purpose: UAPI types 的同名 include 文本
+  path: mykernel/include/uapi/linux/types.h
+  source_pin_short12: a039d9803ade
+  blob_short12: a4b78ee2a072
+  first_line: 1
+  last_line: 6
+  quote_bytes: 156
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: false
+  leading_tab_lines: [5]
+  blank_lines: [4, 6]
+  quote: "/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */\n#ifndef _UAPI_LINUX_TYPES_H\n#define _UAPI_LINUX_TYPES_H\n\n\t#include <asm-generic/int-ll64.h>\n\n"
+- id: O06
+  purpose: 内核 types 到 UAPI 的头文件文本
+  path: mykernel/include/linux/kernel/types.h
+  source_pin_short12: a039d9803ade
+  blob_short12: ef531baa8317
+  first_line: 1
+  last_line: 8
+  quote_bytes: 170
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: false
+  leading_tab_lines: [5, 6, 8]
+  blank_lines: [4, 7]
+  quote: "/* SPDX-License-Identifier: GPL-2.0 */\n#ifndef _LINUX_TYPES_H\n#define _LINUX_TYPES_H\n\n\t#define __EXPORTED_HEADERS__\n\t#include <uapi/linux/types.h>\n\n\t#ifndef\
+    \ __ASSEMBLY__\n"
+- id: O07
+  purpose: size_t 与 ptrdiff_t 在内核头中的条件 typedef
+  path: mykernel/include/linux/kernel/types.h
+  source_pin_short12: a039d9803ade
+  blob_short12: ef531baa8317
+  first_line: 69
+  last_line: 82
+  quote_bytes: 262
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: false
+  leading_tab_lines: [69, 70, 71, 72, 74, 75, 76, 77, 79, 80, 81, 82]
+  blank_lines: [73, 78]
+  quote: "\t#\tifndef _SIZE_T\n\t#\t\tdefine _SIZE_T\n\t\t\ttypedef __kernel_size_t\t\tsize_t;\n\t#\tendif\n\n\t#\tifndef _SSIZE_T\n\t#\t\tdefine _SSIZE_T\n\t\t\ttypedef __kernel_ssize_t\t\
+    ssize_t;\n\t#\tendif\n\n\t#\tifndef _PTRDIFF_T\n\t#\t\tdefine _PTRDIFF_T\n\t\t\ttypedef __kernel_ptrdiff_t\tptrdiff_t;\n\t#\tendif\n"
+- id: O08
+  purpose: 同名内核头到 UAPI typedef 的候选别名链
+  path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 101d49bbd30f
+  first_line: 8
+  last_line: 21
+  quote_bytes: 291
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: false
+  leading_tab_lines: [13, 14, 15, 16, 17, 18, 19, 20, 21]
+  blank_lines: [10, 12]
+  quote: "#ifndef _ASM_GENERIC_INT_LL64_H\n#define _ASM_GENERIC_INT_LL64_H\n\n#include <uapi/asm-generic/int-ll64.h>\n\n\t#ifndef __ASSEMBLY__\n\t\ttypedef __s8\ts8;\n\t\t\
+    typedef __u8\tu8;\n\t\ttypedef __s16\ts16;\n\t\ttypedef __u16\tu16;\n\t\ttypedef __s32\ts32;\n\t\ttypedef __u32\tu32;\n\t\ttypedef __s64\ts64;\n\t\ttypedef __u64\tu64;\n"
+- id: O09
+  purpose: 实际表项覆盖 0x41 至 0x60
+  path: mykernel/lib/ctype.c
+  source_pin_short12: a039d9803ade
+  blob_short12: cc61818186e2
+  first_line: 20
+  last_line: 24
+  quote_bytes: 233
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: []
+  blank_lines: []
+  quote: "_P,_U|_X,_U|_X,_U|_X,_U|_X,_U|_X,_U|_X,_U,\t\t/* 64-71 */\n_U,_U,_U,_U,_U,_U,_U,_U,\t\t\t\t/* 72-79 */\n_U,_U,_U,_U,_U,_U,_U,_U,\t\t\t\t/* 80-87 */\n_U,_U,_U,_P,_P,_P,_P,_P,\t\
+    \t\t\t/* 88-95 */\n_P,_L|_X,_L|_X,_L|_X,_L|_X,_L|_X,_L|_X,_L,\t\t/* 96-103 */\n"
+- id: O10
+  purpose: ctype 类别位和表声明
+  path: mykernel/include/linux/kernel/ctype.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 52d748164a42
+  first_line: 12
+  last_line: 21
+  quote_bytes: 309
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [12, 13, 14, 15, 16, 17, 18, 19, 21]
+  blank_lines: [20]
+  quote: "\t#define _U\t0x01\t/* upper */\n\t#define _L\t0x02\t/* lower */\n\t#define _D\t0x04\t/* digit */\n\t#define _C\t0x08\t/* cntrl */\n\t#define _P\t0x10\t/* punct */\n\
+    \t#define _S\t0x20\t/* white space (space/lf/tab) */\n\t#define _X\t0x40\t/* hex digit */\n\t#define _SP\t0x80\t/* hard space (0x20) */\n\n\textern const unsigned char\
+    \ _ctype[];\n"
+- id: O11
+  purpose: formatter 旗标数值
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 321
+  last_line: 327
+  quote_bytes: 356
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: []
+  blank_lines: []
+  quote: "#define SIGN\t\t1\t\t/* unsigned/signed, must be 1 */\n#define LEFT\t\t2\t\t/* left justified */\n#define PLUS\t\t4\t\t/* show plus */\n#define SPACE\t\t8\t\t/* space\
+    \ if plus */\n#define ZEROPAD\t\t16\t\t/* pad with zero, must be 16 == '0' - ' ' */\n#define SMALL\t\t32\t\t/* use lowercase in hex (must be 32 == 0x20) */\n#define SPECIAL\t\
+    \t64\t\t/* prefix hex with \"0x\", octal with \"0\" */\n"
+- id: O12
+  purpose: printf_spec 规格字段
+  path: mykernel/lib/printf/vsprintf.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 7a3786ed49c0
+  first_line: 355
+  last_line: 361
+  quote_bytes: 291
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [356, 357, 358, 359, 360]
+  blank_lines: []
+  quote: "struct printf_spec {\n\tunsigned int\ttype:8;\t\t/* format_type enum */\n\tsigned int\tfield_width:24;\t/* width of output field */\n\tunsigned int\tflags:8;\t/*\
+    \ flags to number() */\n\tunsigned int\tbase:8;\t\t/* number base, 8, 10 or 16 only */\n\tsigned int\tprecision:16;\t/* # of digits/chars */\n} __packed;\n"
+- id: O13
+  purpose: 变参宏的源码候选入口
+  path: mykernel/include/linux/lib/stdarg.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 9a5ad455ce16
+  first_line: 5
+  last_line: 9
+  quote_bytes: 217
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [5, 6, 7, 8, 9]
+  blank_lines: []
+  quote: "\ttypedef __builtin_va_list va_list;\n\t#define va_start(v, l)\t__builtin_va_start(v, l)\n\t#define va_end(v)\t\t__builtin_va_end(v)\n\t#define va_arg(v, T)\t__builtin_va_arg(v,\
+    \ T)\n\t#define va_copy(d, s)\t__builtin_va_copy(d, s)\n"
+- id: O14
+  purpose: packed 的属性定义
+  path: mykernel/include/linux/compiler/compiler_attributes.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 84864767a56a
+  first_line: 285
+  last_line: 285
+  quote_bytes: 68
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: []
+  blank_lines: []
+  quote: "#define __packed                        __attribute__((__packed__))\n"
+- id: O15
+  purpose: 有效 group=1 时所选高低半字节宏
+  path: mykernel/include/linux/kernel/hex.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 595df1c69486
+  first_line: 5
+  last_line: 9
+  quote_bytes: 155
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: []
+  blank_lines: [6]
+  quote: "#include <linux/kernel/types.h>\n\nextern const char hex_asc[];\n#define hex_asc_lo(x)\thex_asc[((x) & 0x0f)]\n#define hex_asc_hi(x)\thex_asc[((x) & 0xf0) >> 4]\n"
+- id: O16
+  purpose: kernel.h 里的 hex.h include
+  path: mykernel/include/linux/kernel/kernel.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 427f61c87a95
+  first_line: 35
+  last_line: 38
+  quote_bytes: 65
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: false
+  leading_tab_lines: [35, 38]
+  blank_lines: [36, 37]
+  quote: "\t#include <uapi/linux/kernel.h>\n\n\n\t#include <linux/kernel/hex.h>\n"
+- id: O17
+  purpose: 地址筛查所见 IS_ERR_VALUE 定义文本
+  path: mykernel/include/linux/kernel/err.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 7cef4a3857f9
+  first_line: 15
+  last_line: 20
+  quote_bytes: 139
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: false
+  leading_tab_lines: [15, 17, 18, 19, 20]
+  blank_lines: [16]
+  quote: "\t#define MAX_ERRNO\t4095\n\n\t#ifndef __ASSEMBLY__\n\t#\tdefine IS_ERR_VALUE(x) (\t\t\t\t\t\t\t\t\\\n\t\t\t\t\t(size_t)(void *)(x) >= (size_t)-MAX_ERRNO\t\\\n\t\t\
+    \t\t)\n"
+- id: O18
+  purpose: CONFIG_BUG 条件背景下所见容量前置门宏
+  path: mykernel/include/linux/kernel/asm-generic/bug.h
+  source_pin_short12: a039d9803ade
+  blob_short12: 82c62cfc07a3
+  first_line: 113
+  last_line: 113
+  quote_bytes: 47
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: true
+  leading_tab_lines: [113]
+  blank_lines: []
+  quote: "\t#\t\tdefine WARN_ON_ONCE(condition) (condition)\n"
+- id: O19
+  purpose: 固定配置文本，保留全件 EOF 状态
+  path: mykernel/scripts/options_flags.cmake
+  source_pin_short12: a039d9803ade
+  blob_short12: 6019436417ad
+  first_line: 1
+  last_line: 85
+  quote_bytes: 2658
+  quote_has_terminal_lf: false
+  reaches_source_eof: true
+  source_has_terminal_lf: false
+  leading_tab_lines: [8, 17, 18, 20, 21, 22, 26, 31, 32, 33, 34, 35, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 52, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 79, 80, 81,
+    82, 83, 84]
+  blank_lines: [3, 11, 12, 24, 27, 28, 37, 53, 73, 74, 77]
+  quote: "set(PROMPT \"======>>>\")\nset(PROMPT_END \"<<<======\")\n\n#===============================================================================================#\n#\t\
+    \t\t\t\t\t\t\t\t\tglobal options\t\t\t\t\t\t\t\t\t\t\t#\n#===============================================================================================#\nif (NOT DEFINED\
+    \ ${ARCH})\n\tset(ARCH x86_64)\nendif()\nmessage(\"${PROMPT} ARCH : ${ARCH} ${PROMPT_END}\")\n\n\n#===============================================================================================#\n\
+    #                                   compile options                                             #\n#===============================================================================================#\n\
+    if (${CMAKE_BUILD_TYPE} STREQUAL \"Debug\")\n\tset(RELEASE_FLAG \"-DDEBUG\")\n\tmessage(\"${PROMPT} DEBUG ${PROMPT_END}\")\nelse ()\n\tmessage(\"${PROMPT} RELEASE  ${PROMPT_END}\"\
+    )\n\tset(RELEASE_FLAG \"-DRELEASE\")\n\tset(UNUSED_MACRO \"-Wunused-macros\")\nendif()\n\nexecute_process(COMMAND bash -c \"gcc --print-file-name=include | tr -d '\\n\\\
+    r'\"\n\t\t\t\tOUTPUT_VARIABLE CC_INC_PATH)\n\n\n# kernel common ASM make flags\nset(CMAKE_ASM_FLAGS\n\t\"${CMAKE_ASM_FLAGS} ${RELEASE_FLAG} ${UNUSED_MACRO} \\\n\t-m64 -mcmodel=kernel\
+    \ -fverbose-asm \\\n\t-fno-pie -fno-pic \\\n\t-D__KERNEL__ \\\n\t-D__ASSEMBLY__ -DASM_FILE \\\n\")\n\n# kernel common C make flags\nset(CMAKE_C_FLAGS\n\t\"${CMAKE_C_FLAGS}\
+    \ ${RELEASE_FLAG} \\\n\t-m64 -mcmodel=kernel -fno-pie -fno-pic \\\n\t-ffreestanding -nostartfiles \\\n\t-nostdinc -nostdlib \\\n\t-fno-stack-protector \\\n\t-fno-unwind-tables\
+    \ \\\n\t-static \\\n\t-fdata-sections -ffunction-sections \\\n\t-ggdb \\\n\t-mabi=sysv \\\n\t-mno-red-zone \\\n\")\n\t# -Wextra\n\n#===============================================================================================#\n\
+    #\t\t\t\t\t\t\t\t\t\tkernel settings\t\t\t\t\t\t\t\t\t\t\t#\n#===============================================================================================#\n# define\
+    \ kernel internal option macros\nset(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} ${UNUSED_MACRO} \\\n\t-D__KERNEL__ \\\n\t-D__x86_64__ \\\n\t-DCONFIG_FLATMEM -DCONFIG_NR_CPUS=256\
+    \ \\\n\t-DCONFIG_64BIT -DCONFIG_PHYS_ADDR_T_64BIT \\\n\t-DCONFIG_ZONE_DMA -DCONFIG_ZONE_DMA32 \\\n\t-DCONFIG_SLUB \\\n\t-DCONFIG_ARCH_HAS_SYSCALL_WRAPPER \\\n\t-DCONFIG_BUG\
+    \ \\\n\t-DGRUB2_BOOTUP_SUPPORT \\\n\t-DCONFIG_HYPERVISOR_GUEST \\\n\t-DCONFIG_KVM_GUEST \\\n\")\n# \t-DROOTBLK_NVME \\\n# \")\n\n\nset(CMAKE_EXE_LINKER_FLAGS \"-Wl,--build-id=none,--gc-sections\"\
+    )\nset(EXECUTABLE_OUTPUT_PATH ${CMAKE_BINARY_DIR}) # Force generate binaries to ${CMAKE_BINARY_DIR}\n\nset(INCLUDE_DIRS\n\t${PROJECT_SOURCE_DIR}\n\t${PROJECT_SOURCE_DIR}/include\n\
+    \t${PROJECT_SOURCE_DIR}/include/linux/kernel\n\t${PROJECT_SOURCE_DIR}/arch/${ARCH}\n\t${PROJECT_SOURCE_DIR}/arch/${ARCH}/include\n\t${PROJECT_SOURCE_DIR}/arch/${ARCH}/include/uapi\n\
+    )"
+corrections_168:
+- id: E014
+  qualified_id: CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168::R168-01
+  old_entry_id: E014
+  old_source_range: 39–43
+  supersedes:
+    old_commit_short12: 5d08046a99f2
+    old_evidence_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+    old_evidence_blob_short12: 50869b4cad44
+    old_evidence_heading_line: 178
+    old_facts_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/facts-and-boundaries.yaml
+    old_facts_blob_short12: 48ac385d8228
+    old_facts_entry: ordinary_locators/E014
+    scope: 补齐原可读片段及缺少的机器 quote。
+  path: mykernel/scripts/options_flags.cmake
+  source_pin_short12: a039d9803ade
+  blob_short12: 6019436417ad
+  first_line: 39
+  last_line: 43
+  quote_bytes: 152
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: false
+  leading_tab_lines: [40, 41, 42, 43]
+  blank_lines: []
+  quote: "set(CMAKE_C_FLAGS\n\t\"${CMAKE_C_FLAGS} ${RELEASE_FLAG} \\\n\t-m64 -mcmodel=kernel -fno-pie -fno-pic \\\n\t-ffreestanding -nostartfiles \\\n\t-nostdinc -nostdlib\
+    \ \\\n"
+- id: E015
+  qualified_id: CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168::R168-01
+  old_entry_id: E015
+  old_source_range: 47–51
+  supersedes:
+    old_commit_short12: 5d08046a99f2
+    old_evidence_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+    old_evidence_blob_short12: 50869b4cad44
+    old_evidence_heading_line: 186
+    old_facts_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/facts-and-boundaries.yaml
+    old_facts_blob_short12: 48ac385d8228
+    old_facts_entry: ordinary_locators/E015
+    scope: 补齐原可读片段及缺少的机器 quote。
+  path: mykernel/scripts/options_flags.cmake
+  source_pin_short12: a039d9803ade
+  blob_short12: 6019436417ad
+  first_line: 47
+  last_line: 51
+  quote_bytes: 82
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: false
+  leading_tab_lines: [47, 48, 49, 50]
+  blank_lines: []
+  quote: "\t-fdata-sections -ffunction-sections \\\n\t-ggdb \\\n\t-mabi=sysv \\\n\t-mno-red-zone \\\n\")\n"
+- id: E016
+  qualified_id: CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168::R168-01
+  old_entry_id: E016
+  old_source_range: 58–62
+  supersedes:
+    old_commit_short12: 5d08046a99f2
+    old_evidence_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+    old_evidence_blob_short12: 50869b4cad44
+    old_evidence_heading_line: 194
+    old_facts_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/facts-and-boundaries.yaml
+    old_facts_blob_short12: 48ac385d8228
+    old_facts_entry: ordinary_locators/E016
+    scope: 补齐原可读片段及缺少的机器 quote。
+  path: mykernel/scripts/options_flags.cmake
+  source_pin_short12: a039d9803ade
+  blob_short12: 6019436417ad
+  first_line: 58
+  last_line: 62
+  quote_bytes: 172
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: false
+  leading_tab_lines: [59, 60, 61, 62]
+  blank_lines: []
+  quote: "set(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} ${UNUSED_MACRO} \\\n\t-D__KERNEL__ \\\n\t-D__x86_64__ \\\n\t-DCONFIG_FLATMEM -DCONFIG_NR_CPUS=256 \\\n\t-DCONFIG_64BIT -DCONFIG_PHYS_ADDR_T_64BIT\
+    \ \\\n"
+- id: E017
+  qualified_id: CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168::R168-01
+  old_entry_id: E017
+  old_source_range: 63–67
+  supersedes:
+    old_commit_short12: 5d08046a99f2
+    old_evidence_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+    old_evidence_blob_short12: 50869b4cad44
+    old_evidence_heading_line: 202
+    old_facts_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/facts-and-boundaries.yaml
+    old_facts_blob_short12: 48ac385d8228
+    old_facts_entry: ordinary_locators/E017
+    scope: 补齐原可读片段及缺少的机器 quote。
+  path: mykernel/scripts/options_flags.cmake
+  source_pin_short12: a039d9803ade
+  blob_short12: 6019436417ad
+  first_line: 63
+  last_line: 67
+  quote_bytes: 137
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: false
+  leading_tab_lines: [63, 64, 65, 66, 67]
+  blank_lines: []
+  quote: "\t-DCONFIG_ZONE_DMA -DCONFIG_ZONE_DMA32 \\\n\t-DCONFIG_SLUB \\\n\t-DCONFIG_ARCH_HAS_SYSCALL_WRAPPER \\\n\t-DCONFIG_BUG \\\n\t-DGRUB2_BOOTUP_SUPPORT \\\n"
+- id: E018
+  qualified_id: CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168::R168-01
+  old_entry_id: E018
+  old_source_range: 68–70
+  supersedes:
+    old_commit_short12: 5d08046a99f2
+    old_evidence_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+    old_evidence_blob_short12: 50869b4cad44
+    old_evidence_heading_line: 210
+    old_facts_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/facts-and-boundaries.yaml
+    old_facts_blob_short12: 48ac385d8228
+    old_facts_entry: ordinary_locators/E018
+    scope: 补齐原可读片段及缺少的机器 quote。
+  path: mykernel/scripts/options_flags.cmake
+  source_pin_short12: a039d9803ade
+  blob_short12: 6019436417ad
+  first_line: 68
+  last_line: 70
+  quote_bytes: 54
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: false
+  leading_tab_lines: [68, 69]
+  blank_lines: []
+  quote: "\t-DCONFIG_HYPERVISOR_GUEST \\\n\t-DCONFIG_KVM_GUEST \\\n\")\n"
+- id: S08
+  qualified_id: CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168::R168-01
+  old_entry_id: S08
+  old_source_range: '52'
+  supersedes:
+    old_commit_short12: 5d08046a99f2
+    old_evidence_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+    old_evidence_blob_short12: 50869b4cad44
+    old_evidence_heading_line: 317
+    old_facts_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/facts-and-boundaries.yaml
+    old_facts_blob_short12: 48ac385d8228
+    old_facts_entry: supplementary_locators/S08
+    scope: 补回原第 52 行前导 TAB。
+  path: mykernel/scripts/options_flags.cmake
+  source_pin_short12: a039d9803ade
+  blob_short12: 6019436417ad
+  first_line: 52
+  last_line: 52
+  quote_bytes: 11
+  quote_has_terminal_lf: true
+  reaches_source_eof: false
+  source_has_terminal_lf: false
+  leading_tab_lines: [52]
+  blank_lines: []
+  quote: "\t# -Wextra\n"
+- id: S04
+  qualified_id: CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168::R168-01
+  old_entry_id: S04
+  old_source_range: '295'
+  supersedes:
+    old_commit_short12: 5d08046a99f2
+    old_evidence_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/evidence.md
+    old_evidence_blob_short12: 50869b4cad44
+    old_evidence_heading_line: 269
+    old_facts_path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-print-hex-dump-wrapper-168/facts-and-boundaries.yaml
+    old_facts_blob_short12: 48ac385d8228
+    old_facts_entry: supplementary_locators/S04
+    scope: 将旧范围说明所指的 294–295 两行完整列出；原 S04 单行 295 引文本身成立。
+  path: mykernel/lib/digit/hexdump.c
+  source_pin_short12: a039d9803ade
+  blob_short12: 44e5a2adf92a
+  first_line: 294
+  last_line: 295
+  quote_bytes: 33
+  quote_has_terminal_lf: true
+  reaches_source_eof: true
+  source_has_terminal_lf: true
+  leading_tab_lines: []
+  blank_lines: []
+  quote: "}\nEXPORT_SYMBOL(print_hex_dump);\n"
+D00:
+- R168-01
+R168_01:
+  D00:
+  - R168-01
+  qualified_id: CORE-KERNEL-PRINT-HEX-DUMP-WRAPPER-168::R168-01
+  author_correction_material: READY_FOR_MAINLINE_REVIEW
+  mainline_close: PENDING
+  predecessor_disposition: OPEN
+  ordinary_corrections: 7

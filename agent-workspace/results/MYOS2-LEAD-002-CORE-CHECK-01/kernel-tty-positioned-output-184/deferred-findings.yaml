@@ -1,0 +1,1135 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+record_type: deferred_findings_and_document_candidate
+evidence_class: 旧裁定、原待证和定点模型给出的证据缺口
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-44
+author_task_id: 01a26942-658b-7201-9e9b-aa559a90beac
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+publication_status_at_freeze: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+phase: 2
+status: final
+open_questions: [R183-01 在站为 OPEN / 待独立审查。, 实际活动头、工具链和目标 ABI 待证。, 真实诊断调用、帧缓冲步长和格式、并发及实际显示待证。]
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/254-kernel-tty-positioned-output-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183-review.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/deferred-findings.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-pci-class-dispatch-182/deferred-findings.yaml
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PCI-CLASS-DISPATCH-182-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PACKED-BCD-174-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-WIDE-PRODUCT-SCALING-176-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-INTEGER-ROUNDING-177-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ELF-INFO-FIELDS-180-review.md
+- mykernel/drivers/char/myos_tty.c
+- mykernel/include/obsolete/printk.h
+- mykernel/include/linux/device/tty.h
+- mykernel/include/klib/font.h
+- mykernel/drivers/char/tty_io.c
+- mykernel/scripts/options_flags.cmake
+- mykernel/arch/x86_64/myos/keyboard.c
+- mykernel/arch/x86_64/include/obsolete/keyboard.h
+- mykernel/arch/x86_64/kernel/hpet.c
+- mykernel/arch/x86_64/myos/LVT_timer.c
+- mykernel/init/main.c
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-irq-registration-dispatch-101/evidence.md
+- mykernel/lib/printf/vsprintf.c
+- mykernel/lib/string/string.c
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/kernel-keyboard-scancode-consumption.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-console-registration-output-95/console-registration-output.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-framebuffer-mapping-96/framebuffer-mapping.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/kernel-tty-positioned-output-paths.dot
+input_identities:
+  I184:
+    path: agent-workspace/lead/MYOS2-LEAD-002/254-kernel-tty-positioned-output-contract.md
+    commit_short12: bb6bf400ba90
+    blob_short12: aa836c756007
+    physical_lines:
+    - [4, 4]
+    - [210, 224]
+    - [283, 290]
+    use: R183-01 和全部待证延续
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-TTY-POSITIONED-OUTPUT-184
+        physical_line: 4
+  A183:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183-review.md
+    commit_short12: bb6bf400ba90
+    blob_short12: 592bce451de7
+    physical_lines:
+    - [28, 28]
+    - [59, 67]
+    - [75, 83]
+    - [88, 88]
+    - [195, 199]
+    - [268, 270]
+    use: 现行 OPEN、旧闭合和 22 条待证
+    historical_identity:
+      adoption_followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 28
+      signed_followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 88
+  D183:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/deferred-findings.yaml
+    commit_short12: e6afac9fce0a
+    blob_short12: e9a32ec83af6
+    physical_lines:
+    - [3, 3]
+    - [20, 147]
+    - [190, 433]
+    - [434, 783]
+    use: 183 冻结证据，保留原批含义及实际行段
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 3
+  D182:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-pci-class-dispatch-182/deferred-findings.yaml
+    commit_short12: 792c5000c8c5
+    blob_short12: e4507e5d6c53
+    physical_lines:
+    - [3, 3]
+    - [268, 809]
+    use: 183 清单内 D182 追溯键所指旧记录的原位置
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-PCI-CLASS-DISPATCH-182
+        physical_line: 3
+  A182:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PCI-CLASS-DISPATCH-182-review.md
+    commit_short12: 3f423bc3a9b7
+    blob_short12: 580234df9b10
+    physical_lines:
+    - [28, 28]
+    - [55, 68]
+    - [204, 217]
+    - [219, 229]
+    use: 原署名裁定和使用边界 R181-01/02
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-PCI-CLASS-DISPATCH-182
+        physical_line: 28
+  H174R:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-PACKED-BCD-174-review.md
+    commit_short12: 35b0e04ffff8
+    blob_short12: 0adca1c82aec
+    physical_lines:
+    - [28, 28]
+    - [67, 78]
+    - [252, 279]
+    - [298, 298]
+    use: 原署名裁定和使用边界 R173-01
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-PACKED-BCD-174
+        physical_line: 28
+  H175R:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-RTC-CALENDAR-FIELDS-175-review.md
+    commit_short12: 35b0e04ffff8
+    blob_short12: a4b8ad10abdf
+    physical_lines:
+    - [30, 30]
+    - [70, 81]
+    - [253, 253]
+    - [261, 273]
+    use: 原署名裁定和使用边界 R174-01
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-RTC-CALENDAR-FIELDS-175
+        physical_line: 30
+  H176R:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-WIDE-PRODUCT-SCALING-176-review.md
+    commit_short12: 35b0e04ffff8
+    blob_short12: faa7e197ef6c
+    physical_lines:
+    - [29, 29]
+    - [69, 81]
+    - [238, 238]
+    - [247, 247]
+    use: 原署名裁定和使用边界 R175-01/02
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+        physical_line: 29
+  H177R:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-INTEGER-ROUNDING-177-review.md
+    commit_short12: 35b0e04ffff8
+    blob_short12: 8db17ee71930
+    physical_lines:
+    - [28, 28]
+    - [66, 78]
+    - [335, 347]
+    - [349, 359]
+    use: 原署名裁定和使用边界 R176-01/02 及 173 后续定位
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-INTEGER-ROUNDING-177
+        physical_line: 28
+  REV180:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ELF-INFO-FIELDS-180-review.md
+    commit_short12: 19b18b7871fe
+    blob_short12: 64aa3e623e0a
+    physical_lines:
+    - [28, 28]
+    - [207, 215]
+    - [217, 226]
+    use: 原署名裁定和使用边界 R179-01/02
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-ELF-INFO-FIELDS-180
+        physical_line: 28
+  T:
+    path: mykernel/drivers/char/myos_tty.c
+    commit_short12: a039d9803ade
+    blob_short12: 439f0c43b10f
+    physical_lines:
+    - [6, 16]
+    - [66, 84]
+    - [86, 110]
+    - [112, 172]
+    - [174, 240]
+    use: 绘字、定点写者、普通路径和 R183-01 的暂存
+  P:
+    path: mykernel/include/obsolete/printk.h
+    commit_short12: a039d9803ade
+    blob_short12: 8106e4fcb018
+    physical_lines:
+    - [34, 41]
+    - [47, 62]
+    use: 颜色、几何、坐标和缓冲指针类型
+  TTY:
+    path: mykernel/include/linux/device/tty.h
+    commit_short12: a039d9803ade
+    blob_short12: 24b023cd1a80
+    physical_lines:
+    - [529, 534]
+    use: 三个相关接口原型
+  FD:
+    path: mykernel/include/klib/font.h
+    commit_short12: a039d9803ade
+    blob_short12: d85349015a8c
+    physical_lines:
+    - [16, 22]
+    use: 字体声明和维度
+  V:
+    path: mykernel/drivers/char/tty_io.c
+    commit_short12: a039d9803ade
+    blob_short12: 41084fc78b21
+    physical_lines:
+    - [183, 184]
+    - [193, 205]
+    use: 全局 Pos 的生产处
+  FLAGS_T:
+    path: mykernel/scripts/options_flags.cmake
+    commit_short12: a039d9803ade
+    blob_short12: 6019436417ad
+    physical_lines:
+    - [1, 85]
+    use: 固定选项文本和整行见证
+  K:
+    path: mykernel/arch/x86_64/myos/keyboard.c
+    commit_short12: a039d9803ade
+    blob_short12: a40b5c7e56b3
+    physical_lines:
+    - [24, 28]
+    - [41, 44]
+    - [73, 86]
+    - [95, 140]
+    - [167, 191]
+    - [236, 260]
+    - [272, 293]
+    - [333, 347]
+    use: 两处键盘调用、左右 Shift 和固定表项
+  KH:
+    path: mykernel/arch/x86_64/include/obsolete/keyboard.h
+    commit_short12: a039d9803ade
+    blob_short12: 4cf407b6b28d
+    physical_lines:
+    - [23, 30]
+    - [48, 49]
+    use: 行列尺寸、释放掩码和数组声明
+  HP:
+    path: mykernel/arch/x86_64/kernel/hpet.c
+    commit_short12: a039d9803ade
+    blob_short12: ad0180bcd975
+    physical_lines:
+    - [523, 537]
+    - [539, 554]
+    use: 守卫、格式、定点参数和源码注册
+  LVT:
+    path: mykernel/arch/x86_64/myos/LVT_timer.c
+    commit_short12: a039d9803ade
+    blob_short12: ea7efddd45ea
+    physical_lines:
+    - [16, 19]
+    - [31, 41]
+    - [43, 53]
+    use: 条件、格式、定点参数和源码注册
+  INIT:
+    path: mykernel/init/main.c
+    commit_short12: a039d9803ade
+    blob_short12: 06a900f8d509
+    physical_lines:
+    - [281, 295]
+    use: HPET 调试开关在启动路径中的置真赋值
+  H101:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-irq-registration-dispatch-101/evidence.md
+    commit_short12: e6afac9fce0a
+    blob_short12: db62e13ebfac
+    physical_lines:
+    - [4, 4]
+    - [676, 695]
+    use: 101 的 LVT 静态调用锚
+    historical_identity:
+      followup_id:
+        value: CORE-USER-IRQ-REGISTRATION-DISPATCH-101
+        physical_line: 4
+  FMT:
+    path: mykernel/lib/printf/vsprintf.c
+    commit_short12: a039d9803ade
+    blob_short12: 7a3786ed49c0
+    physical_lines:
+    - [2775, 2791]
+    - [2823, 2847]
+    use: 候选格式化实现的终止、返回与 size
+  LEN:
+    path: mykernel/lib/string/string.c
+    commit_short12: a039d9803ade
+    blob_short12: cbb2752bc8b2
+    physical_lines:
+    - [473, 486]
+    use: 候选 strlen 的首个 NUL 边界与编译守卫
+  B183:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-keyboard-scancode-consumption-183/kernel-keyboard-scancode-consumption.md
+    commit_short12: e6afac9fce0a
+    blob_short12: 4d53fa201e7e
+    physical_lines:
+    - [4, 4]
+    - [158, 175]
+    - [185, 193]
+    use: 183 冻结证据，保留原批含义及实际行段
+    historical_identity:
+      followup_id:
+        value: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+        physical_line: 4
+  H95:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-console-registration-output-95/console-registration-output.md
+    commit_short12: e6afac9fce0a
+    blob_short12: 275df6f63533
+    physical_lines:
+    - [4, 4]
+    - [23, 27]
+    - [59, 75]
+    - [111, 123]
+    use: 普通写者、字体、对象和行跨度的既有证据边界
+    historical_identity:
+      followup_id:
+        value: CORE-USER-CONSOLE-REGISTRATION-OUTPUT-95
+        physical_line: 4
+  H96:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/user-framebuffer-mapping-96/framebuffer-mapping.md
+    commit_short12: e6afac9fce0a
+    blob_short12: 6f5b7651b9e3
+    physical_lines:
+    - [4, 4]
+    - [80, 86]
+    use: 行/像素跨度、映射与 95 的旧待证
+    historical_identity:
+      followup_id:
+        value: CORE-USER-FRAMEBUFFER-MAPPING-96
+        physical_line: 4
+  Y184:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/facts-and-boundaries.yaml
+    version: 本批作者冻结候选原字节，待发表
+    blob_short12: 443fe51e9c98
+    sha256_short12: da904355027c
+    physical_lines:
+    - [2079, 2192]
+    - [2194, 2566]
+    nodes_physical_lines:
+    - [2079, 2192]
+    edges_physical_lines:
+    - [2194, 2566]
+    subgraphs:
+      r183_01:
+        node_lines:
+        - [2079, 2102]
+        edge_lines:
+        - [2194, 2307]
+      positioned_tty_184:
+        node_lines:
+        - [2103, 2192]
+        edge_lines:
+        - [2308, 2566]
+    use: 冻结后独立解析本载体的真实节点、边和补正字段
+  G184:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-tty-positioned-output-184/kernel-tty-positioned-output-paths.dot
+    version: 本批作者冻结候选原字节，待发表
+    blob_short12: 5f316ede911c
+    sha256_short12: 0aa181a9c7de
+    physical_lines:
+    - [514, 526]
+    - [530, 596]
+    nodes_physical_lines:
+    - [514, 521]
+    - [530, 559]
+    edges_physical_lines:
+    - [522, 526]
+    - [560, 596]
+    subgraphs:
+      r183_01:
+        node_lines:
+        - [514, 521]
+        edge_lines:
+        - [522, 526]
+      positioned_tty_184:
+        node_lines:
+        - [530, 559]
+        edge_lines:
+        - [560, 596]
+    use: 冻结后独立解析本载体的真实节点、边和补正字段
+D00: [R183-01]
+new_document_returns: []
+new_document_closures: []
+arriving_document_finding:
+  qualified_id: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183::R183-01
+  kind: 图字段语义及原定位补正
+  status: OPEN
+  candidate_state: 补正已交，待 184 具名独审
+  origin:
+    adopted_review: A183 L28、59–67、75–83、L88、195–199
+    signed_original: 发表件 L85 起，对应原件 L1 起；重点原件 L111–115
+    signed_sha256_short12: 53dda0c32d53
+  old_author_freeze: D183 L190–193 的 D00=[]，时点早于 183 独审。
+  candidate_edges:
+    k.guard_zero:
+      facts_yaml: [2194, 2214]
+      dot: [522, 522]
+    k.column_value:
+      facts_yaml: [2222, 2241]
+      dot: [524, 524]
+    k02.next_column:
+      facts_yaml: [2242, 2274]
+      dot: [525, 525]
+    k02.sixth_column:
+      facts_yaml: [2275, 2307]
+      dot: [526, 526]
+  expected_k02:
+  - call_1_based: 4
+    shift_before: [0, 1]
+    make: 1
+    row_number_zero_based: 2
+    row_start: 4
+    column: 1
+    flat_index: 5
+    tmpbuf_index: 0
+    tmpbuf_hex: '21'
+  - call_1_based: 6
+    shift_before: [0, 0]
+    make: 1
+    row_number_zero_based: 2
+    row_start: 4
+    column: 0
+    flat_index: 4
+    tmpbuf_index: 1
+    tmpbuf_hex: '31'
+  reopen_or_close_when: 独审按 253 固定题与 K/KH 重演两次见证，分别从两份新图定位三项原边和新增第六次，核有序键、两次暂存、原字节及字段语义。
+inherited_document_closures:
+- qualified_id: CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-01
+  kind: 文档补正
+  status: CLOSED
+  historical_author_status: OPEN
+  scope: C04 数学余量与源提前返回后未求值字段各记，182 两件同键。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [268, 283]
+  adjudicated_by: MYOS2-LEAD-002-CODEX-REVIEW-182
+  adopted_by: MYOS2-A-X14
+  original_182_review:
+    input_key: A182
+    physical_lines:
+    - [28, 28]
+    - [55, 68]
+    - [204, 217]
+  reopen_when: 有与这项文档补正的原出处、内容或覆盖范围冲突的可信新证据时另记。
+  current_consumed_source:
+    key: D183
+    physical_lines: [194, 215]
+  signed_review_identity:
+    value: CORE-KERNEL-PCI-CLASS-DISPATCH-182
+    physical_line: 28
+- qualified_id: CORE-KERNEL-DEVICE-NUMBER-FIELDS-181::R181-02
+  kind: 文档补正
+  status: CLOSED
+  historical_author_status: OPEN
+  scope: 07、95、115 的原标识行与原正文、182 主件自己消费点分别定位。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [284, 298]
+  adjudicated_by: MYOS2-LEAD-002-CODEX-REVIEW-182
+  adopted_by: MYOS2-A-X14
+  original_182_review:
+    input_key: A182
+    physical_lines:
+    - [28, 28]
+    - [55, 68]
+    - [219, 229]
+  reopen_when: 有与这项文档补正的原出处、内容或覆盖范围冲突的可信新证据时另记。
+  current_consumed_source:
+    key: D183
+    physical_lines: [216, 237]
+  signed_review_identity:
+    value: CORE-KERNEL-PCI-CLASS-DISPATCH-182
+    physical_line: 28
+- qualified_id: CORE-KERNEL-ENDIAN-ARITH-ARRAYS-173::R173-01
+  status: INHERITED_CLOSED
+  closed_in_round: 174
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-174
+  original_adjudication: CLOSED
+  scope: 第 174 批裁定闭合了 173 双图十七条记录的字段补正。177 对后续的定位遗漏另判 R176-02。
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  kind: 历史文档补正
+  later_locator_closure:
+    input_key: H177R
+    physical_lines:
+    - [349, 359]
+  adopted_adjudication_source:
+    input_key: H174R
+    physical_lines:
+    - [67, 78]
+    - [252, 279]
+    - [298, 298]
+    original_followup_id: CORE-KERNEL-PACKED-BCD-174
+    original_followup_line: 28
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - [300, 327]
+  current_consumed_source:
+    key: D183
+    physical_lines: [239, 267]
+  signed_review_identity:
+    value: CORE-KERNEL-PACKED-BCD-174
+    physical_line: 28
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::R174-01
+  status: CLOSED_BY_ADOPTED_175_REVIEW
+  closed_in_round: 175
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-175
+  original_adjudication: CLOSED
+  scope: 沿 175 主审判闭的原适用范围。
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  kind: 历史文档补正
+  adopted_adjudication_source:
+    input_key: H175R
+    physical_lines:
+    - [70, 81]
+    original_followup_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175
+    original_followup_line: 30
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - [328, 346]
+  current_consumed_source:
+    key: D183
+    physical_lines: [268, 287]
+  signed_review_identity:
+    value: CORE-KERNEL-RTC-CALENDAR-FIELDS-175
+    physical_line: 30
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-01
+  status: CLOSED_BY_ADOPTED_176_REVIEW
+  closed_in_round: 176
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-176
+  original_adjudication: CLOSED
+  scope: 两条闰年值边的守卫与模四等零判别。
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  kind: 历史文档补正
+  adopted_adjudication_source:
+    input_key: H176R
+    physical_lines:
+    - [69, 81]
+    - [238, 238]
+    original_followup_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+    original_followup_line: 29
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - [347, 367]
+  current_consumed_source:
+    key: D183
+    physical_lines: [288, 309]
+  signed_review_identity:
+    value: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+    physical_line: 29
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::R175-02
+  status: CLOSED_BY_ADOPTED_176_REVIEW
+  closed_in_round: 176
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-176
+  original_adjudication: CLOSED
+  scope: 年份布尔量沿无条件数值边作加数。
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  kind: 历史文档补正
+  adopted_adjudication_source:
+    input_key: H176R
+    physical_lines:
+    - [69, 81]
+    - [247, 247]
+    original_followup_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+    original_followup_line: 29
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - [368, 388]
+  current_consumed_source:
+    key: D183
+    physical_lines: [310, 331]
+  signed_review_identity:
+    value: CORE-KERNEL-WIDE-PRODUCT-SCALING-176
+    physical_line: 29
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-01
+  status: CLOSED_BY_ADOPTED_177_REVIEW
+  closed_in_round: 177
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-177
+  original_adjudication: CLOSED
+  scope: 177 从两个冻结载体分别取证并闭合五条旧边的字段记录。
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  kind: 历史文档补正
+  adopted_adjudication_source:
+    input_key: H177R
+    physical_lines:
+    - [66, 78]
+    - [335, 347]
+    original_followup_id: CORE-KERNEL-INTEGER-ROUNDING-177
+    original_followup_line: 28
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - [389, 409]
+  current_consumed_source:
+    key: D183
+    physical_lines: [332, 353]
+  signed_review_identity:
+    value: CORE-KERNEL-INTEGER-ROUNDING-177
+    physical_line: 28
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::R176-02
+  status: CLOSED_BY_ADOPTED_177_REVIEW
+  closed_in_round: 177
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-177
+  original_adjudication: CLOSED
+  scope: 177 闭合旧来源索引漏掉的三段，175 证据窗口保留旧编号。
+  reopen_when: 有改变原适用范围或裁定的新证据时按项目延期约定另登记。
+  kind: 历史文档补正
+  adopted_adjudication_source:
+    input_key: H177R
+    physical_lines:
+    - [66, 78]
+    - [349, 359]
+    original_followup_id: CORE-KERNEL-INTEGER-ROUNDING-177
+    original_followup_line: 28
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - [410, 430]
+  current_consumed_source:
+    key: D183
+    physical_lines: [354, 375]
+  signed_review_identity:
+    value: CORE-KERNEL-INTEGER-ROUNDING-177
+    physical_line: 28
+- qualified_id: CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-01
+  status: CLOSED_BY_ADOPTED_180_REVIEW
+  closed_in_round: 180
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-180
+  original_adjudication: CLOSED
+  scope: 第 179 批主件 L226 对三个历史技术待证的逐项标识与出处补正。
+  reopen_when: 有与对应文档补正的来源或范围冲突的可信新证据时重新登记。历史技术待证继续沿各自记录。
+  kind: 历史文档补正
+  historical_179_formal_decision: RETURN_DOCUMENTATION
+  historical_179_decision_source:
+    input_key: H179REVIEW
+    physical_lines:
+    - [171, 176]
+    - [193, 193]
+  at_180_author_freeze: OPEN_SUBMITTED_FOR_INDEPENDENT_REVIEW
+  adopted_adjudication_source:
+    input_key: REV180
+    physical_lines:
+    - [207, 215]
+    original_followup_id: CORE-KERNEL-ELF-INFO-FIELDS-180
+    original_followup_line: 28
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - [431, 458]
+  current_consumed_source:
+    key: D183
+    physical_lines: [376, 404]
+  signed_review_identity:
+    value: CORE-KERNEL-ELF-INFO-FIELDS-180
+    physical_line: 28
+- qualified_id: CORE-KERNEL-UUID-GUID-FIELD-LAYOUT-179::R179-02
+  status: CLOSED_BY_ADOPTED_180_REVIEW
+  closed_in_round: 180
+  reviewer: MYOS2-LEAD-002-CODEX-REVIEW-180
+  original_adjudication: CLOSED
+  scope: 第 179 批证据件实际解析的旧 YAML 图与 DOT 图所缺的来源、摘要和范围补正。
+  reopen_when: 有与对应文档补正的来源或范围冲突的可信新证据时重新登记。历史技术待证继续沿各自记录。
+  kind: 历史文档补正
+  historical_179_formal_decision: RETURN_DOCUMENTATION
+  historical_179_decision_source:
+    input_key: H179REVIEW
+    physical_lines:
+    - [171, 176]
+    - [195, 200]
+  at_180_author_freeze: OPEN_SUBMITTED_FOR_INDEPENDENT_REVIEW
+  adopted_adjudication_source:
+    input_key: REV180
+    physical_lines:
+    - [217, 226]
+    original_followup_id: CORE-KERNEL-ELF-INFO-FIELDS-180
+    original_followup_line: 28
+  original_182_source:
+    input_key: D182
+    physical_lines:
+    - [459, 486]
+  current_consumed_source:
+    key: D183
+    physical_lines: [405, 433]
+  signed_review_identity:
+    value: CORE-KERNEL-ELF-INFO-FIELDS-180
+    physical_line: 28
+inherited_technical_items:
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 固定文本和 244 给定的普通类型、位宽与稳定值
+  known: 174 的固定文本和给定普通值域支持分别消费两个候选转换。
+  unknown: 实际活动头、编译器常量探针选择、诊断、产物符号与链接行为
+  impact: 两候选与有界数值仍可从源码分别消费
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 获得单独授权且有可信固定工具链与产物证据
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [488, 503]
+  current_consumed_source:
+    key: D183
+    physical_lines: [435, 449]
+- qualified_id: CORE-KERNEL-PACKED-BCD-174::U174-02
+  kind: 分析边界
+  status: needs_evidence
+  premises: BCD 字节合法与值域只按本批模型判定；三个非法样例只供谓词
+  known: 174 原件仅在其 BCD 模型内判定合法性，三条非法样例只消费谓词。
+  unknown: 实际 RTC 采样、模式、时间及日历字段有效性；越域与副作用输入行为
+  impact: BCD 数值结论不授权对设备或有副作用的实参外推
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另有授权与相应设备、调用场景或扩展域证据
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [504, 519]
+  current_consumed_source:
+    key: D183
+    physical_lines: [450, 464]
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 245 的十个正常正秒、32 位 int 和 unsigned int、非负数学余数可写进模型。
+  known: 175 固定调用用 unsigned int *，对应形参 s32 *，有符号整日商的类型为 s64。模型按给定非负数学余数取值。
+  unknown: 编译器的诊断、接受状态、预处理的活动声明和生成代码。
+  impact: 十例数学字段可按给定余数核算。工具链与实际结果对象表现待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另有授权且取得可核的固定编译器、选项、诊断和产物。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [520, 535]
+  current_consumed_source:
+    key: D183
+    physical_lines: [465, 479]
+- qualified_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175::U175-02
+  kind: 分析边界
+  status: needs_evidence
+  premises: 稳定正常值、普通输出对象、公历、日为 86400 秒、零偏移分解，值域仅限 T01–T10。
+  known: 175 的十个给定正秒按零偏移分解。rtc_time64_to_tm 写 0 到 tm_isdst，rtc_year_days 以其独立闰年函数选月前缀。
+  unknown: 负秒、全域年代映射、时区、设备采样和外部状态变化。
+  impact: 星期／时刻／日期／双方年内日只支持十例的源码模型。tm_isdst=0 是字段赋值。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应范围授权，并给出所涉输入、时区／设备状态或独立证据。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [536, 551]
+  current_consumed_source:
+    key: D183
+    physical_lines: [480, 494]
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 固定定义及所需类型、GNU 语义与数值高低字对应的题设。
+  known: 176 固定文本及选定条件给出宽乘积两路和具名高低字条款，11 例经采纳的独审按有界模型复算。
+  unknown: 当前工具链活动覆盖门／宏与预处理选路、实际 ABI 的联合体布局、接受、诊断和生成指令。
+  impact: 本批可按固定源码和有限算术消费；真实程序及布局性质需额外证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 获得相应授权及固定工具链、实际构建输入、布局和产物证据。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [552, 567]
+  current_consumed_source:
+    key: D183
+    physical_lines: [495, 509]
+- qualified_id: CORE-KERNEL-WIDE-PRODUCT-SCALING-176::U176-02
+  kind: 分析边界
+  status: needs_evidence
+  premises: 11 个稳定算例，位移 0–127。B 的幅值与缩放结果可由非负 s64 表示；C 正除数且最终商可表示。
+  known: 176 独审的 11 例在各自前提内相合，分别覆盖位移、符号恢复和两步商余。
+  unknown: 题外位移、s64 最小值、过宽商、零除数及带副作用实参；设备或外界状态无观察。
+  impact: 数值表的结论限于合同样例和明确前提。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获题外输入或运行研究授权，并提供确切调用、输入范围及相应的工具链或设备证据。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [568, 583]
+  current_consumed_source:
+    key: D183
+    physical_lines: [510, 524]
+- qualified_id: CORE-KERNEL-INTEGER-ROUNDING-177::U177-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 固定宏和类型文本，题设 int、unsigned int 32 位，unsigned long long 为无符号 64 位。使用题设 GNU 语义。
+  known: 固定文本足以追类型链、三项短路条件和通用 do_div 的两条输出。
+  unknown: 各构建实际活动宏、头文件选路、真实编译诊断、ABI、机器指令及生成产物。
+  impact: 可按固定源码和给定十例理解返回值。工具链性质或真实输出需单独证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应授权，取得固定编译器、目标、活动选项和可核对的产物。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [584, 599]
+  current_consumed_source:
+    key: D183
+    physical_lines: [525, 539]
+- qualified_id: CORE-KERNEL-INTEGER-ROUNDING-177::U177-02
+  kind: 分析边界
+  status: needs_evidence
+  premises: 十个稳定普通输入，中间计算可表示。A 正步长，B 的混合有符号实参非负，C 正 32 位除数。
+  known: A、B、C 的给定中间值和结果可按整数恒等式重算。
+  unknown: 负数倍数域、零步长或除数、溢出、不同混合符号、窄类型提升、非 32 位除数及带副作用调用的题外行为。真实运行和设备效果待证。
+  impact: 输出支持本合同值域。扩大调用范围需给出相应类型、调用点、中间量容量和证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获明确题外范围或运行授权，并有精确输入、调用场景及相应工具链或设备证据。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [600, 615]
+  current_consumed_source:
+    key: D183
+    physical_lines: [540, 554]
+- qualified_id: MyOS2:178:U178-01
+  kind: 证据缺口
+  status: needs_evidence
+  premises: 所列固定头、typedef、包含表达式与 CMake 配置文本，加 M01 的普通值和位宽。
+  known: bitops.h 的直接包含、候选 x86_64 类型链与编译器属性路径可按 O01/O02/O05/O06/O07/O08 追读。六个静态函数的参数和返回别名有固定定义。
+  unknown: 实际活动翻译单元、包含搜索路径与顺序、活动 typedef / 宏、编译器及版本/语言模式、实际位宽、ABI、诊断、内联和机器代码。
+  impact: 固定数表可按假设复算。实际构建采用相同别名、签名、ABI 或生成某条指令的结论待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获具备对应范围的授权，并取得固定编译器/目标/命令行、可追的活动头与宏、ABI 或代码产物记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [616, 631]
+  current_consumed_source:
+    key: D183
+    physical_lines: [555, 569]
+- qualified_id: MyOS2:178:U178-02
+  kind: 带符号转换的实现条件
+  status: needs_evidence
+  premises: C01、C03 的无符号左移位型超出同宽有符号正值域。M02 规定二补数按同一位型解释。
+  known: 源表达式完成无符号左移后才强制转换为 __s32 或 __s64。C02、C04 的左移结果都在有符号范围内。
+  unknown: 活动语言模式与目标编译器对超范围无符号值到同宽有符号值的实际约定、可能的其他结果/诊断，以及实际代码。
+  impact: C01、C03 转换后的负数依赖 M02。C02、C04 的数值转换由可表示性决定。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应核查授权，取得与 U178-01 对应的目标和语言模式，且有明确转换语义或可核的产物及观察记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [632, 647]
+  current_consumed_source:
+    key: D183
+    physical_lines: [570, 584]
+- qualified_id: MyOS2:178:U178-03
+  kind: 负有符号右移的实现条件
+  status: needs_evidence
+  premises: C01、C03 在 M02 的转换后为负。M03 在负值右移时要求补符号位。
+  known: 源式将有符号转换的结果右移同一个计数。C01 为 24，C03 为 31，C02 为正值右移，C04 为正值的零位移。
+  unknown: 活动语言模式和目标对负有符号右移的规则以及实际产物中的移位行为。
+  impact: 负值算例的算术右移结果依赖补符号位。正值算例不需要这项条件。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应核查授权，并取得固定语言模式/工具链的右移语义或用精确输入得到的可核产物与观察。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [648, 663]
+  current_consumed_source:
+    key: D183
+    physical_lines: [585, 599]
+- qualified_id: MyOS2:178:U178-04
+  kind: 分析范围
+  status: needs_evidence
+  premises: 十个普通稳定整数，且 C 的索引满足相应源码注释的范围。
+  known: 四个旋转和两个符号扩展各自形成一个标量结果。A01 与 C01 的字节相等出自题设。
+  unknown: 题外类型或实参、越界下标及副作用情形的具体行为、真实调用点/输入来源/活跃路径、软件实际运行与外部状态。设备或真实 I/O 没有观察。
+  impact: 结果仅供固定十例和明列的模型前提分析。真实调用覆盖与运行效果需要实证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获扩大静态范围或运行的明确授权，并提供实际调用点、输入范围和相应工具链/产物或运行证据。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [664, 679]
+  current_consumed_source:
+    key: D183
+    physical_lines: [600, 614]
+- qualified_id: MyOS2:179:U179-01
+  kind: 工具链与 ABI 证据缺口
+  status: needs_evidence
+  premises: 按 M01 的普通整数类型、固定头原文及精确的宏参数使用约定分析。
+  known: K/U 的数组成员声明、P→F→K→U 的包含原字面、F 的 GNU 具名可变形参 d... 和 efi_guid_t 上的对齐表达式，以及 T 的三种候选别名。
+  unknown: 活动翻译单元／搜索顺序／头与 typedef、编译器版本和语言模式、GNU 形参和属性的实际支持、诊断、实际 ABI／有效对齐、sizeof、填充、对象表示与目标机器端序。
+  impact: 七例和两段数学关系可用。工具链接受状态、真实布局与 ABI 尚待对应的构建证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 取得覆盖相应目标与构建的授权、固定翻译单元／配置／编译器和可核实的活动定义、诊断或产物布局记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [680, 695]
+  current_consumed_source:
+    key: D183
+    physical_lines: [615, 629]
+- qualified_id: MyOS2:179:U179-02
+  kind: 题外实参与实际调用边界
+  status: needs_evidence
+  premises: 七例按约定宽度和稳定值，C 的高低半段按显式数学权重解码。
+  known: K/U/F 文本和 P 的两固定元组给出这些数组，C01 与 G 两个具名字面各相等，C02 各不等。
+  unknown: 负值、超域或有副作用实参的调用、实际调用点及输入来源、内存读取／分区解析、磁盘或固件状态、实际启动与设备行为。
+  impact: 可消费给定七例的值关系。题外调用、真实分区、磁盘 I/O 和启动行为仍待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获覆盖确切调用及输入域的分析许可，或另有运行授权和可核实的调用、镜像／设备及观察记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [696, 711]
+  current_consumed_source:
+    key: D183
+    physical_lines: [630, 644]
+- qualified_id: MyOS2:180:U180-01
+  kind: 编译环境与 ABI 证据缺口
+  status: needs_evidence
+  premises: 固定 H/K/T 声明及合同的 8、32、64 位模型。
+  known: 固定宏算式、成员声明和候选 typedef 支持十个给定值与表达式类型。
+  unknown: 实际活动头、搜索顺序、语言模式、位宽、编译器与目标版本、ABI、布局、对象表示和诊断。
+  impact: 给定模型的值关系可复算。实际翻译、对象布局及编译器行为待证。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 对应授权到位并取得固定目标、活动输入及工具链参数、定义和诊断或产物记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [712, 727]
+  current_consumed_source:
+    key: D183
+    physical_lines: [645, 659]
+- qualified_id: MyOS2:180:U180-02
+  kind: 题外值与实际 ELF 处理
+  status: needs_evidence
+  premises: 五个稳定符号字节、五个给定信息值及五个数值键。
+  known: 两类结果按位提取。C05 在五键中无匹配，其余四例各有一个数值匹配。
+  unknown: 实际调用及实参形态、符号表范围、对象字节序和序列化、文件 I/O、装载及重定位动作。
+  impact: 报告的字段值与键匹配仅覆盖合同样例，实际对象和调用需要独立证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另有分析或运行授权，并取得确定的真实调用、输入对象与处理记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [728, 743]
+  current_consumed_source:
+    key: D183
+    physical_lines: [660, 674]
+- qualified_id: MyOS2:181:U181-01
+  kind: 实际翻译、活动头与工具链证据缺口
+  status: needs_evidence
+  premises: 题设使用稳定非负 int、32 位 int 与 unsigned int，并按 K 与单独 UAPI 的指定守卫分别建模。
+  known: 固定头文件的守卫、三式和候选 typedef 已定位。CMake 文本列 -D__KERNEL__ 及包含目录。
+  unknown: 实际翻译单元、搜索顺序、活动头及宏、真实编译器与目标 ABI、所得整数布局。UAPI 头对实际用户态库或应用的采用待证。
+  impact: 题给位宽下的算式与例值可用。跨翻译单元、实际编译或 ABI 推论须取实际证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 取得相应授权以及固定翻译单元、构建配置、编译器和目标标识、实际活动定义，并取得诊断或产物记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [744, 759]
+  current_consumed_source:
+    key: D183
+    physical_lines: [675, 689]
+- qualified_id: MyOS2:181:U181-02
+  kind: 真实设备活动与题外输入边界
+  status: needs_evidence
+  premises: 五个具名字符路径与五个显式磁盘参数。题设 disk、part0 和 ddev 可取字段。
+  known: 固定源给出字符号值登记与条件创建，及显式磁盘数量判断、写回、早返和赋号的次序。
+  unknown: 实际设备、初始化和调用实参、登记结果、节点状态、磁盘 I/O、动态主号、题外负值／溢出、分区扫描和回调。
+  impact: 报告只支持给定值与条件下能否到达调用或赋值。观察具体设备行为需要目标配置和实际记录。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应分析或运行范围授权，并得到固定源码与配置、确切调用和实参、对象或设备标识及相应登记、I/O 或受控运行记录。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [760, 775]
+  current_consumed_source:
+    key: D183
+    physical_lines: [690, 704]
+- qualified_id: MyOS2:182:U182-01
+  kind: 实际翻译与 ABI 证据缺口
+  status: needs_evidence
+  premises: 固定源码和合同给定的 32/16/8 位无符号模型及有效对象。
+  known: 明确定位头和通用结构成员、候选别名与定义，算术比较支持题给输入。
+  unknown: 活动翻译单元、头与宏的真实选路、编译器及目标 ABI、实际诊断和产物。
+  impact: 消费限于固定文本及题给类型假设。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 取得相应授权与固定翻译单元、实际工具链和选项、预处理活动定义、可核目标 ABI 或产物。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [777, 793]
+  current_consumed_source:
+    key: D183
+    physical_lines: [705, 719]
+- qualified_id: MyOS2:182:U182-02
+  kind: 真实配置读值与入口效果
+  status: needs_evidence
+  premises: 八组题给配置读数、固定表、不透明调用正常返回。通用路径另给等值输出。
+  known: 按候选、表序与守卫求值可得 Name 和入口调用点，P04 的头与分派字分别有各自来源。
+  unknown: 真实 BDF、VH/Hword/S 的读值及读间一致性、活动表和对象状态、实际入口活动、后续注册、I/O 与设备结果。
+  impact: 实际名称、调用、设备状态和结果各自需要额外证据。
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  reopen_when: 另获相应分析或运行许可，并取得指向固定源码和配置的设备身份、各次读数、表状态与确切调用或设备观测。
+  original_record:
+    input_key: D182
+    physical_lines:
+    - [794, 809]
+  current_consumed_source:
+    key: D183
+    physical_lines: [720, 734]
+- qualified_id: MyOS2:183:U183-01
+  kind: 活动翻译与 ABI 的技术证据缺口
+  status: needs_evidence
+  premises: 固定 time 源、题给 ASCII 执行字符集、八位字节及足容小整数；头及表对象在模型有效。
+  known: H 的特殊键值为 1、2、4，D 的解析返回类型为 char，P 的回调结果是 ssize_t，B 有八位定义。读取了固定 CMake 配置。
+  unknown: 活动翻译单元、实际选用头及宏、真实工具链与参数、执行字符集、目标 ABI 和产物是否对应。
+  impact: 八例暂存值与返回表达式只支持所列文本及前提，活动二进制的字节与 ABI 待证。
+  reopen_when: 另有相应授权，且提供固定翻译单元、实际活动头、工具链与参数、目标字符集和 ABI 的证据或可核产物。
+  source_refs: [I183, K, H, D, T, P, B, FLAGS_T]
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  current_consumed_source:
+    key: D183
+    physical_lines: [736, 754]
+  source_refs_namespace: 183，按 D183 头部 input_identities 解回；本件使用的是该冻结待证记录。
+- qualified_id: MyOS2:183:U183-02
+  kind: 取码可用性、并发、设备及实际复制效果
+  status: needs_evidence
+  premises: 合同给定一名稳定读取者、有效对象、按序返回的有限字节和不透明复制正常返回条件。
+  known: 七例攒满给定配额，K08 在位置 5 的取码仍没有题给返回。两表各有注册调用和同一个回调。
+  unknown: 真实设备、注册、IRQ、取码可用性、等待时长与唤醒、并发读写、真实 copy_to_user 返回及用户空间观察。
+  impact: 内部暂存的次数和值与实际用户内存、调用耗时和设备效果分别取证。
+  reopen_when: 另获相应分析或运行授权，取得固定配置与设备身份、各次取码及可用性、并发时序、实际注册与用户端复制／可观察字节记录。
+  source_refs: [I183, K, H, T, F]
+  blocks_static_work: false
+  blocks_runtime_claims: true
+  current_consumed_source:
+    key: D183
+    physical_lines: [755, 770]
+  source_refs_namespace: 183，按 D183 头部 input_identities 解回；本件使用的是该冻结待证记录。
+new_technical_gaps:
+- qualified_id: MyOS2:184:U184-01
+  kind: 活动翻译及 ABI 证据缺口
+  status: needs_evidence
+  premises: 固定 time 文本和题给 8 位字节、ASCII、32 位 int/unsigned int、足容 size_t。
+  known: T 定点写者形参、P 光标字段、字体声明及固定 CMake 文本均有定位。
+  unknown: 活动翻译单元、头、工具链参数、执行字符集、目标 ABI 和实际产物是否对应。
+  impact: 七案结果限定于给定类型和源码，尚无活动二进制的属性证据。
+  reopen_when: 取得另行授权与固定本地编译配置、实际选用头、工具链和产物证据。
+  source_refs: [T, P, TTY, FD, FLAGS_T, I184]
+  blocks_static_work: false
+  blocks_runtime_claims: true
+- qualified_id: MyOS2:184:U184-02
+  kind: 实际诊断入口、输入与可见性证据缺口
+  status: needs_evidence
+  premises: 七案是直接请求；真实调用点需要进入对应回调或线程并满足前置条件。
+  known: 固定源的四调用点给出长度、坐标及近端守卫；K02 两字节用于题给前缀。
+  unknown: IRQ 注册和实际投递、线程的实际启动与调度、计时守卫时间、真实格式化内容和端到端字节传递。
+  impact: 条件路径与七次输入不足以判断诊断何时显示及进入写者的实际字节。
+  reopen_when: 另获权限并取得固定构建下的调用入口、分支条件和缓冲内容的可追溯记录。
+  source_refs: [K, KH, HP, LVT, INIT, H101, FMT, LEN, B183, I184]
+  blocks_static_work: false
+  blocks_runtime_claims: true
+- qualified_id: MyOS2:184:U184-03
+  kind: 映射、显示及并发证据缺口
+  status: needs_evidence
+  premises: 纸面模型使用互异有效对象、稳定字节和独占帧缓冲，且 stride=96 元素。
+  known: T 按分辨率乘行号且使用 unsigned int 指针；95 与 96 已给出行距与映射的适用边界。
+  unknown: 真实缓冲地址、容量、pitch、像素格式、并发写者、长位置和硬件实际画面。
+  impact: 附加的活动状态可改变索引有效性、写入次序和可见效果。
+  reopen_when: 另获授权，取得固定对象和设备配置、显示布局、并发调用与观察证据。
+  source_refs: [T, P, V, H95, H96, I184]
+  blocks_static_work: false
+  blocks_runtime_claims: true
+document_closures_inherited_total: 10
+technical_needs_evidence_inherited_total: 22
+technical_needs_evidence_total: 25
+stage_stop:
+  preprocessing: NOT_RUN
+  project_programs: NOT_RUN
+  project_scripts: NOT_RUN
+  compilation: NOT_RUN
+  link: NOT_RUN
+  Graphviz: NOT_RUN
+  device_io: NOT_RUN
+  vm: NOT_RUN
+  bare_metal: NOT_RUN
+  project_runtime: NOT_RUN
+  full_local_P9: NOT_RUN

@@ -1,0 +1,87 @@
+// task_id: MYOS2-LEAD-002-CORE-CHECK-01
+// track_id: MYOS2-LEAD-002
+// followup_id: CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188
+// record_type: ata_capacity_dot_graph
+// evidence_class: 从冻结事实件逐字段取图
+// produced_by: gpt-6.2-sol
+// model_per_owner: gpt-6.2-sol / max
+// authored_by: MYOS2-LEAD-002-CODEX-EXEC-48
+// author_task_id: 01a269f9-12ad-77a1-a5f2-760fbd8f70ce
+// client_model: gpt-6.2-sol
+// client_reasoning_effort: max
+// backend_attestation: UNATTESTED
+// publication_assignment: MYOS2-A-X14
+// publication_status_at_freeze: PENDING
+// publication_exec_commit: PENDING_AT_FREEZE
+// author_G04: PENDING_POST_PUBLICATION
+// mainline_acceptance: PENDING
+// date: '2026-12-12'
+// date_timezone: Asia/Shanghai
+// phase: 2
+// base_snapshot: time（分支名）
+// source_pin_short12: a039d9803ade
+// release_lead_short12: 831878d0be43
+// exec_parent_short12: c7ec472fb901
+// status: final
+// inputs_read: [agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/facts-and-boundaries.yaml]
+// input_identities:
+//   Facts188:
+//     path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-identify-capacity-188/facts-and-boundaries.yaml
+//     version: FROZEN_AUTHOR_BYTES_BEFORE_PUBLICATION
+//     blob_short12: 371fd1e7ff5f
+//     sha256_short12: 1a6b548308fe
+//     bytes: 28395
+//     identity:
+//     - line: 3
+//       text: 'followup_id: CORE-KERNEL-ATA-IDENTIFY-CAPACITY-188'
+//     use: 取两图共用的节点及边字段
+//     use_lines:
+//     - [786, 836]
+//     - [838, 1037]
+// open_questions: [R187-01 的两张补正表已提交作者自检，待本批独审分别判定。, 'MyOS2:188:U188-01，活动头文件、有效整数环境及编译链接证据待取。', 'MyOS2:188:U188-02，实参识别字及设备字段两次写入的运行观察待取。']
+// counterpart: facts-and-boundaries.yaml
+// graphviz: NOT_RUN
+digraph ata_identify_capacity {
+  "drivers.ata.capacity_entry" [label="取 id = dev->id", kind="entry"];
+  "drivers.ata.capacity_clear" [label="n_sectors 清零", kind="write"];
+  "drivers.ata.word49_bit9" [label="id[49] 的第 9 位为 1", kind="decision"];
+  "drivers.ata.word83_valid" [label="id[83] 的高两位为 01", kind="decision"];
+  "drivers.ata.word100_103_nonzero" [label="id[100] 至 id[103] 的四字合成非零", kind="decision"];
+  "drivers.ata.word83_bit10" [label="id[83] 的第 10 位为 1", kind="decision"];
+  "drivers.ata.word53_valid" [label="id[53] 的第 0 位为 1", kind="decision"];
+  "drivers.ata.current_cyl_nonzero" [label="id[54] 非零", kind="decision"];
+  "drivers.ata.current_head_nonzero" [label="id[55] 非零", kind="decision"];
+  "drivers.ata.current_heads_limit" [label="id[55] 不超过 16", kind="decision"];
+  "drivers.ata.current_sectors_nonzero" [label="id[56] 非零", kind="decision"];
+  "drivers.ata.lba4" [label="四字 · 100/101/102/103", kind="return"];
+  "drivers.ata.lba2" [label="两字 · 60/61", kind="return"];
+  "drivers.ata.current_chs" [label="当前 CHS · 54/55/56", kind="return"];
+  "drivers.ata.default_chs" [label="默认 CHS · 1/3/6", kind="return"];
+  "drivers.ata.capacity_write" [label="返回的扇区数写入 n_sectors", kind="write"];
+  "drivers.ata.capacity_written" [label="完成本段回填", kind="exit"];
+  "drivers.ata.capacity_entry" -> "drivers.ata.capacity_clear" [id="field.entry_clear", kind="field_write", condition="进入给定片段", value_expr="n_sectors: 9 → 0", case_ids="[\"A01\",\"A02\",\"A03\",\"A04\",\"A05\",\"A06\",\"A07\"]", evidence_keys="[\"I258\",\"C\",\"D\",\"E08\"]"];
+  "drivers.ata.capacity_clear" -> "drivers.ata.word49_bit9" [id="field.clear_select", kind="source_flow", condition="取值前", value_expr="n_sectors 已由 L295 清零，L333 先求右侧容量", case_ids="[\"A01\",\"A02\",\"A03\",\"A04\",\"A05\",\"A06\",\"A07\"]", evidence_keys="[\"E08\",\"E09\"]"];
+  "drivers.ata.word49_bit9" -> "drivers.ata.word83_valid" [id="word49_bit9.true", kind="source_branch", condition="真 · id[49] 的第 9 位为 1", value_expr="id[49] & (1 << 9)", case_ids="[\"A01\",\"A02\",\"A03\",\"A04\"]", evidence_keys="[\"A\",\"E01\",\"E06\",\"E07\"]"];
+  "drivers.ata.word49_bit9" -> "drivers.ata.word53_valid" [id="word49_bit9.false", kind="source_branch", condition="假 · id[49] 的第 9 位为 1", value_expr="id[49] & (1 << 9)", case_ids="[\"A05\",\"A06\",\"A07\"]", evidence_keys="[\"A\",\"E01\",\"E06\",\"E07\"]"];
+  "drivers.ata.word83_valid" -> "drivers.ata.word100_103_nonzero" [id="word83_valid.true", kind="source_branch", condition="真 · id[83] 的高两位为 01", value_expr="(id[83] & 0xC000) == 0x4000", case_ids="[\"A01\",\"A03\",\"A04\"]", evidence_keys="[\"A\",\"E02\",\"E06\"]"];
+  "drivers.ata.word83_valid" -> "drivers.ata.lba2" [id="word83_valid.false", kind="source_branch", condition="假 · id[83] 的高两位为 01", value_expr="(id[83] & 0xC000) == 0x4000", case_ids="[\"A02\"]", evidence_keys="[\"A\",\"E02\",\"E06\"]"];
+  "drivers.ata.word100_103_nonzero" -> "drivers.ata.word83_bit10" [id="word100_103_nonzero.true", kind="source_branch", condition="真 · id[100] 至 id[103] 的四字合成非零", value_expr="u64(id[100..103]) != 0", case_ids="[\"A01\",\"A04\"]", evidence_keys="[\"A\",\"E02\",\"E04\",\"E06\"]"];
+  "drivers.ata.word100_103_nonzero" -> "drivers.ata.lba2" [id="word100_103_nonzero.false", kind="source_branch", condition="假 · id[100] 至 id[103] 的四字合成非零", value_expr="u64(id[100..103]) != 0", case_ids="[\"A03\"]", evidence_keys="[\"A\",\"E02\",\"E04\",\"E06\"]"];
+  "drivers.ata.word83_bit10" -> "drivers.ata.lba4" [id="word83_bit10.true", kind="source_branch", condition="真 · id[83] 的第 10 位为 1", value_expr="id[83] & (1 << 10)", case_ids="[\"A01\"]", evidence_keys="[\"A\",\"E02\",\"E06\"]"];
+  "drivers.ata.word83_bit10" -> "drivers.ata.lba2" [id="word83_bit10.false", kind="source_branch", condition="假 · id[83] 的第 10 位为 1", value_expr="id[83] & (1 << 10)", case_ids="[\"A04\"]", evidence_keys="[\"A\",\"E02\",\"E06\"]"];
+  "drivers.ata.word53_valid" -> "drivers.ata.current_cyl_nonzero" [id="word53_valid.true", kind="source_branch", condition="真 · id[53] 的第 0 位为 1", value_expr="id[53] & 1", case_ids="[\"A05\",\"A06\"]", evidence_keys="[\"A\",\"E05\",\"E07\"]"];
+  "drivers.ata.word53_valid" -> "drivers.ata.default_chs" [id="word53_valid.false", kind="source_branch", condition="假 · id[53] 的第 0 位为 1", value_expr="id[53] & 1", case_ids="[\"A07\"]", evidence_keys="[\"A\",\"E05\",\"E07\"]"];
+  "drivers.ata.current_cyl_nonzero" -> "drivers.ata.current_head_nonzero" [id="current_cyl_nonzero.true", kind="source_branch", condition="真 · id[54] 非零", value_expr="id[54] != 0", case_ids="[\"A05\",\"A06\"]", evidence_keys="[\"A\",\"E05\",\"E07\"]"];
+  "drivers.ata.current_cyl_nonzero" -> "drivers.ata.default_chs" [id="current_cyl_nonzero.false", kind="source_branch", condition="假 · id[54] 非零", value_expr="id[54] != 0", case_ids="[]", evidence_keys="[\"A\",\"E05\",\"E07\"]"];
+  "drivers.ata.current_head_nonzero" -> "drivers.ata.current_heads_limit" [id="current_head_nonzero.true", kind="source_branch", condition="真 · id[55] 非零", value_expr="id[55] != 0", case_ids="[\"A05\",\"A06\"]", evidence_keys="[\"A\",\"E05\",\"E07\"]"];
+  "drivers.ata.current_head_nonzero" -> "drivers.ata.default_chs" [id="current_head_nonzero.false", kind="source_branch", condition="假 · id[55] 非零", value_expr="id[55] != 0", case_ids="[]", evidence_keys="[\"A\",\"E05\",\"E07\"]"];
+  "drivers.ata.current_heads_limit" -> "drivers.ata.current_sectors_nonzero" [id="current_heads_limit.true", kind="source_branch", condition="真 · id[55] 不超过 16", value_expr="id[55] <= 16", case_ids="[\"A05\"]", evidence_keys="[\"A\",\"E05\",\"E07\"]"];
+  "drivers.ata.current_heads_limit" -> "drivers.ata.default_chs" [id="current_heads_limit.false", kind="source_branch", condition="假 · id[55] 不超过 16", value_expr="id[55] <= 16", case_ids="[\"A06\"]", evidence_keys="[\"A\",\"E05\",\"E07\"]"];
+  "drivers.ata.current_sectors_nonzero" -> "drivers.ata.current_chs" [id="current_sectors_nonzero.true", kind="source_branch", condition="真 · id[56] 非零", value_expr="id[56] != 0", case_ids="[\"A05\"]", evidence_keys="[\"A\",\"E05\",\"E07\"]"];
+  "drivers.ata.current_sectors_nonzero" -> "drivers.ata.default_chs" [id="current_sectors_nonzero.false", kind="source_branch", condition="假 · id[56] 非零", value_expr="id[56] != 0", case_ids="[]", evidence_keys="[\"A\",\"E05\",\"E07\"]"];
+  "drivers.ata.lba4" -> "drivers.ata.capacity_write" [id="return.lba4", kind="return_value", condition="选择四字", value_expr="(u64(id[103]) << 48) | (u64(id[102]) << 32) | (u64(id[101]) << 16) | u64(id[100])", case_ids="[\"A01\"]", evidence_keys="[\"E04\",\"E06\",\"E09\"]"];
+  "drivers.ata.lba2" -> "drivers.ata.capacity_write" [id="return.lba2", kind="return_value", condition="选择两字", value_expr="(u32(id[61]) << 16) | u32(id[60])", case_ids="[\"A02\",\"A03\",\"A04\"]", evidence_keys="[\"E03\",\"E06\",\"E09\"]"];
+  "drivers.ata.current_chs" -> "drivers.ata.capacity_write" [id="return.current_chs", kind="return_value", condition="选择当前 CHS", value_expr="(id[54] × id[55]) × id[56]", case_ids="[\"A05\"]", evidence_keys="[\"E07\",\"E09\"]"];
+  "drivers.ata.default_chs" -> "drivers.ata.capacity_write" [id="return.default_chs", kind="return_value", condition="选择默认 CHS", value_expr="(id[1] × id[3]) × id[6]", case_ids="[\"A06\",\"A07\"]", evidence_keys="[\"E07\",\"E09\"]"];
+  "drivers.ata.capacity_write" -> "drivers.ata.capacity_written" [id="field.write_done", kind="field_write", condition="容量函数返回", value_expr="n_sectors: 0 → 返回的 u64 扇区数", case_ids="[\"A01\",\"A02\",\"A03\",\"A04\",\"A05\",\"A06\",\"A07\"]", evidence_keys="[\"D\",\"E09\"]"];
+}

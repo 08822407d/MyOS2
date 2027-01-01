@@ -1,0 +1,2379 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-KEYBOARD-SCANCODE-CONSUMPTION-183
+record_type: bounded_keyboard_source_model
+evidence_class: 固定源码、八组给定字节与两种独立演算
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-43
+author_task_id: 01a2690d-4b78-7e51-9a1c-1844ed3d55d6
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+publication_status: PENDING_POST_PUBLICATION
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+phase: 2
+read_channel: X14 本机固定 Git 对象、本人首次 GitHub GET 与已核原始记录
+inputs_read:
+- mykernel/arch/x86_64/myos/keyboard.c
+- mykernel/arch/x86_64/include/obsolete/keyboard.h
+- mykernel/arch/x86_64/include/obsolete/device.h
+- mykernel/drivers/char/myos_tty.c
+- mykernel/drivers/char/tty_io.c
+- mykernel/include/linux/device/tty.h
+- mykernel/include/linux/kernel/bits.h
+- agent-workspace/lead/MYOS2-LEAD-002/253-kernel-keyboard-scancode-consumption-contract.md
+- mykernel/scripts/options_flags.cmake
+input_identities:
+  K:
+    path: mykernel/arch/x86_64/myos/keyboard.c
+    commit_short12: a039d9803ade
+    blob_short12: a40b5c7e56b3
+    physical_lines: [[9, 24], [73, 86], [133, 141], [146, 165], [167, 279], [284, 424]]
+    use: 键盘持久状态、取码契约、解析定义及两张静态表
+  H:
+    path: mykernel/arch/x86_64/include/obsolete/keyboard.h
+    commit_short12: a039d9803ade
+    blob_short12: 4cf407b6b28d
+    physical_lines: [[23, 30], [48, 49]]
+    use: 码宽边界、表尺寸、三种特殊值及 FLAG_BREAK
+  D:
+    path: mykernel/arch/x86_64/include/obsolete/device.h
+    commit_short12: a039d9803ade
+    blob_short12: a97a1162420f
+    physical_lines: [[20, 23]]
+    use: 解析器返回 char 的声明
+  T:
+    path: mykernel/drivers/char/myos_tty.c
+    commit_short12: a039d9803ade
+    blob_short12: 439f0c43b10f
+    physical_lines: [[1, 13], [66, 84]]
+    use: 入口包含、暂存分配、循环、复制与返回
+  F:
+    path: mykernel/drivers/char/tty_io.c
+    commit_short12: a039d9803ade
+    blob_short12: 41084fc78b21
+    physical_lines: [[92, 95], [111, 114], [156, 170]]
+    use: 两张操作表及各自注册调用
+  P:
+    path: mykernel/include/linux/device/tty.h
+    commit_short12: a039d9803ade
+    blob_short12: 24b023cd1a80
+    physical_lines: [[526, 530]]
+    use: TTY 读回调原型
+  B:
+    path: mykernel/include/linux/kernel/bits.h
+    commit_short12: a039d9803ade
+    blob_short12: cd48aca4a178
+    physical_lines: [[12, 15]]
+    use: 树中的 BITS_PER_BYTE 候选定义
+  I183:
+    path: agent-workspace/lead/MYOS2-LEAD-002/253-kernel-keyboard-scancode-consumption-contract.md
+    commit_short12: 3f423bc3a9b7
+    blob_short12: 33b3c5a2c719
+    physical_lines: [[2, 27], [249, 268], [272, 302]]
+    use: 正式 253 的身份、八例、两路要求与证据规则
+  FLAGS_T:
+    path: mykernel/scripts/options_flags.cmake
+    commit_short12: a039d9803ade
+    blob_short12: 6019436417ad
+    physical_lines: [[1, 85]]
+    use: 固定 CMake 文本及 L41 历史金丝雀
+status: final
+open_questions:
+- MyOS2:183:U183-01 活动翻译单元、头、字符集和目标 ABI 的证据。
+- MyOS2:183:U183-02 字节实际可用性、设备和并发、注册及用户侧复制的观察。
+position_convention:
+  input_positions: 一基，均相对该例给定序列
+  table_addresses: 行／列、平坦下标及 tmpbuf 索引均零基
+  display_hex: 文本字段省略 0x，序列按取得或写入顺序排列
+  pending: 未获返回的请求仍保持发起状态，未完成 C 比较、解析和外层读
+  comparisons: A 的 special_comparisons 对 Pause 记源码 !=（相等为 false），B 的 pause_compared 记相等关系
+  mathematics: 对非普通支给数学行余量作为区分；实际未求值字段单列
+state_order: [shift_l, shift_r, ctrl_l, ctrl_r, alt_l, alt_r]
+literal_constants:
+  NR_SCAN_CODES: 128
+  MAP_COLS: 2
+  PAUSEBREAK: 1
+  PRINTSCREEN: 2
+  OTHERKEY: 4
+  FLAG_BREAK: 128
+pause_sequence_hex: e1 1d 45 e1 9d c5
+registration:
+- name: tty
+  table: tty_fops
+  source: F L92–95, 158–163
+  cdev_add: MKDEV(TTYAUX_MAJOR, 0)
+  device_create_if: cdev_add returns 0
+  callback: myos_tty_read
+  runtime: NOT_OBSERVED
+- name: console
+  table: console_fops
+  source: F L111–114, 165–170
+  cdev_add: MKDEV(TTYAUX_MAJOR, 1)
+  device_create_if: cdev_add returns 0
+  callback: myos_tty_read
+  runtime: NOT_OBSERVED
+named_locators:
+  OH:
+    source_key: H
+    ranges: [[23, 30], [48, 49]]
+    use: 0x80 行、两列、三个特殊值 1/2/4、释放掩码 0x80
+  OD:
+    source_key: D
+    ranges: [[20, 23]]
+    use: kbd_parse_scancode 的 char 原型
+  OP:
+    source_key: P
+    ranges: [[526, 530]]
+    use: myos_tty_read 的原型
+  OB:
+    source_key: B
+    ranges: [[12, 15]]
+    use: 候选 BITS_PER_BYTE；位宽按题设
+  OF:
+    source_key: F
+    ranges: [[92, 95], [111, 114], [156, 170]]
+    use: tty/console 操作表及 cdev_init、cdev_add、条件创建调用
+  OG:
+    source_key: K
+    ranges: [[146, 165]]
+    use: 每次取得字节的代码边界，含等待、尾指针及缓冲计数
+  OS:
+    source_key: K
+    ranges: [[24, 24], [73, 78]]
+    use: 六个文件域状态、初始化按六个零，案例独立零起
+  OK:
+    source_key: K
+    ranges: [[167, 174], [176, 191], [192, 239], [241, 279]]
+    use: 局部初值、首字节及二次守卫、各分支余项、返回
+  OPA:
+    source_key: K
+    ranges: [[178, 185], [284, 284]]
+    use: 暂停表意义和循环 i 值
+  OM:
+    source_key: K
+    ranges: [[285, 290], [291, 291], [319, 320], [333, 333], [346, 346], [348, 350], [365, 365], [423, 424]]
+    use: 双列表定义与本批每一个实际普通行，末行限表边界
+  OT:
+    source_key: T
+    ranges: [[1, 13], [66, 84]]
+    use: 回调及其临时缓冲、计数器、过滤、复制、返回
+  OFLAGS:
+    source_key: FLAGS_T
+    ranges: [[7, 23], [38, 51], [57, 70], [75, 85]]
+    use: 固定选项和包含路径文本，活动翻译仍待证
+cases:
+  K01:
+    given:
+      init_states: [0, 0, 0, 0, 0, 0]
+      input_hex: 1e 9e 02
+      count: 2
+      contract_row: 255
+    path_a_source_order:
+    - input_start_1_based: 1
+      input_last_obtained_1_based: 1
+      requests: {before: 0, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 1, at_completed_return: 1}
+      fetches:
+      - {requested_position: 1, role: first_x, return_value_hex: 1e}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [1e]
+      actual_x_current_hex: 1e
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 97]
+      local_key_decimal: 97
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: 1e
+      mathematical_row_offset_if_used: 60
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: 1e
+        row_start: 60
+        row_number_zero_based: 30
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 60
+        source_literals: ['''a''', '''A''']
+        source_ASCII_values: ['61', '41']
+        loaded_key: '61'
+        table_lookup: EVALUATED
+        row_source: K L320
+        switch_case: default
+        ordinary_default_if_not_make: false
+      return_key_decimal: 97
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 0
+      tmpbuf_byte_hex: '61'
+      counter_before: 0
+      counter_after_or_at_stop: 1
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 2
+      input_last_obtained_1_based: 2
+      requests: {before: 1, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 2, at_completed_return: 2}
+      fetches:
+      - {requested_position: 2, role: first_x, return_value_hex: 9e}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [9e]
+      actual_x_current_hex: 9e
+      make_assignments: [0, 0]
+      local_make: 0
+      key_assignments_decimal: [0, 97, 0]
+      local_key_decimal: 0
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: 1e
+      mathematical_row_offset_if_used: 60
+      actual_ordinary_evaluation:
+        flag_break_AND: '80'
+        masked_index: 1e
+        row_start: 60
+        row_number_zero_based: 30
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 60
+        source_literals: ['''a''', '''A''']
+        source_ASCII_values: ['61', '41']
+        loaded_key: '61'
+        table_lookup: EVALUATED
+        row_source: K L320
+        switch_case: default
+        ordinary_default_if_not_make: true
+      return_key_decimal: 0
+      tty_key_nonzero_test: false
+      tmpbuf_index_written: null
+      tmpbuf_byte_hex: null
+      counter_before: 1
+      counter_after_or_at_stop: 1
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 3
+      input_last_obtained_1_based: 3
+      requests: {before: 2, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 3, at_completed_return: 3}
+      fetches:
+      - {requested_position: 3, role: first_x, return_value_hex: '02'}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: ['02']
+      actual_x_current_hex: '02'
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 49]
+      local_key_decimal: 49
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: '02'
+      mathematical_row_offset_if_used: 4
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: '02'
+        row_start: 4
+        row_number_zero_based: 2
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 4
+        source_literals: ['''1''', '''!''']
+        source_ASCII_values: ['31', '21']
+        loaded_key: '31'
+        table_lookup: EVALUATED
+        row_source: K L291
+        switch_case: default
+        ordinary_default_if_not_make: false
+      return_key_decimal: 49
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 1
+      tmpbuf_byte_hex: '31'
+      counter_before: 1
+      counter_after_or_at_stop: 2
+      next_quota_test: REACHED_AFTER_ITERATION
+    summary:
+      consumed: 3
+      unused: []
+      started: 3
+      completed: 3
+      requests: 3
+      obtained: 3
+      tmpbuf: [97, 49]
+      counter: 2
+      final_state: [0, 0, 0, 0, 0, 0]
+      copy_length: 2
+      return_counter: 2
+      pending_input_position: null
+      tmpbuf_hex: 61 31
+      unused_hex: ''
+      copy_call: copy_to_user(buf,tmpbuf,counter)
+      copy_return_value: 未指定；按题设正常返回
+      cplen: 接收不透明返回值
+      kfree: REACHED_AFTER_COPY_RETURNS
+      callback_return_expression: return counter
+      actual_user_memory: NOT_OBSERVED
+      stop_reason: COUNT_REACHED
+      wholly_missing_requests: 0
+    path_b_grouped:
+    - {bytes: [30], route: ordinary, key: 97, make: 1, update: null, table: [30, 0, 60, 97, 320], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0, 0],
+      x: 30, input_position: 1, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: 0, counter: 1}
+    - {bytes: [158], route: ordinary, key: 0, make: 0, update: null, table: [30, 0, 60, 97, 320], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0, 0],
+      x: 158, input_position: 2, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: null, counter: 1}
+    - {bytes: [2], route: ordinary, key: 49, make: 1, update: null, table: [2, 0, 4, 49, 291], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0, 0], x: 2,
+      input_position: 3, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: 1, counter: 2}
+    path_b_summary: {consumed: 3, unused: [], started: 3, completed: 3, requests: 3, obtained: 3, tmpbuf: [97, 49], counter: 2, final_state: [0, 0, 0, 0,
+        0, 0], copy_length: 2, return_counter: 2, pending_input_position: null}
+    compared_scalar_fields: 104
+    field_differences: []
+  K02:
+    given:
+      init_states: [0, 0, 0, 0, 0, 0]
+      input_hex: 2a 36 aa 02 b6 02 1e
+      count: 2
+      contract_row: 256
+    path_a_source_order:
+    - input_start_1_based: 1
+      input_last_obtained_1_based: 1
+      requests: {before: 0, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 1, at_completed_return: 1}
+      fetches:
+      - {requested_position: 1, role: first_x, return_value_hex: 2a}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [2a]
+      actual_x_current_hex: 2a
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 42, 0]
+      local_key_decimal: 0
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [1, 0, 0, 0, 0, 0]
+      persistent_assignment: [shift_l, 1]
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: 2a
+      mathematical_row_offset_if_used: 84
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: 2a
+        row_start: 84
+        row_number_zero_based: 42
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 84
+        source_literals: ['0x2a', '0x2a']
+        source_ASCII_values: [2a, 2a]
+        loaded_key: 2a
+        table_lookup: EVALUATED
+        row_source: K L333
+        switch_case: shift_l
+        ordinary_default_if_not_make: NOT_EVALUATED
+      return_key_decimal: 0
+      tty_key_nonzero_test: false
+      tmpbuf_index_written: null
+      tmpbuf_byte_hex: null
+      counter_before: 0
+      counter_after_or_at_stop: 0
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 2
+      input_last_obtained_1_based: 2
+      requests: {before: 1, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 2, at_completed_return: 2}
+      fetches:
+      - {requested_position: 2, role: first_x, return_value_hex: '36'}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: ['36']
+      actual_x_current_hex: '36'
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 54, 0]
+      local_key_decimal: 0
+      persistent_before: [1, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [1, 1, 0, 0, 0, 0]
+      persistent_assignment: [shift_r, 1]
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: '36'
+      mathematical_row_offset_if_used: 108
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: '36'
+        row_start: 108
+        row_number_zero_based: 54
+        column: 1
+        column_expression: shift_l || shift_r
+        preceding_shift: [1, 0]
+        flat_index: 109
+        source_literals: ['0x36', '0x36']
+        source_ASCII_values: ['36', '36']
+        loaded_key: '36'
+        table_lookup: EVALUATED
+        row_source: K L346
+        switch_case: shift_r
+        ordinary_default_if_not_make: NOT_EVALUATED
+      return_key_decimal: 0
+      tty_key_nonzero_test: false
+      tmpbuf_index_written: null
+      tmpbuf_byte_hex: null
+      counter_before: 0
+      counter_after_or_at_stop: 0
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 3
+      input_last_obtained_1_based: 3
+      requests: {before: 2, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 3, at_completed_return: 3}
+      fetches:
+      - {requested_position: 3, role: first_x, return_value_hex: aa}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [aa]
+      actual_x_current_hex: aa
+      make_assignments: [0, 0]
+      local_make: 0
+      key_assignments_decimal: [0, 42, 0]
+      local_key_decimal: 0
+      persistent_before: [1, 1, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 1, 0, 0, 0, 0]
+      persistent_assignment: [shift_l, 0]
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: 2a
+      mathematical_row_offset_if_used: 84
+      actual_ordinary_evaluation:
+        flag_break_AND: '80'
+        masked_index: 2a
+        row_start: 84
+        row_number_zero_based: 42
+        column: 1
+        column_expression: shift_l || shift_r
+        preceding_shift: [1, 1]
+        flat_index: 85
+        source_literals: ['0x2a', '0x2a']
+        source_ASCII_values: [2a, 2a]
+        loaded_key: 2a
+        table_lookup: EVALUATED
+        row_source: K L333
+        switch_case: shift_l
+        ordinary_default_if_not_make: NOT_EVALUATED
+      return_key_decimal: 0
+      tty_key_nonzero_test: false
+      tmpbuf_index_written: null
+      tmpbuf_byte_hex: null
+      counter_before: 0
+      counter_after_or_at_stop: 0
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 4
+      input_last_obtained_1_based: 4
+      requests: {before: 3, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 4, at_completed_return: 4}
+      fetches:
+      - {requested_position: 4, role: first_x, return_value_hex: '02'}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: ['02']
+      actual_x_current_hex: '02'
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 33]
+      local_key_decimal: 33
+      persistent_before: [0, 1, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 1, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: '02'
+      mathematical_row_offset_if_used: 4
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: '02'
+        row_start: 4
+        row_number_zero_based: 2
+        column: 1
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 1]
+        flat_index: 5
+        source_literals: ['''1''', '''!''']
+        source_ASCII_values: ['31', '21']
+        loaded_key: '21'
+        table_lookup: EVALUATED
+        row_source: K L291
+        switch_case: default
+        ordinary_default_if_not_make: false
+      return_key_decimal: 33
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 0
+      tmpbuf_byte_hex: '21'
+      counter_before: 0
+      counter_after_or_at_stop: 1
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 5
+      input_last_obtained_1_based: 5
+      requests: {before: 4, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 5, at_completed_return: 5}
+      fetches:
+      - {requested_position: 5, role: first_x, return_value_hex: b6}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [b6]
+      actual_x_current_hex: b6
+      make_assignments: [0, 0]
+      local_make: 0
+      key_assignments_decimal: [0, 54, 0]
+      local_key_decimal: 0
+      persistent_before: [0, 1, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: [shift_r, 0]
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: '36'
+      mathematical_row_offset_if_used: 108
+      actual_ordinary_evaluation:
+        flag_break_AND: '80'
+        masked_index: '36'
+        row_start: 108
+        row_number_zero_based: 54
+        column: 1
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 1]
+        flat_index: 109
+        source_literals: ['0x36', '0x36']
+        source_ASCII_values: ['36', '36']
+        loaded_key: '36'
+        table_lookup: EVALUATED
+        row_source: K L346
+        switch_case: shift_r
+        ordinary_default_if_not_make: NOT_EVALUATED
+      return_key_decimal: 0
+      tty_key_nonzero_test: false
+      tmpbuf_index_written: null
+      tmpbuf_byte_hex: null
+      counter_before: 1
+      counter_after_or_at_stop: 1
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 6
+      input_last_obtained_1_based: 6
+      requests: {before: 5, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 6, at_completed_return: 6}
+      fetches:
+      - {requested_position: 6, role: first_x, return_value_hex: '02'}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: ['02']
+      actual_x_current_hex: '02'
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 49]
+      local_key_decimal: 49
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: '02'
+      mathematical_row_offset_if_used: 4
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: '02'
+        row_start: 4
+        row_number_zero_based: 2
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 4
+        source_literals: ['''1''', '''!''']
+        source_ASCII_values: ['31', '21']
+        loaded_key: '31'
+        table_lookup: EVALUATED
+        row_source: K L291
+        switch_case: default
+        ordinary_default_if_not_make: false
+      return_key_decimal: 49
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 1
+      tmpbuf_byte_hex: '31'
+      counter_before: 1
+      counter_after_or_at_stop: 2
+      next_quota_test: REACHED_AFTER_ITERATION
+    summary:
+      consumed: 6
+      unused: [30]
+      started: 6
+      completed: 6
+      requests: 6
+      obtained: 6
+      tmpbuf: [33, 49]
+      counter: 2
+      final_state: [0, 0, 0, 0, 0, 0]
+      copy_length: 2
+      return_counter: 2
+      pending_input_position: null
+      tmpbuf_hex: 21 31
+      unused_hex: 1e
+      copy_call: copy_to_user(buf,tmpbuf,counter)
+      copy_return_value: 未指定；按题设正常返回
+      cplen: 接收不透明返回值
+      kfree: REACHED_AFTER_COPY_RETURNS
+      callback_return_expression: return counter
+      actual_user_memory: NOT_OBSERVED
+      stop_reason: COUNT_REACHED
+      wholly_missing_requests: 0
+    path_b_grouped:
+    - {bytes: [42], route: ordinary, key: 0, make: 1, update: [shift_l, 1], table: [42, 0, 84, 42, 333], before: [0, 0, 0, 0, 0, 0], after: [1, 0, 0, 0,
+        0, 0], x: 42, input_position: 1, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: null, counter: 0}
+    - {bytes: [54], route: ordinary, key: 0, make: 1, update: [shift_r, 1], table: [54, 1, 109, 54, 346], before: [1, 0, 0, 0, 0, 0], after: [1, 1, 0, 0,
+        0, 0], x: 54, input_position: 2, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: null, counter: 0}
+    - {bytes: [170], route: ordinary, key: 0, make: 0, update: [shift_l, 0], table: [42, 1, 85, 42, 333], before: [1, 1, 0, 0, 0, 0], after: [0, 1, 0, 0,
+        0, 0], x: 170, input_position: 3, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: null, counter: 0}
+    - {bytes: [2], route: ordinary, key: 33, make: 1, update: null, table: [2, 1, 5, 33, 291], before: [0, 1, 0, 0, 0, 0], after: [0, 1, 0, 0, 0, 0], x: 2,
+      input_position: 4, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: 0, counter: 1}
+    - {bytes: [182], route: ordinary, key: 0, make: 0, update: [shift_r, 0], table: [54, 1, 109, 54, 346], before: [0, 1, 0, 0, 0, 0], after: [0, 0, 0,
+        0, 0, 0], x: 182, input_position: 5, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: null, counter: 1}
+    - {bytes: [2], route: ordinary, key: 49, make: 1, update: null, table: [2, 0, 4, 49, 291], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0, 0], x: 2,
+      input_position: 6, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: 1, counter: 2}
+    path_b_summary: {consumed: 6, unused: [30], started: 6, completed: 6, requests: 6, obtained: 6, tmpbuf: [33, 49], counter: 2, final_state: [0, 0, 0,
+        0, 0, 0], copy_length: 2, return_counter: 2, pending_input_position: null}
+    compared_scalar_fields: 196
+    field_differences: []
+  K03:
+    given:
+      init_states: [0, 0, 0, 0, 0, 0]
+      input_hex: 1d 38 1e 9d b8 1e
+      count: 2
+      contract_row: 257
+    path_a_source_order:
+    - input_start_1_based: 1
+      input_last_obtained_1_based: 1
+      requests: {before: 0, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 1, at_completed_return: 1}
+      fetches:
+      - {requested_position: 1, role: first_x, return_value_hex: 1d}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [1d]
+      actual_x_current_hex: 1d
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 29, 0]
+      local_key_decimal: 0
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 1, 0, 0, 0]
+      persistent_assignment: [ctrl_l, 1]
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: 1d
+      mathematical_row_offset_if_used: 58
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: 1d
+        row_start: 58
+        row_number_zero_based: 29
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 58
+        source_literals: ['0x1d', '0x1d']
+        source_ASCII_values: [1d, 1d]
+        loaded_key: 1d
+        table_lookup: EVALUATED
+        row_source: K L319
+        switch_case: ctrl_l
+        ordinary_default_if_not_make: NOT_EVALUATED
+      return_key_decimal: 0
+      tty_key_nonzero_test: false
+      tmpbuf_index_written: null
+      tmpbuf_byte_hex: null
+      counter_before: 0
+      counter_after_or_at_stop: 0
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 2
+      input_last_obtained_1_based: 2
+      requests: {before: 1, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 2, at_completed_return: 2}
+      fetches:
+      - {requested_position: 2, role: first_x, return_value_hex: '38'}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: ['38']
+      actual_x_current_hex: '38'
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 56, 0]
+      local_key_decimal: 0
+      persistent_before: [0, 0, 1, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 1, 0, 1, 0]
+      persistent_assignment: [alt_l, 1]
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: '38'
+      mathematical_row_offset_if_used: 112
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: '38'
+        row_start: 112
+        row_number_zero_based: 56
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 112
+        source_literals: ['0x38', '0x38']
+        source_ASCII_values: ['38', '38']
+        loaded_key: '38'
+        table_lookup: EVALUATED
+        row_source: K L348
+        switch_case: alt_l
+        ordinary_default_if_not_make: NOT_EVALUATED
+      return_key_decimal: 0
+      tty_key_nonzero_test: false
+      tmpbuf_index_written: null
+      tmpbuf_byte_hex: null
+      counter_before: 0
+      counter_after_or_at_stop: 0
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 3
+      input_last_obtained_1_based: 3
+      requests: {before: 2, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 3, at_completed_return: 3}
+      fetches:
+      - {requested_position: 3, role: first_x, return_value_hex: 1e}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [1e]
+      actual_x_current_hex: 1e
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 97]
+      local_key_decimal: 97
+      persistent_before: [0, 0, 1, 0, 1, 0]
+      persistent_after_or_at_stop: [0, 0, 1, 0, 1, 0]
+      persistent_assignment: null
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: 1e
+      mathematical_row_offset_if_used: 60
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: 1e
+        row_start: 60
+        row_number_zero_based: 30
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 60
+        source_literals: ['''a''', '''A''']
+        source_ASCII_values: ['61', '41']
+        loaded_key: '61'
+        table_lookup: EVALUATED
+        row_source: K L320
+        switch_case: default
+        ordinary_default_if_not_make: false
+      return_key_decimal: 97
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 0
+      tmpbuf_byte_hex: '61'
+      counter_before: 0
+      counter_after_or_at_stop: 1
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 4
+      input_last_obtained_1_based: 4
+      requests: {before: 3, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 4, at_completed_return: 4}
+      fetches:
+      - {requested_position: 4, role: first_x, return_value_hex: 9d}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [9d]
+      actual_x_current_hex: 9d
+      make_assignments: [0, 0]
+      local_make: 0
+      key_assignments_decimal: [0, 29, 0]
+      local_key_decimal: 0
+      persistent_before: [0, 0, 1, 0, 1, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 1, 0]
+      persistent_assignment: [ctrl_l, 0]
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: 1d
+      mathematical_row_offset_if_used: 58
+      actual_ordinary_evaluation:
+        flag_break_AND: '80'
+        masked_index: 1d
+        row_start: 58
+        row_number_zero_based: 29
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 58
+        source_literals: ['0x1d', '0x1d']
+        source_ASCII_values: [1d, 1d]
+        loaded_key: 1d
+        table_lookup: EVALUATED
+        row_source: K L319
+        switch_case: ctrl_l
+        ordinary_default_if_not_make: NOT_EVALUATED
+      return_key_decimal: 0
+      tty_key_nonzero_test: false
+      tmpbuf_index_written: null
+      tmpbuf_byte_hex: null
+      counter_before: 1
+      counter_after_or_at_stop: 1
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 5
+      input_last_obtained_1_based: 5
+      requests: {before: 4, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 5, at_completed_return: 5}
+      fetches:
+      - {requested_position: 5, role: first_x, return_value_hex: b8}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [b8]
+      actual_x_current_hex: b8
+      make_assignments: [0, 0]
+      local_make: 0
+      key_assignments_decimal: [0, 56, 0]
+      local_key_decimal: 0
+      persistent_before: [0, 0, 0, 0, 1, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: [alt_l, 0]
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: '38'
+      mathematical_row_offset_if_used: 112
+      actual_ordinary_evaluation:
+        flag_break_AND: '80'
+        masked_index: '38'
+        row_start: 112
+        row_number_zero_based: 56
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 112
+        source_literals: ['0x38', '0x38']
+        source_ASCII_values: ['38', '38']
+        loaded_key: '38'
+        table_lookup: EVALUATED
+        row_source: K L348
+        switch_case: alt_l
+        ordinary_default_if_not_make: NOT_EVALUATED
+      return_key_decimal: 0
+      tty_key_nonzero_test: false
+      tmpbuf_index_written: null
+      tmpbuf_byte_hex: null
+      counter_before: 1
+      counter_after_or_at_stop: 1
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 6
+      input_last_obtained_1_based: 6
+      requests: {before: 5, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 6, at_completed_return: 6}
+      fetches:
+      - {requested_position: 6, role: first_x, return_value_hex: 1e}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [1e]
+      actual_x_current_hex: 1e
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 97]
+      local_key_decimal: 97
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: 1e
+      mathematical_row_offset_if_used: 60
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: 1e
+        row_start: 60
+        row_number_zero_based: 30
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 60
+        source_literals: ['''a''', '''A''']
+        source_ASCII_values: ['61', '41']
+        loaded_key: '61'
+        table_lookup: EVALUATED
+        row_source: K L320
+        switch_case: default
+        ordinary_default_if_not_make: false
+      return_key_decimal: 97
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 1
+      tmpbuf_byte_hex: '61'
+      counter_before: 1
+      counter_after_or_at_stop: 2
+      next_quota_test: REACHED_AFTER_ITERATION
+    summary:
+      consumed: 6
+      unused: []
+      started: 6
+      completed: 6
+      requests: 6
+      obtained: 6
+      tmpbuf: [97, 97]
+      counter: 2
+      final_state: [0, 0, 0, 0, 0, 0]
+      copy_length: 2
+      return_counter: 2
+      pending_input_position: null
+      tmpbuf_hex: 61 61
+      unused_hex: ''
+      copy_call: copy_to_user(buf,tmpbuf,counter)
+      copy_return_value: 未指定；按题设正常返回
+      cplen: 接收不透明返回值
+      kfree: REACHED_AFTER_COPY_RETURNS
+      callback_return_expression: return counter
+      actual_user_memory: NOT_OBSERVED
+      stop_reason: COUNT_REACHED
+      wholly_missing_requests: 0
+    path_b_grouped:
+    - {bytes: [29], route: ordinary, key: 0, make: 1, update: [ctrl_l, 1], table: [29, 0, 58, 29, 319], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 1, 0,
+        0, 0], x: 29, input_position: 1, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: null, counter: 0}
+    - {bytes: [56], route: ordinary, key: 0, make: 1, update: [alt_l, 1], table: [56, 0, 112, 56, 348], before: [0, 0, 1, 0, 0, 0], after: [0, 0, 1, 0,
+        1, 0], x: 56, input_position: 2, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: null, counter: 0}
+    - {bytes: [30], route: ordinary, key: 97, make: 1, update: null, table: [30, 0, 60, 97, 320], before: [0, 0, 1, 0, 1, 0], after: [0, 0, 1, 0, 1, 0],
+      x: 30, input_position: 3, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: 0, counter: 1}
+    - {bytes: [157], route: ordinary, key: 0, make: 0, update: [ctrl_l, 0], table: [29, 0, 58, 29, 319], before: [0, 0, 1, 0, 1, 0], after: [0, 0, 0, 0,
+        1, 0], x: 157, input_position: 4, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: null, counter: 1}
+    - {bytes: [184], route: ordinary, key: 0, make: 0, update: [alt_l, 0], table: [56, 0, 112, 56, 348], before: [0, 0, 0, 0, 1, 0], after: [0, 0, 0, 0,
+        0, 0], x: 184, input_position: 5, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: null, counter: 1}
+    - {bytes: [30], route: ordinary, key: 97, make: 1, update: null, table: [30, 0, 60, 97, 320], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0, 0],
+      x: 30, input_position: 6, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: 1, counter: 2}
+    path_b_summary: {consumed: 6, unused: [], started: 6, completed: 6, requests: 6, obtained: 6, tmpbuf: [97, 97], counter: 2, final_state: [0, 0, 0, 0,
+        0, 0], copy_length: 2, return_counter: 2, pending_input_position: null}
+    compared_scalar_fields: 195
+    field_differences: []
+  K04:
+    given:
+      init_states: [0, 0, 0, 0, 0, 0]
+      input_hex: e0 1d e0 38 1e e0 9d e0 b8
+      count: 5
+      contract_row: 258
+    path_a_source_order:
+    - input_start_1_based: 1
+      input_last_obtained_1_based: 2
+      requests: {before: 0, issued_this_call: 2, obtained_this_call: 2, cumulative_issued: 2, at_completed_return: 2}
+      fetches:
+      - {requested_position: 1, role: first_x, return_value_hex: e0}
+      - {requested_position: 2, role: extend_x, return_value_hex: 1d}
+      parser_route: right_ctrl_make
+      route_source: K L210–213
+      first_if_x_is_e1: false
+      else_if_x_is_e0: true
+      e0_switch_second_x: 1d
+      x_initial_hex: '00'
+      x_assignments: [e0, 1d]
+      actual_x_current_hex: 1d
+      make_assignments: [0]
+      local_make: 0
+      key_assignments_decimal: [0, 4]
+      local_key_decimal: 4
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 1, 0, 0]
+      persistent_assignment: [ctrl_r, 1]
+      special_comparisons: []
+      second_guard_key_is_zero: false
+      mathematical_masked_row_if_used: 1d
+      mathematical_row_offset_if_used: 58
+      actual_ordinary_evaluation:
+        flag_break_AND: NOT_EVALUATED
+        masked_index: NOT_EVALUATED
+        row_start: NOT_EVALUATED
+        column: NOT_EVALUATED
+        flat_index: NOT_EVALUATED
+        table_lookup: NOT_EVALUATED
+        switch_case: NOT_EVALUATED
+      return_key_decimal: 4
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 0
+      tmpbuf_byte_hex: '04'
+      counter_before: 0
+      counter_after_or_at_stop: 1
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 3
+      input_last_obtained_1_based: 4
+      requests: {before: 2, issued_this_call: 2, obtained_this_call: 2, cumulative_issued: 4, at_completed_return: 4}
+      fetches:
+      - {requested_position: 3, role: first_x, return_value_hex: e0}
+      - {requested_position: 4, role: extend_x, return_value_hex: '38'}
+      parser_route: right_alt_make
+      route_source: K L220–223
+      first_if_x_is_e1: false
+      else_if_x_is_e0: true
+      e0_switch_second_x: '38'
+      x_initial_hex: '00'
+      x_assignments: [e0, '38']
+      actual_x_current_hex: '38'
+      make_assignments: [0]
+      local_make: 0
+      key_assignments_decimal: [0, 4]
+      local_key_decimal: 4
+      persistent_before: [0, 0, 0, 1, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 1, 0, 1]
+      persistent_assignment: [alt_r, 1]
+      special_comparisons: []
+      second_guard_key_is_zero: false
+      mathematical_masked_row_if_used: '38'
+      mathematical_row_offset_if_used: 112
+      actual_ordinary_evaluation:
+        flag_break_AND: NOT_EVALUATED
+        masked_index: NOT_EVALUATED
+        row_start: NOT_EVALUATED
+        column: NOT_EVALUATED
+        flat_index: NOT_EVALUATED
+        table_lookup: NOT_EVALUATED
+        switch_case: NOT_EVALUATED
+      return_key_decimal: 4
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 1
+      tmpbuf_byte_hex: '04'
+      counter_before: 1
+      counter_after_or_at_stop: 2
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 5
+      input_last_obtained_1_based: 5
+      requests: {before: 4, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 5, at_completed_return: 5}
+      fetches:
+      - {requested_position: 5, role: first_x, return_value_hex: 1e}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [1e]
+      actual_x_current_hex: 1e
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 97]
+      local_key_decimal: 97
+      persistent_before: [0, 0, 0, 1, 0, 1]
+      persistent_after_or_at_stop: [0, 0, 0, 1, 0, 1]
+      persistent_assignment: null
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: 1e
+      mathematical_row_offset_if_used: 60
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: 1e
+        row_start: 60
+        row_number_zero_based: 30
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 60
+        source_literals: ['''a''', '''A''']
+        source_ASCII_values: ['61', '41']
+        loaded_key: '61'
+        table_lookup: EVALUATED
+        row_source: K L320
+        switch_case: default
+        ordinary_default_if_not_make: false
+      return_key_decimal: 97
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 2
+      tmpbuf_byte_hex: '61'
+      counter_before: 2
+      counter_after_or_at_stop: 3
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 6
+      input_last_obtained_1_based: 7
+      requests: {before: 5, issued_this_call: 2, obtained_this_call: 2, cumulative_issued: 7, at_completed_return: 7}
+      fetches:
+      - {requested_position: 6, role: first_x, return_value_hex: e0}
+      - {requested_position: 7, role: extend_x, return_value_hex: 9d}
+      parser_route: right_ctrl_break
+      route_source: K L215–218
+      first_if_x_is_e1: false
+      else_if_x_is_e0: true
+      e0_switch_second_x: 9d
+      x_initial_hex: '00'
+      x_assignments: [e0, 9d]
+      actual_x_current_hex: 9d
+      make_assignments: [0]
+      local_make: 0
+      key_assignments_decimal: [0, 4]
+      local_key_decimal: 4
+      persistent_before: [0, 0, 0, 1, 0, 1]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 1]
+      persistent_assignment: [ctrl_r, 0]
+      special_comparisons: []
+      second_guard_key_is_zero: false
+      mathematical_masked_row_if_used: 1d
+      mathematical_row_offset_if_used: 58
+      actual_ordinary_evaluation:
+        flag_break_AND: NOT_EVALUATED
+        masked_index: NOT_EVALUATED
+        row_start: NOT_EVALUATED
+        column: NOT_EVALUATED
+        flat_index: NOT_EVALUATED
+        table_lookup: NOT_EVALUATED
+        switch_case: NOT_EVALUATED
+      return_key_decimal: 4
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 3
+      tmpbuf_byte_hex: '04'
+      counter_before: 3
+      counter_after_or_at_stop: 4
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 8
+      input_last_obtained_1_based: 9
+      requests: {before: 7, issued_this_call: 2, obtained_this_call: 2, cumulative_issued: 9, at_completed_return: 9}
+      fetches:
+      - {requested_position: 8, role: first_x, return_value_hex: e0}
+      - {requested_position: 9, role: extend_x, return_value_hex: b8}
+      parser_route: right_alt_break
+      route_source: K L225–228
+      first_if_x_is_e1: false
+      else_if_x_is_e0: true
+      e0_switch_second_x: b8
+      x_initial_hex: '00'
+      x_assignments: [e0, b8]
+      actual_x_current_hex: b8
+      make_assignments: [0]
+      local_make: 0
+      key_assignments_decimal: [0, 4]
+      local_key_decimal: 4
+      persistent_before: [0, 0, 0, 0, 0, 1]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: [alt_r, 0]
+      special_comparisons: []
+      second_guard_key_is_zero: false
+      mathematical_masked_row_if_used: '38'
+      mathematical_row_offset_if_used: 112
+      actual_ordinary_evaluation:
+        flag_break_AND: NOT_EVALUATED
+        masked_index: NOT_EVALUATED
+        row_start: NOT_EVALUATED
+        column: NOT_EVALUATED
+        flat_index: NOT_EVALUATED
+        table_lookup: NOT_EVALUATED
+        switch_case: NOT_EVALUATED
+      return_key_decimal: 4
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 4
+      tmpbuf_byte_hex: '04'
+      counter_before: 4
+      counter_after_or_at_stop: 5
+      next_quota_test: REACHED_AFTER_ITERATION
+    summary:
+      consumed: 9
+      unused: []
+      started: 5
+      completed: 5
+      requests: 9
+      obtained: 9
+      tmpbuf: [4, 4, 97, 4, 4]
+      counter: 5
+      final_state: [0, 0, 0, 0, 0, 0]
+      copy_length: 5
+      return_counter: 5
+      pending_input_position: null
+      tmpbuf_hex: 04 04 61 04 04
+      unused_hex: ''
+      copy_call: copy_to_user(buf,tmpbuf,counter)
+      copy_return_value: 未指定；按题设正常返回
+      cplen: 接收不透明返回值
+      kfree: REACHED_AFTER_COPY_RETURNS
+      callback_return_expression: return counter
+      actual_user_memory: NOT_OBSERVED
+      stop_reason: COUNT_REACHED
+      wholly_missing_requests: 0
+    path_b_grouped:
+    - {bytes: [224, 29], route: right_ctrl_make, key: 4, make: 0, update: [ctrl_r, 1], table: [], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0, 1, 0, 0],
+      x: 29, input_position: 1, requests: 2, returns: 2, guard: false, pause_compared: [], print_compared: [], write_index: 0, counter: 1}
+    - {bytes: [224, 56], route: right_alt_make, key: 4, make: 0, update: [alt_r, 1], table: [], before: [0, 0, 0, 1, 0, 0], after: [0, 0, 0, 1, 0, 1], x: 56,
+      input_position: 3, requests: 2, returns: 2, guard: false, pause_compared: [], print_compared: [], write_index: 1, counter: 2}
+    - {bytes: [30], route: ordinary, key: 97, make: 1, update: null, table: [30, 0, 60, 97, 320], before: [0, 0, 0, 1, 0, 1], after: [0, 0, 0, 1, 0, 1],
+      x: 30, input_position: 5, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: 2, counter: 3}
+    - {bytes: [224, 157], route: right_ctrl_break, key: 4, make: 0, update: [ctrl_r, 0], table: [], before: [0, 0, 0, 1, 0, 1], after: [0, 0, 0, 0, 0, 1],
+      x: 157, input_position: 6, requests: 2, returns: 2, guard: false, pause_compared: [], print_compared: [], write_index: 3, counter: 4}
+    - {bytes: [224, 184], route: right_alt_break, key: 4, make: 0, update: [alt_r, 0], table: [], before: [0, 0, 0, 0, 0, 1], after: [0, 0, 0, 0, 0, 0],
+      x: 184, input_position: 8, requests: 2, returns: 2, guard: false, pause_compared: [], print_compared: [], write_index: 4, counter: 5}
+    path_b_summary: {consumed: 9, unused: [], started: 5, completed: 5, requests: 9, obtained: 9, tmpbuf: [4, 4, 97, 4, 4], counter: 5, final_state: [0,
+        0, 0, 0, 0, 0], copy_length: 5, return_counter: 5, pending_input_position: null}
+    compared_scalar_fields: 153
+    field_differences: []
+  K05:
+    given:
+      init_states: [0, 0, 0, 0, 0, 0]
+      input_hex: e0 2a e0 37 e0 b7 e0 aa 1e
+      count: 2
+      contract_row: 259
+    path_a_source_order:
+    - input_start_1_based: 1
+      input_last_obtained_1_based: 4
+      requests: {before: 0, issued_this_call: 4, obtained_this_call: 4, cumulative_issued: 4, at_completed_return: 4}
+      fetches:
+      - {requested_position: 1, role: first_x, return_value_hex: e0}
+      - {requested_position: 2, role: extend_x, return_value_hex: 2a}
+      - {requested_position: 3, role: nested_printscreen, return_value_hex: e0}
+      - {requested_position: 4, role: nested_printscreen, return_value_hex: '37'}
+      parser_route: print_make
+      route_source: K L186–199
+      first_if_x_is_e1: false
+      else_if_x_is_e0: true
+      e0_switch_second_x: 2a
+      x_initial_hex: '00'
+      x_assignments: [e0, 2a]
+      actual_x_current_hex: 2a
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 2]
+      local_key_decimal: 2
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons:
+      - {position: 3, expected_hex: e0, returned_hex: e0, equal: true}
+      - {position: 4, expected_hex: '37', returned_hex: '37', equal: true}
+      second_guard_key_is_zero: false
+      mathematical_masked_row_if_used: 2a
+      mathematical_row_offset_if_used: 84
+      actual_ordinary_evaluation:
+        flag_break_AND: NOT_EVALUATED
+        masked_index: NOT_EVALUATED
+        row_start: NOT_EVALUATED
+        column: NOT_EVALUATED
+        flat_index: NOT_EVALUATED
+        table_lookup: NOT_EVALUATED
+        switch_case: NOT_EVALUATED
+      return_key_decimal: 2
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 0
+      tmpbuf_byte_hex: '02'
+      counter_before: 0
+      counter_after_or_at_stop: 1
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 5
+      input_last_obtained_1_based: 8
+      requests: {before: 4, issued_this_call: 4, obtained_this_call: 4, cumulative_issued: 8, at_completed_return: 8}
+      fetches:
+      - {requested_position: 5, role: first_x, return_value_hex: e0}
+      - {requested_position: 6, role: extend_x, return_value_hex: b7}
+      - {requested_position: 7, role: nested_printscreen, return_value_hex: e0}
+      - {requested_position: 8, role: nested_printscreen, return_value_hex: aa}
+      parser_route: print_break
+      route_source: K L186–190, L201–208
+      first_if_x_is_e1: false
+      else_if_x_is_e0: true
+      e0_switch_second_x: b7
+      x_initial_hex: '00'
+      x_assignments: [e0, b7]
+      actual_x_current_hex: b7
+      make_assignments: [0, 0]
+      local_make: 0
+      key_assignments_decimal: [0, 2]
+      local_key_decimal: 2
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons:
+      - {position: 7, expected_hex: e0, returned_hex: e0, equal: true}
+      - {position: 8, expected_hex: aa, returned_hex: aa, equal: true}
+      second_guard_key_is_zero: false
+      mathematical_masked_row_if_used: '37'
+      mathematical_row_offset_if_used: 110
+      actual_ordinary_evaluation:
+        flag_break_AND: NOT_EVALUATED
+        masked_index: NOT_EVALUATED
+        row_start: NOT_EVALUATED
+        column: NOT_EVALUATED
+        flat_index: NOT_EVALUATED
+        table_lookup: NOT_EVALUATED
+        switch_case: NOT_EVALUATED
+      return_key_decimal: 2
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 1
+      tmpbuf_byte_hex: '02'
+      counter_before: 1
+      counter_after_or_at_stop: 2
+      next_quota_test: REACHED_AFTER_ITERATION
+    summary:
+      consumed: 8
+      unused: [30]
+      started: 2
+      completed: 2
+      requests: 8
+      obtained: 8
+      tmpbuf: [2, 2]
+      counter: 2
+      final_state: [0, 0, 0, 0, 0, 0]
+      copy_length: 2
+      return_counter: 2
+      pending_input_position: null
+      tmpbuf_hex: 02 02
+      unused_hex: 1e
+      copy_call: copy_to_user(buf,tmpbuf,counter)
+      copy_return_value: 未指定；按题设正常返回
+      cplen: 接收不透明返回值
+      kfree: REACHED_AFTER_COPY_RETURNS
+      callback_return_expression: return counter
+      actual_user_memory: NOT_OBSERVED
+      stop_reason: COUNT_REACHED
+      wholly_missing_requests: 0
+    path_b_grouped:
+    - {bytes: [224, 42, 224, 55], route: print_make, key: 2, make: 1, update: null, table: [], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0, 0], x: 42,
+      input_position: 1, requests: 4, returns: 4, guard: false, pause_compared: [], print_compared: [true, true], write_index: 0, counter: 1}
+    - {bytes: [224, 183, 224, 170], route: print_break, key: 2, make: 0, update: null, table: [], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0, 0],
+      x: 183, input_position: 5, requests: 4, returns: 4, guard: false, pause_compared: [], print_compared: [true, true], write_index: 1, counter: 2}
+    path_b_summary: {consumed: 8, unused: [30], started: 2, completed: 2, requests: 8, obtained: 8, tmpbuf: [2, 2], counter: 2, final_state: [0, 0, 0, 0,
+        0, 0], copy_length: 2, return_counter: 2, pending_input_position: null}
+    compared_scalar_fields: 76
+    field_differences: []
+  K06:
+    given:
+      init_states: [0, 0, 0, 0, 0, 0]
+      input_hex: e1 1d 45 e1 9d c5 1e
+      count: 1
+      contract_row: 260
+    path_a_source_order:
+    - input_start_1_based: 1
+      input_last_obtained_1_based: 6
+      requests: {before: 0, issued_this_call: 6, obtained_this_call: 6, cumulative_issued: 6, at_completed_return: 6}
+      fetches:
+      - {requested_position: 1, role: first_x, return_value_hex: e1}
+      - {requested_position: 2, role: pause_tail, return_value_hex: 1d}
+      - {requested_position: 3, role: pause_tail, return_value_hex: '45'}
+      - {requested_position: 4, role: pause_tail, return_value_hex: e1}
+      - {requested_position: 5, role: pause_tail, return_value_hex: 9d}
+      - {requested_position: 6, role: pause_tail, return_value_hex: c5}
+      parser_route: pause
+      route_source: K L176–185, L284
+      first_if_x_is_e1: true
+      else_if_x_is_e0: NOT_EVALUATED
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [e1]
+      actual_x_current_hex: e1
+      make_assignments: [0]
+      local_make: 0
+      key_assignments_decimal: [0, 1]
+      local_key_decimal: 1
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons:
+      - {i: 1, position: 2, expected_table_hex: 1d, returned_hex: 1d, inequality: false}
+      - {i: 2, position: 3, expected_table_hex: '45', returned_hex: '45', inequality: false}
+      - {i: 3, position: 4, expected_table_hex: e1, returned_hex: e1, inequality: false}
+      - {i: 4, position: 5, expected_table_hex: 9d, returned_hex: 9d, inequality: false}
+      - {i: 5, position: 6, expected_table_hex: c5, returned_hex: c5, inequality: false}
+      second_guard_key_is_zero: false
+      mathematical_masked_row_if_used: '61'
+      mathematical_row_offset_if_used: 194
+      actual_ordinary_evaluation:
+        flag_break_AND: NOT_EVALUATED
+        masked_index: NOT_EVALUATED
+        row_start: NOT_EVALUATED
+        column: NOT_EVALUATED
+        flat_index: NOT_EVALUATED
+        table_lookup: NOT_EVALUATED
+        switch_case: NOT_EVALUATED
+      return_key_decimal: 1
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 0
+      tmpbuf_byte_hex: '01'
+      counter_before: 0
+      counter_after_or_at_stop: 1
+      next_quota_test: REACHED_AFTER_ITERATION
+      pause_loop_exit: i=6; i < 6 is false
+    summary:
+      consumed: 6
+      unused: [30]
+      started: 1
+      completed: 1
+      requests: 6
+      obtained: 6
+      tmpbuf: [1]
+      counter: 1
+      final_state: [0, 0, 0, 0, 0, 0]
+      copy_length: 1
+      return_counter: 1
+      pending_input_position: null
+      tmpbuf_hex: '01'
+      unused_hex: 1e
+      copy_call: copy_to_user(buf,tmpbuf,counter)
+      copy_return_value: 未指定；按题设正常返回
+      cplen: 接收不透明返回值
+      kfree: REACHED_AFTER_COPY_RETURNS
+      callback_return_expression: return counter
+      actual_user_memory: NOT_OBSERVED
+      stop_reason: COUNT_REACHED
+      wholly_missing_requests: 0
+    path_b_grouped:
+    - {bytes: [225, 29, 69, 225, 157, 197], route: pause, key: 1, make: 0, update: null, table: [], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0, 0],
+      x: 225, input_position: 1, requests: 6, returns: 6, guard: false, pause_compared: [true, true, true, true, true], print_compared: [], write_index: 0,
+      counter: 1}
+    path_b_summary: {consumed: 6, unused: [30], started: 1, completed: 1, requests: 6, obtained: 6, tmpbuf: [1], counter: 1, final_state: [0, 0, 0, 0, 0,
+        0], copy_length: 1, return_counter: 1, pending_input_position: null}
+    compared_scalar_fields: 51
+    field_differences: []
+  K07:
+    given:
+      init_states: [0, 0, 0, 0, 0, 0]
+      input_hex: 48 e0 48 3a 1e
+      count: 3
+      contract_row: 261
+    path_a_source_order:
+    - input_start_1_based: 1
+      input_last_obtained_1_based: 1
+      requests: {before: 0, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 1, at_completed_return: 1}
+      fetches:
+      - {requested_position: 1, role: first_x, return_value_hex: '48'}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: ['48']
+      actual_x_current_hex: '48'
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 56]
+      local_key_decimal: 56
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: '48'
+      mathematical_row_offset_if_used: 144
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: '48'
+        row_start: 144
+        row_number_zero_based: 72
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 144
+        source_literals: ['''8''', '0']
+        source_ASCII_values: ['38', '00']
+        loaded_key: '38'
+        table_lookup: EVALUATED
+        row_source: K L365
+        switch_case: default
+        ordinary_default_if_not_make: false
+      return_key_decimal: 56
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 0
+      tmpbuf_byte_hex: '38'
+      counter_before: 0
+      counter_after_or_at_stop: 1
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 2
+      input_last_obtained_1_based: 3
+      requests: {before: 1, issued_this_call: 2, obtained_this_call: 2, cumulative_issued: 3, at_completed_return: 3}
+      fetches:
+      - {requested_position: 2, role: first_x, return_value_hex: e0}
+      - {requested_position: 3, role: extend_x, return_value_hex: '48'}
+      parser_route: e0_default
+      route_source: K L230–232
+      first_if_x_is_e1: false
+      else_if_x_is_e0: true
+      e0_switch_second_x: '48'
+      x_initial_hex: '00'
+      x_assignments: [e0, '48']
+      actual_x_current_hex: '48'
+      make_assignments: [0]
+      local_make: 0
+      key_assignments_decimal: [0, 4]
+      local_key_decimal: 4
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons: []
+      second_guard_key_is_zero: false
+      mathematical_masked_row_if_used: '48'
+      mathematical_row_offset_if_used: 144
+      actual_ordinary_evaluation:
+        flag_break_AND: NOT_EVALUATED
+        masked_index: NOT_EVALUATED
+        row_start: NOT_EVALUATED
+        column: NOT_EVALUATED
+        flat_index: NOT_EVALUATED
+        table_lookup: NOT_EVALUATED
+        switch_case: NOT_EVALUATED
+      return_key_decimal: 4
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 1
+      tmpbuf_byte_hex: '04'
+      counter_before: 1
+      counter_after_or_at_stop: 2
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 4
+      input_last_obtained_1_based: 4
+      requests: {before: 3, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 4, at_completed_return: 4}
+      fetches:
+      - {requested_position: 4, role: first_x, return_value_hex: 3a}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [3a]
+      actual_x_current_hex: 3a
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 0]
+      local_key_decimal: 0
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: 3a
+      mathematical_row_offset_if_used: 116
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: 3a
+        row_start: 116
+        row_number_zero_based: 58
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 116
+        source_literals: ['0', '0']
+        source_ASCII_values: ['00', '00']
+        loaded_key: '00'
+        table_lookup: EVALUATED
+        row_source: K L350
+        switch_case: default
+        ordinary_default_if_not_make: false
+      return_key_decimal: 0
+      tty_key_nonzero_test: false
+      tmpbuf_index_written: null
+      tmpbuf_byte_hex: null
+      counter_before: 2
+      counter_after_or_at_stop: 2
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 5
+      input_last_obtained_1_based: 5
+      requests: {before: 4, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 5, at_completed_return: 5}
+      fetches:
+      - {requested_position: 5, role: first_x, return_value_hex: 1e}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [1e]
+      actual_x_current_hex: 1e
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 97]
+      local_key_decimal: 97
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: 1e
+      mathematical_row_offset_if_used: 60
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: 1e
+        row_start: 60
+        row_number_zero_based: 30
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 60
+        source_literals: ['''a''', '''A''']
+        source_ASCII_values: ['61', '41']
+        loaded_key: '61'
+        table_lookup: EVALUATED
+        row_source: K L320
+        switch_case: default
+        ordinary_default_if_not_make: false
+      return_key_decimal: 97
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 2
+      tmpbuf_byte_hex: '61'
+      counter_before: 2
+      counter_after_or_at_stop: 3
+      next_quota_test: REACHED_AFTER_ITERATION
+    summary:
+      consumed: 5
+      unused: []
+      started: 4
+      completed: 4
+      requests: 5
+      obtained: 5
+      tmpbuf: [56, 4, 97]
+      counter: 3
+      final_state: [0, 0, 0, 0, 0, 0]
+      copy_length: 3
+      return_counter: 3
+      pending_input_position: null
+      tmpbuf_hex: 38 04 61
+      unused_hex: ''
+      copy_call: copy_to_user(buf,tmpbuf,counter)
+      copy_return_value: 未指定；按题设正常返回
+      cplen: 接收不透明返回值
+      kfree: REACHED_AFTER_COPY_RETURNS
+      callback_return_expression: return counter
+      actual_user_memory: NOT_OBSERVED
+      stop_reason: COUNT_REACHED
+      wholly_missing_requests: 0
+    path_b_grouped:
+    - {bytes: [72], route: ordinary, key: 56, make: 1, update: null, table: [72, 0, 144, 56, 365], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0, 0],
+      x: 72, input_position: 1, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: 0, counter: 1}
+    - {bytes: [224, 72], route: e0_default, key: 4, make: 0, update: null, table: [], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0, 0], x: 72, input_position: 2,
+      requests: 2, returns: 2, guard: false, pause_compared: [], print_compared: [], write_index: 1, counter: 2}
+    - {bytes: [58], route: ordinary, key: 0, make: 1, update: null, table: [58, 0, 116, 0, 350], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0, 0],
+      x: 58, input_position: 4, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: null, counter: 2}
+    - {bytes: [30], route: ordinary, key: 97, make: 1, update: null, table: [30, 0, 60, 97, 320], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0, 0],
+      x: 30, input_position: 5, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: 2, counter: 3}
+    path_b_summary: {consumed: 5, unused: [], started: 4, completed: 4, requests: 5, obtained: 5, tmpbuf: [56, 4, 97], counter: 3, final_state: [0, 0, 0,
+        0, 0, 0], copy_length: 3, return_counter: 3, pending_input_position: null}
+    compared_scalar_fields: 130
+    field_differences: []
+  K08:
+    given:
+      init_states: [0, 0, 0, 0, 0, 0]
+      input_hex: 1e e1 1d 45
+      count: 2
+      contract_row: 262
+    path_a_source_order:
+    - input_start_1_based: 1
+      input_last_obtained_1_based: 1
+      requests: {before: 0, issued_this_call: 1, obtained_this_call: 1, cumulative_issued: 1, at_completed_return: 1}
+      fetches:
+      - {requested_position: 1, role: first_x, return_value_hex: 1e}
+      parser_route: ordinary
+      route_source: K L236–278
+      first_if_x_is_e1: false
+      else_if_x_is_e0: false
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [1e]
+      actual_x_current_hex: 1e
+      make_assignments: [0, 1]
+      local_make: 1
+      key_assignments_decimal: [0, 97]
+      local_key_decimal: 97
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons: []
+      second_guard_key_is_zero: true
+      mathematical_masked_row_if_used: 1e
+      mathematical_row_offset_if_used: 60
+      actual_ordinary_evaluation:
+        flag_break_AND: '00'
+        masked_index: 1e
+        row_start: 60
+        row_number_zero_based: 30
+        column: 0
+        column_expression: shift_l || shift_r
+        preceding_shift: [0, 0]
+        flat_index: 60
+        source_literals: ['''a''', '''A''']
+        source_ASCII_values: ['61', '41']
+        loaded_key: '61'
+        table_lookup: EVALUATED
+        row_source: K L320
+        switch_case: default
+        ordinary_default_if_not_make: false
+      return_key_decimal: 97
+      tty_key_nonzero_test: true
+      tmpbuf_index_written: 0
+      tmpbuf_byte_hex: '61'
+      counter_before: 0
+      counter_after_or_at_stop: 1
+      next_quota_test: REACHED_AFTER_ITERATION
+    - input_start_1_based: 2
+      input_last_obtained_1_based: 4
+      requests: {before: 1, issued_this_call: 4, obtained_this_call: 3, cumulative_issued: 5, at_completed_return: NOT_REACHED}
+      fetches:
+      - {requested_position: 2, role: first_x, return_value_hex: e1}
+      - {requested_position: 3, role: pause_tail, return_value_hex: 1d}
+      - {requested_position: 4, role: pause_tail, return_value_hex: '45'}
+      - {requested_position: 5, role: pause_tail, return_value_hex: NOT_YET_RETURNED}
+      parser_route: pause_pending
+      route_source: K L176–185, L284
+      first_if_x_is_e1: true
+      else_if_x_is_e0: NOT_EVALUATED
+      e0_switch_second_x: NOT_REACHED
+      x_initial_hex: '00'
+      x_assignments: [e1]
+      actual_x_current_hex: e1
+      make_assignments: [0]
+      local_make: 0
+      key_assignments_decimal: [0, 1]
+      local_key_decimal: 1
+      persistent_before: [0, 0, 0, 0, 0, 0]
+      persistent_after_or_at_stop: [0, 0, 0, 0, 0, 0]
+      persistent_assignment: null
+      special_comparisons:
+      - {i: 1, position: 3, expected_table_hex: 1d, returned_hex: 1d, inequality: false}
+      - {i: 2, position: 4, expected_table_hex: '45', returned_hex: '45', inequality: false}
+      - {i: 3, position: 5, expected_table_hex: e1, returned_hex: NOT_YET_RETURNED, inequality: NOT_EVALUATED}
+      second_guard_key_is_zero: NOT_REACHED
+      mathematical_masked_row_if_used: '61'
+      mathematical_row_offset_if_used: 194
+      actual_ordinary_evaluation:
+        flag_break_AND: NOT_EVALUATED
+        masked_index: NOT_EVALUATED
+        row_start: NOT_EVALUATED
+        column: NOT_EVALUATED
+        flat_index: NOT_EVALUATED
+        table_lookup: NOT_EVALUATED
+        switch_case: NOT_EVALUATED
+      return_key_decimal: NOT_YET_RETURNED
+      tty_key_nonzero_test: NOT_REACHED
+      tmpbuf_index_written: NOT_REACHED
+      tmpbuf_byte_hex: null
+      counter_before: 1
+      counter_after_or_at_stop: 1
+      next_quota_test: NOT_REACHED
+      pause_loop_exit: NOT_REACHED; i remains 3 at the unresolved request
+      pending_tail_operand: 题给位置 5 的调用未返回。对侧数组读相对该调用的求值时序不从比较式断定。
+    summary:
+      consumed: 4
+      unused: []
+      started: 2
+      completed: 1
+      requests: 5
+      obtained: 4
+      tmpbuf: [97]
+      counter: 1
+      final_state: [0, 0, 0, 0, 0, 0]
+      copy_length: NOT_REACHED
+      return_counter: NOT_REACHED
+      pending_input_position: 5
+      tmpbuf_hex: '61'
+      unused_hex: ''
+      copy_call: NOT_REACHED
+      copy_return_value: NOT_REACHED
+      cplen: 未赋值
+      kfree: NOT_REACHED
+      callback_return_expression: NOT_REACHED
+      actual_user_memory: NOT_OBSERVED
+      stop_reason: GIVEN_INPUT_EXHAUSTED_WITH_KBD_GET_PENDING
+      wholly_missing_requests: 1
+    path_b_grouped:
+    - {bytes: [30], route: ordinary, key: 97, make: 1, update: null, table: [30, 0, 60, 97, 320], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0, 0, 0, 0],
+      x: 30, input_position: 1, requests: 1, returns: 1, guard: true, pause_compared: [], print_compared: [], write_index: 0, counter: 1}
+    - {bytes: [225, 29, 69], route: pause_pending, key: NOT_YET_RETURNED, make: 0, update: null, table: [], before: [0, 0, 0, 0, 0, 0], after: [0, 0, 0,
+        0, 0, 0], x: 225, input_position: 2, requests: 4, returns: 3, guard: NOT_REACHED, pause_compared: [true, true, NOT_EVALUATED], print_compared: [],
+      write_index: null, counter: 1}
+    path_b_summary: {consumed: 4, unused: [], started: 2, completed: 1, requests: 5, obtained: 4, tmpbuf: [97], counter: 1, final_state: [0, 0, 0, 0, 0,
+        0], copy_length: NOT_REACHED, return_counter: NOT_REACHED, pending_input_position: 5}
+    compared_scalar_fields: 74
+    field_differences: []
+scalar_comparison_total: 979
+scalar_comparison_differences: 0
+graph:
+  nodes:
+  - id: tty.tty_table
+    label: tty_fops.read
+    kind: registration
+  - id: tty.console_table
+    label: console_fops.read
+    kind: registration
+  - id: tty.tty_init
+    label: tty_cdev using tty_fops
+    kind: registration
+  - id: tty.console_init
+    label: console_cdev using console_fops
+    kind: registration
+  - id: tty.read
+    label: myos_tty_read
+    kind: call
+  - id: tty.quota
+    label: counter < count
+    kind: condition
+  - id: kbd.parse
+    label: kbd_parse_scancode
+    kind: call
+  - id: kbd.byte
+    label: kbd_get_scancode returns one byte when supplied
+    kind: read
+  - id: kbd.head
+    label: first byte x
+    kind: data
+  - id: kbd.pause
+    label: E1 assigns PAUSEBREAK before tail
+    kind: data
+  - id: kbd.pause_tail
+    label: compare five tail positions in order
+    kind: condition
+  - id: kbd.e0
+    label: E0 overwrites x with second byte
+    kind: read
+  - id: kbd.print
+    label: check two nested Print Screen suffix bytes
+    kind: condition
+  - id: kbd.right
+    label: right Ctrl/Alt state assignment
+    kind: state
+  - id: kbd.key_guard
+    label: if (key == 0)
+    kind: condition
+  - id: kbd.row
+    label: ordinary row and preliminary make
+    kind: data
+  - id: kbd.column
+    label: column determined by preceding left-or-right Shift
+    kind: data
+  - id: kbd.load
+    label: read keyrow[column]
+    kind: data
+  - id: kbd.left
+    label: left modifiers and both Shift states
+    kind: state
+  - id: kbd.release
+    label: ordinary default clears key on release
+    kind: condition
+  - id: kbd.return
+    label: return key from parser
+    kind: return
+  - id: tty.nonzero
+    label: TTY tests key != 0
+    kind: condition
+  - id: tty.store
+    label: tmpbuf[counter] = key then counter++
+    kind: data
+  - id: tty.copy
+    label: copy_to_user length counter and then free tmpbuf
+    kind: call
+  - id: tty.return
+    label: return counter
+    kind: return
+  - id: case.k02.left_release
+    label: K02 call 3 consumed aa; shift_l=0, shift_r=1
+    kind: case
+  - id: case.k02.digit
+    label: K02 call 4 reads 02 and uses column 1
+    kind: case
+  - id: case.k02.write
+    label: K02 first output 0x21 at index 0
+    kind: case
+  - id: case.k05.release
+    label: K05 call 2 matches e0 b7 e0 aa
+    kind: case
+  - id: case.k05.result
+    label: K05 parser release returns PRINTSCREEN
+    kind: case
+  - id: case.k05.write
+    label: K05 second output 0x02 at index 1
+    kind: case
+  - id: case.k08.request
+    label: K08 call 2 requests input position 5 at pause index 3
+    kind: case
+  - id: case.k08.await
+    label: K08 given input exhausted; outstanding get; no return edge
+    kind: boundary
+  edges:
+  - id: f.tty_init
+    source: tty.tty_table
+    target: tty.tty_init
+    kind: data
+    condition: cdev_init(&tty_cdev, &tty_fops)
+    value_expr: tty_fops passed; registration outcome unobserved
+    evidence_keys:
+    - OF
+  - id: f.console_init
+    source: tty.console_table
+    target: tty.console_init
+    kind: data
+    condition: cdev_init(&console_cdev, &console_fops)
+    value_expr: console_fops passed; registration outcome unobserved
+    evidence_keys:
+    - OF
+  - id: f.tty_read
+    source: tty.tty_table
+    target: tty.read
+    kind: data
+    condition: tty_fops .read initializer
+    value_expr: myos_tty_read
+    evidence_keys:
+    - OF
+    - OP
+  - id: f.console_read
+    source: tty.console_table
+    target: tty.read
+    kind: data
+    condition: console_fops .read initializer
+    value_expr: myos_tty_read
+    evidence_keys:
+    - OF
+    - OP
+  - id: t.start
+    source: tty.read
+    target: tty.quota
+    kind: control
+    condition: enter read with valid allocation in model
+    value_expr: counter = 0
+    evidence_keys:
+    - OT
+    - E10
+  - id: t.iterate
+    source: tty.quota
+    target: kbd.parse
+    kind: control
+    condition: counter < count
+    value_expr: call kbd_parse_scancode()
+    evidence_keys:
+    - E10
+  - id: k.get_first
+    source: kbd.parse
+    target: kbd.byte
+    kind: read
+    condition: initial parser read
+    value_expr: kbd_get_scancode()
+    evidence_keys:
+    - E01
+    - OG
+  - id: k.assign_x
+    source: kbd.byte
+    target: kbd.head
+    kind: data
+    condition: first read returns
+    value_expr: x = returned byte
+    evidence_keys:
+    - E01
+    - OG
+  - id: k.pause_detect
+    source: kbd.head
+    target: kbd.pause
+    kind: control
+    condition: x == 0xe1
+    value_expr: key = PAUSEBREAK (0x01); make stays 0
+    evidence_keys:
+    - E01
+    - E02
+    - OH
+  - id: k.pause_loop
+    source: kbd.pause
+    target: kbd.pause_tail
+    kind: control
+    condition: i = 1; i < 6
+    value_expr: compare kbd_get_scancode() with pausebreak_scode[i]
+    evidence_keys:
+    - E02
+    - OPA
+    - OG
+  - id: k.pause_more
+    source: kbd.pause_tail
+    target: kbd.byte
+    kind: read
+    condition: one tail call for each reached i
+    value_expr: read before completing comparison; one request for i=3 in K08
+    evidence_keys:
+    - E02
+    - OG
+  - id: k.pause_match
+    source: kbd.pause_tail
+    target: kbd.key_guard
+    kind: control
+    condition: all five returned bytes equal table
+    value_expr: key remains 0x01; i becomes 6
+    evidence_keys:
+    - E02
+    - OPA
+    - OK
+  - id: k.pause_mismatch
+    source: kbd.pause_tail
+    target: kbd.key_guard
+    kind: control
+    condition: a tail comparison differs
+    value_expr: key = 0 and break; x stays 0xe1; not exercised
+    evidence_keys:
+    - E02
+    - OK
+  - id: k.ext_detect
+    source: kbd.head
+    target: kbd.e0
+    kind: control
+    condition: x != 0xe1 and x == 0xe0
+    value_expr: enter E0 branch
+    evidence_keys:
+    - OK
+  - id: k.ext_get
+    source: kbd.e0
+    target: kbd.byte
+    kind: read
+    condition: E0 branch first fetch is returned as x
+    value_expr: switch selects second byte
+    evidence_keys:
+    - OK
+    - OG
+  - id: k.print_case
+    source: kbd.e0
+    target: kbd.print
+    kind: control
+    condition: second byte is 0x2a or 0xb7
+    value_expr: next expected 0xe0; then 0x37 or 0xaa
+    evidence_keys:
+    - OK
+    - E03
+    - E04
+  - id: k.print_extra
+    source: kbd.print
+    target: kbd.byte
+    kind: read
+    condition: first nested check passed before fourth total read
+    value_expr: one get per reached check; x remains second byte
+    evidence_keys:
+    - OK
+    - E03
+    - E04
+    - OG
+  - id: k.print_match
+    source: kbd.print
+    target: kbd.key_guard
+    kind: control
+    condition: both nested checks true
+    value_expr: key=0x02; make=1 for 2a or 0 for b7
+    evidence_keys:
+    - E03
+    - E04
+    - OH
+    - OK
+  - id: k.print_mismatch
+    source: kbd.print
+    target: kbd.key_guard
+    kind: control
+    condition: a reached nested check is false
+    value_expr: key remains 0; no fourth read when first nested check false; not exercised
+    evidence_keys:
+    - E03
+    - E04
+    - OK
+  - id: k.right_case
+    source: kbd.e0
+    target: kbd.right
+    kind: state
+    condition: second byte in 1d, 9d, 38, b8
+    value_expr: write ctrl_r or alt_r; make remains 0
+    evidence_keys:
+    - E05
+    - OK
+  - id: k.right_nonzero
+    source: kbd.right
+    target: kbd.key_guard
+    kind: data
+    condition: right state assigned
+    value_expr: key=OTHERKEY (0x04) for press and release
+    evidence_keys:
+    - E05
+    - OH
+    - OK
+  - id: k.ext_default
+    source: kbd.e0
+    target: kbd.key_guard
+    kind: control
+    condition: switch default, e.g. e0 48
+    value_expr: key=0x04; no persistent assignment
+    evidence_keys:
+    - OH
+    - OK
+  - id: k.ordinary
+    source: kbd.head
+    target: kbd.key_guard
+    kind: control
+    condition: first byte is neither e1 nor e0
+    value_expr: key still 0
+    evidence_keys:
+    - E01
+    - OK
+  - id: k.guard_nonzero
+    source: kbd.key_guard
+    target: kbd.return
+    kind: control
+    condition: key != 0
+    value_expr: ordinary branch skipped
+    evidence_keys:
+    - OK
+  - id: k.guard_zero
+    source: kbd.key_guard
+    target: kbd.row
+    kind: control
+    condition: key == 0
+    value_expr: make=(x & FLAG_BREAK ? 0:1); row=(x & 0x7f)*2
+    evidence_keys:
+    - E06
+    - OH
+    - OK
+  - id: k.row_column
+    source: kbd.row
+    target: kbd.column
+    kind: data
+    condition: ordinary block entered before modifier switch
+    value_expr: column 0 unless shift_l || shift_r -> 1
+    evidence_keys:
+    - E06
+    - E07
+  - id: k.column_value
+    source: kbd.column
+    target: kbd.load
+    kind: data
+    condition: read keyrow[column]
+    value_expr: flat index=2*h+column; x masked to h
+    evidence_keys:
+    - E06
+    - E07
+    - OM
+  - id: k.update_left
+    source: kbd.load
+    target: kbd.left
+    kind: state
+    condition: masked row in 2a,36,1d,38
+    value_expr: assign corresponding modifier=make; set key=0
+    evidence_keys:
+    - E08
+    - OK
+    - E07
+  - id: k.left_return
+    source: kbd.left
+    target: kbd.return
+    kind: control
+    condition: selected modifier case breaks
+    value_expr: key=0
+    evidence_keys:
+    - E08
+    - OK
+  - id: k.check_release
+    source: kbd.load
+    target: kbd.release
+    kind: control
+    condition: ordinary switch default
+    value_expr: if (!make) key=0; otherwise keep loaded key
+    evidence_keys:
+    - E09
+    - OK
+  - id: k.ordinary_return
+    source: kbd.release
+    target: kbd.return
+    kind: control
+    condition: ordinary default case breaks
+    value_expr: key is retained value or cleared zero
+    evidence_keys:
+    - E09
+    - OK
+  - id: t.parsed
+    source: kbd.return
+    target: tty.nonzero
+    kind: data
+    condition: parser returned
+    value_expr: initialize this iteration char key
+    evidence_keys:
+    - OK
+    - E10
+  - id: t.zero
+    source: tty.nonzero
+    target: tty.quota
+    kind: control
+    condition: key == 0
+    value_expr: no temporary-buffer write and no increment
+    evidence_keys:
+    - E10
+    - E11
+  - id: t.nonzero
+    source: tty.nonzero
+    target: tty.store
+    kind: control
+    condition: key != 0
+    value_expr: write at old counter, then increment
+    evidence_keys:
+    - E11
+  - id: t.recheck
+    source: tty.store
+    target: tty.quota
+    kind: control
+    condition: after increment
+    value_expr: compare updated counter with count
+    evidence_keys:
+    - E10
+    - E11
+  - id: t.quota_met
+    source: tty.quota
+    target: tty.copy
+    kind: control
+    condition: counter < count is false in a finished example
+    value_expr: copy_to_user(buf,tmpbuf,counter); cplen stores opaque return; then free
+    evidence_keys:
+    - E10
+    - E12
+  - id: t.ret_count
+    source: tty.copy
+    target: tty.return
+    kind: data
+    condition: copy and free returned in model
+    value_expr: return counter; cplen unused in return expression
+    evidence_keys:
+    - E12
+  - id: k02.release_projection
+    source: kbd.left
+    target: case.k02.left_release
+    kind: model
+    condition: K02 call 3; input position 3 = aa; prior shift=(1,1)
+    value_expr: shift_l=0; shift_r=1; key=0
+    evidence_keys:
+    - I183
+    - E06
+    - E07
+    - E08
+  - id: k02.next_column
+    source: case.k02.left_release
+    target: case.k02.digit
+    kind: model
+    condition: K02 call 4; input position 4 = 02; shift=(0,1)
+    value_expr: row=0x02; column=1; flat_index=5
+    evidence_keys:
+    - I183
+    - E06
+    - E07
+    - OM
+  - id: k02.first_write
+    source: case.k02.digit
+    target: case.k02.write
+    kind: model
+    condition: K02 call 4; ordinary return 0x21 != 0
+    value_expr: tmpbuf[0]=0x21; counter 0 -> 1
+    evidence_keys:
+    - I183
+    - E07
+    - OM
+    - E11
+  - id: k05.suffix_projection
+    source: kbd.print
+    target: case.k05.release
+    kind: model
+    condition: K05 call 2 positions 5..8
+    value_expr: both nested comparisons pass
+    evidence_keys:
+    - I183
+    - E04
+    - OK
+  - id: k05.release_to_tty
+    source: case.k05.release
+    target: case.k05.result
+    kind: model
+    condition: K05 release match, if(key==0) false
+    value_expr: key=0x02; make=0; six persistent states unchanged
+    evidence_keys:
+    - I183
+    - E04
+    - OH
+    - OK
+  - id: k05.second_write
+    source: case.k05.result
+    target: case.k05.write
+    kind: model
+    condition: K05 call 2 returned nonzero; prior counter=1
+    value_expr: tmpbuf[1]=0x02; counter 1 -> 2; input position 9 unused
+    evidence_keys:
+    - I183
+    - E10
+    - E11
+    - OK
+  - id: k08.request_projection
+    source: kbd.pause_tail
+    target: case.k08.request
+    kind: model
+    condition: K08 call 2; i=3 after two successful tail comparisons
+    value_expr: fifth total get request; expected table byte 0xe1
+    evidence_keys:
+    - I183
+    - E02
+    - OPA
+    - OG
+  - id: k08.input_exhausted
+    source: case.k08.request
+    target: case.k08.await
+    kind: model
+    condition: K08 position 5 has no supplied return
+    value_expr: i=3, x=0xe1, key=0x01 local, make=0; no completed comparison, parser return, copy or callback return
+    evidence_keys:
+    - I183
+    - E02
+    - OPA
+    - E10
+    - E12
+stage_stop:
+  preprocessing: NOT_RUN
+  project_programs: NOT_RUN
+  project_scripts: NOT_RUN
+  compilation: NOT_RUN
+  link: NOT_RUN
+  Graphviz: NOT_RUN
+  device_io: NOT_RUN
+  vm: NOT_RUN
+  bare_metal: NOT_RUN
+  project_runtime: NOT_RUN
+  full_local_P9: NOT_RUN

@@ -1,0 +1,578 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-PROTOCOL-CLASSIFICATION-194
+role: author
+product: facts-and-boundaries.yaml
+record_type: ordinary_value_facts_and_directed_graph
+evidence_class: 固定源、两路普通值和有向结构
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-54
+author_task_id: 01a26fb9-7420-7490-866e-7b90cf8c630b
+produced_by: gpt-6.2-sol
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+model_per_owner: gpt-6.2-sol / max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X15
+coordinator_task_id: 01a26a95-55c4-74d2-9dcc-b5e70c61629d
+coordinator_model_per_owner: gpt-6.3-astra / ultra
+date: '2026-12-13'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+historical_master_short12: e8e60cd19540
+direct_master_short12: 265f8a5a04cd
+lead_short12: 9fd9d54f51f3
+exec_parent_short12: 6d5a42f56122
+read_channel: mixed
+read_channel_detail: 固定本机 Git 原字节与普通值。本人首次 G00 和固定入参另以 GitHub GET 核回。
+status: final
+author_state: FROZEN_CANDIDATE
+publication_status: PENDING_X15_PUBLICATION
+mainline_acceptance: PENDING
+actual_G04: PENDING_X15_PUBLICATION
+full_local_P9: NOT_RUN
+project_runtime: NOT_RUN
+project_programs_and_scripts: NOT_RUN
+preprocess: NOT_RUN
+build: NOT_RUN
+link: NOT_RUN
+graphviz: NOT_RUN
+vm: NOT_RUN
+real_io: NOT_RUN
+security_tests: NOT_RUN
+open_questions:
+- CORE-KERNEL-ATA-FLUSH-CAPABILITY-193::R193-01 已补正，待具名独审。
+- MyOS2:194:U194-01 待能对应固定源的装入对象，以及同一命令的分支输入和去向记录。
+- 延期件保留 43 个既有技术待证的完整 ID 和原重开条件。
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md
+- mykernel/include/linux/drivers/ata.h
+- mykernel/include/linux/drivers/libata.h
+- mykernel/drivers/ata/libata-core.c
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/facts-and-boundaries.yaml
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/kernel-ata-sector-geometry.md
+input_versions:
+  I:
+    path: agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md
+    commit_short12: 9fd9d54f51f3
+    git_blob_short12: 80dd0d797328
+    sha256_short12: d21473c50737
+    bytes: 58588
+    source_identity: 264 设计者 MYOS2-LEAD-002-CODEX-DESIGN-194 / 01a26fa9-f977-7bf1-9d3b-65731e08617c / gpt-6.2-astra / max，及协调发表人
+    source_identity_lines:
+    - 7
+    - 16
+    uses:
+    - lines:
+      - 626
+      - 635
+      data: 264 实际发表的输入表、八案 ID 和协议名
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L626-L635
+      symbol: P01–P08 输入表
+    - lines:
+      - 637
+      - 640
+      data: 九字段、两路、三组合计、对照和源码消费路径。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L637-L640
+    - lines:
+      - 608
+      - 620
+      data: 六处补正、四条旧边与独立判闭条件。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L608-L620
+    - lines:
+      - 642
+      - 642
+      data: 查重的固定集合、词界和每词每行口径。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L642
+  A:
+    path: mykernel/include/linux/drivers/ata.h
+    commit_short12: a039d9803ade
+    git_blob_short12: 3914125da6b4
+    sha256_short12: 5a395f378934
+    bytes: 35708
+    source_identity: 许可与版权
+    source_identity_lines:
+    - 1
+    - 5
+    uses:
+    - lines:
+      - 525
+      - 528
+      data: 四个协议标志的移位赋值
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L525-L528
+      symbol: enum ata_prot_flags
+    - lines:
+      - 532
+      - 539
+      data: 八个协议枚举的右侧表达式
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L532-L539
+      symbol: enum ata_prot_flags
+    - lines:
+      - 523
+      - 539
+      data: 枚举名与域界。UNKNOWN 独立声明在 L531。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L523-L539
+      symbol: enum ata_prot_flags
+    - lines:
+      - 59
+      - 59
+      data: ATA_ID_LBA_CAPACITY 起点 60。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L59
+      symbol: 取容量的条件／枚举／宏
+    - lines:
+      - 82
+      - 82
+      data: ATA_ID_LBA_CAPACITY_2 起点 100。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L82
+      symbol: 取容量的条件／枚举／宏
+    - lines:
+      - 575
+      - 578
+      data: ata_id_u32 对起点与起点加 1 分别放在位移 0、16。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L575-L578
+      symbol: 取容量的条件／枚举／宏
+    - lines:
+      - 579
+      - 584
+      data: ata_id_u64 对起点至起点加 3 分别放在位移 0、16、32、48。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L579-L584
+      symbol: 取容量的条件／枚举／宏
+  H:
+    path: mykernel/include/linux/drivers/libata.h
+    commit_short12: a039d9803ade
+    git_blob_short12: 5dc4e0c52afc
+    sha256_short12: 6f97920a0ea2
+    bytes: 72567
+    source_identity: 许可与版权
+    source_identity_lines:
+    - 1
+    - 4
+    uses:
+    - lines:
+      - 1034
+      - 1036
+      data: DMA 分类签名及按位与返回式
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1034-L1036
+      symbol: ata_is_dma
+    - lines:
+      - 504
+      - 506
+      data: 任务文件协议字段 u8。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L504-L506
+      symbol: struct ata_taskfile
+    - lines:
+      - 529
+      - 529
+      data: 任务文件 typedef 名 ata_tf_s。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L529
+      symbol: ata_tf_s
+    - lines:
+      - 598
+      - 598
+      data: 队列命令的嵌入字段 ata_tf_s tf。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L598
+      symbol: struct ata_queued_cmd
+    - lines:
+      - 628
+      - 628
+      data: 队列命令 typedef 名 ata_q_cmd_s。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L628
+      symbol: ata_q_cmd_s
+    - lines:
+      - 1026
+      - 1028
+      data: atapi 的参数、返回类型及掩码。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1026-L1028
+      symbol: ata_is_atapi
+    - lines:
+      - 1030
+      - 1032
+      data: pio 的参数、返回类型及掩码。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1030-L1032
+      symbol: ata_is_pio
+    - lines:
+      - 1034
+      - 1036
+      data: dma 的参数、返回类型及掩码。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1034-L1036
+      symbol: ata_is_dma
+    - lines:
+      - 1038
+      - 1040
+      data: ncq 的参数、返回类型及掩码。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1038-L1040
+      symbol: ata_is_ncq
+    - lines:
+      - 1042
+      - 1044
+      data: data 的参数、返回类型及掩码。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1042-L1044
+      symbol: ata_is_data
+    - lines:
+      - 1026
+      - 1026
+      data: ata_is_atapi 定义
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1026
+      symbol: ata_is_atapi
+    - lines:
+      - 1030
+      - 1030
+      data: ata_is_pio 定义
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1030
+      symbol: ata_is_pio
+    - lines:
+      - 1034
+      - 1034
+      data: ata_is_dma 定义
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1034
+      symbol: ata_is_dma
+    - lines:
+      - 1038
+      - 1038
+      data: ata_is_ncq 定义
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1038
+      symbol: ata_is_ncq
+    - lines:
+      - 1042
+      - 1042
+      data: ata_is_data 定义
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1042
+      symbol: ata_is_data
+  C:
+    path: mykernel/drivers/ata/libata-core.c
+    commit_short12: a039d9803ade
+    git_blob_short12: 7a887ba536b6
+    sha256_short12: 024bf7b1c0ed
+    bytes: 14040
+    source_identity: 文件名、许可与版权
+    source_identity_lines:
+    - 1
+    - 6
+    uses:
+    - lines:
+      - 510
+      - 514
+      data: 分支谓词和两个完整被调名
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L510-L514
+      symbol: myos_ata_qc_issue
+    - lines:
+      - 110
+      - 124
+      data: 接收、选中 qc、重置后拷贝 tf 及传入同一 qc。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L110-L124
+      symbol: myos_ata_exec_internal
+    - lines:
+      - 126
+      - 133
+      data: 局部任务文件、初始化和 PIO 具名赋值。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L126-L133
+      symbol: myos_ata_dev_read_id
+    - lines:
+      - 143
+      - 143
+      data: 以 &tf 调用内部命令路径。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L143
+      symbol: myos_ata_dev_read_id
+    - lines:
+      - 507
+      - 515
+      data: 读取同一 qc 的协议字段，计算 DMA 与选择被调名。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L507-L515
+      symbol: myos_ata_qc_issue
+    - lines:
+      - 66
+      - 73
+      data: ata_id_n_sectors 的 LBA 分段。按 ata_id_has_lba48(id) 选择 ata_id_u64 与 ATA_ID_LBA_CAPACITY_2，或 ata_id_u32 与 ATA_ID_LBA_CAPACITY。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L66-L73
+      symbol: 取容量的条件／枚举／宏
+    - lines:
+      - 511
+      - 511
+      data: ata_is_dma 函数体调用
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L511
+      symbol: ata_is_dma
+  T:
+    path: mykernel/include/linux/kernel/types.h
+    commit_short12: a039d9803ade
+    git_blob_short12: ef531baa8317
+    sha256_short12: 455ddf978d1c
+    bytes: 6524
+    source_identity: 许可及头文件保护名
+    source_identity_lines:
+    - 1
+    - 3
+    uses:
+    - lines:
+      - 46
+      - 46
+      data: bool 由 _Bool 定义。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/kernel/types.h#L46
+      symbol: bool
+  U:
+    path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+    commit_short12: a039d9803ade
+    git_blob_short12: 101d49bbd30f
+    sha256_short12: e169e4f1c4f8
+    bytes: 906
+    source_identity: 许可和头文件说明
+    source_identity_lines:
+    - 1
+    - 7
+    uses:
+    - lines:
+      - 11
+      - 17
+      data: u8 别名以及所含 UAPI 头文件。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/kernel/asm-generic/int-ll64.h#L11-L17
+      symbol: u8
+  UC:
+    path: mykernel/include/uapi/asm-generic/int-ll64.h
+    commit_short12: a039d9803ade
+    git_blob_short12: 14802a5ae5f4
+    sha256_short12: 99eec9bd74a3
+    bytes: 874
+    source_identity: 许可和头文件说明
+    source_identity_lines:
+    - 1
+    - 7
+    uses:
+    - lines:
+      - 21
+      - 21
+      data: __u8 是 unsigned char。
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/uapi/asm-generic/int-ll64.h#L21
+      symbol: __u8
+  Y193:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/facts-and-boundaries.yaml
+    commit_short12: 6d5a42f56122
+    git_blob_short12: 435bfd9e7c58
+    sha256_short12: 9d5997176a29
+    bytes: 43818
+    source_identity: MYOS2-LEAD-002-CODEX-EXEC-53 / 01a26f88-aeea-7cc2-85c2-c59ab2e87268 / gpt-6.2-sol / max
+    source_identity_lines:
+    - 8
+    - 15
+    uses:
+    - lines:
+      - 117
+      - 117
+      data: Y193-reg 原用途与旧窗。事实件 C 键下的来源登记
+      url: https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/facts-and-boundaries.yaml#L117
+    - lines:
+      - 469
+      - 469
+      data: Y193-key 原用途与旧窗。事实图的 CAPACITY 键
+      url: https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/facts-and-boundaries.yaml#L469
+  R:
+    path: agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md
+    commit_short12: 9fd9d54f51f3
+    git_blob_short12: ad3a61f8b018
+    sha256_short12: e45b0c7f9ca5
+    bytes: 30168
+    source_identity: 发表采纳人 MYOS2-A-X15 / 01a26a95-55c4-74d2-9dcc-b5e70c61629d / gpt-6.3-astra / ultra，内嵌独审 MYOS2-LEAD-002-CODEX-REVIEW-193 / 01a26f9d-59ae-7452-b80a-e823c05e2214 / gpt-6.2-astra / max
+    source_identity_lines:
+    - 28
+    - 46
+    uses:
+    - lines:
+      - 264
+      - 266
+      data: R193-01 具名退回和可选补正方式。
+      url: https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-FLUSH-CAPABILITY-193-review.md#L264-L266
+  T190:
+    path: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/kernel-ata-sector-geometry.md
+    commit_short12: 06c13a4e7176
+    git_blob_short12: 49675a57011f
+    sha256_short12: bf5352226d7f
+    bytes: 21439
+    source_identity: MYOS2-LEAD-002-CODEX-EXEC-50 / 01a26a51-9738-7491-aa06-ec0c749115fd / gpt-6.2-sol / max，X14 发表
+    source_identity_lines:
+    - 8
+    - 15
+    uses:
+    - lines:
+      - 297
+      - 301
+      data: 较早已有命令字段及调用入口。
+      url: https://github.com/08822407d/MyOS2/blob/06c13a4e7176/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-sector-geometry-190/kernel-ata-sector-geometry.md#L297-L301
+
+field_types:
+  case_id: "合同案 ID 字符串"
+  protocol: "具名枚举字符串"
+  protocol_value: "十进制整数，u8 协议输入"
+  dma_mask: "十进制整数，转 bool 之前的按位与结果"
+  data_mask: "十进制整数，转 bool 之前的按位与结果"
+  atapi: "bool，C 头文件中的 _Bool"
+  pio: "bool，C 头文件中的 _Bool"
+  dma: "bool，C 头文件中的 _Bool"
+  ncq: "bool，C 头文件中的 _Bool"
+  data: "bool，C 头文件中的 _Bool"
+  callee: "分支给出的完整源码函数名字符串"
+flag_weights_decimal: {"ATA_PROT_FLAG_PIO": 1, "ATA_PROT_FLAG_DMA": 2, "ATA_PROT_FLAG_NCQ": 4, "ATA_PROT_FLAG_ATAPI": 8}
+return_mask_expressions: {"atapi": "ATA_PROT_FLAG_ATAPI", "pio": "ATA_PROT_FLAG_PIO", "dma": "ATA_PROT_FLAG_DMA", "ncq": "ATA_PROT_FLAG_NCQ", "data": "(ATA_PROT_FLAG_PIO | ATA_PROT_FLAG_DMA)"}
+return_mask_decimal: {"atapi": 8, "pio": 1, "dma": 2, "ncq": 4, "data": 3}
+input_scope: "enum ata_prot_flags 的八个合同具名成员。域界 ATA_PROT_UNKNOWN 声明见 A L531。"
+case_inputs:
+- {"case_id": "P01", "protocol": "ATA_PROT_NODATA", "enum_expression": "0", "contract_row": {"source": "I", "path": "agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md", "commit_short12": "9fd9d54f51f3", "lines": [628, 628], "data": "合同给出的案号及枚举名", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L628"}, "source_expression": {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [532, 532], "data": "该具名成员的右侧表达式", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L532"}}
+- {"case_id": "P02", "protocol": "ATA_PROT_PIO", "enum_expression": "ATA_PROT_FLAG_PIO", "contract_row": {"source": "I", "path": "agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md", "commit_short12": "9fd9d54f51f3", "lines": [629, 629], "data": "合同给出的案号及枚举名", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L629"}, "source_expression": {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [533, 533], "data": "该具名成员的右侧表达式", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L533"}}
+- {"case_id": "P03", "protocol": "ATA_PROT_DMA", "enum_expression": "ATA_PROT_FLAG_DMA", "contract_row": {"source": "I", "path": "agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md", "commit_short12": "9fd9d54f51f3", "lines": [630, 630], "data": "合同给出的案号及枚举名", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L630"}, "source_expression": {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [534, 534], "data": "该具名成员的右侧表达式", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L534"}}
+- {"case_id": "P04", "protocol": "ATA_PROT_NCQ_NODATA", "enum_expression": "ATA_PROT_FLAG_NCQ", "contract_row": {"source": "I", "path": "agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md", "commit_short12": "9fd9d54f51f3", "lines": [631, 631], "data": "合同给出的案号及枚举名", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L631"}, "source_expression": {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [535, 535], "data": "该具名成员的右侧表达式", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L535"}}
+- {"case_id": "P05", "protocol": "ATA_PROT_NCQ", "enum_expression": "ATA_PROT_FLAG_DMA | ATA_PROT_FLAG_NCQ", "contract_row": {"source": "I", "path": "agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md", "commit_short12": "9fd9d54f51f3", "lines": [632, 632], "data": "合同给出的案号及枚举名", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L632"}, "source_expression": {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [536, 536], "data": "该具名成员的右侧表达式", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L536"}}
+- {"case_id": "P06", "protocol": "ATAPI_PROT_NODATA", "enum_expression": "ATA_PROT_FLAG_ATAPI", "contract_row": {"source": "I", "path": "agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md", "commit_short12": "9fd9d54f51f3", "lines": [633, 633], "data": "合同给出的案号及枚举名", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L633"}, "source_expression": {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [537, 537], "data": "该具名成员的右侧表达式", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L537"}}
+- {"case_id": "P07", "protocol": "ATAPI_PROT_PIO", "enum_expression": "ATA_PROT_FLAG_ATAPI | ATA_PROT_FLAG_PIO", "contract_row": {"source": "I", "path": "agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md", "commit_short12": "9fd9d54f51f3", "lines": [634, 634], "data": "合同给出的案号及枚举名", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L634"}, "source_expression": {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [538, 538], "data": "该具名成员的右侧表达式", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L538"}}
+- {"case_id": "P08", "protocol": "ATAPI_PROT_DMA", "enum_expression": "ATA_PROT_FLAG_ATAPI | ATA_PROT_FLAG_DMA", "contract_row": {"source": "I", "path": "agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md", "commit_short12": "9fd9d54f51f3", "lines": [635, 635], "data": "合同给出的案号及枚举名", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L635"}, "source_expression": {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [539, 539], "data": "该具名成员的右侧表达式", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L539"}}
+
+route_a_method: "源枚举移位和按位或，按五个定义做按位与，再转 bool，按源码分支选名。"
+route_a_rows:
+- {"case_id": "P01", "protocol": "ATA_PROT_NODATA", "protocol_value": 0, "dma_mask": 0, "data_mask": 0, "atapi": false, "pio": false, "dma": false, "ncq": false, "data": false, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P02", "protocol": "ATA_PROT_PIO", "protocol_value": 1, "dma_mask": 0, "data_mask": 1, "atapi": false, "pio": true, "dma": false, "ncq": false, "data": true, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P03", "protocol": "ATA_PROT_DMA", "protocol_value": 2, "dma_mask": 2, "data_mask": 2, "atapi": false, "pio": false, "dma": true, "ncq": false, "data": true, "callee": "myos_ata_dma_qc_issue"}
+- {"case_id": "P04", "protocol": "ATA_PROT_NCQ_NODATA", "protocol_value": 4, "dma_mask": 0, "data_mask": 0, "atapi": false, "pio": false, "dma": false, "ncq": true, "data": false, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P05", "protocol": "ATA_PROT_NCQ", "protocol_value": 6, "dma_mask": 2, "data_mask": 2, "atapi": false, "pio": false, "dma": true, "ncq": true, "data": true, "callee": "myos_ata_dma_qc_issue"}
+- {"case_id": "P06", "protocol": "ATAPI_PROT_NODATA", "protocol_value": 8, "dma_mask": 0, "data_mask": 0, "atapi": true, "pio": false, "dma": false, "ncq": false, "data": false, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P07", "protocol": "ATAPI_PROT_PIO", "protocol_value": 9, "dma_mask": 0, "data_mask": 1, "atapi": true, "pio": true, "dma": false, "ncq": false, "data": true, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P08", "protocol": "ATAPI_PROT_DMA", "protocol_value": 10, "dma_mask": 2, "data_mask": 2, "atapi": true, "pio": false, "dma": true, "ncq": false, "data": true, "callee": "myos_ata_dma_qc_issue"}
+route_b_method: "从原枚举右侧重新建立每个标志的成员集合。集合求交判 bool，独立位权求和得整数，再从条件和两被调名选名。"
+route_b_flag_case_ids: {"ATA_PROT_FLAG_PIO": ["P02", "P07"], "ATA_PROT_FLAG_DMA": ["P03", "P05", "P08"], "ATA_PROT_FLAG_NCQ": ["P04", "P05"], "ATA_PROT_FLAG_ATAPI": ["P06", "P07", "P08"]}
+route_b_rows:
+- {"case_id": "P01", "protocol": "ATA_PROT_NODATA", "protocol_value": 0, "dma_mask": 0, "data_mask": 0, "atapi": false, "pio": false, "dma": false, "ncq": false, "data": false, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P02", "protocol": "ATA_PROT_PIO", "protocol_value": 1, "dma_mask": 0, "data_mask": 1, "atapi": false, "pio": true, "dma": false, "ncq": false, "data": true, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P03", "protocol": "ATA_PROT_DMA", "protocol_value": 2, "dma_mask": 2, "data_mask": 2, "atapi": false, "pio": false, "dma": true, "ncq": false, "data": true, "callee": "myos_ata_dma_qc_issue"}
+- {"case_id": "P04", "protocol": "ATA_PROT_NCQ_NODATA", "protocol_value": 4, "dma_mask": 0, "data_mask": 0, "atapi": false, "pio": false, "dma": false, "ncq": true, "data": false, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P05", "protocol": "ATA_PROT_NCQ", "protocol_value": 6, "dma_mask": 2, "data_mask": 2, "atapi": false, "pio": false, "dma": true, "ncq": true, "data": true, "callee": "myos_ata_dma_qc_issue"}
+- {"case_id": "P06", "protocol": "ATAPI_PROT_NODATA", "protocol_value": 8, "dma_mask": 0, "data_mask": 0, "atapi": true, "pio": false, "dma": false, "ncq": false, "data": false, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P07", "protocol": "ATAPI_PROT_PIO", "protocol_value": 9, "dma_mask": 0, "data_mask": 1, "atapi": true, "pio": true, "dma": false, "ncq": false, "data": true, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P08", "protocol": "ATAPI_PROT_DMA", "protocol_value": 10, "dma_mask": 2, "data_mask": 2, "atapi": true, "pio": false, "dma": true, "ncq": false, "data": true, "callee": "myos_ata_dma_qc_issue"}
+final_rows:
+- {"case_id": "P01", "protocol": "ATA_PROT_NODATA", "protocol_value": 0, "dma_mask": 0, "data_mask": 0, "atapi": false, "pio": false, "dma": false, "ncq": false, "data": false, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P02", "protocol": "ATA_PROT_PIO", "protocol_value": 1, "dma_mask": 0, "data_mask": 1, "atapi": false, "pio": true, "dma": false, "ncq": false, "data": true, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P03", "protocol": "ATA_PROT_DMA", "protocol_value": 2, "dma_mask": 2, "data_mask": 2, "atapi": false, "pio": false, "dma": true, "ncq": false, "data": true, "callee": "myos_ata_dma_qc_issue"}
+- {"case_id": "P04", "protocol": "ATA_PROT_NCQ_NODATA", "protocol_value": 4, "dma_mask": 0, "data_mask": 0, "atapi": false, "pio": false, "dma": false, "ncq": true, "data": false, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P05", "protocol": "ATA_PROT_NCQ", "protocol_value": 6, "dma_mask": 2, "data_mask": 2, "atapi": false, "pio": false, "dma": true, "ncq": true, "data": true, "callee": "myos_ata_dma_qc_issue"}
+- {"case_id": "P06", "protocol": "ATAPI_PROT_NODATA", "protocol_value": 8, "dma_mask": 0, "data_mask": 0, "atapi": true, "pio": false, "dma": false, "ncq": false, "data": false, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P07", "protocol": "ATAPI_PROT_PIO", "protocol_value": 9, "dma_mask": 0, "data_mask": 1, "atapi": true, "pio": true, "dma": false, "ncq": false, "data": true, "callee": "myos_ata_pio_qc_issue"}
+- {"case_id": "P08", "protocol": "ATAPI_PROT_DMA", "protocol_value": 10, "dma_mask": 2, "data_mask": 2, "atapi": true, "pio": false, "dma": true, "ncq": false, "data": true, "callee": "myos_ata_dma_qc_issue"}
+
+recount_order: ["cases", "atapi", "pio", "dma", "ncq", "data", "pio_callee", "dma_callee"]
+three_recounts:
+  A: {"cases": 8, "atapi": 3, "pio": 2, "dma": 3, "ncq": 2, "data": 5, "pio_callee": 5, "dma_callee": 3}
+  B: {"cases": 8, "atapi": 3, "pio": 2, "dma": 3, "ncq": 2, "data": 5, "pio_callee": 5, "dma_callee": 3}
+  final: {"cases": 8, "atapi": 3, "pio": 2, "dma": 3, "ncq": 2, "data": 5, "pio_callee": 5, "dma_callee": 3}
+compared_output_fields: ["protocol_value", "dma_mask", "data_mask", "atapi", "pio", "dma", "ncq", "data", "callee"]
+route_agreement: 72/72
+
+relationships: {"true_case_ids": {"atapi": ["P06", "P07", "P08"], "pio": ["P02", "P07"], "dma": ["P03", "P05", "P08"], "ncq": ["P04", "P05"], "data": ["P02", "P03", "P05", "P07", "P08"]}, "callee_case_ids": {"myos_ata_pio_qc_issue": ["P01", "P02", "P04", "P06", "P07"], "myos_ata_dma_qc_issue": ["P03", "P05", "P08"]}, "data_is_pio_union_dma": true, "branch_cases_disjoint": true, "branch_cases_cover_all": true, "pio_class_and_call_agree_true": ["P02", "P07"], "pio_class_and_call_agree_false": ["P03", "P05", "P08"], "pio_class_and_call_differ": ["P01", "P04", "P06"], "contrasts": ["P04/P05: NCQ 同真，data 假／真。", "P06/P07: ATAPI 同真，PIO 假／真，均去 PIO 名称。", "P07/P08: ATAPI、data 同真，DMA 假／真，分别去 PIO、DMA 名称。"]}
+source_assignment_chain:
+- {"step": "赋值后传递局部 &tf", "protocol": "ATA_PROT_PIO", "definition": {"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [126, 144], "data": "myos_ata_dev_read_id 定义", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L126-L144"}, "assignment": {"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [133, 133], "data": "局部 tf.protocol 赋值", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L133"}, "callsite": {"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [143, 143], "data": "myos_ata_exec_internal(dev, &tf, (void *)id, SECTOR_SIZE)", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L143"}}
+- {"step": "拷贝整项任务文件后传入同一 qc", "definition": {"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [110, 124], "data": "myos_ata_exec_internal 定义", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L110-L124"}, "copy_and_call": {"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [119, 123], "data": "qc->tf = *tf 和 myos_ata_qc_issue(qc)", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L119-L123"}, "destination": {"source": "H", "path": "mykernel/include/linux/drivers/libata.h", "commit_short12": "a039d9803ade", "lines": [598, 598], "data": "ata_tf_s tf 字段", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L598"}}
+- {"step": "读取 qc->tf.protocol 并判定 DMA", "origin_case": "P02", "protocol_value": 1, "dma": false, "callee": "myos_ata_pio_qc_issue", "definition": {"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [507, 515], "data": "myos_ata_qc_issue 定义", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L507-L515"}, "condition": {"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [511, 514], "data": "实际条件及两个源码被调名", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L511-L514"}, "classifier": {"source": "H", "path": "mykernel/include/linux/drivers/libata.h", "commit_short12": "a039d9803ade", "lines": [1034, 1036], "data": "ata_is_dma 定义", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1034-L1036"}}
+
+fixed_term_scan:
+  lead_history:
+    commit_short12: 6187c9b07a86
+    prefix: agent-workspace/lead/MYOS2-LEAD-002/
+    suffix_counts:
+      .md: 815
+      .yaml: 3
+      .dot: 0
+    count_by_complete_term:
+      ata_is_atapi: 0
+      ata_is_pio: 0
+      ata_is_dma: 0
+      ata_is_ncq: 0
+      ata_is_data: 0
+      myos_ata_qc_issue: 1
+  exec_history:
+    commit_short12: 6d5a42f56122
+    prefix: agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/
+    suffix_counts:
+      .md: 593
+      .yaml: 387
+      .dot: 185
+    count_by_complete_term:
+      ata_is_atapi: 0
+      ata_is_pio: 0
+      ata_is_dma: 0
+      ata_is_ncq: 0
+      ata_is_data: 0
+      myos_ata_qc_issue: 16
+  source_time:
+    commit_short12: a039d9803ade
+    prefix: mykernel/
+    suffix_counts:
+      .c: 205
+      .h: 632
+    count_by_complete_term:
+      ata_is_atapi: 1
+      ata_is_pio: 1
+      ata_is_dma: 2
+      ata_is_ncq: 1
+      ata_is_data: 1
+      myos_ata_qc_issue: 3
+    classifier_hits:
+    - term: ata_is_dma
+      path: mykernel/drivers/ata/libata-core.c
+      line: 511
+      kind: 函数体调用
+      source: C
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L511
+    - term: ata_is_atapi
+      path: mykernel/include/linux/drivers/libata.h
+      line: 1026
+      kind: 定义
+      source: H
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1026
+    - term: ata_is_pio
+      path: mykernel/include/linux/drivers/libata.h
+      line: 1030
+      kind: 定义
+      source: H
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1030
+    - term: ata_is_dma
+      path: mykernel/include/linux/drivers/libata.h
+      line: 1034
+      kind: 定义
+      source: H
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1034
+    - term: ata_is_ncq
+      path: mykernel/include/linux/drivers/libata.h
+      line: 1038
+      kind: 定义
+      source: H
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1038
+    - term: ata_is_data
+      path: mykernel/include/linux/drivers/libata.h
+      line: 1042
+      kind: 定义
+      source: H
+      url: https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1042
+
+evidence_keys:
+  INPUT: {"source": "I", "path": "agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md", "commit_short12": "9fd9d54f51f3", "lines": [626, 635], "data": "264 实际发表的输入表、八案 ID 和协议名", "url": "https://github.com/08822407d/MyOS2/blob/9fd9d54f51f3/agent-workspace/lead/MYOS2-LEAD-002/264-kernel-ata-protocol-classification-contract.md#L626-L635", "symbol": "P01–P08 输入表"}
+  BITS: {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [525, 528], "data": "四个协议标志的移位赋值", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L525-L528", "symbol": "enum ata_prot_flags"}
+  ENUM: {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [532, 539], "data": "八个协议枚举的右侧表达式", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L532-L539", "symbol": "enum ata_prot_flags"}
+  DMA: {"source": "H", "path": "mykernel/include/linux/drivers/libata.h", "commit_short12": "a039d9803ade", "lines": [1034, 1036], "data": "DMA 分类签名及按位与返回式", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/libata.h#L1034-L1036", "symbol": "ata_is_dma"}
+  ISSUE: {"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [510, 514], "data": "分支谓词和两个完整被调名", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L510-L514", "symbol": "myos_ata_qc_issue"}
+graph:
+  node_fields: ["id", "label", "kind"]
+  edge_fields: ["id", "source", "target", "kind", "condition", "value_expr", "case_ids", "evidence_keys"]
+  nodes:
+    - {"id": "drivers.ata.protocol_input", "label": "协议输入", "kind": "model_input"}
+    - {"id": "drivers.ata.protocol_dma", "label": "DMA 判定", "kind": "source_predicate"}
+    - {"id": "drivers.ata.protocol_pio_callee", "label": "myos_ata_pio_qc_issue", "kind": "source_callee_name"}
+    - {"id": "drivers.ata.protocol_dma_callee", "label": "myos_ata_dma_qc_issue", "kind": "source_callee_name"}
+  edges:
+    - {"id": "protocol.input_to_dma", "source": "drivers.ata.protocol_input", "target": "drivers.ata.protocol_dma", "kind": "model_input_to_source_predicate", "condition": "P01–P08 任一具名输入", "value_expr": "ata_is_dma(prot): bool(prot & ATA_PROT_FLAG_DMA)", "case_ids": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08"], "evidence_keys": ["INPUT", "BITS", "ENUM", "DMA"]}
+    - {"id": "protocol.dma_false", "source": "drivers.ata.protocol_dma", "target": "drivers.ata.protocol_pio_callee", "kind": "source_callee_selection", "condition": "!ata_is_dma(qc->tf.protocol)", "value_expr": "myos_ata_pio_qc_issue(qc)", "case_ids": ["P01", "P02", "P04", "P06", "P07"], "evidence_keys": ["INPUT", "BITS", "ENUM", "DMA", "ISSUE"]}
+    - {"id": "protocol.dma_true", "source": "drivers.ata.protocol_dma", "target": "drivers.ata.protocol_dma_callee", "kind": "source_callee_selection", "condition": "ata_is_dma(qc->tf.protocol)", "value_expr": "myos_ata_dma_qc_issue(qc)", "case_ids": ["P03", "P05", "P08"], "evidence_keys": ["INPUT", "BITS", "ENUM", "DMA", "ISSUE"]}
+
+R193_01_correction_sites:
+- {"correction_id": "Y193-reg", "old_record": {"source": "Y193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/facts-and-boundaries.yaml", "commit_short12": "6d5a42f56122", "lines": [117, 117], "data": "事实件 C 键下的来源登记", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/facts-and-boundaries.yaml#L117"}, "original_use": "LBA 下按 LBA48 条件选 W100–W103 或 W60–W61 容量路径", "original_source": {"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [66, 73], "data": "旧窗实际给出 LBA 门、LBA48 条件与两组宏及枚举符号。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L66-L73"}, "corrected_use": "LBA 守卫后选择容量读法。由两个枚举号和取字宏逐字确定起点及字位。", "word_sources": [{"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [66, 73], "data": "ata_id_n_sectors 的 LBA 分段。按 ata_id_has_lba48(id) 选择 ata_id_u64 与 ATA_ID_LBA_CAPACITY_2，或 ata_id_u32 与 ATA_ID_LBA_CAPACITY。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L66-L73"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [59, 59], "data": "ATA_ID_LBA_CAPACITY 起点 60。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L59"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [82, 82], "data": "ATA_ID_LBA_CAPACITY_2 起点 100。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L82"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [575, 578], "data": "ata_id_u32 对起点与起点加 1 分别放在位移 0、16。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L575-L578"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [579, 584], "data": "ata_id_u64 对起点至起点加 3 分别放在位移 0、16、32、48。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L579-L584"}], "word_paths": [{"ata_id_has_lba": true, "ata_id_has_lba48": false, "enum_member": "ATA_ID_LBA_CAPACITY", "macro": "ata_id_u32", "start_word": 60, "word_shifts": [{"word": 60, "shift_bits": 0}, {"word": 61, "shift_bits": 16}]}, {"ata_id_has_lba": true, "ata_id_has_lba48": true, "enum_member": "ATA_ID_LBA_CAPACITY_2", "macro": "ata_id_u64", "start_word": 100, "word_shifts": [{"word": 100, "shift_bits": 0}, {"word": 101, "shift_bits": 16}, {"word": 102, "shift_bits": 32}, {"word": 103, "shift_bits": 48}]}]}
+- {"correction_id": "Y193-key", "old_record": {"source": "Y193", "path": "agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/facts-and-boundaries.yaml", "commit_short12": "6d5a42f56122", "lines": [469, 469], "data": "事实图的 CAPACITY 键", "url": "https://github.com/08822407d/MyOS2/blob/6d5a42f56122/agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-flush-capability-193/facts-and-boundaries.yaml#L469"}, "original_use": "LBA 下按 LBA48 条件选 W100–W103 或 W60–W61 容量路径", "original_source": {"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [66, 73], "data": "旧窗实际给出 LBA 门、LBA48 条件与两组宏及枚举符号。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L66-L73"}, "corrected_use": "LBA 守卫后选择容量读法。由两个枚举号和取字宏逐字确定起点及字位。", "word_sources": [{"source": "C", "path": "mykernel/drivers/ata/libata-core.c", "commit_short12": "a039d9803ade", "lines": [66, 73], "data": "ata_id_n_sectors 的 LBA 分段。按 ata_id_has_lba48(id) 选择 ata_id_u64 与 ATA_ID_LBA_CAPACITY_2，或 ata_id_u32 与 ATA_ID_LBA_CAPACITY。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/drivers/ata/libata-core.c#L66-L73"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [59, 59], "data": "ATA_ID_LBA_CAPACITY 起点 60。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L59"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [82, 82], "data": "ATA_ID_LBA_CAPACITY_2 起点 100。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L82"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [575, 578], "data": "ata_id_u32 对起点与起点加 1 分别放在位移 0、16。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L575-L578"}, {"source": "A", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "lines": [579, 584], "data": "ata_id_u64 对起点至起点加 3 分别放在位移 0、16、32、48。", "url": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L579-L584"}], "word_paths": [{"ata_id_has_lba": true, "ata_id_has_lba48": false, "enum_member": "ATA_ID_LBA_CAPACITY", "macro": "ata_id_u32", "start_word": 60, "word_shifts": [{"word": 60, "shift_bits": 0}, {"word": 61, "shift_bits": 16}]}, {"ata_id_has_lba": true, "ata_id_has_lba48": true, "enum_member": "ATA_ID_LBA_CAPACITY_2", "macro": "ata_id_u64", "start_word": 100, "word_shifts": [{"word": 100, "shift_bits": 0}, {"word": 101, "shift_bits": 16}, {"word": 102, "shift_bits": 32}, {"word": 103, "shift_bits": 48}]}]}
+R193_01_author_disposition: CORRECTED_AWAITING_INDEPENDENT_REVIEW
+boundary: "阶段 2 固定文本、原字节和八个普通值。结论止于源码条件与被调名。"

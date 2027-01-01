@@ -1,0 +1,185 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-DIAGNOSTIC-CAPABILITIES-195
+record_type: typed_case_facts_and_log_graph
+evidence_class: 固定文本、原始字节、普通值与具名历史裁定
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-55
+author_task_id: 01a26fe9-6bf9-7d92-a158-51e536c09183
+produced_by: gpt-6.2-sol
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+model_per_owner: gpt-6.2-sol / max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X15
+date: '2026-12-13'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+status: final
+author_delivery_state: FROZEN_AWAITING_X15_PUBLICATION
+mainline_acceptance: PENDING
+full_local_P9: NOT_RUN
+project_runtime: NOT_RUN
+open_questions:
+- CORE-KERNEL-ATA-PROTOCOL-CLASSIFICATION-194::R194-01 作者补正，待具名独审判闭。
+- CORE-KERNEL-ATA-PROTOCOL-CLASSIFICATION-194::R194-02 作者补正，待具名独审判闭。
+- MyOS2:195:U195-01 同一设备与时点的原始 IDENTIFY 字、对应固定源码的装入对象、该次相关函数消费和返回的可追溯既有记录。
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/265-kernel-ata-diagnostic-capabilities-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/00-work-order.md
+- agent-workspace/tasks/00-gpt-task-protocol-v2.md
+- mykernel/include/linux/drivers/ata.h
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- mykernel/include/linux/kernel/types.h
+input_versions:
+  I: {"path": "agent-workspace/lead/MYOS2-LEAD-002/265-kernel-ata-diagnostic-capabilities-contract.md", "commit_short12": "8ee2bf4e7572", "git_blob_short12": "bc9b83706018", "sha256_short12": "476e68889262", "bytes": 71707, "source_identity_lines": [7, 16], "scope": "current_release"}
+  WORK_ORDER: {"path": "agent-workspace/lead/MYOS2-LEAD-002/00-work-order.md", "commit_short12": "8ee2bf4e7572", "git_blob_short12": "ddc6117ded77", "sha256_short12": "199d80aca4e3", "bytes": 90690, "source_identity_lines": [6, 11], "scope": "fixed_governance_or_history"}
+  PROTOCOL: {"path": "agent-workspace/tasks/00-gpt-task-protocol-v2.md", "commit_short12": "8ee2bf4e7572", "git_blob_short12": "ebb0e304cf48", "sha256_short12": "3a38f239f4a8", "bytes": 10239, "source_identity_lines": [5, 10], "scope": "fixed_governance_or_history"}
+  A: {"path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "git_blob_short12": "3914125da6b4", "sha256_short12": "5a395f378934", "bytes": 35708, "source_identity_lines": [1, 5], "scope": "fixed_kernel_source"}
+  TU16: {"path": "mykernel/include/linux/kernel/asm-generic/int-ll64.h", "commit_short12": "a039d9803ade", "git_blob_short12": "101d49bbd30f", "sha256_short12": "e169e4f1c4f8", "bytes": 906, "source_identity_lines": [1, 9], "scope": "fixed_kernel_source"}
+  TUU16: {"path": "mykernel/include/uapi/asm-generic/int-ll64.h", "commit_short12": "a039d9803ade", "git_blob_short12": "14802a5ae5f4", "sha256_short12": "99eec9bd74a3", "bytes": 874, "source_identity_lines": [1, 9], "scope": "fixed_kernel_source"}
+  TBOOL: {"path": "mykernel/include/linux/kernel/types.h", "commit_short12": "a039d9803ade", "git_blob_short12": "ef531baa8317", "sha256_short12": "455ddf978d1c", "bytes": 6524, "source_identity_lines": [1, 3], "scope": "fixed_kernel_source"}
+source_uses:
+  contract_scope: {"source": "I", "lines": [1241, 1254], "field": "六件、出处和回读职责", "data": "逐件来源、交付内容、两图先冻结和具体数据回读要求。", "excerpt_sha256_short12": "5a28f1ed53ee", "anchors": ["每件头部登记", "冻结时先定事实件"], "target": "https://github.com/08822407d/MyOS2/blob/8ee2bf4e7572/agent-workspace/lead/MYOS2-LEAD-002/265-kernel-ata-diagnostic-capabilities-contract.md#L1241-L1254"}
+  role_scope: {"source": "WORK_ORDER", "lines": [600, 610], "field": "§31", "data": "当前角色分工、本人接收、阶段及窗口停点。", "excerpt_sha256_short12": "409b893b1bac", "anchors": ["第31条", "UNATTESTED"], "target": "https://github.com/08822407d/MyOS2/blob/8ee2bf4e7572/agent-workspace/lead/MYOS2-LEAD-002/00-work-order.md#L600-L610"}
+  P1: {"source": "PROTOCOL", "lines": [15, 20], "field": "P1", "data": "公开对象引文使用短码，全文禁止长十六进制串。", "excerpt_sha256_short12": "389a58e31218", "anchors": ["P1", "前 12 位"], "target": "https://github.com/08822407d/MyOS2/blob/8ee2bf4e7572/agent-workspace/tasks/00-gpt-task-protocol-v2.md#L15-L20"}
+  INPUT: {"source": "I", "lines": [1184, 1193], "field": "D01–D10 题值", "data": "十案的原顺序和 W86、W119、W120 三列。", "excerpt_sha256_short12": "16fd05119a72", "anchors": ["| D01 |", "| D10 |"], "target": "https://github.com/08822407d/MyOS2/blob/8ee2bf4e7572/agent-workspace/lead/MYOS2-LEAD-002/265-kernel-ata-diagnostic-capabilities-contract.md#L1184-L1193"}
+  N86: {"source": "A", "lines": [77, 77], "field": "ATA_ID_CFS_ENABLE_2", "data": "ATA_ID_CFS_ENABLE_2 的枚举值为 86。", "excerpt_sha256_short12": "ef42e907216e", "anchors": ["ATA_ID_CFS_ENABLE_2", "= 86,"], "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L77"}
+  N119: {"source": "A", "lines": [86, 86], "field": "ATA_ID_COMMAND_SET_3", "data": "ATA_ID_COMMAND_SET_3 的枚举值为 119。", "excerpt_sha256_short12": "d1cc3e20eeef", "anchors": ["ATA_ID_COMMAND_SET_3", "= 119,"], "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L86"}
+  N120: {"source": "A", "lines": [87, 87], "field": "ATA_ID_COMMAND_SET_4", "data": "ATA_ID_COMMAND_SET_4 的枚举值为 120。", "excerpt_sha256_short12": "71d322a4f148", "anchors": ["ATA_ID_COMMAND_SET_4", "= 120,"], "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L87"}
+  GATE: {"source": "A", "lines": [740, 743], "field": "ata_id_has_read_log_dma_ext", "data": "日志函数形参、W86 第 15 位守卫及早退假。", "excerpt_sha256_short12": "7ebfa3e9e126", "anchors": ["const u16 *id", "ATA_ID_CFS_ENABLE_2] & (1 << 15)", "return false;"], "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L740-L743"}
+  OR: {"source": "A", "lines": [749, 751], "field": "ata_id_has_read_log_dma_ext", "data": "W119、W120 依次按 0xC008 比较 0x4008，短路或，命中返回真。", "excerpt_sha256_short12": "86f82d734a84", "anchors": ["ATA_ID_COMMAND_SET_3] & 0xC008) == 0x4008 ||", "ATA_ID_COMMAND_SET_4] & 0xC008) == 0x4008", "return true;"], "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L749-L751"}
+  FALL: {"source": "A", "lines": [753, 753], "field": "ata_id_has_read_log_dma_ext", "data": "日志函数末尾的返回语句给出假。", "excerpt_sha256_short12": "52fd7b756595", "anchors": ["return false;"], "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L753"}
+  length: {"source": "A", "lines": [39, 39], "field": "ATA_ID_WORDS", "data": "ATA_ID_WORDS 枚举值 256。", "excerpt_sha256_short12": "403488f3820e", "anchors": ["ATA_ID_WORDS", "= 256,"], "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L39"}
+  log_definition: {"source": "A", "lines": [740, 754], "field": "ata_id_has_read_log_dma_ext", "data": "日志函数的 const u16 *、bool、三个有序判断与返回。", "excerpt_sha256_short12": "b14165635580", "anchors": ["const u16 *id", "ATA_ID_CFS_ENABLE_2] & (1 << 15)", "return false;", "ATA_ID_COMMAND_SET_3] & 0xC008) == 0x4008 ||", "ATA_ID_COMMAND_SET_4] & 0xC008) == 0x4008", "return true;"], "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L740-L754"}
+  supported_definition: {"source": "A", "lines": [756, 760], "field": "ata_id_has_sense_reporting", "data": "支持函数的 const u16 *、bool、自有门位及 W119 第 6 位掩码。", "excerpt_sha256_short12": "6bce9a96ae08", "anchors": ["ata_id_has_sense_reporting", "const u16 *id", "ATA_ID_CFS_ENABLE_2] & (1 << 15)", "return false;", "return id[ATA_ID_COMMAND_SET_3] & (1 << 6);"], "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L756-L760"}
+  enabled_definition: {"source": "A", "lines": [762, 766], "field": "ata_id_sense_reporting_enabled", "data": "启用函数的 const u16 *、bool、自有门位及 W120 第 6 位掩码。", "excerpt_sha256_short12": "5f9902c1dd47", "anchors": ["ata_id_sense_reporting_enabled", "const u16 *id", "ATA_ID_CFS_ENABLE_2] & (1 << 15)", "return false;", "return id[ATA_ID_COMMAND_SET_4] & (1 << 6);"], "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L762-L766"}
+  u16: {"source": "TU16", "lines": [11, 17], "field": "u16", "data": "内核定宽头连到 UAPI，u16 别名为 __u16。", "excerpt_sha256_short12": "07fa311185cf", "anchors": ["typedef __u16", "u16;"], "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/kernel/asm-generic/int-ll64.h#L11-L17"}
+  unsigned_short: {"source": "TUU16", "lines": [23, 24], "field": "__u16", "data": "__u16 的 unsigned short 声明。", "excerpt_sha256_short12": "1a37ebc692f1", "anchors": ["typedef unsigned short", "__u16;"], "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/uapi/asm-generic/int-ll64.h#L23-L24"}
+  bool: {"source": "TBOOL", "lines": [46, 46], "field": "bool", "data": "bool 是 _Bool 的别名。", "excerpt_sha256_short12": "476d2340cfe1", "anchors": ["typedef _Bool", "bool;"], "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/kernel/types.h#L46"}
+  model_fields: {"source": "I", "lines": [1195, 1208], "field": "输出类型、两路及重数", "data": "九字段次序、null 与整数及布尔值、两路方法、各组八项重数。", "excerpt_sha256_short12": "09b4ec3aacdf", "anchors": ["log_w119,log_w120", "sense119_mask,sense120_mask", "gate_closed,hit119,hit120,no_hit"], "target": "https://github.com/08822407d/MyOS2/blob/8ee2bf4e7572/agent-workspace/lead/MYOS2-LEAD-002/265-kernel-ata-diagnostic-capabilities-contract.md#L1195-L1208"}
+  model_domain: {"source": "I", "lines": [1180, 1180], "field": "共同输入域", "data": "256 个无符号 16 位普通字，未列字补零，三列的十六进制拼写。", "excerpt_sha256_short12": "d701d5768bbb", "anchors": ["256 个无符号 16 位普通字", "未列的字填零"], "target": "https://github.com/08822407d/MyOS2/blob/8ee2bf4e7572/agent-workspace/lead/MYOS2-LEAD-002/265-kernel-ata-diagnostic-capabilities-contract.md#L1180"}
+  graph_fields: {"source": "I", "lines": [1226, 1235], "field": "图节点、边字段、键序", "data": "七节点、六个端点及每条边的完整键顺序。", "excerpt_sha256_short12": "5353af4fa610", "anchors": ["gate,w119,w120,closed,hit119,hit120,miss", "value_expr,case_ids,evidence_keys", "OR, FALL"], "target": "https://github.com/08822407d/MyOS2/blob/8ee2bf4e7572/agent-workspace/lead/MYOS2-LEAD-002/265-kernel-ata-diagnostic-capabilities-contract.md#L1226-L1235"}
+input_model:
+  identify_words: 256
+  unsigned_word_bits: 16
+  unspecified_words_value: 0
+  word_hex_columns:
+  - W86
+  - W119
+  - W120
+  word_hex_width: 4
+  word_index_sources:
+    W86: N86
+    W119: N119
+    W120: N120
+  type_source_keys:
+  - length
+  - u16
+  - unsigned_short
+  - bool
+  - model_domain
+output_fields:
+  gate: boolean
+  log_w119: boolean_or_null
+  log_w120: boolean_or_null
+  log_return: boolean
+  sense119_mask: integer_or_null
+  sense_supported: boolean
+  sense120_mask: integer_or_null
+  sense_enabled: boolean
+  log_exit: ordered_log_exit_name
+summary_order:
+- cases
+- gate_closed
+- hit119
+- hit120
+- no_hit
+- log_true
+- sense_supported_true
+- sense_enabled_true
+recount_rule: 每组按自己的十条案序行数案数、四个互斥出口及三个函数的布尔真数。四出口相加等于案数，两个命中出口相加等于日志真数。
+route_comparison:
+  case_count: 10
+  fields_per_case: 9
+  typed_A_B_equal: 90
+  differences: 0
+  final_from_typed_agreement: true
+
+groups:
+  A:
+    method: "从合同十案取整数。逐函数按原位掩码、比较、短路或和 bool 转换计算，三个门位各从 W86 求。"
+    rows:
+    - {"case_id": "D01", "W86": "0000", "W119": "4048", "W120": "4048", "contract_input_line": 1184, "gate": false, "log_w119": null, "log_w120": null, "log_return": false, "sense119_mask": null, "sense_supported": false, "sense120_mask": null, "sense_enabled": false, "log_exit": "GATE_CLOSED"}
+    - {"case_id": "D02", "W86": "8000", "W119": "4048", "W120": "4048", "contract_input_line": 1185, "gate": true, "log_w119": true, "log_w120": null, "log_return": true, "sense119_mask": 64, "sense_supported": true, "sense120_mask": 64, "sense_enabled": true, "log_exit": "HIT_119"}
+    - {"case_id": "D03", "W86": "8000", "W119": "4008", "W120": "0000", "contract_input_line": 1186, "gate": true, "log_w119": true, "log_w120": null, "log_return": true, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 0, "sense_enabled": false, "log_exit": "HIT_119"}
+    - {"case_id": "D04", "W86": "8000", "W119": "0000", "W120": "4008", "contract_input_line": 1187, "gate": true, "log_w119": false, "log_w120": true, "log_return": true, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 0, "sense_enabled": false, "log_exit": "HIT_120"}
+    - {"case_id": "D05", "W86": "8000", "W119": "C048", "W120": "0040", "contract_input_line": 1188, "gate": true, "log_w119": false, "log_w120": false, "log_return": false, "sense119_mask": 64, "sense_supported": true, "sense120_mask": 64, "sense_enabled": true, "log_exit": "NO_HIT"}
+    - {"case_id": "D06", "W86": "8000", "W119": "0008", "W120": "4040", "contract_input_line": 1189, "gate": true, "log_w119": false, "log_w120": false, "log_return": false, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 64, "sense_enabled": true, "log_exit": "NO_HIT"}
+    - {"case_id": "D07", "W86": "8000", "W119": "4040", "W120": "0008", "contract_input_line": 1190, "gate": true, "log_w119": false, "log_w120": false, "log_return": false, "sense119_mask": 64, "sense_supported": true, "sense120_mask": 0, "sense_enabled": false, "log_exit": "NO_HIT"}
+    - {"case_id": "D08", "W86": "7FFF", "W119": "4048", "W120": "4048", "contract_input_line": 1191, "gate": false, "log_w119": null, "log_w120": null, "log_return": false, "sense119_mask": null, "sense_supported": false, "sense120_mask": null, "sense_enabled": false, "log_exit": "GATE_CLOSED"}
+    - {"case_id": "D09", "W86": "FFFF", "W119": "7FBF", "W120": "3FB7", "contract_input_line": 1192, "gate": true, "log_w119": true, "log_w120": null, "log_return": true, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 0, "sense_enabled": false, "log_exit": "HIT_119"}
+    - {"case_id": "D10", "W86": "8000", "W119": "4000", "W120": "0000", "contract_input_line": 1193, "gate": true, "log_w119": false, "log_w120": false, "log_return": false, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 0, "sense_enabled": false, "log_exit": "NO_HIT"}
+    summary: {"cases": 10, "gate_closed": 2, "hit119": 3, "hit120": 1, "no_hit": 4, "log_true": 4, "sense_supported_true": 3, "sense_enabled_true": 3}
+    direct_locators: {"own_detail_field": "groups.A.rows", "own_detail_lines": [115, 124], "own_summary_field": "groups.A.summary", "own_summary_lines": [125, 125], "own_method_field": "groups.A.method", "own_method_lines": [113, 113], "detail_target": "facts-and-boundaries.yaml#L115-L124", "summary_target": "facts-and-boundaries.yaml#L125", "contract_and_source_uses": ["INPUT", "N86", "N119", "N120", "GATE", "OR", "FALL", "length", "model_fields", "model_domain", "supported_definition", "enabled_definition", "bool"]}
+    recount_case_ids: {"cases": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10"], "gate_closed": ["D01", "D08"], "hit119": ["D02", "D03", "D09"], "hit120": ["D04"], "no_hit": ["D05", "D06", "D07", "D10"], "log_true": ["D02", "D03", "D04", "D09"], "sense_supported_true": ["D02", "D05", "D07"], "sense_enabled_true": ["D02", "D05", "D06"]}
+  B:
+    method: "重读合同十案。用整数除 2 的位次幂后取余 2 提取位 15、14、3、6。按 (0, 1, 1) 判日志相合，按决策次序投影两个比较，按第 6 位分别得 0 或 64 与布尔值。"
+    rows:
+    - {"case_id": "D01", "W86": "0000", "W119": "4048", "W120": "4048", "contract_input_line": 1184, "gate": false, "log_w119": null, "log_w120": null, "log_return": false, "sense119_mask": null, "sense_supported": false, "sense120_mask": null, "sense_enabled": false, "log_exit": "GATE_CLOSED"}
+    - {"case_id": "D02", "W86": "8000", "W119": "4048", "W120": "4048", "contract_input_line": 1185, "gate": true, "log_w119": true, "log_w120": null, "log_return": true, "sense119_mask": 64, "sense_supported": true, "sense120_mask": 64, "sense_enabled": true, "log_exit": "HIT_119"}
+    - {"case_id": "D03", "W86": "8000", "W119": "4008", "W120": "0000", "contract_input_line": 1186, "gate": true, "log_w119": true, "log_w120": null, "log_return": true, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 0, "sense_enabled": false, "log_exit": "HIT_119"}
+    - {"case_id": "D04", "W86": "8000", "W119": "0000", "W120": "4008", "contract_input_line": 1187, "gate": true, "log_w119": false, "log_w120": true, "log_return": true, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 0, "sense_enabled": false, "log_exit": "HIT_120"}
+    - {"case_id": "D05", "W86": "8000", "W119": "C048", "W120": "0040", "contract_input_line": 1188, "gate": true, "log_w119": false, "log_w120": false, "log_return": false, "sense119_mask": 64, "sense_supported": true, "sense120_mask": 64, "sense_enabled": true, "log_exit": "NO_HIT"}
+    - {"case_id": "D06", "W86": "8000", "W119": "0008", "W120": "4040", "contract_input_line": 1189, "gate": true, "log_w119": false, "log_w120": false, "log_return": false, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 64, "sense_enabled": true, "log_exit": "NO_HIT"}
+    - {"case_id": "D07", "W86": "8000", "W119": "4040", "W120": "0008", "contract_input_line": 1190, "gate": true, "log_w119": false, "log_w120": false, "log_return": false, "sense119_mask": 64, "sense_supported": true, "sense120_mask": 0, "sense_enabled": false, "log_exit": "NO_HIT"}
+    - {"case_id": "D08", "W86": "7FFF", "W119": "4048", "W120": "4048", "contract_input_line": 1191, "gate": false, "log_w119": null, "log_w120": null, "log_return": false, "sense119_mask": null, "sense_supported": false, "sense120_mask": null, "sense_enabled": false, "log_exit": "GATE_CLOSED"}
+    - {"case_id": "D09", "W86": "FFFF", "W119": "7FBF", "W120": "3FB7", "contract_input_line": 1192, "gate": true, "log_w119": true, "log_w120": null, "log_return": true, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 0, "sense_enabled": false, "log_exit": "HIT_119"}
+    - {"case_id": "D10", "W86": "8000", "W119": "4000", "W120": "0000", "contract_input_line": 1193, "gate": true, "log_w119": false, "log_w120": false, "log_return": false, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 0, "sense_enabled": false, "log_exit": "NO_HIT"}
+    summary: {"cases": 10, "gate_closed": 2, "hit119": 3, "hit120": 1, "no_hit": 4, "log_true": 4, "sense_supported_true": 3, "sense_enabled_true": 3}
+    direct_locators: {"own_detail_field": "groups.B.rows", "own_detail_lines": [131, 140], "own_summary_field": "groups.B.summary", "own_summary_lines": [141, 141], "own_method_field": "groups.B.method", "own_method_lines": [129, 129], "detail_target": "facts-and-boundaries.yaml#L131-L140", "summary_target": "facts-and-boundaries.yaml#L141", "contract_and_source_uses": ["INPUT", "N86", "N119", "N120", "GATE", "OR", "FALL", "length", "model_fields", "model_domain", "supported_definition", "enabled_definition", "bool"]}
+    recount_case_ids: {"cases": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10"], "gate_closed": ["D01", "D08"], "hit119": ["D02", "D03", "D09"], "hit120": ["D04"], "no_hit": ["D05", "D06", "D07", "D10"], "log_true": ["D02", "D03", "D04", "D09"], "sense_supported_true": ["D02", "D05", "D07"], "sense_enabled_true": ["D02", "D05", "D06"]}
+  final:
+    method: "保存经 A、B 逐类型对照相合的十案。以此组的完整十行重新扫描出口与三个布尔真值，得自己的八项合计。"
+    rows:
+    - {"case_id": "D01", "W86": "0000", "W119": "4048", "W120": "4048", "contract_input_line": 1184, "gate": false, "log_w119": null, "log_w120": null, "log_return": false, "sense119_mask": null, "sense_supported": false, "sense120_mask": null, "sense_enabled": false, "log_exit": "GATE_CLOSED"}
+    - {"case_id": "D02", "W86": "8000", "W119": "4048", "W120": "4048", "contract_input_line": 1185, "gate": true, "log_w119": true, "log_w120": null, "log_return": true, "sense119_mask": 64, "sense_supported": true, "sense120_mask": 64, "sense_enabled": true, "log_exit": "HIT_119"}
+    - {"case_id": "D03", "W86": "8000", "W119": "4008", "W120": "0000", "contract_input_line": 1186, "gate": true, "log_w119": true, "log_w120": null, "log_return": true, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 0, "sense_enabled": false, "log_exit": "HIT_119"}
+    - {"case_id": "D04", "W86": "8000", "W119": "0000", "W120": "4008", "contract_input_line": 1187, "gate": true, "log_w119": false, "log_w120": true, "log_return": true, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 0, "sense_enabled": false, "log_exit": "HIT_120"}
+    - {"case_id": "D05", "W86": "8000", "W119": "C048", "W120": "0040", "contract_input_line": 1188, "gate": true, "log_w119": false, "log_w120": false, "log_return": false, "sense119_mask": 64, "sense_supported": true, "sense120_mask": 64, "sense_enabled": true, "log_exit": "NO_HIT"}
+    - {"case_id": "D06", "W86": "8000", "W119": "0008", "W120": "4040", "contract_input_line": 1189, "gate": true, "log_w119": false, "log_w120": false, "log_return": false, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 64, "sense_enabled": true, "log_exit": "NO_HIT"}
+    - {"case_id": "D07", "W86": "8000", "W119": "4040", "W120": "0008", "contract_input_line": 1190, "gate": true, "log_w119": false, "log_w120": false, "log_return": false, "sense119_mask": 64, "sense_supported": true, "sense120_mask": 0, "sense_enabled": false, "log_exit": "NO_HIT"}
+    - {"case_id": "D08", "W86": "7FFF", "W119": "4048", "W120": "4048", "contract_input_line": 1191, "gate": false, "log_w119": null, "log_w120": null, "log_return": false, "sense119_mask": null, "sense_supported": false, "sense120_mask": null, "sense_enabled": false, "log_exit": "GATE_CLOSED"}
+    - {"case_id": "D09", "W86": "FFFF", "W119": "7FBF", "W120": "3FB7", "contract_input_line": 1192, "gate": true, "log_w119": true, "log_w120": null, "log_return": true, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 0, "sense_enabled": false, "log_exit": "HIT_119"}
+    - {"case_id": "D10", "W86": "8000", "W119": "4000", "W120": "0000", "contract_input_line": 1193, "gate": true, "log_w119": false, "log_w120": false, "log_return": false, "sense119_mask": 0, "sense_supported": false, "sense120_mask": 0, "sense_enabled": false, "log_exit": "NO_HIT"}
+    summary: {"cases": 10, "gate_closed": 2, "hit119": 3, "hit120": 1, "no_hit": 4, "log_true": 4, "sense_supported_true": 3, "sense_enabled_true": 3}
+    direct_locators: {"own_detail_field": "groups.final.rows", "own_detail_lines": [147, 156], "own_summary_field": "groups.final.summary", "own_summary_lines": [157, 157], "own_method_field": "groups.final.method", "own_method_lines": [145, 145], "detail_target": "facts-and-boundaries.yaml#L147-L156", "summary_target": "facts-and-boundaries.yaml#L157", "contract_and_source_uses": ["INPUT", "N86", "N119", "N120", "GATE", "OR", "FALL", "length", "model_fields", "model_domain", "supported_definition", "enabled_definition", "bool"]}
+    recount_case_ids: {"cases": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10"], "gate_closed": ["D01", "D08"], "hit119": ["D02", "D03", "D09"], "hit120": ["D04"], "no_hit": ["D05", "D06", "D07", "D10"], "log_true": ["D02", "D03", "D04", "D09"], "sense_supported_true": ["D02", "D05", "D07"], "sense_enabled_true": ["D02", "D05", "D06"]}
+evidence_keys:
+  INPUT: {"source": "I", "lines": [1184, 1193], "field": "D01–D10 题值", "data": "十案的原顺序和 W86、W119、W120 三列。", "path": "agent-workspace/lead/MYOS2-LEAD-002/265-kernel-ata-diagnostic-capabilities-contract.md", "commit_short12": "8ee2bf4e7572", "git_blob_short12": "bc9b83706018", "sha256_short12": "476e68889262", "bytes": 71707, "target": "https://github.com/08822407d/MyOS2/blob/8ee2bf4e7572/agent-workspace/lead/MYOS2-LEAD-002/265-kernel-ata-diagnostic-capabilities-contract.md#L1184-L1193"}
+  N86: {"source": "A", "lines": [77, 77], "field": "ATA_ID_CFS_ENABLE_2", "data": "ATA_ID_CFS_ENABLE_2 的枚举值为 86。", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "git_blob_short12": "3914125da6b4", "sha256_short12": "5a395f378934", "bytes": 35708, "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L77"}
+  N119: {"source": "A", "lines": [86, 86], "field": "ATA_ID_COMMAND_SET_3", "data": "ATA_ID_COMMAND_SET_3 的枚举值为 119。", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "git_blob_short12": "3914125da6b4", "sha256_short12": "5a395f378934", "bytes": 35708, "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L86"}
+  N120: {"source": "A", "lines": [87, 87], "field": "ATA_ID_COMMAND_SET_4", "data": "ATA_ID_COMMAND_SET_4 的枚举值为 120。", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "git_blob_short12": "3914125da6b4", "sha256_short12": "5a395f378934", "bytes": 35708, "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L87"}
+  GATE: {"source": "A", "lines": [740, 743], "field": "ata_id_has_read_log_dma_ext", "data": "日志函数形参、W86 第 15 位守卫及早退假。", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "git_blob_short12": "3914125da6b4", "sha256_short12": "5a395f378934", "bytes": 35708, "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L740-L743"}
+  OR: {"source": "A", "lines": [749, 751], "field": "ata_id_has_read_log_dma_ext", "data": "W119、W120 依次按 0xC008 比较 0x4008，短路或，命中返回真。", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "git_blob_short12": "3914125da6b4", "sha256_short12": "5a395f378934", "bytes": 35708, "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L749-L751"}
+  FALL: {"source": "A", "lines": [753, 753], "field": "ata_id_has_read_log_dma_ext", "data": "日志函数末尾的返回语句给出假。", "path": "mykernel/include/linux/drivers/ata.h", "commit_short12": "a039d9803ade", "git_blob_short12": "3914125da6b4", "sha256_short12": "5a395f378934", "bytes": 35708, "target": "https://github.com/08822407d/MyOS2/blob/a039d9803ade/mykernel/include/linux/drivers/ata.h#L753"}
+graph:
+  node_fields: ["id", "label", "kind"]
+  edge_fields: ["id", "source", "target", "kind", "condition", "value_expr", "case_ids", "evidence_keys"]
+  nodes:
+  - {"id": "gate", "label": "W86 bit 15", "kind": "decision"}
+  - {"id": "w119", "label": "W119 masked comparison", "kind": "decision"}
+  - {"id": "w120", "label": "W120 masked comparison", "kind": "decision"}
+  - {"id": "closed", "label": "GATE_CLOSED", "kind": "terminal"}
+  - {"id": "hit119", "label": "HIT_119", "kind": "terminal"}
+  - {"id": "hit120", "label": "HIT_120", "kind": "terminal"}
+  - {"id": "miss", "label": "NO_HIT", "kind": "terminal"}
+  edges:
+  - {"id": "gate_closed", "source": "gate", "target": "closed", "kind": "return", "condition": "gate == false", "value_expr": "false", "case_ids": ["D01", "D08"], "evidence_keys": ["INPUT", "N86", "GATE"]}
+  - {"id": "gate_open", "source": "gate", "target": "w119", "kind": "evaluate", "condition": "gate == true", "value_expr": "(W119 & 0xC008) == 0x4008", "case_ids": ["D02", "D03", "D04", "D05", "D06", "D07", "D09", "D10"], "evidence_keys": ["INPUT", "N86", "GATE", "N119", "OR"]}
+  - {"id": "w119_hit", "source": "w119", "target": "hit119", "kind": "return", "condition": "log_w119 == true", "value_expr": "true", "case_ids": ["D02", "D03", "D09"], "evidence_keys": ["INPUT", "N86", "GATE", "N119", "OR"]}
+  - {"id": "w119_fallthrough", "source": "w119", "target": "w120", "kind": "evaluate", "condition": "log_w119 == false", "value_expr": "(W120 & 0xC008) == 0x4008", "case_ids": ["D04", "D05", "D06", "D07", "D10"], "evidence_keys": ["INPUT", "N86", "GATE", "N119", "N120", "OR"]}
+  - {"id": "w120_hit", "source": "w120", "target": "hit120", "kind": "return", "condition": "log_w120 == true", "value_expr": "true", "case_ids": ["D04"], "evidence_keys": ["INPUT", "N86", "GATE", "N119", "N120", "OR"]}
+  - {"id": "w120_miss", "source": "w120", "target": "miss", "kind": "return", "condition": "log_w120 == false", "value_expr": "false", "case_ids": ["D05", "D06", "D07", "D10"], "evidence_keys": ["INPUT", "N86", "GATE", "N119", "N120", "OR", "FALL"]}

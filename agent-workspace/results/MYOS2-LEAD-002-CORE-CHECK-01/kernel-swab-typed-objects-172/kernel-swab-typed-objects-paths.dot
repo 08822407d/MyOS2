@@ -1,0 +1,256 @@
+/*
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+record_type: typed_swab_relationship_graph_172
+evidence_class: CONDITIONAL_TYPED_READ_WRITE_AND_LOOP_RELATIONS
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-01'
+base_snapshot: time（分支名）
+inputs_read:
+- mykernel/include/uapi/linux/swab.h
+- mykernel/include/linux/kernel/swab.h
+- agent-workspace/lead/MYOS2-LEAD-002/242-kernel-swab-typed-objects-contract.md
+status: final
+open_questions: []
+followup_id: CORE-KERNEL-SWAB-TYPED-OBJECTS-172
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-33
+published_by: MYOS2-A-X14
+model_client_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+phase: 2
+source_pin_short12: a039d9803ade
+date_timezone: Asia/Shanghai
+---
+*/
+digraph kernel_swab_typed_objects {
+  rankdir=LR;
+  "swab16p" [kind="PUBLIC_ALIAS", label="swab16p", locators="O01"];
+  "swab16s" [kind="PUBLIC_ALIAS", label="swab16s", locators="O01"];
+  "__swab16p" [kind="INLINE_FUNCTION", label="__swab16p", locators="O02 F01"];
+  "__swab16s" [kind="INLINE_VOID_FUNCTION", label="__swab16s", locators="O07 F06"];
+  "__arch_swab16p" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swab16p", locators="O02"];
+  "__arch_swab16s" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swab16s", locators="O07"];
+  "R16.typed_element" [kind="INITIALIZED_TYPED_ELEMENT", label="Given typed element", locators="O02 O07"];
+  "R16.read_value" [kind="TYPED_VALUE_EXPRESSION", label="lvalue-to-rvalue of *p", locators="F01"];
+  "R16.p_result" [kind="TYPED_RETURN_VALUE", label="p interface value in modeled branch", locators="F01"];
+  "R16.assign" [kind="ELEMENT_ASSIGNMENT", label="*p = p-interface-return", locators="F06"];
+  "__swab16" [kind="SCALAR_MACRO", label="__swab16", locators="O15"];
+  "__fswab16" [kind="INLINE_VALUE_FUNCTION", label="__fswab16", locators="O20"];
+  "__arch_swab16" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swab16", locators="O20"];
+  "___constant_swab16" [kind="BIT_PERMUTATION_VALUE_MACRO", label="___constant_swab16", locators="O25"];
+  "__builtin_bswap16" [kind="BUILTIN_SYMBOL", label="__builtin_bswap16", locators="O15"];
+  "swab32p" [kind="PUBLIC_ALIAS", label="swab32p", locators="O01"];
+  "swab32s" [kind="PUBLIC_ALIAS", label="swab32s", locators="O01"];
+  "__swab32p" [kind="INLINE_FUNCTION", label="__swab32p", locators="O03 F02"];
+  "__swab32s" [kind="INLINE_VOID_FUNCTION", label="__swab32s", locators="O08 F07"];
+  "__arch_swab32p" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swab32p", locators="O03"];
+  "__arch_swab32s" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swab32s", locators="O08"];
+  "R32.typed_element" [kind="INITIALIZED_TYPED_ELEMENT", label="Given typed element", locators="O03 O08"];
+  "R32.read_value" [kind="TYPED_VALUE_EXPRESSION", label="lvalue-to-rvalue of *p", locators="F02"];
+  "R32.p_result" [kind="TYPED_RETURN_VALUE", label="p interface value in modeled branch", locators="F02"];
+  "R32.assign" [kind="ELEMENT_ASSIGNMENT", label="*p = p-interface-return", locators="F07"];
+  "__swab32" [kind="SCALAR_MACRO", label="__swab32", locators="O16"];
+  "__fswab32" [kind="INLINE_VALUE_FUNCTION", label="__fswab32", locators="O21"];
+  "__arch_swab32" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swab32", locators="O21"];
+  "___constant_swab32" [kind="BIT_PERMUTATION_VALUE_MACRO", label="___constant_swab32", locators="O26"];
+  "__builtin_bswap32" [kind="BUILTIN_SYMBOL", label="__builtin_bswap32", locators="O16"];
+  "swab64p" [kind="PUBLIC_ALIAS", label="swab64p", locators="O01"];
+  "swab64s" [kind="PUBLIC_ALIAS", label="swab64s", locators="O01"];
+  "__swab64p" [kind="INLINE_FUNCTION", label="__swab64p", locators="O04 F03"];
+  "__swab64s" [kind="INLINE_VOID_FUNCTION", label="__swab64s", locators="O09 F08"];
+  "__arch_swab64p" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swab64p", locators="O04"];
+  "__arch_swab64s" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swab64s", locators="O09"];
+  "R64.typed_element" [kind="INITIALIZED_TYPED_ELEMENT", label="Given typed element", locators="O04 O09"];
+  "R64.read_value" [kind="TYPED_VALUE_EXPRESSION", label="lvalue-to-rvalue of *p", locators="F03"];
+  "R64.p_result" [kind="TYPED_RETURN_VALUE", label="p interface value in modeled branch", locators="F03"];
+  "R64.assign" [kind="ELEMENT_ASSIGNMENT", label="*p = p-interface-return", locators="F08"];
+  "__swab64" [kind="SCALAR_MACRO", label="__swab64", locators="O17"];
+  "__fswab64" [kind="INLINE_VALUE_FUNCTION", label="__fswab64", locators="O22"];
+  "__arch_swab64" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swab64", locators="O22"];
+  "___constant_swab64" [kind="BIT_PERMUTATION_VALUE_MACRO", label="___constant_swab64", locators="O27"];
+  "__builtin_bswap64" [kind="BUILTIN_SYMBOL", label="__builtin_bswap64", locators="O17"];
+  "R64.split_variant" [kind="ALTERNATIVE_SOURCE_PATH", label="two 32-bit calls and combination", locators="O22"];
+  "swahw32p" [kind="PUBLIC_ALIAS", label="swahw32p", locators="O01"];
+  "swahw32s" [kind="PUBLIC_ALIAS", label="swahw32s", locators="O01"];
+  "__swahw32p" [kind="INLINE_FUNCTION", label="__swahw32p", locators="O05 F04"];
+  "__swahw32s" [kind="INLINE_VOID_FUNCTION", label="__swahw32s", locators="O10 F09"];
+  "__arch_swahw32p" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swahw32p", locators="O05"];
+  "__arch_swahw32s" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swahw32s", locators="O10"];
+  "HW.typed_element" [kind="INITIALIZED_TYPED_ELEMENT", label="Given typed element", locators="O05 O10"];
+  "HW.read_value" [kind="TYPED_VALUE_EXPRESSION", label="lvalue-to-rvalue of *p", locators="F04"];
+  "HW.p_result" [kind="TYPED_RETURN_VALUE", label="p interface value in modeled branch", locators="F04"];
+  "HW.assign" [kind="ELEMENT_ASSIGNMENT", label="*p = p-interface-return", locators="F09"];
+  "__swahw32" [kind="SCALAR_MACRO", label="__swahw32", locators="O18"];
+  "__fswahw32" [kind="INLINE_VALUE_FUNCTION", label="__fswahw32", locators="O23"];
+  "__arch_swahw32" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swahw32", locators="O23"];
+  "___constant_swahw32" [kind="BIT_PERMUTATION_VALUE_MACRO", label="___constant_swahw32", locators="O28"];
+  "swahb32p" [kind="PUBLIC_ALIAS", label="swahb32p", locators="O01"];
+  "swahb32s" [kind="PUBLIC_ALIAS", label="swahb32s", locators="O01"];
+  "__swahb32p" [kind="INLINE_FUNCTION", label="__swahb32p", locators="O06 F05"];
+  "__swahb32s" [kind="INLINE_VOID_FUNCTION", label="__swahb32s", locators="O11 F10"];
+  "__arch_swahb32p" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swahb32p", locators="O06"];
+  "__arch_swahb32s" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swahb32s", locators="O11"];
+  "HB.typed_element" [kind="INITIALIZED_TYPED_ELEMENT", label="Given typed element", locators="O06 O11"];
+  "HB.read_value" [kind="TYPED_VALUE_EXPRESSION", label="lvalue-to-rvalue of *p", locators="F05"];
+  "HB.p_result" [kind="TYPED_RETURN_VALUE", label="p interface value in modeled branch", locators="F05"];
+  "HB.assign" [kind="ELEMENT_ASSIGNMENT", label="*p = p-interface-return", locators="F10"];
+  "__swahb32" [kind="SCALAR_MACRO", label="__swahb32", locators="O19"];
+  "__fswahb32" [kind="INLINE_VALUE_FUNCTION", label="__fswahb32", locators="O24"];
+  "__arch_swahb32" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swahb32", locators="O24"];
+  "___constant_swahb32" [kind="BIT_PERMUTATION_VALUE_MACRO", label="___constant_swahb32", locators="O29"];
+  "swab16_array" [kind="ARRAY_FUNCTION", label="swab16_array", locators="F11 O12"];
+  "swab16_array.words" [kind="LOCAL_COUNTER_TRANSITION", label="unsigned words--", locators="F11"];
+  "swab16_array.test_old_value" [kind="CONDITION_ON_OLD_VALUE", label="test value before decrement", locators="F11"];
+  "swab16_array.body" [kind="LOOP_BODY", label="one existing element", locators="F11"];
+  "swab16_array.buf" [kind="LOCAL_POINTER_ADVANCE", label="buf++ advances one typed element", locators="F11"];
+  "swab16_array.exit" [kind="VOID_RETURN", label="false path exits body", locators="F11"];
+  "swab32_array" [kind="ARRAY_FUNCTION", label="swab32_array", locators="F12 O13"];
+  "swab32_array.words" [kind="LOCAL_COUNTER_TRANSITION", label="unsigned words--", locators="F12"];
+  "swab32_array.test_old_value" [kind="CONDITION_ON_OLD_VALUE", label="test value before decrement", locators="F12"];
+  "swab32_array.body" [kind="LOOP_BODY", label="one existing element", locators="F12"];
+  "swab32_array.buf" [kind="LOCAL_POINTER_ADVANCE", label="buf++ advances one typed element", locators="F12"];
+  "swab32_array.exit" [kind="VOID_RETURN", label="false path exits body", locators="F12"];
+  "swab64_array" [kind="ARRAY_FUNCTION", label="swab64_array", locators="F13 O14"];
+  "swab64_array.words" [kind="LOCAL_COUNTER_TRANSITION", label="unsigned words--", locators="F13"];
+  "swab64_array.test_old_value" [kind="CONDITION_ON_OLD_VALUE", label="test value before decrement", locators="F13"];
+  "swab64_array.body" [kind="LOOP_BODY", label="one existing element", locators="F13"];
+  "swab64_array.buf" [kind="LOCAL_POINTER_ADVANCE", label="buf++ advances one typed element", locators="F13"];
+  "swab64_array.exit" [kind="VOID_RETURN", label="false path exits body", locators="F13"];
+
+  "swab16p" -> "__swab16p" [id="R16.p_alias", kind="MACRO_ALIAS", label="public name denotes p inline", guard="", locators="O01"];
+  "swab16s" -> "__swab16s" [id="R16.s_alias", kind="MACRO_ALIAS", label="public name denotes s inline", guard="", locators="O01"];
+  "__swab16p" -> "__arch_swab16p" [id="R16.p_arch", kind="CONDITIONAL_DELEGATION", label="architecture binding and implementation left as a condition", guard="defined(__arch_swab16p)", locators="O02"];
+  "__swab16s" -> "__arch_swab16s" [id="R16.s_arch", kind="CONDITIONAL_DELEGATION", label="architecture binding and implementation left as a condition", guard="defined(__arch_swab16s)", locators="O07"];
+  "__arch_swab16p" -> "__swab16p" [id="R16.p_arch_return", kind="RETURN_DATA", label="return the value of delegated branch", guard="defined(__arch_swab16p)", locators="O02"];
+  "__swab16p" -> "R16.read_value" [id="R16.p_branch", kind="CONDITIONAL_BINDING", label="generic p branch supplies a typed value", guard="!defined(__arch_swab16p)", locators="O02 F01"];
+  "R16.typed_element" -> "R16.read_value" [id="R16.value_read", kind="ARRAY_VALUE_READ", label="selected p reads the designated element", guard="!defined(__arch_swab16p)", locators="F01"];
+  "__swab16p" -> "__swab16" [id="R16.p_macro", kind="MACRO_EXPANSION", label="scalar invocation is a macro", guard="!defined(__arch_swab16p)", locators="F01 O15"];
+  "R16.read_value" -> "__swab16" [id="R16.read_argument", kind="EXPRESSION_DATA", label="pass the element value", guard="!defined(__arch_swab16p)", locators="F01"];
+  "__swab16" -> "__fswab16" [id="R16.ordinary_call", kind="DIRECT_CALL", label="ordinary value branch calls the inline function", guard="!defined(__HAVE_BUILTIN_BSWAP16__) && !__builtin_constant_p(x)", locators="O15"];
+  "__swab16" -> "__builtin_bswap16" [id="R16.builtin_binding", kind="BUILTIN_REFERENCE", label="builtin choice in source", guard="defined(__HAVE_BUILTIN_BSWAP16__)", locators="O15"];
+  "__swab16" -> "___constant_swab16" [id="R16.constant_binding", kind="CONDITIONAL_BINDING", label="constant branch uses this macro", guard="!defined(__HAVE_BUILTIN_BSWAP16__) && __builtin_constant_p(x)", locators="O15"];
+  "__fswab16" -> "__arch_swab16" [id="R16.f_arch", kind="CONDITIONAL_DELEGATION", label="architecture symbol selected by preprocessor", guard="defined(__arch_swab16)", locators="O20"];
+  "__arch_swab16" -> "__fswab16" [id="R16.f_arch_return", kind="RETURN_DATA", label="return delegated scalar value", guard="defined(__arch_swab16)", locators="O20"];
+  "__fswab16" -> "___constant_swab16" [id="R16.generic_permutation", kind="MACRO_EXPANSION", label="selected generic value expression", guard="!defined(__arch_swab16)", locators="O20 O25"];
+  "___constant_swab16" -> "__fswab16" [id="R16.generic_result", kind="MACRO_RESULT", label="the value of mask/shift expression", guard="!defined(__arch_swab16)", locators="O25"];
+  "__fswab16" -> "__swab16" [id="R16.scalar_result", kind="RETURN_DATA", label="inline scalar result by value", guard="!defined(__HAVE_BUILTIN_BSWAP16__) && !__builtin_constant_p(x)", locators="O15"];
+  "__swab16" -> "R16.p_result" [id="R16.outer_result", kind="MACRO_RESULT", label="scalar value returned via p", guard="!defined(__arch_swab16p)", locators="F01"];
+  "R16.p_result" -> "__swab16p" [id="R16.p_return", kind="RETURN_DATA", label="p function returns this typed value", guard="!defined(__arch_swab16p)", locators="F01"];
+  "__swab16s" -> "__swab16p" [id="R16.source_p_call", kind="DIRECT_CALL", label="generic s explicitly calls p with the same pointer", guard="!defined(__arch_swab16s)", locators="F06"];
+  "__swab16p" -> "R16.assign" [id="R16.store_input", kind="RETURN_DATA", label="typed p return is the RHS of assignment", guard="!defined(__arch_swab16s)", locators="F06"];
+  "R16.assign" -> "R16.typed_element" [id="R16.write", kind="DATA_WRITE", label="actual assignment through *p", guard="!defined(__arch_swab16s)", locators="F06"];
+  "swab32p" -> "__swab32p" [id="R32.p_alias", kind="MACRO_ALIAS", label="public name denotes p inline", guard="", locators="O01"];
+  "swab32s" -> "__swab32s" [id="R32.s_alias", kind="MACRO_ALIAS", label="public name denotes s inline", guard="", locators="O01"];
+  "__swab32p" -> "__arch_swab32p" [id="R32.p_arch", kind="CONDITIONAL_DELEGATION", label="architecture binding and implementation left as a condition", guard="defined(__arch_swab32p)", locators="O03"];
+  "__swab32s" -> "__arch_swab32s" [id="R32.s_arch", kind="CONDITIONAL_DELEGATION", label="architecture binding and implementation left as a condition", guard="defined(__arch_swab32s)", locators="O08"];
+  "__arch_swab32p" -> "__swab32p" [id="R32.p_arch_return", kind="RETURN_DATA", label="return the value of delegated branch", guard="defined(__arch_swab32p)", locators="O03"];
+  "__swab32p" -> "R32.read_value" [id="R32.p_branch", kind="CONDITIONAL_BINDING", label="generic p branch supplies a typed value", guard="!defined(__arch_swab32p)", locators="O03 F02"];
+  "R32.typed_element" -> "R32.read_value" [id="R32.value_read", kind="ARRAY_VALUE_READ", label="selected p reads the designated element", guard="!defined(__arch_swab32p)", locators="F02"];
+  "__swab32p" -> "__swab32" [id="R32.p_macro", kind="MACRO_EXPANSION", label="scalar invocation is a macro", guard="!defined(__arch_swab32p)", locators="F02 O16"];
+  "R32.read_value" -> "__swab32" [id="R32.read_argument", kind="EXPRESSION_DATA", label="pass the element value", guard="!defined(__arch_swab32p)", locators="F02"];
+  "__swab32" -> "__fswab32" [id="R32.ordinary_call", kind="DIRECT_CALL", label="ordinary value branch calls the inline function", guard="!defined(__HAVE_BUILTIN_BSWAP32__) && !__builtin_constant_p(x)", locators="O16"];
+  "__swab32" -> "__builtin_bswap32" [id="R32.builtin_binding", kind="BUILTIN_REFERENCE", label="builtin choice in source", guard="defined(__HAVE_BUILTIN_BSWAP32__)", locators="O16"];
+  "__swab32" -> "___constant_swab32" [id="R32.constant_binding", kind="CONDITIONAL_BINDING", label="constant branch uses this macro", guard="!defined(__HAVE_BUILTIN_BSWAP32__) && __builtin_constant_p(x)", locators="O16"];
+  "__fswab32" -> "__arch_swab32" [id="R32.f_arch", kind="CONDITIONAL_DELEGATION", label="architecture symbol selected by preprocessor", guard="defined(__arch_swab32)", locators="O21"];
+  "__arch_swab32" -> "__fswab32" [id="R32.f_arch_return", kind="RETURN_DATA", label="return delegated scalar value", guard="defined(__arch_swab32)", locators="O21"];
+  "__fswab32" -> "___constant_swab32" [id="R32.generic_permutation", kind="MACRO_EXPANSION", label="selected generic value expression", guard="!defined(__arch_swab32)", locators="O21 O26"];
+  "___constant_swab32" -> "__fswab32" [id="R32.generic_result", kind="MACRO_RESULT", label="the value of mask/shift expression", guard="!defined(__arch_swab32)", locators="O26"];
+  "__fswab32" -> "__swab32" [id="R32.scalar_result", kind="RETURN_DATA", label="inline scalar result by value", guard="!defined(__HAVE_BUILTIN_BSWAP32__) && !__builtin_constant_p(x)", locators="O16"];
+  "__swab32" -> "R32.p_result" [id="R32.outer_result", kind="MACRO_RESULT", label="scalar value returned via p", guard="!defined(__arch_swab32p)", locators="F02"];
+  "R32.p_result" -> "__swab32p" [id="R32.p_return", kind="RETURN_DATA", label="p function returns this typed value", guard="!defined(__arch_swab32p)", locators="F02"];
+  "__swab32s" -> "__swab32p" [id="R32.source_p_call", kind="DIRECT_CALL", label="generic s explicitly calls p with the same pointer", guard="!defined(__arch_swab32s)", locators="F07"];
+  "__swab32p" -> "R32.assign" [id="R32.store_input", kind="RETURN_DATA", label="typed p return is the RHS of assignment", guard="!defined(__arch_swab32s)", locators="F07"];
+  "R32.assign" -> "R32.typed_element" [id="R32.write", kind="DATA_WRITE", label="actual assignment through *p", guard="!defined(__arch_swab32s)", locators="F07"];
+  "swab64p" -> "__swab64p" [id="R64.p_alias", kind="MACRO_ALIAS", label="public name denotes p inline", guard="", locators="O01"];
+  "swab64s" -> "__swab64s" [id="R64.s_alias", kind="MACRO_ALIAS", label="public name denotes s inline", guard="", locators="O01"];
+  "__swab64p" -> "__arch_swab64p" [id="R64.p_arch", kind="CONDITIONAL_DELEGATION", label="architecture binding and implementation left as a condition", guard="defined(__arch_swab64p)", locators="O04"];
+  "__swab64s" -> "__arch_swab64s" [id="R64.s_arch", kind="CONDITIONAL_DELEGATION", label="architecture binding and implementation left as a condition", guard="defined(__arch_swab64s)", locators="O09"];
+  "__arch_swab64p" -> "__swab64p" [id="R64.p_arch_return", kind="RETURN_DATA", label="return the value of delegated branch", guard="defined(__arch_swab64p)", locators="O04"];
+  "__swab64p" -> "R64.read_value" [id="R64.p_branch", kind="CONDITIONAL_BINDING", label="generic p branch supplies a typed value", guard="!defined(__arch_swab64p)", locators="O04 F03"];
+  "R64.typed_element" -> "R64.read_value" [id="R64.value_read", kind="ARRAY_VALUE_READ", label="selected p reads the designated element", guard="!defined(__arch_swab64p)", locators="F03"];
+  "__swab64p" -> "__swab64" [id="R64.p_macro", kind="MACRO_EXPANSION", label="scalar invocation is a macro", guard="!defined(__arch_swab64p)", locators="F03 O17"];
+  "R64.read_value" -> "__swab64" [id="R64.read_argument", kind="EXPRESSION_DATA", label="pass the element value", guard="!defined(__arch_swab64p)", locators="F03"];
+  "__swab64" -> "__fswab64" [id="R64.ordinary_call", kind="DIRECT_CALL", label="ordinary value branch calls the inline function", guard="!defined(__HAVE_BUILTIN_BSWAP64__) && !__builtin_constant_p(x)", locators="O17"];
+  "__swab64" -> "__builtin_bswap64" [id="R64.builtin_binding", kind="BUILTIN_REFERENCE", label="builtin choice in source", guard="defined(__HAVE_BUILTIN_BSWAP64__)", locators="O17"];
+  "__swab64" -> "___constant_swab64" [id="R64.constant_binding", kind="CONDITIONAL_BINDING", label="constant branch uses this macro", guard="!defined(__HAVE_BUILTIN_BSWAP64__) && __builtin_constant_p(x)", locators="O17"];
+  "__fswab64" -> "__arch_swab64" [id="R64.f_arch", kind="CONDITIONAL_DELEGATION", label="architecture symbol selected by preprocessor", guard="defined(__arch_swab64)", locators="O22"];
+  "__arch_swab64" -> "__fswab64" [id="R64.f_arch_return", kind="RETURN_DATA", label="return delegated scalar value", guard="defined(__arch_swab64)", locators="O22"];
+  "__fswab64" -> "R64.split_variant" [id="R64.f_split", kind="CONDITIONAL_BINDING", label="64-bit split source route", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__)", locators="O22"];
+  "__fswab64" -> "___constant_swab64" [id="R64.generic_permutation", kind="MACRO_EXPANSION", label="selected generic value expression", guard="!defined(__arch_swab64) && !defined(__SWAB_64_THRU_32__)", locators="O22 O27"];
+  "___constant_swab64" -> "__fswab64" [id="R64.generic_result", kind="MACRO_RESULT", label="the value of mask/shift expression", guard="!defined(__arch_swab64) && !defined(__SWAB_64_THRU_32__)", locators="O27"];
+  "__fswab64" -> "__swab64" [id="R64.scalar_result", kind="RETURN_DATA", label="inline scalar result by value", guard="!defined(__HAVE_BUILTIN_BSWAP64__) && !__builtin_constant_p(x)", locators="O17"];
+  "__swab64" -> "R64.p_result" [id="R64.outer_result", kind="MACRO_RESULT", label="scalar value returned via p", guard="!defined(__arch_swab64p)", locators="F03"];
+  "R64.p_result" -> "__swab64p" [id="R64.p_return", kind="RETURN_DATA", label="p function returns this typed value", guard="!defined(__arch_swab64p)", locators="F03"];
+  "__swab64s" -> "__swab64p" [id="R64.source_p_call", kind="DIRECT_CALL", label="generic s explicitly calls p with the same pointer", guard="!defined(__arch_swab64s)", locators="F08"];
+  "__swab64p" -> "R64.assign" [id="R64.store_input", kind="RETURN_DATA", label="typed p return is the RHS of assignment", guard="!defined(__arch_swab64s)", locators="F08"];
+  "R64.assign" -> "R64.typed_element" [id="R64.write", kind="DATA_WRITE", label="actual assignment through *p", guard="!defined(__arch_swab64s)", locators="F08"];
+  "swahw32p" -> "__swahw32p" [id="HW.p_alias", kind="MACRO_ALIAS", label="public name denotes p inline", guard="", locators="O01"];
+  "swahw32s" -> "__swahw32s" [id="HW.s_alias", kind="MACRO_ALIAS", label="public name denotes s inline", guard="", locators="O01"];
+  "__swahw32p" -> "__arch_swahw32p" [id="HW.p_arch", kind="CONDITIONAL_DELEGATION", label="architecture binding and implementation left as a condition", guard="defined(__arch_swahw32p)", locators="O05"];
+  "__swahw32s" -> "__arch_swahw32s" [id="HW.s_arch", kind="CONDITIONAL_DELEGATION", label="architecture binding and implementation left as a condition", guard="defined(__arch_swahw32s)", locators="O10"];
+  "__arch_swahw32p" -> "__swahw32p" [id="HW.p_arch_return", kind="RETURN_DATA", label="return the value of delegated branch", guard="defined(__arch_swahw32p)", locators="O05"];
+  "__swahw32p" -> "HW.read_value" [id="HW.p_branch", kind="CONDITIONAL_BINDING", label="generic p branch supplies a typed value", guard="!defined(__arch_swahw32p)", locators="O05 F04"];
+  "HW.typed_element" -> "HW.read_value" [id="HW.value_read", kind="ARRAY_VALUE_READ", label="selected p reads the designated element", guard="!defined(__arch_swahw32p)", locators="F04"];
+  "__swahw32p" -> "__swahw32" [id="HW.p_macro", kind="MACRO_EXPANSION", label="scalar invocation is a macro", guard="!defined(__arch_swahw32p)", locators="F04 O18"];
+  "HW.read_value" -> "__swahw32" [id="HW.read_argument", kind="EXPRESSION_DATA", label="pass the element value", guard="!defined(__arch_swahw32p)", locators="F04"];
+  "__swahw32" -> "__fswahw32" [id="HW.ordinary_call", kind="DIRECT_CALL", label="ordinary value branch calls the inline function", guard="!__builtin_constant_p((__u32)(x))", locators="O18"];
+  "__swahw32" -> "___constant_swahw32" [id="HW.constant_binding", kind="CONDITIONAL_BINDING", label="constant branch uses this macro", guard="__builtin_constant_p((__u32)(x))", locators="O18"];
+  "__fswahw32" -> "__arch_swahw32" [id="HW.f_arch", kind="CONDITIONAL_DELEGATION", label="architecture symbol selected by preprocessor", guard="defined(__arch_swahw32)", locators="O23"];
+  "__arch_swahw32" -> "__fswahw32" [id="HW.f_arch_return", kind="RETURN_DATA", label="return delegated scalar value", guard="defined(__arch_swahw32)", locators="O23"];
+  "__fswahw32" -> "___constant_swahw32" [id="HW.generic_permutation", kind="MACRO_EXPANSION", label="selected generic value expression", guard="!defined(__arch_swahw32)", locators="O23 O28"];
+  "___constant_swahw32" -> "__fswahw32" [id="HW.generic_result", kind="MACRO_RESULT", label="the value of mask/shift expression", guard="!defined(__arch_swahw32)", locators="O28"];
+  "__fswahw32" -> "__swahw32" [id="HW.scalar_result", kind="RETURN_DATA", label="inline scalar result by value", guard="!__builtin_constant_p((__u32)(x))", locators="O18"];
+  "__swahw32" -> "HW.p_result" [id="HW.outer_result", kind="MACRO_RESULT", label="scalar value returned via p", guard="!defined(__arch_swahw32p)", locators="F04"];
+  "HW.p_result" -> "__swahw32p" [id="HW.p_return", kind="RETURN_DATA", label="p function returns this typed value", guard="!defined(__arch_swahw32p)", locators="F04"];
+  "__swahw32s" -> "__swahw32p" [id="HW.source_p_call", kind="DIRECT_CALL", label="generic s explicitly calls p with the same pointer", guard="!defined(__arch_swahw32s)", locators="F09"];
+  "__swahw32p" -> "HW.assign" [id="HW.store_input", kind="RETURN_DATA", label="typed p return is the RHS of assignment", guard="!defined(__arch_swahw32s)", locators="F09"];
+  "HW.assign" -> "HW.typed_element" [id="HW.write", kind="DATA_WRITE", label="actual assignment through *p", guard="!defined(__arch_swahw32s)", locators="F09"];
+  "swahb32p" -> "__swahb32p" [id="HB.p_alias", kind="MACRO_ALIAS", label="public name denotes p inline", guard="", locators="O01"];
+  "swahb32s" -> "__swahb32s" [id="HB.s_alias", kind="MACRO_ALIAS", label="public name denotes s inline", guard="", locators="O01"];
+  "__swahb32p" -> "__arch_swahb32p" [id="HB.p_arch", kind="CONDITIONAL_DELEGATION", label="architecture binding and implementation left as a condition", guard="defined(__arch_swahb32p)", locators="O06"];
+  "__swahb32s" -> "__arch_swahb32s" [id="HB.s_arch", kind="CONDITIONAL_DELEGATION", label="architecture binding and implementation left as a condition", guard="defined(__arch_swahb32s)", locators="O11"];
+  "__arch_swahb32p" -> "__swahb32p" [id="HB.p_arch_return", kind="RETURN_DATA", label="return the value of delegated branch", guard="defined(__arch_swahb32p)", locators="O06"];
+  "__swahb32p" -> "HB.read_value" [id="HB.p_branch", kind="CONDITIONAL_BINDING", label="generic p branch supplies a typed value", guard="!defined(__arch_swahb32p)", locators="O06 F05"];
+  "HB.typed_element" -> "HB.read_value" [id="HB.value_read", kind="ARRAY_VALUE_READ", label="selected p reads the designated element", guard="!defined(__arch_swahb32p)", locators="F05"];
+  "__swahb32p" -> "__swahb32" [id="HB.p_macro", kind="MACRO_EXPANSION", label="scalar invocation is a macro", guard="!defined(__arch_swahb32p)", locators="F05 O19"];
+  "HB.read_value" -> "__swahb32" [id="HB.read_argument", kind="EXPRESSION_DATA", label="pass the element value", guard="!defined(__arch_swahb32p)", locators="F05"];
+  "__swahb32" -> "__fswahb32" [id="HB.ordinary_call", kind="DIRECT_CALL", label="ordinary value branch calls the inline function", guard="!__builtin_constant_p((__u32)(x))", locators="O19"];
+  "__swahb32" -> "___constant_swahb32" [id="HB.constant_binding", kind="CONDITIONAL_BINDING", label="constant branch uses this macro", guard="__builtin_constant_p((__u32)(x))", locators="O19"];
+  "__fswahb32" -> "__arch_swahb32" [id="HB.f_arch", kind="CONDITIONAL_DELEGATION", label="architecture symbol selected by preprocessor", guard="defined(__arch_swahb32)", locators="O24"];
+  "__arch_swahb32" -> "__fswahb32" [id="HB.f_arch_return", kind="RETURN_DATA", label="return delegated scalar value", guard="defined(__arch_swahb32)", locators="O24"];
+  "__fswahb32" -> "___constant_swahb32" [id="HB.generic_permutation", kind="MACRO_EXPANSION", label="selected generic value expression", guard="!defined(__arch_swahb32)", locators="O24 O29"];
+  "___constant_swahb32" -> "__fswahb32" [id="HB.generic_result", kind="MACRO_RESULT", label="the value of mask/shift expression", guard="!defined(__arch_swahb32)", locators="O29"];
+  "__fswahb32" -> "__swahb32" [id="HB.scalar_result", kind="RETURN_DATA", label="inline scalar result by value", guard="!__builtin_constant_p((__u32)(x))", locators="O19"];
+  "__swahb32" -> "HB.p_result" [id="HB.outer_result", kind="MACRO_RESULT", label="scalar value returned via p", guard="!defined(__arch_swahb32p)", locators="F05"];
+  "HB.p_result" -> "__swahb32p" [id="HB.p_return", kind="RETURN_DATA", label="p function returns this typed value", guard="!defined(__arch_swahb32p)", locators="F05"];
+  "__swahb32s" -> "__swahb32p" [id="HB.source_p_call", kind="DIRECT_CALL", label="generic s explicitly calls p with the same pointer", guard="!defined(__arch_swahb32s)", locators="F10"];
+  "__swahb32p" -> "HB.assign" [id="HB.store_input", kind="RETURN_DATA", label="typed p return is the RHS of assignment", guard="!defined(__arch_swahb32s)", locators="F10"];
+  "HB.assign" -> "HB.typed_element" [id="HB.write", kind="DATA_WRITE", label="actual assignment through *p", guard="!defined(__arch_swahb32s)", locators="F10"];
+  "swab16_array" -> "swab16_array.words" [id="swab16_array.counter", kind="EXPRESSION_DATA", label="form old and decremented unsigned values", guard="", locators="F11"];
+  "swab16_array.words" -> "swab16_array.test_old_value" [id="swab16_array.check_old", kind="CONDITION", label="while uses the previous unsigned value for its test", guard="", locators="F11"];
+  "swab16_array.test_old_value" -> "swab16_array.body" [id="swab16_array.enter", kind="LOCAL_CONTROL", label="enter only when old words is nonzero", guard="old words != 0", locators="F11"];
+  "swab16_array.body" -> "swab16s" [id="swab16_array.alias_use", kind="MACRO_EXPANSION", label="source spelling for calling s", guard="old words != 0", locators="F11 O01"];
+  "swab16_array.body" -> "__swab16s" [id="swab16_array.s_call", kind="DIRECT_CALL", label="resolved s function for the current buf", guard="old words != 0", locators="F11 O01"];
+  "__swab16s" -> "swab16_array.buf" [id="swab16_array.s_done", kind="RETURN_CONTROL", label="void call completes before next statement", guard="old words != 0", locators="F11"];
+  "swab16_array.buf" -> "swab16_array.words" [id="swab16_array.advance", kind="POINTER_ADVANCE", label="move local index by one, then recheck count", guard="old words != 0", locators="F11"];
+  "swab16_array.test_old_value" -> "swab16_array.exit" [id="swab16_array.exit_path", kind="LOCAL_CONTROL", label="exit after unsigned decrement of zero", guard="old words == 0", locators="F11"];
+  "swab32_array" -> "swab32_array.words" [id="swab32_array.counter", kind="EXPRESSION_DATA", label="form old and decremented unsigned values", guard="", locators="F12"];
+  "swab32_array.words" -> "swab32_array.test_old_value" [id="swab32_array.check_old", kind="CONDITION", label="while uses the previous unsigned value for its test", guard="", locators="F12"];
+  "swab32_array.test_old_value" -> "swab32_array.body" [id="swab32_array.enter", kind="LOCAL_CONTROL", label="enter only when old words is nonzero", guard="old words != 0", locators="F12"];
+  "swab32_array.body" -> "swab32s" [id="swab32_array.alias_use", kind="MACRO_EXPANSION", label="source spelling for calling s", guard="old words != 0", locators="F12 O01"];
+  "swab32_array.body" -> "__swab32s" [id="swab32_array.s_call", kind="DIRECT_CALL", label="resolved s function for the current buf", guard="old words != 0", locators="F12 O01"];
+  "__swab32s" -> "swab32_array.buf" [id="swab32_array.s_done", kind="RETURN_CONTROL", label="void call completes before next statement", guard="old words != 0", locators="F12"];
+  "swab32_array.buf" -> "swab32_array.words" [id="swab32_array.advance", kind="POINTER_ADVANCE", label="move local index by one, then recheck count", guard="old words != 0", locators="F12"];
+  "swab32_array.test_old_value" -> "swab32_array.exit" [id="swab32_array.exit_path", kind="LOCAL_CONTROL", label="exit after unsigned decrement of zero", guard="old words == 0", locators="F12"];
+  "swab64_array" -> "swab64_array.words" [id="swab64_array.counter", kind="EXPRESSION_DATA", label="form old and decremented unsigned values", guard="", locators="F13"];
+  "swab64_array.words" -> "swab64_array.test_old_value" [id="swab64_array.check_old", kind="CONDITION", label="while uses the previous unsigned value for its test", guard="", locators="F13"];
+  "swab64_array.test_old_value" -> "swab64_array.body" [id="swab64_array.enter", kind="LOCAL_CONTROL", label="enter only when old words is nonzero", guard="old words != 0", locators="F13"];
+  "swab64_array.body" -> "swab64s" [id="swab64_array.alias_use", kind="MACRO_EXPANSION", label="source spelling for calling s", guard="old words != 0", locators="F13 O01"];
+  "swab64_array.body" -> "__swab64s" [id="swab64_array.s_call", kind="DIRECT_CALL", label="resolved s function for the current buf", guard="old words != 0", locators="F13 O01"];
+  "__swab64s" -> "swab64_array.buf" [id="swab64_array.s_done", kind="RETURN_CONTROL", label="void call completes before next statement", guard="old words != 0", locators="F13"];
+  "swab64_array.buf" -> "swab64_array.words" [id="swab64_array.advance", kind="POINTER_ADVANCE", label="move local index by one, then recheck count", guard="old words != 0", locators="F13"];
+  "swab64_array.test_old_value" -> "swab64_array.exit" [id="swab64_array.exit_path", kind="LOCAL_CONTROL", label="exit after unsigned decrement of zero", guard="old words == 0", locators="F13"];
+}

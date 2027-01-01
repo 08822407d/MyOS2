@@ -1,0 +1,262 @@
+/*
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+record_type: typed_scalar_relationship_graph_171
+evidence_class: CONDITIONAL_MACRO_CALL_AND_VALUE_GRAPH
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-01'
+base_snapshot: time（分支名）
+inputs_read:
+- mykernel/include/uapi/linux/swab.h
+- mykernel/include/linux/kernel/swab.h
+- agent-workspace/lead/MYOS2-LEAD-002/241-kernel-swab-scalar-permutations-contract.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-BYTEORDER-24-48-170-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/00-work-order.md
+- agent-workspace/conventions.md
+status: final
+open_questions: []
+followup_id: CORE-KERNEL-SWAB-SCALAR-PERMUTATIONS-171
+source_pin_short12: a039d9803ade
+model_client_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-33
+author_display_name: MYOS2-A-X14a 代码分析执行
+published_by: MYOS2-A-X14
+date_timezone: Asia/Shanghai
+phase: 2
+corrections_170:
+  qualified_id: CORE-KERNEL-BYTEORDER-24-48-170::R170-01
+  old_commit_short12: 2779a273de6a
+  mainline_close: PENDING
+  primary_appendix: facts-and-boundaries.yaml#/corrections_170
+  author_status: APPENDIX_READY_FOR_INDEPENDENT_REVIEW
+---
+*/
+digraph kernel_swab_scalar_permutations {
+  rankdir=LR;
+  "___constant_swab16" [kind="MASK_SHIFT_MACRO", label="___constant_swab16", locators="F01"];
+  "REV16.value" [kind="OR_AND_CAST_VALUE", label="OR of disjoint terms, then cast to __u16", locators="F01"];
+  "REV16.T1" [kind="MASK_SHIFT_TERM", label="00ff <<8", locators="F01"];
+  "REV16.T2" [kind="MASK_SHIFT_TERM", label="ff00 >>8", locators="F01"];
+  "___constant_swab32" [kind="MASK_SHIFT_MACRO", label="___constant_swab32", locators="F02"];
+  "REV32.value" [kind="OR_AND_CAST_VALUE", label="OR of disjoint terms, then cast to __u32", locators="F02"];
+  "REV32.T1" [kind="MASK_SHIFT_TERM", label="000000ff <<24", locators="F02"];
+  "REV32.T2" [kind="MASK_SHIFT_TERM", label="0000ff00 <<8", locators="F02"];
+  "REV32.T3" [kind="MASK_SHIFT_TERM", label="00ff0000 >>8", locators="F02"];
+  "REV32.T4" [kind="MASK_SHIFT_TERM", label="ff000000 >>24", locators="F02"];
+  "___constant_swab64" [kind="MASK_SHIFT_MACRO", label="___constant_swab64", locators="F03 F04"];
+  "REV64.value" [kind="OR_AND_CAST_VALUE", label="OR of disjoint terms, then cast to __u64", locators="F03 F04"];
+  "REV64.T1" [kind="MASK_SHIFT_TERM", label="00000000000000ff <<56", locators="F03 F04"];
+  "REV64.T2" [kind="MASK_SHIFT_TERM", label="000000000000ff00 <<40", locators="F03 F04"];
+  "REV64.T3" [kind="MASK_SHIFT_TERM", label="0000000000ff0000 <<24", locators="F03 F04"];
+  "REV64.T4" [kind="MASK_SHIFT_TERM", label="00000000ff000000 <<8", locators="F03 F04"];
+  "REV64.T5" [kind="MASK_SHIFT_TERM", label="000000ff00000000 >>8", locators="F03 F04"];
+  "REV64.T6" [kind="MASK_SHIFT_TERM", label="0000ff0000000000 >>24", locators="F03 F04"];
+  "REV64.T7" [kind="MASK_SHIFT_TERM", label="00ff000000000000 >>40", locators="F03 F04"];
+  "REV64.T8" [kind="MASK_SHIFT_TERM", label="ff00000000000000 >>56", locators="F03 F04"];
+  "___constant_swahw32" [kind="MASK_SHIFT_MACRO", label="___constant_swahw32", locators="F05"];
+  "HW32.value" [kind="OR_AND_CAST_VALUE", label="OR of disjoint terms, then cast to __u32", locators="F05"];
+  "HW32.T1" [kind="MASK_SHIFT_TERM", label="0000ffff <<16", locators="F05"];
+  "HW32.T2" [kind="MASK_SHIFT_TERM", label="ffff0000 >>16", locators="F05"];
+  "___constant_swahb32" [kind="MASK_SHIFT_MACRO", label="___constant_swahb32", locators="F06"];
+  "HB32.value" [kind="OR_AND_CAST_VALUE", label="OR of disjoint terms, then cast to __u32", locators="F06"];
+  "HB32.T1" [kind="MASK_SHIFT_TERM", label="00ff00ff <<8", locators="F06"];
+  "HB32.T2" [kind="MASK_SHIFT_TERM", label="ff00ff00 >>8", locators="F06"];
+  "swab16" [kind="PUBLIC_ALIAS", label="swab16", locators="O01"];
+  "__swab16" [kind="OUTER_VALUE_MACRO", label="__swab16", locators="O03"];
+  "__fswab16" [kind="INLINE_FUNCTION", label="__fswab16", locators="O09 F07"];
+  "__arch_swab16" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swab16", locators="O09"];
+  "__swab16.constant_test" [kind="CONSTANT_TEST", label="__builtin_constant_p(x)", locators="O03"];
+  "__fswab16.dispatch" [kind="PREPROCESSOR_CONDITION", label="defined(__arch_swab16)", locators="O09 F07"];
+  "__swab16.builtin_flag" [kind="PREPROCESSOR_CONDITION", label="defined(__HAVE_BUILTIN_BSWAP16__)", locators="O03"];
+  "__builtin_bswap16" [kind="COMPILER_BUILTIN_SYMBOL", label="__builtin_bswap16", locators="O03"];
+  "swab32" [kind="PUBLIC_ALIAS", label="swab32", locators="O01"];
+  "__swab32" [kind="OUTER_VALUE_MACRO", label="__swab32", locators="O04"];
+  "__fswab32" [kind="INLINE_FUNCTION", label="__fswab32", locators="O10 F08"];
+  "__arch_swab32" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swab32", locators="O10"];
+  "__swab32.constant_test" [kind="CONSTANT_TEST", label="__builtin_constant_p(x)", locators="O04"];
+  "__fswab32.dispatch" [kind="PREPROCESSOR_CONDITION", label="defined(__arch_swab32)", locators="O10 F08"];
+  "__swab32.builtin_flag" [kind="PREPROCESSOR_CONDITION", label="defined(__HAVE_BUILTIN_BSWAP32__)", locators="O04"];
+  "__builtin_bswap32" [kind="COMPILER_BUILTIN_SYMBOL", label="__builtin_bswap32", locators="O04"];
+  "swab64" [kind="PUBLIC_ALIAS", label="swab64", locators="O01"];
+  "__swab64" [kind="OUTER_VALUE_MACRO", label="__swab64", locators="O05"];
+  "__fswab64" [kind="INLINE_FUNCTION", label="__fswab64", locators="O11 F11"];
+  "__arch_swab64" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swab64", locators="O11"];
+  "__swab64.constant_test" [kind="CONSTANT_TEST", label="__builtin_constant_p(x)", locators="O05"];
+  "__fswab64.dispatch" [kind="PREPROCESSOR_CONDITION", label="defined(__arch_swab64)", locators="O11 F11"];
+  "__swab64.builtin_flag" [kind="PREPROCESSOR_CONDITION", label="defined(__HAVE_BUILTIN_BSWAP64__)", locators="O05"];
+  "__builtin_bswap64" [kind="COMPILER_BUILTIN_SYMBOL", label="__builtin_bswap64", locators="O05"];
+  "swahw32" [kind="PUBLIC_ALIAS", label="swahw32", locators="O01"];
+  "__swahw32" [kind="OUTER_VALUE_MACRO", label="__swahw32", locators="O07"];
+  "__fswahw32" [kind="INLINE_FUNCTION", label="__fswahw32", locators="O12 F12"];
+  "__arch_swahw32" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swahw32", locators="O12"];
+  "__swahw32.constant_test" [kind="CONSTANT_TEST", label="__builtin_constant_p((__u32)(x))", locators="O07"];
+  "__fswahw32.dispatch" [kind="PREPROCESSOR_CONDITION", label="defined(__arch_swahw32)", locators="O12 F12"];
+  "swahb32" [kind="PUBLIC_ALIAS", label="swahb32", locators="O01"];
+  "__swahb32" [kind="OUTER_VALUE_MACRO", label="__swahb32", locators="O08"];
+  "__fswahb32" [kind="INLINE_FUNCTION", label="__fswahb32", locators="O13 F13"];
+  "__arch_swahb32" [kind="CONDITIONAL_ARCH_SYMBOL", label="__arch_swahb32", locators="O13"];
+  "__swahb32.constant_test" [kind="CONSTANT_TEST", label="__builtin_constant_p((__u32)(x))", locators="O08"];
+  "__fswahb32.dispatch" [kind="PREPROCESSOR_CONDITION", label="defined(__arch_swahb32)", locators="O13 F13"];
+  "split64" [kind="CONDITIONAL_VALUE_PATH", label="64-bit split path", locators="F09 F10"];
+  "split64.h" [kind="TYPED_HALF_VALUE", label="__u32 h = val >> 32", locators="F09 F10"];
+  "split64.l" [kind="TYPED_HALF_VALUE", label="__u32 l = val & mask32", locators="F09 F10"];
+  "split64.call_l" [kind="CALL_SITE", label="left operand __fswab32(l)", locators="F09 F10"];
+  "split64.call_h" [kind="CALL_SITE", label="right operand __fswab32(h)", locators="F09 F10"];
+  "split64.l_u64" [kind="EXPLICIT_CAST", label="widen the reversed l to __u64", locators="F09 F10"];
+  "split64.h_u64" [kind="EXPLICIT_CAST", label="widen the reversed h to __u64", locators="F09 F10"];
+  "split64.high_term" [kind="SHIFT_TERM", label="widened l value << 32", locators="F09 F10"];
+  "split64.or" [kind="OR_VALUE", label="high term | u64 h result", locators="F09 F10"];
+  "swab" [kind="PUBLIC_ALIAS", label="swab", locators="O01"];
+  "__swab" [kind="WIDTH_SELECTOR_CONTEXT", label="unsigned long interface", locators="O06"];
+
+  "___constant_swab16" -> "REV16.T1" [id="REV16.T1.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F01"];
+  "REV16.T1" -> "REV16.value" [id="REV16.T1.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F01"];
+  "___constant_swab16" -> "REV16.T2" [id="REV16.T2.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F01"];
+  "REV16.T2" -> "REV16.value" [id="REV16.T2.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F01"];
+  "REV16.value" -> "___constant_swab16" [id="REV16.macro_result", kind="MACRO_RESULT", label="return of value from expansion", guard="", locators="F01"];
+  "___constant_swab32" -> "REV32.T1" [id="REV32.T1.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F02"];
+  "REV32.T1" -> "REV32.value" [id="REV32.T1.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F02"];
+  "___constant_swab32" -> "REV32.T2" [id="REV32.T2.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F02"];
+  "REV32.T2" -> "REV32.value" [id="REV32.T2.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F02"];
+  "___constant_swab32" -> "REV32.T3" [id="REV32.T3.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F02"];
+  "REV32.T3" -> "REV32.value" [id="REV32.T3.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F02"];
+  "___constant_swab32" -> "REV32.T4" [id="REV32.T4.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F02"];
+  "REV32.T4" -> "REV32.value" [id="REV32.T4.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F02"];
+  "REV32.value" -> "___constant_swab32" [id="REV32.macro_result", kind="MACRO_RESULT", label="return of value from expansion", guard="", locators="F02"];
+  "___constant_swab64" -> "REV64.T1" [id="REV64.T1.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F03 F04"];
+  "REV64.T1" -> "REV64.value" [id="REV64.T1.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F03 F04"];
+  "___constant_swab64" -> "REV64.T2" [id="REV64.T2.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F03 F04"];
+  "REV64.T2" -> "REV64.value" [id="REV64.T2.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F03 F04"];
+  "___constant_swab64" -> "REV64.T3" [id="REV64.T3.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F03 F04"];
+  "REV64.T3" -> "REV64.value" [id="REV64.T3.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F03 F04"];
+  "___constant_swab64" -> "REV64.T4" [id="REV64.T4.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F03 F04"];
+  "REV64.T4" -> "REV64.value" [id="REV64.T4.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F03 F04"];
+  "___constant_swab64" -> "REV64.T5" [id="REV64.T5.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F03 F04"];
+  "REV64.T5" -> "REV64.value" [id="REV64.T5.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F03 F04"];
+  "___constant_swab64" -> "REV64.T6" [id="REV64.T6.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F03 F04"];
+  "REV64.T6" -> "REV64.value" [id="REV64.T6.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F03 F04"];
+  "___constant_swab64" -> "REV64.T7" [id="REV64.T7.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F03 F04"];
+  "REV64.T7" -> "REV64.value" [id="REV64.T7.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F03 F04"];
+  "___constant_swab64" -> "REV64.T8" [id="REV64.T8.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F03 F04"];
+  "REV64.T8" -> "REV64.value" [id="REV64.T8.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F03 F04"];
+  "REV64.value" -> "___constant_swab64" [id="REV64.macro_result", kind="MACRO_RESULT", label="return of value from expansion", guard="", locators="F03 F04"];
+  "___constant_swahw32" -> "HW32.T1" [id="HW32.T1.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F05"];
+  "HW32.T1" -> "HW32.value" [id="HW32.T1.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F05"];
+  "___constant_swahw32" -> "HW32.T2" [id="HW32.T2.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F05"];
+  "HW32.T2" -> "HW32.value" [id="HW32.T2.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F05"];
+  "HW32.value" -> "___constant_swahw32" [id="HW32.macro_result", kind="MACRO_RESULT", label="return of value from expansion", guard="", locators="F05"];
+  "___constant_swahb32" -> "HB32.T1" [id="HB32.T1.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F06"];
+  "HB32.T1" -> "HB32.value" [id="HB32.T1.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F06"];
+  "___constant_swahb32" -> "HB32.T2" [id="HB32.T2.eval", kind="MACRO_TERM", label="mask and shift the typed argument", guard="", locators="F06"];
+  "HB32.T2" -> "HB32.value" [id="HB32.T2.or", kind="MACRO_VALUE_CONTRIBUTION", label="contributes to the destination mask", guard="", locators="F06"];
+  "HB32.value" -> "___constant_swahb32" [id="HB32.macro_result", kind="MACRO_RESULT", label="return of value from expansion", guard="", locators="F06"];
+  "swab16" -> "__swab16" [id="SWAB16.alias", kind="MACRO_ALIAS", label="public alias", guard="", locators="O01"];
+  "__swab16" -> "__swab16.builtin_flag" [id="SWAB16.builtin_test", kind="CONDITION", label="preprocessor selector", guard="", locators="O03"];
+  "__swab16.builtin_flag" -> "__builtin_bswap16" [id="SWAB16.builtin_branch", kind="CONDITIONAL_BINDING", label="builtin lexical branch", guard="defined(__HAVE_BUILTIN_BSWAP16__)", locators="O03"];
+  "__swab16" -> "__builtin_bswap16" [id="SWAB16.builtin_use", kind="BUILTIN_REFERENCE", label="declared builtin expression", guard="defined(__HAVE_BUILTIN_BSWAP16__)", locators="O03"];
+  "__builtin_bswap16" -> "__swab16" [id="SWAB16.builtin_value", kind="BUILTIN_RESULT", label="typed builtin result", guard="defined(__HAVE_BUILTIN_BSWAP16__)", locators="O03"];
+  "__swab16.builtin_flag" -> "__swab16.constant_test" [id="SWAB16.fallback_test", kind="CONDITIONAL_BINDING", label="fallback constant test", guard="!defined(__HAVE_BUILTIN_BSWAP16__)", locators="O03"];
+  "__swab16.constant_test" -> "___constant_swab16" [id="SWAB16.constant_select", kind="CONDITIONAL_BINDING", label="constant expression branch", guard="!defined(__HAVE_BUILTIN_BSWAP16__) && __builtin_constant_p(x)", locators="O03"];
+  "__swab16.constant_test" -> "__fswab16" [id="SWAB16.ordinary_select", kind="CONDITIONAL_BINDING", label="ordinary function branch", guard="!defined(__HAVE_BUILTIN_BSWAP16__) && !__builtin_constant_p(x)", locators="O03"];
+  "__swab16" -> "___constant_swab16" [id="SWAB16.constant_expand", kind="MACRO_EXPANSION", label="selected value macro", guard="!defined(__HAVE_BUILTIN_BSWAP16__) && __builtin_constant_p(x)", locators="O03"];
+  "___constant_swab16" -> "__swab16" [id="SWAB16.constant_value", kind="MACRO_RESULT", label="value of constant branch", guard="!defined(__HAVE_BUILTIN_BSWAP16__) && __builtin_constant_p(x)", locators="O03"];
+  "__swab16" -> "__fswab16" [id="SWAB16.ordinary_call", kind="DIRECT_CALL", label="call of selected inline function", guard="!defined(__HAVE_BUILTIN_BSWAP16__) && !__builtin_constant_p(x)", locators="O03"];
+  "__fswab16" -> "__swab16" [id="SWAB16.ordinary_value", kind="RETURN_DATA", label="ordinary function result", guard="!defined(__HAVE_BUILTIN_BSWAP16__) && !__builtin_constant_p(x)", locators="O03"];
+  "__fswab16" -> "__fswab16.dispatch" [id="SWAB16.arch_test", kind="CONDITION", label="select architecture or generic code", guard="", locators="O09 F07"];
+  "__fswab16.dispatch" -> "__arch_swab16" [id="SWAB16.arch_select", kind="CONDITIONAL_BINDING", label="architecture branch takes precedence", guard="defined(__arch_swab16)", locators="O09 F07"];
+  "__fswab16" -> "__arch_swab16" [id="SWAB16.arch_call", kind="CONDITIONAL_DELEGATION", label="architecture delegation", guard="defined(__arch_swab16)", locators="O09"];
+  "__arch_swab16" -> "__fswab16" [id="SWAB16.arch_value", kind="RETURN_DATA", label="return delegated value with implementation unexamined", guard="defined(__arch_swab16)", locators="O09"];
+  "__fswab16.dispatch" -> "___constant_swab16" [id="SWAB16.generic_select", kind="CONDITIONAL_BINDING", label="generic whole-value branch", guard="!defined(__arch_swab16)", locators="O09 F07"];
+  "__fswab16" -> "___constant_swab16" [id="SWAB16.generic_eval", kind="MACRO_EXPANSION", label="evaluate generic value macro", guard="!defined(__arch_swab16)", locators="F07"];
+  "___constant_swab16" -> "__fswab16" [id="SWAB16.generic_value", kind="MACRO_RESULT", label="give back generic value", guard="!defined(__arch_swab16)", locators="F07"];
+  "swab32" -> "__swab32" [id="SWAB32.alias", kind="MACRO_ALIAS", label="public alias", guard="", locators="O01"];
+  "__swab32" -> "__swab32.builtin_flag" [id="SWAB32.builtin_test", kind="CONDITION", label="preprocessor selector", guard="", locators="O04"];
+  "__swab32.builtin_flag" -> "__builtin_bswap32" [id="SWAB32.builtin_branch", kind="CONDITIONAL_BINDING", label="builtin lexical branch", guard="defined(__HAVE_BUILTIN_BSWAP32__)", locators="O04"];
+  "__swab32" -> "__builtin_bswap32" [id="SWAB32.builtin_use", kind="BUILTIN_REFERENCE", label="declared builtin expression", guard="defined(__HAVE_BUILTIN_BSWAP32__)", locators="O04"];
+  "__builtin_bswap32" -> "__swab32" [id="SWAB32.builtin_value", kind="BUILTIN_RESULT", label="typed builtin result", guard="defined(__HAVE_BUILTIN_BSWAP32__)", locators="O04"];
+  "__swab32.builtin_flag" -> "__swab32.constant_test" [id="SWAB32.fallback_test", kind="CONDITIONAL_BINDING", label="fallback constant test", guard="!defined(__HAVE_BUILTIN_BSWAP32__)", locators="O04"];
+  "__swab32.constant_test" -> "___constant_swab32" [id="SWAB32.constant_select", kind="CONDITIONAL_BINDING", label="constant expression branch", guard="!defined(__HAVE_BUILTIN_BSWAP32__) && __builtin_constant_p(x)", locators="O04"];
+  "__swab32.constant_test" -> "__fswab32" [id="SWAB32.ordinary_select", kind="CONDITIONAL_BINDING", label="ordinary function branch", guard="!defined(__HAVE_BUILTIN_BSWAP32__) && !__builtin_constant_p(x)", locators="O04"];
+  "__swab32" -> "___constant_swab32" [id="SWAB32.constant_expand", kind="MACRO_EXPANSION", label="selected value macro", guard="!defined(__HAVE_BUILTIN_BSWAP32__) && __builtin_constant_p(x)", locators="O04"];
+  "___constant_swab32" -> "__swab32" [id="SWAB32.constant_value", kind="MACRO_RESULT", label="value of constant branch", guard="!defined(__HAVE_BUILTIN_BSWAP32__) && __builtin_constant_p(x)", locators="O04"];
+  "__swab32" -> "__fswab32" [id="SWAB32.ordinary_call", kind="DIRECT_CALL", label="call of selected inline function", guard="!defined(__HAVE_BUILTIN_BSWAP32__) && !__builtin_constant_p(x)", locators="O04"];
+  "__fswab32" -> "__swab32" [id="SWAB32.ordinary_value", kind="RETURN_DATA", label="ordinary function result", guard="!defined(__HAVE_BUILTIN_BSWAP32__) && !__builtin_constant_p(x)", locators="O04"];
+  "__fswab32" -> "__fswab32.dispatch" [id="SWAB32.arch_test", kind="CONDITION", label="select architecture or generic code", guard="", locators="O10 F08"];
+  "__fswab32.dispatch" -> "__arch_swab32" [id="SWAB32.arch_select", kind="CONDITIONAL_BINDING", label="architecture branch takes precedence", guard="defined(__arch_swab32)", locators="O10 F08"];
+  "__fswab32" -> "__arch_swab32" [id="SWAB32.arch_call", kind="CONDITIONAL_DELEGATION", label="architecture delegation", guard="defined(__arch_swab32)", locators="O10"];
+  "__arch_swab32" -> "__fswab32" [id="SWAB32.arch_value", kind="RETURN_DATA", label="return delegated value with implementation unexamined", guard="defined(__arch_swab32)", locators="O10"];
+  "__fswab32.dispatch" -> "___constant_swab32" [id="SWAB32.generic_select", kind="CONDITIONAL_BINDING", label="generic whole-value branch", guard="!defined(__arch_swab32)", locators="O10 F08"];
+  "__fswab32" -> "___constant_swab32" [id="SWAB32.generic_eval", kind="MACRO_EXPANSION", label="evaluate generic value macro", guard="!defined(__arch_swab32)", locators="F08"];
+  "___constant_swab32" -> "__fswab32" [id="SWAB32.generic_value", kind="MACRO_RESULT", label="give back generic value", guard="!defined(__arch_swab32)", locators="F08"];
+  "swab64" -> "__swab64" [id="SWAB64.alias", kind="MACRO_ALIAS", label="public alias", guard="", locators="O01"];
+  "__swab64" -> "__swab64.builtin_flag" [id="SWAB64.builtin_test", kind="CONDITION", label="preprocessor selector", guard="", locators="O05"];
+  "__swab64.builtin_flag" -> "__builtin_bswap64" [id="SWAB64.builtin_branch", kind="CONDITIONAL_BINDING", label="builtin lexical branch", guard="defined(__HAVE_BUILTIN_BSWAP64__)", locators="O05"];
+  "__swab64" -> "__builtin_bswap64" [id="SWAB64.builtin_use", kind="BUILTIN_REFERENCE", label="declared builtin expression", guard="defined(__HAVE_BUILTIN_BSWAP64__)", locators="O05"];
+  "__builtin_bswap64" -> "__swab64" [id="SWAB64.builtin_value", kind="BUILTIN_RESULT", label="typed builtin result", guard="defined(__HAVE_BUILTIN_BSWAP64__)", locators="O05"];
+  "__swab64.builtin_flag" -> "__swab64.constant_test" [id="SWAB64.fallback_test", kind="CONDITIONAL_BINDING", label="fallback constant test", guard="!defined(__HAVE_BUILTIN_BSWAP64__)", locators="O05"];
+  "__swab64.constant_test" -> "___constant_swab64" [id="SWAB64.constant_select", kind="CONDITIONAL_BINDING", label="constant expression branch", guard="!defined(__HAVE_BUILTIN_BSWAP64__) && __builtin_constant_p(x)", locators="O05"];
+  "__swab64.constant_test" -> "__fswab64" [id="SWAB64.ordinary_select", kind="CONDITIONAL_BINDING", label="ordinary function branch", guard="!defined(__HAVE_BUILTIN_BSWAP64__) && !__builtin_constant_p(x)", locators="O05"];
+  "__swab64" -> "___constant_swab64" [id="SWAB64.constant_expand", kind="MACRO_EXPANSION", label="selected value macro", guard="!defined(__HAVE_BUILTIN_BSWAP64__) && __builtin_constant_p(x)", locators="O05"];
+  "___constant_swab64" -> "__swab64" [id="SWAB64.constant_value", kind="MACRO_RESULT", label="value of constant branch", guard="!defined(__HAVE_BUILTIN_BSWAP64__) && __builtin_constant_p(x)", locators="O05"];
+  "__swab64" -> "__fswab64" [id="SWAB64.ordinary_call", kind="DIRECT_CALL", label="call of selected inline function", guard="!defined(__HAVE_BUILTIN_BSWAP64__) && !__builtin_constant_p(x)", locators="O05"];
+  "__fswab64" -> "__swab64" [id="SWAB64.ordinary_value", kind="RETURN_DATA", label="ordinary function result", guard="!defined(__HAVE_BUILTIN_BSWAP64__) && !__builtin_constant_p(x)", locators="O05"];
+  "__fswab64" -> "__fswab64.dispatch" [id="SWAB64.arch_test", kind="CONDITION", label="select architecture or generic code", guard="", locators="O11 F11"];
+  "__fswab64.dispatch" -> "__arch_swab64" [id="SWAB64.arch_select", kind="CONDITIONAL_BINDING", label="architecture branch takes precedence", guard="defined(__arch_swab64)", locators="O11 F11"];
+  "__fswab64" -> "__arch_swab64" [id="SWAB64.arch_call", kind="CONDITIONAL_DELEGATION", label="architecture delegation", guard="defined(__arch_swab64)", locators="O11"];
+  "__arch_swab64" -> "__fswab64" [id="SWAB64.arch_value", kind="RETURN_DATA", label="return delegated value with implementation unexamined", guard="defined(__arch_swab64)", locators="O11"];
+  "__fswab64.dispatch" -> "___constant_swab64" [id="SWAB64.generic_select", kind="CONDITIONAL_BINDING", label="generic whole-value branch", guard="!defined(__arch_swab64) && !defined(__SWAB_64_THRU_32__)", locators="O11 F11"];
+  "__fswab64" -> "___constant_swab64" [id="SWAB64.generic_eval", kind="MACRO_EXPANSION", label="evaluate generic value macro", guard="!defined(__arch_swab64) && !defined(__SWAB_64_THRU_32__)", locators="F11"];
+  "___constant_swab64" -> "__fswab64" [id="SWAB64.generic_value", kind="MACRO_RESULT", label="give back generic value", guard="!defined(__arch_swab64) && !defined(__SWAB_64_THRU_32__)", locators="F11"];
+  "swahw32" -> "__swahw32" [id="SWAHW32.alias", kind="MACRO_ALIAS", label="public alias", guard="", locators="O01"];
+  "__swahw32" -> "__swahw32.constant_test" [id="SWAHW32.fallback_test", kind="CONDITION", label="constant selector", guard="", locators="O07"];
+  "__swahw32.constant_test" -> "___constant_swahw32" [id="SWAHW32.constant_select", kind="CONDITIONAL_BINDING", label="constant expression branch", guard="__builtin_constant_p((__u32)(x))", locators="O07"];
+  "__swahw32.constant_test" -> "__fswahw32" [id="SWAHW32.ordinary_select", kind="CONDITIONAL_BINDING", label="ordinary function branch", guard="!__builtin_constant_p((__u32)(x))", locators="O07"];
+  "__swahw32" -> "___constant_swahw32" [id="SWAHW32.constant_expand", kind="MACRO_EXPANSION", label="selected value macro", guard="__builtin_constant_p((__u32)(x))", locators="O07"];
+  "___constant_swahw32" -> "__swahw32" [id="SWAHW32.constant_value", kind="MACRO_RESULT", label="value of constant branch", guard="__builtin_constant_p((__u32)(x))", locators="O07"];
+  "__swahw32" -> "__fswahw32" [id="SWAHW32.ordinary_call", kind="DIRECT_CALL", label="call of selected inline function", guard="!__builtin_constant_p((__u32)(x))", locators="O07"];
+  "__fswahw32" -> "__swahw32" [id="SWAHW32.ordinary_value", kind="RETURN_DATA", label="ordinary function result", guard="!__builtin_constant_p((__u32)(x))", locators="O07"];
+  "__fswahw32" -> "__fswahw32.dispatch" [id="SWAHW32.arch_test", kind="CONDITION", label="select architecture or generic code", guard="", locators="O12 F12"];
+  "__fswahw32.dispatch" -> "__arch_swahw32" [id="SWAHW32.arch_select", kind="CONDITIONAL_BINDING", label="architecture branch takes precedence", guard="defined(__arch_swahw32)", locators="O12 F12"];
+  "__fswahw32" -> "__arch_swahw32" [id="SWAHW32.arch_call", kind="CONDITIONAL_DELEGATION", label="architecture delegation", guard="defined(__arch_swahw32)", locators="O12"];
+  "__arch_swahw32" -> "__fswahw32" [id="SWAHW32.arch_value", kind="RETURN_DATA", label="return delegated value with implementation unexamined", guard="defined(__arch_swahw32)", locators="O12"];
+  "__fswahw32.dispatch" -> "___constant_swahw32" [id="SWAHW32.generic_select", kind="CONDITIONAL_BINDING", label="generic whole-value branch", guard="!defined(__arch_swahw32)", locators="O12 F12"];
+  "__fswahw32" -> "___constant_swahw32" [id="SWAHW32.generic_eval", kind="MACRO_EXPANSION", label="evaluate generic value macro", guard="!defined(__arch_swahw32)", locators="F12"];
+  "___constant_swahw32" -> "__fswahw32" [id="SWAHW32.generic_value", kind="MACRO_RESULT", label="give back generic value", guard="!defined(__arch_swahw32)", locators="F12"];
+  "swahb32" -> "__swahb32" [id="SWAHB32.alias", kind="MACRO_ALIAS", label="public alias", guard="", locators="O01"];
+  "__swahb32" -> "__swahb32.constant_test" [id="SWAHB32.fallback_test", kind="CONDITION", label="constant selector", guard="", locators="O08"];
+  "__swahb32.constant_test" -> "___constant_swahb32" [id="SWAHB32.constant_select", kind="CONDITIONAL_BINDING", label="constant expression branch", guard="__builtin_constant_p((__u32)(x))", locators="O08"];
+  "__swahb32.constant_test" -> "__fswahb32" [id="SWAHB32.ordinary_select", kind="CONDITIONAL_BINDING", label="ordinary function branch", guard="!__builtin_constant_p((__u32)(x))", locators="O08"];
+  "__swahb32" -> "___constant_swahb32" [id="SWAHB32.constant_expand", kind="MACRO_EXPANSION", label="selected value macro", guard="__builtin_constant_p((__u32)(x))", locators="O08"];
+  "___constant_swahb32" -> "__swahb32" [id="SWAHB32.constant_value", kind="MACRO_RESULT", label="value of constant branch", guard="__builtin_constant_p((__u32)(x))", locators="O08"];
+  "__swahb32" -> "__fswahb32" [id="SWAHB32.ordinary_call", kind="DIRECT_CALL", label="call of selected inline function", guard="!__builtin_constant_p((__u32)(x))", locators="O08"];
+  "__fswahb32" -> "__swahb32" [id="SWAHB32.ordinary_value", kind="RETURN_DATA", label="ordinary function result", guard="!__builtin_constant_p((__u32)(x))", locators="O08"];
+  "__fswahb32" -> "__fswahb32.dispatch" [id="SWAHB32.arch_test", kind="CONDITION", label="select architecture or generic code", guard="", locators="O13 F13"];
+  "__fswahb32.dispatch" -> "__arch_swahb32" [id="SWAHB32.arch_select", kind="CONDITIONAL_BINDING", label="architecture branch takes precedence", guard="defined(__arch_swahb32)", locators="O13 F13"];
+  "__fswahb32" -> "__arch_swahb32" [id="SWAHB32.arch_call", kind="CONDITIONAL_DELEGATION", label="architecture delegation", guard="defined(__arch_swahb32)", locators="O13"];
+  "__arch_swahb32" -> "__fswahb32" [id="SWAHB32.arch_value", kind="RETURN_DATA", label="return delegated value with implementation unexamined", guard="defined(__arch_swahb32)", locators="O13"];
+  "__fswahb32.dispatch" -> "___constant_swahb32" [id="SWAHB32.generic_select", kind="CONDITIONAL_BINDING", label="generic whole-value branch", guard="!defined(__arch_swahb32)", locators="O13 F13"];
+  "__fswahb32" -> "___constant_swahb32" [id="SWAHB32.generic_eval", kind="MACRO_EXPANSION", label="evaluate generic value macro", guard="!defined(__arch_swahb32)", locators="F13"];
+  "___constant_swahb32" -> "__fswahb32" [id="SWAHB32.generic_value", kind="MACRO_RESULT", label="give back generic value", guard="!defined(__arch_swahb32)", locators="F13"];
+  "__fswab64.dispatch" -> "split64" [id="split.select", kind="CONDITIONAL_BINDING", label="select split fallback", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__)", locators="F09 F10"];
+  "split64" -> "split64.h" [id="split.form_h", kind="EXPRESSION_DATA", label="form and assign unsigned half", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__)", locators="F09 F10"];
+  "split64.h" -> "split64.call_h" [id="split.arg_h", kind="EXPRESSION_DATA", label="pass __u32 value", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__)", locators="F10"];
+  "split64.call_h" -> "__fswab32" [id="split.invoke_h", kind="DIRECT_CALL", label="call the named inline helper", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__)", locators="F10"];
+  "__fswab32" -> "split64.call_h" [id="split.return_h", kind="RETURN_DATA", label="typed result for this call site", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__) && !defined(__arch_swab32)", locators="F10 F08"];
+  "split64.call_h" -> "split64.h_u64" [id="split.widen_h", kind="EXPLICIT_CONVERSION", label="convert its __u32 result into __u64", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__) && !defined(__arch_swab32)", locators="F10"];
+  "split64" -> "split64.l" [id="split.form_l", kind="EXPRESSION_DATA", label="form and assign unsigned half", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__)", locators="F09 F10"];
+  "split64.l" -> "split64.call_l" [id="split.arg_l", kind="EXPRESSION_DATA", label="pass __u32 value", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__)", locators="F10"];
+  "split64.call_l" -> "__fswab32" [id="split.invoke_l", kind="DIRECT_CALL", label="call the named inline helper", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__)", locators="F10"];
+  "__fswab32" -> "split64.call_l" [id="split.return_l", kind="RETURN_DATA", label="typed result for this call site", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__) && !defined(__arch_swab32)", locators="F10 F08"];
+  "split64.call_l" -> "split64.l_u64" [id="split.widen_l", kind="EXPLICIT_CONVERSION", label="convert its __u32 result into __u64", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__) && !defined(__arch_swab32)", locators="F10"];
+  "split64.l_u64" -> "split64.high_term" [id="split.shift_l", kind="EXPRESSION_DATA", label="shift 32 after widening", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__) && !defined(__arch_swab32)", locators="F10"];
+  "split64.high_term" -> "split64.or" [id="split.high", kind="EXPRESSION_DATA", label="high term from original l", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__) && !defined(__arch_swab32)", locators="F10"];
+  "split64.h_u64" -> "split64.or" [id="split.low", kind="EXPRESSION_DATA", label="low term from original h", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__) && !defined(__arch_swab32)", locators="F10"];
+  "split64.or" -> "__fswab64" [id="split.result", kind="RETURN_DATA", label="return combined __u64", guard="!defined(__arch_swab64) && defined(__SWAB_64_THRU_32__) && !defined(__arch_swab32)", locators="F10"];
+  "swab" -> "__swab" [id="SWAB.alias", kind="MACRO_ALIAS", label="public alias", guard="", locators="O01"];
+  "__swab" -> "__swab64" [id="SWAB.width64", kind="CONDITIONAL_BINDING", label="macro used in the 64-bit branch", guard="__BITS_PER_LONG == 64", locators="O06"];
+  "__swab" -> "__swab32" [id="SWAB.otherwidth", kind="CONDITIONAL_BINDING", label="macro used in the else branch", guard="__BITS_PER_LONG != 64", locators="O06"];
+}

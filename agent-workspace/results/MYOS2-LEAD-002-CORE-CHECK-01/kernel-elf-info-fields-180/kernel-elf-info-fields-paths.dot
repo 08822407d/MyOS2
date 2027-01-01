@@ -1,0 +1,234 @@
+/*
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ELF-INFO-FIELDS-180
+record_type: bounded_elf_field_dependency_dot
+evidence_class: 固定定义的转交、成员与提取方向，加题给数值关系
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-40
+author_task_id: 01a26888-461a-78c2-95af-461bf6baf941
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+published_by: MYOS2-A-X14
+publication_status: PENDING_PUBLICATION_AND_ACTUAL_G04
+mainline_acceptance: PENDING
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+inputs_read:
+- mykernel/include/uapi/linux/elf.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- agent-workspace/lead/MYOS2-LEAD-002/250-kernel-elf-info-fields-contract.md
+input_identities:
+  H:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/include/uapi/linux/elf.h
+    blob_short12: eff5e1ff56b8
+    physical_lines:
+    - - 1
+      - 6
+    - - 8
+      - 23
+    - - 119
+      - 137
+    - - 159
+      - 210
+  K:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/include/linux/kernel/types.h
+    blob_short12: ef531baa8317
+    physical_lines:
+    - - 5
+      - 8
+    - - 101
+      - 102
+  T:
+    branch: time
+    commit_short12: a039d9803ade
+    path: mykernel/include/uapi/asm-generic/int-ll64.h
+    blob_short12: 14802a5ae5f4
+    physical_lines:
+    - - 14
+      - 14
+    - - 26
+      - 35
+  contract:
+    branch: agent/MYOS2-LEAD-002
+    commit_short12: ee2b7f4f92fc
+    path: agent-workspace/lead/MYOS2-LEAD-002/250-kernel-elf-info-fields-contract.md
+    blob_short12: f1afed8f778e
+    physical_lines:
+    - - 1
+      - 307
+read_channel: 本人取固定 Git 提交与 Blob 原字节、只读 GitHub 首次 G00 原始回读及本机固定规范。
+status: final
+open_questions:
+- 活动头、语言模式、位宽、工具链、ABI 及实际对象布局待证。
+- 真实 ELF 对象、调用点、题外参数、文件读写及装载或重定位处理待证。
+full_local_P9: NOT_RUN
+project_runtime: NOT_RUN
+anchor_index:
+  E01:
+    object: H
+    symbol: ELF_ST_BIND
+    physical_lines:
+    - - 132
+      - 132
+  E02:
+    object: H
+    symbol: ELF_ST_TYPE
+    physical_lines:
+    - - 133
+      - 133
+  E03:
+    object: H
+    symbol: ELF32_ST_BIND
+    physical_lines:
+    - - 134
+      - 134
+  E04:
+    object: H
+    symbol: ELF32_ST_TYPE
+    physical_lines:
+    - - 135
+      - 135
+  E05:
+    object: H
+    symbol: ELF64_ST_BIND
+    physical_lines:
+    - - 136
+      - 136
+  E06:
+    object: H
+    symbol: ELF64_ST_TYPE
+    physical_lines:
+    - - 137
+      - 137
+  E07:
+    object: H
+    symbol: ELF64_R_SYM
+    physical_lines:
+    - - 163
+      - 163
+  E08:
+    object: H
+    symbol: ELF64_R_TYPE
+    physical_lines:
+    - - 164
+      - 164
+  O01:
+    object: H
+    physical_lines:
+    - - 1
+      - 6
+    - - 8
+      - 23
+    supports: 头守卫、包含拼写及 ELF64 基础别名
+  O02:
+    object: H
+    physical_lines:
+    - - 119
+      - 130
+    supports: 三个具名绑定号、七个具名符号类型号
+  O03:
+    object: H
+    physical_lines:
+    - - 192
+      - 210
+    supports: Elf32_Sym 注释块及 Elf64_Sym 声明，包括 unchar st_info
+  O04:
+    object: K
+    physical_lines:
+    - - 5
+      - 8
+    - - 101
+      - 102
+    supports: 非汇编守卫和 unchar 的 unsigned char 候选定义
+  O05:
+    object: T
+    physical_lines:
+    - - 14
+      - 14
+    - - 26
+      - 35
+    supports: 条件及候选 32 位 int、unsigned int 与 64 位 long long 拼写
+  O06:
+    object: H
+    physical_lines:
+    - - 159
+      - 176
+    supports: 注释的 ELF32 重定位宏及 Elf32_Rel，实际 Elf64_Rel 的 r_info 与 r_offset
+  O07:
+    object: H
+    physical_lines:
+    - - 178
+      - 190
+    supports: 注释的 Elf32_Rela，实际 Elf64_Rela 的 r_info、r_offset、r_addend
+  G01:
+    object: contract
+    physical_lines:
+    - - 208
+      - 222
+    supports: 题给稳定实参、整数模型、五个字节及数字键
+  G02:
+    object: contract
+    physical_lines:
+    - - 212
+      - 212
+    - - 224
+      - 232
+    supports: 题给五个 Rel/Rela 值、加数、定宽逆式和键比较范围
+---
+*/
+digraph kernel_elf_info_fields_180 {
+  graph [rankdir="LR", label="MyOS2 第 180 批 ELF 字段"];
+  node [shape="box"];
+  "AB.st_info" [label="Elf64_Sym.st_info 的题给字节", kind="given_symbol_byte"];
+  "H.ELF32_ST_BIND" [label="ELF32_ST_BIND", kind="source_macro"];
+  "H.ELF32_ST_TYPE" [label="ELF32_ST_TYPE", kind="source_macro"];
+  "H.ELF64_ST_BIND" [label="ELF64_ST_BIND", kind="source_macro"];
+  "H.ELF64_ST_TYPE" [label="ELF64_ST_TYPE", kind="source_macro"];
+  "H.ELF_ST_BIND" [label="ELF_ST_BIND", kind="source_macro"];
+  "H.ELF_ST_TYPE" [label="ELF_ST_TYPE", kind="source_macro"];
+  "AB.binding" [label="绑定号（int）", kind="derived_symbol_binding"];
+  "AB.symbol_type" [label="符号类型号（unsigned int）", kind="derived_symbol_type"];
+  "H.Elf64_Rel.r_info" [label="Elf64_Rel.r_info", kind="source_member"];
+  "H.Elf64_Rela.r_info" [label="Elf64_Rela.r_info", kind="source_member"];
+  "C.r_info" [label="题给 r_info 解码输入（Elf64_Xword）", kind="given_relocation_info"];
+  "C.symbol_index" [label="重定位记录里的符号索引", kind="derived_relocation_index"];
+  "C.relocation_type" [label="重定位类型号", kind="derived_relocation_type"];
+  "C.keys" [label="五个题给符号槽位键", kind="given_keys"];
+  "C.match" [label="五个题给键中有数值匹配", kind="math_comparison"];
+  "C.no_match" [label="五个题给键中没有数值匹配", kind="math_comparison"];
+  "AB.st_info" -> "H.ELF_ST_BIND" [id="AB.bind.generic_input", kind="given_argument", condition="A01、A02 或 B01–B03 的通用入口复算", value="传入同一个稳定无符号字节 x", evidence="O03|O04|G01"];
+  "AB.st_info" -> "H.ELF_ST_TYPE" [id="AB.type.generic_input", kind="given_argument", condition="A01、A02 或 B01–B03 的通用入口复算", value="传入同一个稳定无符号字节 x", evidence="O03|O04|G01"];
+  "AB.st_info" -> "H.ELF32_ST_BIND" [id="B.ELF32_ST_BIND.input", kind="given_argument", condition="B01、B02 或 B03", value="传入同一个稳定无符号字节 x", evidence="O03|O04|G01"];
+  "H.ELF32_ST_BIND" -> "H.ELF_ST_BIND" [id="B.ELF32_ST_BIND.forward", kind="source_macro_forwarding", condition="B01、B02 或 B03", value="ELF_ST_BIND(x)，沿用原实参 x", evidence="E03"];
+  "AB.st_info" -> "H.ELF32_ST_TYPE" [id="B.ELF32_ST_TYPE.input", kind="given_argument", condition="B01、B02 或 B03", value="传入同一个稳定无符号字节 x", evidence="O03|O04|G01"];
+  "H.ELF32_ST_TYPE" -> "H.ELF_ST_TYPE" [id="B.ELF32_ST_TYPE.forward", kind="source_macro_forwarding", condition="B01、B02 或 B03", value="ELF_ST_TYPE(x)，沿用原实参 x", evidence="E04"];
+  "AB.st_info" -> "H.ELF64_ST_BIND" [id="B.ELF64_ST_BIND.input", kind="given_argument", condition="B01、B02 或 B03", value="传入同一个稳定无符号字节 x", evidence="O03|O04|G01"];
+  "H.ELF64_ST_BIND" -> "H.ELF_ST_BIND" [id="B.ELF64_ST_BIND.forward", kind="source_macro_forwarding", condition="B01、B02 或 B03", value="ELF_ST_BIND(x)，沿用原实参 x", evidence="E05"];
+  "AB.st_info" -> "H.ELF64_ST_TYPE" [id="B.ELF64_ST_TYPE.input", kind="given_argument", condition="B01、B02 或 B03", value="传入同一个稳定无符号字节 x", evidence="O03|O04|G01"];
+  "H.ELF64_ST_TYPE" -> "H.ELF_ST_TYPE" [id="B.ELF64_ST_TYPE.forward", kind="source_macro_forwarding", condition="B01、B02 或 B03", value="ELF_ST_TYPE(x)，沿用原实参 x", evidence="E06"];
+  "H.ELF_ST_BIND" -> "AB.binding" [id="AB.bind.extract", kind="source_field_extraction", condition="题给 8 位 unsigned char x", value="(x) >> 4，x 提升为 int，结果为 int", evidence="E01|O04|G01"];
+  "H.ELF_ST_TYPE" -> "AB.symbol_type" [id="AB.type.extract", kind="source_field_extraction", condition="题给 8 位 unsigned char x", value="((unsigned int)x) & 0xf，结果为 unsigned int", evidence="E02|O04|G01"];
+  "H.Elf64_Rel.r_info" -> "C.r_info" [id="C.rel.info_source", kind="source_member_value", condition="C01 或 C04", value="C01: 0x0000000100000002；C04: 0x00000007ffffffff", evidence="O01|O05|O06|G02"];
+  "H.Elf64_Rela.r_info" -> "C.r_info" [id="C.rela.info_source", kind="source_member_value", condition="C02、C03 或 C05", value="C02: 0x0000000100000002；C03: 0x8000000180000000；C05: 0x0000000300000001", evidence="O01|O05|O07|G02"];
+  "C.r_info" -> "C.symbol_index" [id="C.index.extract", kind="source_field_extraction", condition="题给 Elf64_Xword i", value="(i) >> 32，结果为 unsigned long long", evidence="E07|O01|O05|G02"];
+  "C.r_info" -> "C.relocation_type" [id="C.relocation_type.extract", kind="source_field_extraction", condition="题给 Elf64_Xword i", value="(i)&0xffffffff，掩码按通常算术转换为 unsigned long long，结果同型", evidence="E08|O01|O05|G02"];
+  "C.keys" -> "C.match" [id="C.keys.match_operand", kind="given_comparison_operand", condition="仅比较题给五键", value="{A01:00000000, A02:00000001, B01:00000002, B02:00000007, B03:80000001}", evidence="G01|G02"];
+  "C.keys" -> "C.no_match" [id="C.keys.unmatched_operand", kind="given_comparison_operand", condition="仅比较题给五键", value="{A01:00000000, A02:00000001, B01:00000002, B02:00000007, B03:80000001}", evidence="G01|G02"];
+  "C.symbol_index" -> "C.match" [id="C01.key_compare", kind="math_key_equality", condition="C01 的高半部，逐个比较五键", value="0x00000001 == 0x00000001 (A02)", evidence="E07|G01|G02"];
+  "C.symbol_index" -> "C.match" [id="C02.key_compare", kind="math_key_equality", condition="C02 的高半部，逐个比较五键", value="0x00000001 == 0x00000001 (A02)", evidence="E07|G01|G02"];
+  "C.symbol_index" -> "C.match" [id="C03.key_compare", kind="math_key_equality", condition="C03 的高半部，逐个比较五键", value="0x80000001 == 0x80000001 (B03)", evidence="E07|G01|G02"];
+  "C.symbol_index" -> "C.match" [id="C04.key_compare", kind="math_key_equality", condition="C04 的高半部，逐个比较五键", value="0x00000007 == 0x00000007 (B02)", evidence="E07|G01|G02"];
+  "C.symbol_index" -> "C.no_match" [id="C05.key_compare", kind="math_key_equality", condition="C05 的高半部，逐个比较五键", value="0x00000003 ∉ {0x00000000, 0x00000001, 0x00000002, 0x00000007, 0x80000001}", evidence="E07|G01|G02"];
+}

@@ -1,0 +1,1249 @@
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-DISK-NAMING-189
+record_type: ata_disk_name_facts_and_boundaries
+evidence_class: 固定源码语义、合同普通输入和两种独立计算
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-49
+author_task_id: 01a26a28-8e2e-7493-beb3-447286623c4c
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+publication_assignment: MYOS2-A-X14
+date: '2026-12-12'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+release_lead_short12: 476080339aea
+exec_parent_short12: 40460128d004
+status: final
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/259-kernel-ata-disk-naming-contract.md
+- mykernel/drivers/ata/myos_libata.c
+- mykernel/include/uapi/asm-generic/errno-base.h
+open_questions:
+- 实际活动配置、翻译与链接、真实探测及目的字段字节待证。
+input_identities:
+  I259:
+    path: agent-workspace/lead/MYOS2-LEAD-002/259-kernel-ata-disk-naming-contract.md
+    commit_short12: 476080339aea
+    blob_short12: 692433f67674
+    sha256_short12: 7e9898755257
+    bytes: 38779
+    identity:
+    - line: 4
+      text: 'followup_id: CORE-KERNEL-ATA-DISK-NAMING-189'
+    - line: 8
+      text: 'designer_task_id: 01a26a1a-e65a-74a2-be4a-25ca39588b55'
+    uses:
+      inputs:
+      - 198
+      - 211
+      static_probe:
+      - 213
+      - 213
+      formal_windows:
+      - 217
+      - 228
+      fields:
+      - 234
+      - 243
+  D:
+    path: mykernel/drivers/ata/myos_libata.c
+    commit_short12: a039d9803ade
+    blob_short12: a0e718a2336a
+    sha256_short12: 6d45c66d746b
+    bytes: 11333
+    identity:
+    - line: 96
+      text: "ata_dev_s\tide_devs[MYOS_ATA_MAX_PORTS][ATA_MAX_DEVICES] = {"
+    - line: 355
+      text: static int myos_ata_format_disk_name(char *prefix,
+    - line: 380
+      text: int myos_ata_port_probe(ata_dev_s *disk)
+    - line: 435
+      text: void myos_ata_probe()
+    uses:
+      format_definition:
+      - 355
+      - 378
+      device_table:
+      - 96
+      - 127
+      init_names:
+      - - 102
+        - 102
+      - - 108
+        - 108
+      - - 117
+        - 117
+      - - 123
+        - 123
+      port_copy:
+      - 394
+      - 397
+      probe:
+      - 435
+      - 452
+  N:
+    path: mykernel/include/uapi/asm-generic/errno-base.h
+    commit_short12: a039d9803ade
+    blob_short12: 8705e60aee51
+    sha256_short12: 14ba3fde1b5a
+    bytes: 1665
+    identity:
+    - line: 28
+      text: "\t#define\tEINVAL\t\t22\t/* Invalid argument */"
+    uses:
+      errno_definition:
+      - 28
+      - 28
+model_scope:
+  premises: 题给连续 ASCII 小写字母、相应值由 int 表示、非负 index，前缀为独立有效静止对象，缓冲数组恰等于 buflen 且各字节初值 2E。
+  intervals: 零基偏移，源和目的均用半开区间。重叠移动从操作前源字节复制。
+  counts:
+    guard_checks: 每次判断 p == begin，包括失败判断
+    letter_writes: 每次实际写入一个字母
+    terminator_stores: 末字节初次置零
+    move_bytes: 只计成功 memmove 的完整区间，含终止零
+    prefix_bytes: 只计成功 memcpy 的前缀字符
+  scope: 六案的普通字节及四个初始化对象。没有实际探测、编译产物、调用抵达或用户可见命名证据。
+evidence_index:
+  E01: {input_key: D, symbol: myos_ata_format_disk_name, lines: [358, 360], role: P2}
+  E02: {input_key: D, symbol: myos_ata_format_disk_name, lines: [364, 366], role: P2}
+  E03: {input_key: D, symbol: myos_ata_format_disk_name, lines: [367, 369], role: P2}
+  E04: {input_key: D, symbol: myos_ata_format_disk_name, lines: [370, 372], role: P2}
+  E05: {input_key: D, symbol: myos_ata_format_disk_name, lines: [374, 377], role: P2}
+  E06: {input_key: D, symbol: myos_ata_probe, lines: [442, 445], role: P2}
+  E07: {input_key: D, symbol: myos_ata_port_probe, lines: [394, 397], role: P2}
+  E08: {input_key: N, symbol: EINVAL, lines: [28, 28], role: P2}
+  I259: {input_key: I259, symbol: 六组名称与两种推算, lines: [198, 211], role: 题设}
+  PROBE_SCAN: {input_key: D, symbol: myos_ata_probe, lines: [435, 441], role: 循环定位}
+  INIT102: {input_key: D, symbol: ide_devs, lines: [102, 102], role: 初始化项定位}
+  INIT108: {input_key: D, symbol: ide_devs, lines: [108, 108], role: 初始化项定位}
+  INIT117: {input_key: D, symbol: ide_devs, lines: [117, 117], role: 初始化项定位}
+  INIT123: {input_key: D, symbol: ide_devs, lines: [123, 123], role: 初始化项定位}
+cases:
+  N01:
+    inputs:
+      prefix: hd
+      index: 0
+      buflen: 6
+      contract_line: 202
+    source_walk:
+      begin: 2
+      end: 6
+      initial_hex:
+      - 2E
+      - 2E
+      - 2E
+      - 2E
+      - 2E
+      - 2E
+      terminator_at: 5
+      rounds:
+      - p_before_guard: 5
+        index_before: 0
+        guard_equal: false
+        write_at: 4
+        letter: a
+        index_after: -1
+        continues: false
+      reverse_phase_suffix: a
+      failure_at_p: null
+      memmove:
+        source:
+        - 4
+        - 6
+        destination:
+        - 2
+        - 4
+        bytes: 2
+      prefix_copy_bytes: 2
+      return_value: 0
+      name: hda
+      written_suffix_on_error: null
+      final_hex:
+      - '68'
+      - '64'
+      - '61'
+      - '00'
+      - '61'
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 1
+        letter_writes: 1
+        terminator_stores: 1
+        move_bytes: 2
+        prefix_bytes: 2
+    ordinal_walk:
+      length: 1
+      ordinal_block_start: 0
+      rank_in_block: 0
+      suffix_slots: 3
+      ideal_suffix: a
+      reverse_phase_suffix: a
+      return_value: 0
+      name: hda
+      written_suffix_on_error: null
+      final_hex:
+      - '68'
+      - '64'
+      - '61'
+      - '00'
+      - '61'
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 1
+        letter_writes: 1
+        terminator_stores: 1
+        move_bytes: 2
+        prefix_bytes: 2
+    outcome:
+      return_value: 0
+      name: hda
+      written_suffix_on_error: null
+      final_hex:
+      - '68'
+      - '64'
+      - '61'
+      - '00'
+      - '61'
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 1
+        letter_writes: 1
+        terminator_stores: 1
+        move_bytes: 2
+        prefix_bytes: 2
+  N02:
+    inputs:
+      prefix: sd
+      index: 25
+      buflen: 4
+      contract_line: 203
+    source_walk:
+      begin: 2
+      end: 4
+      initial_hex:
+      - 2E
+      - 2E
+      - 2E
+      - 2E
+      terminator_at: 3
+      rounds:
+      - p_before_guard: 3
+        index_before: 25
+        guard_equal: false
+        write_at: 2
+        letter: z
+        index_after: -1
+        continues: false
+      reverse_phase_suffix: z
+      failure_at_p: null
+      memmove:
+        source:
+        - 2
+        - 4
+        destination:
+        - 2
+        - 4
+        bytes: 2
+      prefix_copy_bytes: 2
+      return_value: 0
+      name: sdz
+      written_suffix_on_error: null
+      final_hex:
+      - '73'
+      - '64'
+      - 7A
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 1
+        letter_writes: 1
+        terminator_stores: 1
+        move_bytes: 2
+        prefix_bytes: 2
+    ordinal_walk:
+      length: 1
+      ordinal_block_start: 0
+      rank_in_block: 25
+      suffix_slots: 1
+      ideal_suffix: z
+      reverse_phase_suffix: z
+      return_value: 0
+      name: sdz
+      written_suffix_on_error: null
+      final_hex:
+      - '73'
+      - '64'
+      - 7A
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 1
+        letter_writes: 1
+        terminator_stores: 1
+        move_bytes: 2
+        prefix_bytes: 2
+    outcome:
+      return_value: 0
+      name: sdz
+      written_suffix_on_error: null
+      final_hex:
+      - '73'
+      - '64'
+      - 7A
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 1
+        letter_writes: 1
+        terminator_stores: 1
+        move_bytes: 2
+        prefix_bytes: 2
+  N03:
+    inputs:
+      prefix: sd
+      index: 26
+      buflen: 5
+      contract_line: 204
+    source_walk:
+      begin: 2
+      end: 5
+      initial_hex:
+      - 2E
+      - 2E
+      - 2E
+      - 2E
+      - 2E
+      terminator_at: 4
+      rounds:
+      - p_before_guard: 4
+        index_before: 26
+        guard_equal: false
+        write_at: 3
+        letter: a
+        index_after: 0
+        continues: true
+      - p_before_guard: 3
+        index_before: 0
+        guard_equal: false
+        write_at: 2
+        letter: a
+        index_after: -1
+        continues: false
+      reverse_phase_suffix: aa
+      failure_at_p: null
+      memmove:
+        source:
+        - 2
+        - 5
+        destination:
+        - 2
+        - 5
+        bytes: 3
+      prefix_copy_bytes: 2
+      return_value: 0
+      name: sdaa
+      written_suffix_on_error: null
+      final_hex:
+      - '73'
+      - '64'
+      - '61'
+      - '61'
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 2
+        letter_writes: 2
+        terminator_stores: 1
+        move_bytes: 3
+        prefix_bytes: 2
+    ordinal_walk:
+      length: 2
+      ordinal_block_start: 26
+      rank_in_block: 0
+      suffix_slots: 2
+      ideal_suffix: aa
+      reverse_phase_suffix: aa
+      return_value: 0
+      name: sdaa
+      written_suffix_on_error: null
+      final_hex:
+      - '73'
+      - '64'
+      - '61'
+      - '61'
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 2
+        letter_writes: 2
+        terminator_stores: 1
+        move_bytes: 3
+        prefix_bytes: 2
+    outcome:
+      return_value: 0
+      name: sdaa
+      written_suffix_on_error: null
+      final_hex:
+      - '73'
+      - '64'
+      - '61'
+      - '61'
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 2
+        letter_writes: 2
+        terminator_stores: 1
+        move_bytes: 3
+        prefix_bytes: 2
+  N04:
+    inputs:
+      prefix: sd
+      index: 701
+      buflen: 6
+      contract_line: 205
+    source_walk:
+      begin: 2
+      end: 6
+      initial_hex:
+      - 2E
+      - 2E
+      - 2E
+      - 2E
+      - 2E
+      - 2E
+      terminator_at: 5
+      rounds:
+      - p_before_guard: 5
+        index_before: 701
+        guard_equal: false
+        write_at: 4
+        letter: z
+        index_after: 25
+        continues: true
+      - p_before_guard: 4
+        index_before: 25
+        guard_equal: false
+        write_at: 3
+        letter: z
+        index_after: -1
+        continues: false
+      reverse_phase_suffix: zz
+      failure_at_p: null
+      memmove:
+        source:
+        - 3
+        - 6
+        destination:
+        - 2
+        - 5
+        bytes: 3
+      prefix_copy_bytes: 2
+      return_value: 0
+      name: sdzz
+      written_suffix_on_error: null
+      final_hex:
+      - '73'
+      - '64'
+      - 7A
+      - 7A
+      - '00'
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 2
+        letter_writes: 2
+        terminator_stores: 1
+        move_bytes: 3
+        prefix_bytes: 2
+    ordinal_walk:
+      length: 2
+      ordinal_block_start: 26
+      rank_in_block: 675
+      suffix_slots: 3
+      ideal_suffix: zz
+      reverse_phase_suffix: zz
+      return_value: 0
+      name: sdzz
+      written_suffix_on_error: null
+      final_hex:
+      - '73'
+      - '64'
+      - 7A
+      - 7A
+      - '00'
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 2
+        letter_writes: 2
+        terminator_stores: 1
+        move_bytes: 3
+        prefix_bytes: 2
+    outcome:
+      return_value: 0
+      name: sdzz
+      written_suffix_on_error: null
+      final_hex:
+      - '73'
+      - '64'
+      - 7A
+      - 7A
+      - '00'
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 2
+        letter_writes: 2
+        terminator_stores: 1
+        move_bytes: 3
+        prefix_bytes: 2
+  N05:
+    inputs:
+      prefix: sd
+      index: 702
+      buflen: 6
+      contract_line: 206
+    source_walk:
+      begin: 2
+      end: 6
+      initial_hex:
+      - 2E
+      - 2E
+      - 2E
+      - 2E
+      - 2E
+      - 2E
+      terminator_at: 5
+      rounds:
+      - p_before_guard: 5
+        index_before: 702
+        guard_equal: false
+        write_at: 4
+        letter: a
+        index_after: 26
+        continues: true
+      - p_before_guard: 4
+        index_before: 26
+        guard_equal: false
+        write_at: 3
+        letter: a
+        index_after: 0
+        continues: true
+      - p_before_guard: 3
+        index_before: 0
+        guard_equal: false
+        write_at: 2
+        letter: a
+        index_after: -1
+        continues: false
+      reverse_phase_suffix: aaa
+      failure_at_p: null
+      memmove:
+        source:
+        - 2
+        - 6
+        destination:
+        - 2
+        - 6
+        bytes: 4
+      prefix_copy_bytes: 2
+      return_value: 0
+      name: sdaaa
+      written_suffix_on_error: null
+      final_hex:
+      - '73'
+      - '64'
+      - '61'
+      - '61'
+      - '61'
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 3
+        letter_writes: 3
+        terminator_stores: 1
+        move_bytes: 4
+        prefix_bytes: 2
+    ordinal_walk:
+      length: 3
+      ordinal_block_start: 702
+      rank_in_block: 0
+      suffix_slots: 3
+      ideal_suffix: aaa
+      reverse_phase_suffix: aaa
+      return_value: 0
+      name: sdaaa
+      written_suffix_on_error: null
+      final_hex:
+      - '73'
+      - '64'
+      - '61'
+      - '61'
+      - '61'
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 3
+        letter_writes: 3
+        terminator_stores: 1
+        move_bytes: 4
+        prefix_bytes: 2
+    outcome:
+      return_value: 0
+      name: sdaaa
+      written_suffix_on_error: null
+      final_hex:
+      - '73'
+      - '64'
+      - '61'
+      - '61'
+      - '61'
+      - '00'
+      counts:
+        cases: 1
+        success: 1
+        einval: 0
+        guard_checks: 3
+        letter_writes: 3
+        terminator_stores: 1
+        move_bytes: 4
+        prefix_bytes: 2
+  N06:
+    inputs:
+      prefix: sd
+      index: 26
+      buflen: 4
+      contract_line: 207
+    source_walk:
+      begin: 2
+      end: 4
+      initial_hex:
+      - 2E
+      - 2E
+      - 2E
+      - 2E
+      terminator_at: 3
+      rounds:
+      - p_before_guard: 3
+        index_before: 26
+        guard_equal: false
+        write_at: 2
+        letter: a
+        index_after: 0
+        continues: true
+      - p_before_guard: 2
+        index_before: 0
+        guard_equal: true
+      reverse_phase_suffix: a
+      failure_at_p: 2
+      memmove: null
+      prefix_copy_bytes: 0
+      return_value: -22
+      name: null
+      written_suffix_on_error: a
+      final_hex:
+      - 2E
+      - 2E
+      - '61'
+      - '00'
+      counts:
+        cases: 1
+        success: 0
+        einval: 1
+        guard_checks: 2
+        letter_writes: 1
+        terminator_stores: 1
+        move_bytes: 0
+        prefix_bytes: 0
+    ordinal_walk:
+      length: 2
+      ordinal_block_start: 26
+      rank_in_block: 0
+      suffix_slots: 1
+      ideal_suffix: aa
+      reverse_phase_suffix: a
+      return_value: -22
+      name: null
+      written_suffix_on_error: a
+      final_hex:
+      - 2E
+      - 2E
+      - '61'
+      - '00'
+      counts:
+        cases: 1
+        success: 0
+        einval: 1
+        guard_checks: 2
+        letter_writes: 1
+        terminator_stores: 1
+        move_bytes: 0
+        prefix_bytes: 0
+    outcome:
+      return_value: -22
+      name: null
+      written_suffix_on_error: a
+      final_hex:
+      - 2E
+      - 2E
+      - '61'
+      - '00'
+      counts:
+        cases: 1
+        success: 0
+        einval: 1
+        guard_checks: 2
+        letter_writes: 1
+        terminator_stores: 1
+        move_bytes: 0
+        prefix_bytes: 0
+totals:
+  cases: 6
+  success: 5
+  einval: 1
+  guard_checks: 11
+  letter_writes: 10
+  terminator_stores: 6
+  move_bytes: 14
+  prefix_bytes: 10
+totals_by_walk:
+  source:
+    cases: 6
+    success: 5
+    einval: 1
+    guard_checks: 11
+    letter_writes: 10
+    terminator_stores: 6
+    move_bytes: 14
+    prefix_bytes: 10
+  ordinal:
+    cases: 6
+    success: 5
+    einval: 1
+    guard_checks: 11
+    letter_writes: 10
+    terminator_stores: 6
+    move_bytes: 14
+    prefix_bytes: 10
+probe_rows:
+  P00:
+    table_index:
+    - 0
+    - 0
+    source_object: '&ide_devs[0][0]'
+    source_name: hda
+    source_name_hex:
+    - '68'
+    - '64'
+    - '61'
+    copy_bytes: 3
+    copy_source: disk->name
+    copy_destination: disk->gd.disk_name
+    copy_offsets:
+    - 0
+    - 3
+    init_line: 102
+    probe_condition: ata_devchk(ap, ap->port_no) 为真
+    evidence_keys:
+    - INIT102
+    - E06
+    - E07
+  P01:
+    table_index:
+    - 0
+    - 1
+    source_object: '&ide_devs[0][1]'
+    source_name: hdb
+    source_name_hex:
+    - '68'
+    - '64'
+    - '62'
+    copy_bytes: 3
+    copy_source: disk->name
+    copy_destination: disk->gd.disk_name
+    copy_offsets:
+    - 0
+    - 3
+    init_line: 108
+    probe_condition: ata_devchk(ap, ap->port_no) 为真
+    evidence_keys:
+    - INIT108
+    - E06
+    - E07
+  P10:
+    table_index:
+    - 1
+    - 0
+    source_object: '&ide_devs[1][0]'
+    source_name: hdc
+    source_name_hex:
+    - '68'
+    - '64'
+    - '63'
+    copy_bytes: 3
+    copy_source: disk->name
+    copy_destination: disk->gd.disk_name
+    copy_offsets:
+    - 0
+    - 3
+    init_line: 117
+    probe_condition: ata_devchk(ap, ap->port_no) 为真
+    evidence_keys:
+    - INIT117
+    - E06
+    - E07
+  P11:
+    table_index:
+    - 1
+    - 1
+    source_object: '&ide_devs[1][1]'
+    source_name: hdd
+    source_name_hex:
+    - '68'
+    - '64'
+    - '64'
+    copy_bytes: 3
+    copy_source: disk->name
+    copy_destination: disk->gd.disk_name
+    copy_offsets:
+    - 0
+    - 3
+    init_line: 123
+    probe_condition: ata_devchk(ap, ap->port_no) 为真
+    evidence_keys:
+    - INIT123
+    - E06
+    - E07
+graph:
+  nodes:
+  - id: drivers.ata.format_input
+    label: 普通前缀、序号和缓冲输入
+    kind: model_input
+  - id: drivers.ata.name_terminator
+    label: 在数组末字节写 00
+    kind: model_write
+  - id: drivers.ata.name_guard
+    label: p == begin
+    kind: model_branch
+  - id: drivers.ata.name_letter
+    label: 倒写余数字母
+    kind: model_write
+  - id: drivers.ata.name_index
+    label: 序号改为商减一
+    kind: model_branch
+  - id: drivers.ata.name_move
+    label: 移后缀与 00
+    kind: model_copy
+  - id: drivers.ata.name_prefix
+    label: 复制前缀
+    kind: model_copy
+  - id: drivers.ata.name_ok
+    label: 返回 0
+    kind: model_return
+  - id: drivers.ata.name_einval
+    label: 返回 -EINVAL
+    kind: model_return
+  - id: drivers.ata.probe_loop
+    label: 两层循环的 i 和 j
+    kind: source_loop
+  - id: drivers.ata.probe_guard
+    label: ata_devchk(ap, ap->port_no)
+    kind: source_branch
+  - id: drivers.ata.probe_skip
+    label: 继续循环
+    kind: source_flow
+  - id: drivers.ata.probe_port
+    label: myos_ata_port_probe(disk)
+    kind: source_call
+  - id: drivers.ata.probe_gd
+    label: 取嵌入 gd 并调用初始化
+    kind: source_flow
+  - id: drivers.ata.probe_copy
+    label: 把三个来源字符复制到 gd->disk_name
+    kind: source_copy
+  - id: drivers.ata.probe_P00
+    label: '&ide_devs[0][0] · hda'
+    kind: source_object
+  - id: drivers.ata.probe_P01
+    label: '&ide_devs[0][1] · hdb'
+    kind: source_object
+  - id: drivers.ata.probe_P10
+    label: '&ide_devs[1][0] · hdc'
+    kind: source_object
+  - id: drivers.ata.probe_P11
+    label: '&ide_devs[1][1] · hdd'
+    kind: source_object
+  edges:
+  - id: name.setup
+    source: drivers.ata.format_input
+    target: drivers.ata.name_terminator
+    kind: plain_model
+    condition: 题给有效对象
+    value_expr: begin = len(prefix), end = buflen, p = end - 1
+    case_ids:
+    - N01
+    - N02
+    - N03
+    - N04
+    - N05
+    - N06
+    evidence_keys:
+    - I259
+    - E01
+    - E02
+  - id: name.setup_guard
+    source: drivers.ata.name_terminator
+    target: drivers.ata.name_guard
+    kind: plain_model
+    condition: 末字节已写零
+    value_expr: buf[end - 1] = 00
+    case_ids:
+    - N01
+    - N02
+    - N03
+    - N04
+    - N05
+    - N06
+    evidence_keys:
+    - E02
+    - E03
+  - id: name.guard_write
+    source: drivers.ata.name_guard
+    target: drivers.ata.name_letter
+    kind: model_branch
+    condition: p != begin
+    value_expr: buf[--p] = 'a' + index % 26
+    case_ids:
+    - N01
+    - N02
+    - N03
+    - N04
+    - N05
+    - N06
+    evidence_keys:
+    - E03
+    - E04
+  - id: name.guard_einval
+    source: drivers.ata.name_guard
+    target: drivers.ata.name_einval
+    kind: model_branch
+    condition: p == begin
+    value_expr: return -22
+    case_ids:
+    - N06
+    evidence_keys:
+    - E03
+    - E08
+  - id: name.letter_index
+    source: drivers.ata.name_letter
+    target: drivers.ata.name_index
+    kind: plain_model
+    condition: 本轮已写一个字母
+    value_expr: index = index / 26 - 1
+    case_ids:
+    - N01
+    - N02
+    - N03
+    - N04
+    - N05
+    - N06
+    evidence_keys:
+    - E04
+  - id: name.index_loop
+    source: drivers.ata.name_index
+    target: drivers.ata.name_guard
+    kind: model_branch
+    condition: index >= 0
+    value_expr: 回到下一轮守卫
+    case_ids:
+    - N03
+    - N04
+    - N05
+    - N06
+    evidence_keys:
+    - E03
+    - E04
+  - id: name.index_move
+    source: drivers.ata.name_index
+    target: drivers.ata.name_move
+    kind: model_branch
+    condition: index < 0
+    value_expr: memmove(begin, p, end - p)
+    case_ids:
+    - N01
+    - N02
+    - N03
+    - N04
+    - N05
+    evidence_keys:
+    - E04
+    - E05
+  - id: name.move_prefix
+    source: drivers.ata.name_move
+    target: drivers.ata.name_prefix
+    kind: plain_model
+    condition: 移动含末尾 00
+    value_expr: memcpy(buf, prefix, strlen(prefix))
+    case_ids:
+    - N01
+    - N02
+    - N03
+    - N04
+    - N05
+    evidence_keys:
+    - E05
+  - id: name.prefix_ok
+    source: drivers.ata.name_prefix
+    target: drivers.ata.name_ok
+    kind: plain_model
+    condition: 前缀字符复制完成
+    value_expr: return 0
+    case_ids:
+    - N01
+    - N02
+    - N03
+    - N04
+    - N05
+    evidence_keys:
+    - E05
+  - id: probe.loop_check
+    source: drivers.ata.probe_loop
+    target: drivers.ata.probe_guard
+    kind: source_flow
+    condition: i、j 在两层循环范围
+    value_expr: ap = &(ide_ports[i])
+    case_ids: []
+    evidence_keys:
+    - PROBE_SCAN
+    - E06
+  - id: probe.skip
+    source: drivers.ata.probe_guard
+    target: drivers.ata.probe_skip
+    kind: source_branch
+    condition: ata_devchk(ap, ap->port_no) 为假
+    value_expr: 本次 j 走到下一轮循环判断
+    case_ids: []
+    evidence_keys:
+    - PROBE_SCAN
+    - E06
+  - id: probe.next_loop
+    source: drivers.ata.probe_skip
+    target: drivers.ata.probe_loop
+    kind: source_flow
+    condition: 循环范围仍有下一项
+    value_expr: j 递进，内层结束时由外层 i 迭代
+    case_ids: []
+    evidence_keys:
+    - PROBE_SCAN
+  - id: probe.select_P00
+    source: drivers.ata.probe_guard
+    target: drivers.ata.probe_P00
+    kind: source_branch
+    condition: ata_devchk(ap, ap->port_no) 为真且 (i,j)=(0,0)
+    value_expr: '&ide_devs[0][0]'
+    case_ids: []
+    evidence_keys:
+    - INIT102
+    - E06
+  - id: probe.call_P00
+    source: drivers.ata.probe_P00
+    target: drivers.ata.probe_port
+    kind: source_call
+    condition: 已取该表项的地址
+    value_expr: myos_ata_port_probe(&ide_devs[0][0])
+    case_ids: []
+    evidence_keys:
+    - INIT102
+    - E06
+  - id: probe.select_P01
+    source: drivers.ata.probe_guard
+    target: drivers.ata.probe_P01
+    kind: source_branch
+    condition: ata_devchk(ap, ap->port_no) 为真且 (i,j)=(0,1)
+    value_expr: '&ide_devs[0][1]'
+    case_ids: []
+    evidence_keys:
+    - INIT108
+    - E06
+  - id: probe.call_P01
+    source: drivers.ata.probe_P01
+    target: drivers.ata.probe_port
+    kind: source_call
+    condition: 已取该表项的地址
+    value_expr: myos_ata_port_probe(&ide_devs[0][1])
+    case_ids: []
+    evidence_keys:
+    - INIT108
+    - E06
+  - id: probe.select_P10
+    source: drivers.ata.probe_guard
+    target: drivers.ata.probe_P10
+    kind: source_branch
+    condition: ata_devchk(ap, ap->port_no) 为真且 (i,j)=(1,0)
+    value_expr: '&ide_devs[1][0]'
+    case_ids: []
+    evidence_keys:
+    - INIT117
+    - E06
+  - id: probe.call_P10
+    source: drivers.ata.probe_P10
+    target: drivers.ata.probe_port
+    kind: source_call
+    condition: 已取该表项的地址
+    value_expr: myos_ata_port_probe(&ide_devs[1][0])
+    case_ids: []
+    evidence_keys:
+    - INIT117
+    - E06
+  - id: probe.select_P11
+    source: drivers.ata.probe_guard
+    target: drivers.ata.probe_P11
+    kind: source_branch
+    condition: ata_devchk(ap, ap->port_no) 为真且 (i,j)=(1,1)
+    value_expr: '&ide_devs[1][1]'
+    case_ids: []
+    evidence_keys:
+    - INIT123
+    - E06
+  - id: probe.call_P11
+    source: drivers.ata.probe_P11
+    target: drivers.ata.probe_port
+    kind: source_call
+    condition: 已取该表项的地址
+    value_expr: myos_ata_port_probe(&ide_devs[1][1])
+    case_ids: []
+    evidence_keys:
+    - INIT123
+    - E06
+  - id: probe.get_gd
+    source: drivers.ata.probe_port
+    target: drivers.ata.probe_gd
+    kind: source_flow
+    condition: 控制抵达嵌入对象初始化段
+    value_expr: gd = &disk->gd，随后 __myos_init_disk(gd, NULL)
+    case_ids: []
+    evidence_keys:
+    - E07
+  - id: probe.copy_name
+    source: drivers.ata.probe_gd
+    target: drivers.ata.probe_copy
+    kind: source_copy
+    condition: 初始化调用已返回且执行抵达复制语句
+    value_expr: memcpy(gd->disk_name, disk->name, strlen(disk->name))，这四个初始化源各复制 3 字节
+    case_ids: []
+    evidence_keys:
+    - E07
+    - INIT102
+    - INIT108
+    - INIT117
+    - INIT123
+case_paths:
+  N01:
+  - name.setup
+  - name.setup_guard
+  - name.guard_write
+  - name.letter_index
+  - name.index_move
+  - name.move_prefix
+  - name.prefix_ok
+  N02:
+  - name.setup
+  - name.setup_guard
+  - name.guard_write
+  - name.letter_index
+  - name.index_move
+  - name.move_prefix
+  - name.prefix_ok
+  N03:
+  - name.setup
+  - name.setup_guard
+  - name.guard_write
+  - name.letter_index
+  - name.index_loop
+  - name.guard_write
+  - name.letter_index
+  - name.index_move
+  - name.move_prefix
+  - name.prefix_ok
+  N04:
+  - name.setup
+  - name.setup_guard
+  - name.guard_write
+  - name.letter_index
+  - name.index_loop
+  - name.guard_write
+  - name.letter_index
+  - name.index_move
+  - name.move_prefix
+  - name.prefix_ok
+  N05:
+  - name.setup
+  - name.setup_guard
+  - name.guard_write
+  - name.letter_index
+  - name.index_loop
+  - name.guard_write
+  - name.letter_index
+  - name.index_loop
+  - name.guard_write
+  - name.letter_index
+  - name.index_move
+  - name.move_prefix
+  - name.prefix_ok
+  N06:
+  - name.setup
+  - name.setup_guard
+  - name.guard_write
+  - name.letter_index
+  - name.index_loop
+  - name.guard_einval
+stage2:
+  full_local_P9: NOT_RUN
+  preprocessor: NOT_RUN
+  compile_and_link: NOT_RUN
+  project_programs_and_scripts: NOT_RUN
+  graphviz: NOT_RUN
+  VM: NOT_RUN
+  physical_system: NOT_RUN
+  real_IO: NOT_RUN
+  security_tests: NOT_RUN
+  project_runtime: NOT_RUN

@@ -1,0 +1,242 @@
+/*
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-RTC-CALENDAR-FIELDS-175
+record_type: rtc_calendar_fields_paths
+evidence_class: 固定源码数据流与本包外部历法对照的图
+produced_by: gpt-6.2-sol
+model_per_owner: gpt-6.2-sol / max
+date: '2026-12-02'
+date_timezone: Asia/Shanghai
+base_snapshot: time（分支名）
+phase: 2
+source_pin_short12: a039d9803ade
+lead_release_short12: 1f892c961e2c
+exec_parent_short12: b1399c949365
+direct_master_short12: e8e60cd19540
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-35
+author_instance_id: 01a235ba-0fb1-7d93-a5eb-d3a5dfae9a76
+author_agent_path: /root/author_175
+publisher_designated: MYOS2-A-X14
+client_selected_effort: max
+actual_backend_model: UNATTESTED
+actual_reasoning_effort: UNATTESTED
+backend_attestation: UNATTESTED
+read_channel: 隔离副本的固定本地 Git 对象。本人采集的 Git/GitHub CLI 只读 API 原页及 174 留存 API 原件
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/245-kernel-rtc-calendar-fields-contract.md
+- mykernel/debug/panic.c
+- mykernel/drivers/rtc/lib.c
+- mykernel/include/linux/kernel/asm-generic/int-ll64.h
+- mykernel/include/linux/kernel/kernel.h
+- mykernel/include/linux/kernel/math64.h
+- mykernel/include/linux/kernel/rtc.h
+- mykernel/include/linux/kernel/types.h
+- mykernel/include/uapi/asm-generic/int-ll64.h
+- mykernel/include/uapi/linux/rtc.h
+- mykernel/scripts/options_flags.cmake
+- mykernel/time/time_type_declaration.h
+input_identities:
+- path: agent-workspace/lead/MYOS2-LEAD-002/245-kernel-rtc-calendar-fields-contract.md
+  branch: agent/MYOS2-LEAD-002
+  commit_short12: 1f892c961e2c
+  blob_short12: 84a88ebb67ff
+  source_eof_lines: 255
+- path: mykernel/debug/panic.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 2e9d5b195559
+  source_eof_lines: 214
+- path: mykernel/drivers/rtc/lib.c
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 7403f071caae
+  source_eof_lines: 200
+- path: mykernel/include/linux/kernel/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 101d49bbd30f
+  source_eof_lines: 42
+- path: mykernel/include/linux/kernel/kernel.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 427f61c87a95
+  source_eof_lines: 510
+- path: mykernel/include/linux/kernel/math64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 597ff38492e5
+  source_eof_lines: 319
+- path: mykernel/include/linux/kernel/rtc.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 3a509442e3e7
+  source_eof_lines: 264
+- path: mykernel/include/linux/kernel/types.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: ef531baa8317
+  source_eof_lines: 241
+- path: mykernel/include/uapi/asm-generic/int-ll64.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 14802a5ae5f4
+  source_eof_lines: 39
+- path: mykernel/include/uapi/linux/rtc.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 193dee902701
+  source_eof_lines: 152
+- path: mykernel/scripts/options_flags.cmake
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 6019436417ad
+  source_eof_lines: 85
+- path: mykernel/time/time_type_declaration.h
+  branch: time
+  commit_short12: a039d9803ade
+  blob_short12: 6e3f96d148ec
+  source_eof_lines: 41
+- path: mykernel/debug/panic.c
+  branch: master
+  commit_short12: e8e60cd19540
+  blob_short12: a66882bf491d
+  source_eof_lines: 214
+- path: mykernel/scripts/options_flags.cmake
+  branch: master
+  commit_short12: e8e60cd19540
+  blob_short12: 69f129d529fe
+  source_eof_lines: 79
+branch_canary_ref:
+  O15: MyOS2:175:O15
+  O16: MyOS2:175:O16
+  O17: MyOS2:175:O17
+  O18: MyOS2:175:O18
+status: final
+open_questions:
+- R174-01 补录由 175 独审判定、X14 采纳。
+- 实际 C 工具链对余数指针形参的诊断、接受状态和产物待证。
+- 真实 RTC、时区、负秒和全域年代映射在此包模型之外。
+full_local_P9: NOT_RUN
+runtime: NOT_RUN
+---
+*/
+digraph rtc_calendar_fields_175 {
+  rankdir=LR;
+  node [shape=box];
+  // 虚线标示本包的样例选择与数值比较。函数调用、实参值、返回值、指针输出、字段写入分别有不同的边种类。
+  "input.time64" [id="input.time64", kind="MODEL_INPUT", label="time64_t 正秒", locators="MyOS2:175:O08"];
+  "rtc_time64_to_tm" [id="rtc_time64_to_tm", kind="FUNCTION", label="rtc_time64_to_tm(time, tm) → void", locators="MyOS2:175:O01 MyOS2:175:O05 MyOS2:175:O06"];
+  "div_s64_rem" [id="div_s64_rem", kind="FUNCTION", label="div_s64_rem(s64, s32, s32 *) → s64", locators="MyOS2:175:O02 MyOS2:175:E01"];
+  "rtc.days" [id="rtc.days", kind="LOCAL", label="int days（整日商）", locators="MyOS2:175:E02 MyOS2:175:O01"];
+  "rtc.secs_initial" [id="rtc.secs_initial", kind="LOCAL_STATE", label="unsigned int secs（初次日内余数）", locators="MyOS2:175:E02 MyOS2:175:O01"];
+  "rtc.week_value" [id="rtc.week_value", kind="EXPRESSION", label="(days + 4) % 7", locators="MyOS2:175:E02"];
+  "rtc.hour_value" [id="rtc.hour_value", kind="EXPRESSION", label="secs_initial / 3600", locators="MyOS2:175:E03"];
+  "rtc.secs_after_hours" [id="rtc.secs_after_hours", kind="LOCAL_STATE", label="secs -= tm_hour * 3600", locators="MyOS2:175:E03"];
+  "rtc.minute_value" [id="rtc.minute_value", kind="EXPRESSION", label="secs_after_hours / 60", locators="MyOS2:175:E03"];
+  "rtc.second_value" [id="rtc.second_value", kind="EXPRESSION", label="secs_after_hours - tm_min * 60", locators="MyOS2:175:E03"];
+  "rtc.zero" [id="rtc.zero", kind="LITERAL", label="整数字面量 0", locators="MyOS2:175:E14"];
+  "rtc.udays" [id="rtc.udays", kind="LOCAL", label="(u32)days + 719468", locators="MyOS2:175:E04"];
+  "rtc.u32tmp_century" [id="rtc.u32tmp_century", kind="LOCAL_STATE", label="u32tmp① = 4 * udays + 3", locators="MyOS2:175:E04"];
+  "rtc.century" [id="rtc.century", kind="LOCAL", label="世纪 u32tmp① / 146097", locators="MyOS2:175:E04"];
+  "rtc.day_of_century" [id="rtc.day_of_century", kind="LOCAL", label="世纪内日 (u32tmp① % 146097) / 4", locators="MyOS2:175:E04"];
+  "rtc.u32tmp_year" [id="rtc.u32tmp_year", kind="LOCAL_STATE", label="u32tmp② = 4 * day_of_century + 3", locators="MyOS2:175:E05"];
+  "rtc.u64tmp" [id="rtc.u64tmp", kind="LOCAL", label="u64tmp = 2939745ULL * u32tmp②", locators="MyOS2:175:E05"];
+  "upper_32_bits" [id="upper_32_bits", kind="MACRO", label="upper_32_bits(n)", locators="MyOS2:175:E06"];
+  "lower_32_bits" [id="lower_32_bits", kind="MACRO", label="lower_32_bits(n)", locators="MyOS2:175:E07"];
+  "rtc.yoc" [id="rtc.yoc", kind="LOCAL", label="世纪内年 year_of_century", locators="MyOS2:175:E05 MyOS2:175:E06"];
+  "rtc.march_day0" [id="rtc.march_day0", kind="LOCAL_STATE", label="三月起算日 d = low32 / 2939745 / 4", locators="MyOS2:175:E05 MyOS2:175:E07"];
+  "rtc.calc_year" [id="rtc.calc_year", kind="LOCAL_STATE", label="计算年 = 100 * century + year_of_century", locators="MyOS2:175:E08"];
+  "rtc.is_leap_year_local" [id="rtc.is_leap_year_local", kind="LOCAL", label="rtc_time64_to_tm 的 bool is_leap_year", locators="MyOS2:175:E08 MyOS2:175:O11"];
+  "rtc.u32tmp_month" [id="rtc.u32tmp_month", kind="LOCAL_STATE", label="u32tmp③ = 2141 * d + 132377", locators="MyOS2:175:E09"];
+  "rtc.calc_mon" [id="rtc.calc_mon", kind="LOCAL_STATE", label="计算月 = u32tmp③ >> 16", locators="MyOS2:175:E09"];
+  "rtc.calc_mday0" [id="rtc.calc_mday0", kind="LOCAL_STATE", label="计算日 = ((u16)u32tmp③) / 2141", locators="MyOS2:175:E09"];
+  "rtc.jan_feb" [id="rtc.jan_feb", kind="PREDICATE", label="is_Jan_or_Feb = d >= 306", locators="MyOS2:175:E10"];
+  "gregorian.year" [id="gregorian.year", kind="LOCAL_STATE", label="重标后公历年", locators="MyOS2:175:E11"];
+  "gregorian.mon0" [id="gregorian.mon0", kind="LOCAL_STATE", label="重标后公历零起月份", locators="MyOS2:175:E11"];
+  "gregorian.mday" [id="gregorian.mday", kind="LOCAL_STATE", label="重标后公历一基月内日", locators="MyOS2:175:E11"];
+  "gregorian.yday0" [id="gregorian.yday0", kind="LOCAL_STATE", label="一月起算的零基年内日", locators="MyOS2:175:E12"];
+  "check.date_args" [id="check.date_args", kind="MODEL_INPUT", label="本包从同一例取 day、month0、year", locators="MyOS2:175:E11 MyOS2:175:E13 MyOS2:175:O05"];
+  "rtc_year_days" [id="rtc_year_days", kind="FUNCTION", label="rtc_year_days(unsigned day, month, year) → int", locators="MyOS2:175:O05 MyOS2:175:E15"];
+  "is_leap_year" [id="is_leap_year", kind="FUNCTION", label="公历 is_leap_year(unsigned year) → bool", locators="MyOS2:175:E16 MyOS2:175:O11"];
+  "rtc_ydays" [id="rtc_ydays", kind="SOURCE_TABLE", label="两行十三列月前缀（本包使用第 0–11 列）", locators="MyOS2:175:O04"];
+  "rtc_year_days.prefix" [id="rtc_year_days.prefix", kind="EXPRESSION", label="rtc_ydays[is_leap_year(year)][month]", locators="MyOS2:175:E15"];
+  "rtc_year_days.result" [id="rtc_year_days.result", kind="FUNCTION_RESULT", label="返回 prefix + day - 1", locators="MyOS2:175:E15"];
+  "check.yday_relation" [id="check.yday_relation", kind="NUMERIC_CHECK", label="检验 tm_yday = rtc_year_days(...) + 1", locators="MyOS2:175:E13 MyOS2:175:E15 MyOS2:175:O04"];
+  "tm.wday" [id="tm.wday", kind="FIELD", label="int tm_wday（星期，周日 0）", locators="MyOS2:175:E02 MyOS2:175:O06"];
+  "tm.hour" [id="tm.hour", kind="FIELD", label="int tm_hour（时）", locators="MyOS2:175:E03 MyOS2:175:O06"];
+  "tm.min" [id="tm.min", kind="FIELD", label="int tm_min（分）", locators="MyOS2:175:E03 MyOS2:175:O06"];
+  "tm.sec" [id="tm.sec", kind="FIELD", label="int tm_sec（秒）", locators="MyOS2:175:E03 MyOS2:175:O06"];
+  "tm.isdst" [id="tm.isdst", kind="FIELD", label="int tm_isdst（夏令时字段）", locators="MyOS2:175:E14 MyOS2:175:O06"];
+  "tm.year" [id="tm.year", kind="FIELD", label="int tm_year（公历年减 1900）", locators="MyOS2:175:E13 MyOS2:175:O06"];
+  "tm.mon" [id="tm.mon", kind="FIELD", label="int tm_mon（零起月）", locators="MyOS2:175:E13 MyOS2:175:O06"];
+  "tm.mday" [id="tm.mday", kind="FIELD", label="int tm_mday（一基月内日）", locators="MyOS2:175:E13 MyOS2:175:O06"];
+  "tm.yday" [id="tm.yday", kind="FIELD", label="int tm_yday（一基年内日）", locators="MyOS2:175:E13 MyOS2:175:O06"];
+  "input.time64" -> "rtc_time64_to_tm" [id="entry.argument", kind="ARGUMENT_VALUE_FLOW", label="time", guard="245 样本内", locators="MyOS2:175:O01 MyOS2:175:O08 MyOS2:175:O10", style="solid"];
+  "rtc_time64_to_tm" -> "div_s64_rem" [id="split.call", kind="FUNCTION_CALL", label="div_s64_rem(time, 86400, &secs)", guard="245 样本内", locators="MyOS2:175:E02 MyOS2:175:O02", style="solid"];
+  "input.time64" -> "div_s64_rem" [id="split.dividend", kind="ARGUMENT_VALUE_FLOW", label="time → s64 dividend", guard="245 样本内", locators="MyOS2:175:E02 MyOS2:175:O02 MyOS2:175:O08", style="solid"];
+  "div_s64_rem" -> "rtc.days" [id="split.quotient", kind="RETURN_DATA", label="s64 商赋给 int days", guard="245 样本内", locators="MyOS2:175:E01 MyOS2:175:E02 MyOS2:175:O01 MyOS2:175:O02", style="solid"];
+  "div_s64_rem" -> "rtc.secs_initial" [id="split.remainder", kind="POINTER_OUTPUT", label="s32 *remainder 经 &secs 的数学余数", guard="245 十个正秒样本的整数结果模型", locators="MyOS2:175:E01 MyOS2:175:E02 MyOS2:175:O01 MyOS2:175:O02 MyOS2:175:O09 MyOS2:175:O10", style="solid"];
+  "rtc.days" -> "rtc.week_value" [id="weekday.days", kind="VALUE_FLOW", label="整日偏移", guard="245 样本内", locators="MyOS2:175:E02", style="solid"];
+  "rtc.week_value" -> "tm.wday" [id="weekday.store", kind="FIELD_ASSIGNMENT", label="tm_wday = (days + 4) % 7", guard="245 样本内", locators="MyOS2:175:E02 MyOS2:175:O06", style="solid"];
+  "rtc.secs_initial" -> "rtc.hour_value" [id="hour.divide", kind="VALUE_FLOW", label="日内秒 / 3600", guard="245 样本内", locators="MyOS2:175:E03", style="solid"];
+  "rtc.hour_value" -> "tm.hour" [id="hour.store", kind="FIELD_ASSIGNMENT", label="赋 tm_hour", guard="245 样本内", locators="MyOS2:175:E03 MyOS2:175:O06", style="solid"];
+  "rtc.secs_initial" -> "rtc.secs_after_hours" [id="subhour.initial", kind="VALUE_FLOW", label="减法左操作数", guard="245 样本内", locators="MyOS2:175:E03", style="solid"];
+  "tm.hour" -> "rtc.secs_after_hours" [id="subhour.hour", kind="VALUE_FLOW", label="减法右操作数 tm_hour * 3600", guard="245 样本内", locators="MyOS2:175:E03", style="solid"];
+  "rtc.secs_after_hours" -> "rtc.minute_value" [id="min.divide", kind="VALUE_FLOW", label="去整小时余秒 / 60", guard="245 样本内", locators="MyOS2:175:E03", style="solid"];
+  "rtc.minute_value" -> "tm.min" [id="min.store", kind="FIELD_ASSIGNMENT", label="赋 tm_min", guard="245 样本内", locators="MyOS2:175:E03 MyOS2:175:O06", style="solid"];
+  "rtc.secs_after_hours" -> "rtc.second_value" [id="sec.left", kind="VALUE_FLOW", label="减法左操作数", guard="245 样本内", locators="MyOS2:175:E03", style="solid"];
+  "tm.min" -> "rtc.second_value" [id="sec.right", kind="VALUE_FLOW", label="减法右操作数 tm_min * 60", guard="245 样本内", locators="MyOS2:175:E03", style="solid"];
+  "rtc.second_value" -> "tm.sec" [id="sec.store", kind="FIELD_ASSIGNMENT", label="赋 tm_sec", guard="245 样本内", locators="MyOS2:175:E03 MyOS2:175:O06", style="solid"];
+  "rtc.zero" -> "tm.isdst" [id="isdst.store", kind="FIELD_ASSIGNMENT", label="直接赋 0", guard="245 样本内", locators="MyOS2:175:E14 MyOS2:175:O06", style="solid"];
+  "rtc.days" -> "rtc.udays" [id="century.offset", kind="VALUE_FLOW", label="转换为 u32 后加偏移", guard="245 样本内", locators="MyOS2:175:E04 MyOS2:175:O09 MyOS2:175:O10", style="solid"];
+  "rtc.udays" -> "rtc.u32tmp_century" [id="century.prepare", kind="VALUE_FLOW", label="乘四加三", guard="245 样本内", locators="MyOS2:175:E04", style="solid"];
+  "rtc.u32tmp_century" -> "rtc.century" [id="century.quotient", kind="VALUE_FLOW", label="除 146097", guard="245 样本内", locators="MyOS2:175:E04", style="solid"];
+  "rtc.u32tmp_century" -> "rtc.day_of_century" [id="century.day", kind="VALUE_FLOW", label="模 146097 再除四", guard="245 样本内", locators="MyOS2:175:E04", style="solid"];
+  "rtc.day_of_century" -> "rtc.u32tmp_year" [id="year.prepare", kind="VALUE_FLOW", label="乘四加三", guard="245 样本内", locators="MyOS2:175:E05", style="solid"];
+  "rtc.u32tmp_year" -> "rtc.u64tmp" [id="year.product", kind="VALUE_FLOW", label="乘 2939745ULL", guard="245 样本内", locators="MyOS2:175:E05", style="solid"];
+  "rtc_time64_to_tm" -> "upper_32_bits" [id="year.upper_lexical", kind="MACRO_EXPANSION", label="词法出现 upper_32_bits(u64tmp)", guard="245 样本内", locators="MyOS2:175:E05 MyOS2:175:E06", style="solid"];
+  "rtc.u64tmp" -> "upper_32_bits" [id="year.upper_value", kind="ARGUMENT_VALUE_FLOW", label="u64tmp 参与宏表达式", guard="245 样本内", locators="MyOS2:175:E05 MyOS2:175:E06", style="solid"];
+  "upper_32_bits" -> "rtc.yoc" [id="year.upper_result", kind="MACRO_RESULT", label="高半直接作世纪内年", guard="245 样本内", locators="MyOS2:175:E05 MyOS2:175:E06", style="solid"];
+  "rtc_time64_to_tm" -> "lower_32_bits" [id="year.lower_lexical", kind="MACRO_EXPANSION", label="词法出现 lower_32_bits(u64tmp)", guard="245 样本内", locators="MyOS2:175:E05 MyOS2:175:E07", style="solid"];
+  "rtc.u64tmp" -> "lower_32_bits" [id="year.lower_value", kind="ARGUMENT_VALUE_FLOW", label="u64tmp 参与宏表达式", guard="245 样本内", locators="MyOS2:175:E05 MyOS2:175:E07", style="solid"];
+  "lower_32_bits" -> "rtc.march_day0" [id="year.lower_result", kind="MACRO_RESULT", label="低半先除 2939745 再除四", guard="245 样本内", locators="MyOS2:175:E05 MyOS2:175:E07", style="solid"];
+  "rtc.century" -> "rtc.calc_year" [id="year.century_part", kind="VALUE_FLOW", label="100 * century", guard="245 样本内", locators="MyOS2:175:E08", style="solid"];
+  "rtc.yoc" -> "rtc.calc_year" [id="year.yoc_part", kind="VALUE_FLOW", label="加世纪内年", guard="245 样本内", locators="MyOS2:175:E08", style="solid"];
+  "rtc.yoc" -> "rtc.is_leap_year_local" [id="year.leap_guard", kind="GUARD_INPUT", label="世纪内年是否为零", guard="245 样本内", locators="MyOS2:175:E08", style="solid"];
+  "rtc.yoc" -> "rtc.is_leap_year_local" [id="year.leap_yoc", kind="CONDITIONAL_VALUE", label="世纪内年模四", guard="year_of_century != 0", locators="MyOS2:175:E08", style="solid"];
+  "rtc.century" -> "rtc.is_leap_year_local" [id="year.leap_century", kind="CONDITIONAL_VALUE", label="世纪号模四", guard="year_of_century == 0", locators="MyOS2:175:E08", style="solid"];
+  "rtc.march_day0" -> "rtc.u32tmp_month" [id="month.prepare", kind="VALUE_FLOW", label="2141*d + 132377", guard="245 样本内", locators="MyOS2:175:E09", style="solid"];
+  "rtc.u32tmp_month" -> "rtc.calc_mon" [id="month.high_bits", kind="VALUE_FLOW", label="右移 16 取计算月", guard="245 样本内", locators="MyOS2:175:E09", style="solid"];
+  "rtc.u32tmp_month" -> "rtc.calc_mday0" [id="month.low_bits", kind="VALUE_FLOW", label="先窄为 u16 再除 2141", guard="245 样本内", locators="MyOS2:175:E09 MyOS2:175:O09 MyOS2:175:O10", style="solid"];
+  "rtc.march_day0" -> "rtc.jan_feb" [id="normalize.guard_input", kind="GUARD_INPUT", label="与 306 比较", guard="245 样本内", locators="MyOS2:175:E10", style="solid"];
+  "rtc.jan_feb" -> "gregorian.year" [id="normalize.year_guard", kind="GUARD_CONTROL", label="按 is_Jan_or_Feb 选表达式", guard="245 样本内", locators="MyOS2:175:E10 MyOS2:175:E11", style="solid"];
+  "rtc.jan_feb" -> "gregorian.mon0" [id="normalize.month_guard", kind="GUARD_CONTROL", label="按 is_Jan_or_Feb 选表达式", guard="245 样本内", locators="MyOS2:175:E10 MyOS2:175:E11", style="solid"];
+  "rtc.jan_feb" -> "gregorian.yday0" [id="normalize.yday_guard", kind="GUARD_CONTROL", label="按 is_Jan_or_Feb 选表达式", guard="245 样本内", locators="MyOS2:175:E10 MyOS2:175:E12", style="solid"];
+  "rtc.calc_year" -> "gregorian.year" [id="normalize.year_jan_feb", kind="CONDITIONAL_VALUE", label="年 + 1", guard="day_of_year >= 306", locators="MyOS2:175:E10 MyOS2:175:E11", style="solid"];
+  "rtc.calc_mon" -> "gregorian.mon0" [id="normalize.month_jan_feb", kind="CONDITIONAL_VALUE", label="月 - 12", guard="day_of_year >= 306", locators="MyOS2:175:E10 MyOS2:175:E11", style="solid"];
+  "rtc.march_day0" -> "gregorian.yday0" [id="normalize.yday_jan_feb", kind="CONDITIONAL_VALUE", label="日序 - 306", guard="day_of_year >= 306", locators="MyOS2:175:E10 MyOS2:175:E12", style="solid"];
+  "rtc.calc_year" -> "gregorian.year" [id="normalize.year_mar_dec", kind="CONDITIONAL_VALUE", label="年 + 0", guard="day_of_year < 306", locators="MyOS2:175:E10 MyOS2:175:E11", style="solid"];
+  "rtc.calc_mon" -> "gregorian.mon0" [id="normalize.month_mar_dec", kind="CONDITIONAL_VALUE", label="月原值", guard="day_of_year < 306", locators="MyOS2:175:E10 MyOS2:175:E11", style="solid"];
+  "rtc.march_day0" -> "gregorian.yday0" [id="normalize.yday_mar_dec", kind="CONDITIONAL_VALUE", label="日序 + 31 + 28 + 局部闰年值", guard="day_of_year < 306", locators="MyOS2:175:E10 MyOS2:175:E12", style="solid"];
+  "rtc.is_leap_year_local" -> "gregorian.yday0" [id="normalize.yday_leap", kind="CONDITIONAL_VALUE", label="局部闰年量参与补月长", guard="day_of_year < 306", locators="MyOS2:175:E08 MyOS2:175:E12", style="solid"];
+  "rtc.calc_mday0" -> "gregorian.mday" [id="normalize.mday", kind="VALUE_FLOW", label="月内日总加一", guard="245 样本内", locators="MyOS2:175:E11", style="solid"];
+  "gregorian.year" -> "tm.year" [id="write.year", kind="FIELD_ASSIGNMENT", label="减 1900 后转 int", guard="245 样本内", locators="MyOS2:175:E13 MyOS2:175:O06", style="solid"];
+  "gregorian.mon0" -> "tm.mon" [id="write.mon", kind="FIELD_ASSIGNMENT", label="转 int", guard="245 样本内", locators="MyOS2:175:E13 MyOS2:175:O06", style="solid"];
+  "gregorian.mday" -> "tm.mday" [id="write.mday", kind="FIELD_ASSIGNMENT", label="转 int", guard="245 样本内", locators="MyOS2:175:E13 MyOS2:175:O06", style="solid"];
+  "gregorian.yday0" -> "tm.yday" [id="write.yday", kind="FIELD_ASSIGNMENT", label="转 int 后加一", guard="245 样本内", locators="MyOS2:175:E13 MyOS2:175:O06", style="solid"];
+  "gregorian.mday" -> "check.date_args" [id="check.pick_day", kind="EXTERNAL_ARGUMENT_SELECTION", label="一基日", guard="本包供给同例公历值", locators="MyOS2:175:E11 MyOS2:175:O05", style="dashed"];
+  "gregorian.mon0" -> "check.date_args" [id="check.pick_month", kind="EXTERNAL_ARGUMENT_SELECTION", label="零起月份", guard="本包供给同例公历值", locators="MyOS2:175:E11 MyOS2:175:O05", style="dashed"];
+  "gregorian.year" -> "check.date_args" [id="check.pick_year", kind="EXTERNAL_ARGUMENT_SELECTION", label="完整公历年", guard="本包供给同例公历值", locators="MyOS2:175:E11 MyOS2:175:O05", style="dashed"];
+  "check.date_args" -> "rtc_year_days" [id="check.supply_args", kind="EXTERNAL_ARGUMENT_SELECTION", label="以 (day, month0, full_year) 作对照", guard="本包供给同例公历值", locators="MyOS2:175:O05 MyOS2:175:E15", style="dashed"];
+  "rtc_year_days" -> "is_leap_year" [id="helper.call", kind="FUNCTION_CALL", label="rtc_year_days 体内调用 is_leap_year(year)", guard="245 样本内", locators="MyOS2:175:E15 MyOS2:175:E16", style="solid"];
+  "rtc_year_days" -> "is_leap_year" [id="helper.year_arg", kind="ARGUMENT_VALUE_FLOW", label="传入完整公历年 year", guard="245 样本内", locators="MyOS2:175:E15 MyOS2:175:E16", style="solid"];
+  "is_leap_year" -> "rtc_year_days.prefix" [id="helper.row", kind="RETURN_DATA", label="平/闰年第 0/1 行", guard="245 样本内", locators="MyOS2:175:E15 MyOS2:175:E16 MyOS2:175:O04", style="solid"];
+  "rtc_year_days" -> "rtc_year_days.prefix" [id="helper.month_index", kind="INDEX_VALUE", label="选择 month 列", guard="0 <= month < 12", locators="MyOS2:175:E15 MyOS2:175:O04", style="solid"];
+  "rtc_ydays" -> "rtc_year_days.prefix" [id="helper.prefix_table", kind="TABLE_READ", label="两下标选出前缀天数", guard="245 样本内", locators="MyOS2:175:E15 MyOS2:175:O04", style="solid"];
+  "rtc_year_days.prefix" -> "rtc_year_days.result" [id="helper.prefix_result", kind="VALUE_FLOW", label="前缀加 day 再减一", guard="245 样本内", locators="MyOS2:175:E15", style="solid"];
+  "rtc_year_days" -> "rtc_year_days.result" [id="helper.day_arg", kind="ARGUMENT_VALUE_FLOW", label="一基月内日 day", guard="245 样本内", locators="MyOS2:175:E15", style="solid"];
+  "tm.yday" -> "check.yday_relation" [id="check.yday_field", kind="EXTERNAL_NUMERIC_COMPARISON", label="左边是已赋字段值", guard="本包供给同例公历值", locators="MyOS2:175:E13 MyOS2:175:E15", style="dashed"];
+  "rtc_year_days.result" -> "check.yday_relation" [id="check.yday_helper", kind="EXTERNAL_NUMERIC_COMPARISON", label="右边是独立返回值加一", guard="本包供给同例公历值", locators="MyOS2:175:E13 MyOS2:175:E15", style="dashed"];
+}

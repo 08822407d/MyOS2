@@ -1,0 +1,95 @@
+{
+  "task_id": "MYOS2-LEAD-002-CORE-CHECK-01",
+  "track_id": "MYOS2-LEAD-002",
+  "followup_id": "CORE-KERNEL-HEX-OUTPUT-CAPACITY-167",
+  "executor_identity": "MYOS2-LEAD-002-CHAT-EXEC-30",
+  "conversation_display_name": "MYOS2-A-C12c 代码分析执行",
+  "produced_by": "GPT-6.2",
+  "model_per_owner": "GPT-6.2 Sol＋Extra／高推理",
+  "actual_backend_model": "UNATTESTED",
+  "actual_reasoning_effort": "UNATTESTED",
+  "date": "2026-11-30",
+  "date_timezone": "Asia/Shanghai",
+  "phase": 2,
+  "base_snapshot": "time（分支名）",
+  "source_pin_short12": "a039d9803ade",
+  "lead_pin_short12": "a9a40938999d",
+  "execution_parent_short12": "d2d0132d9c9b",
+  "D00": [],
+  "actual_G04": "PENDING_POST_PUBLICATION",
+  "mainline_acceptance": "PENDING",
+  "full_local_P9": "NOT_RUN",
+  "record_type": "qualified deferred findings",
+  "history": {
+    "batch166": "PASS_PENDING_LOCAL / PASS_BOUNDED_SOURCE_MODEL; P6=27/27/0; N166-RECEIVE-FIELD-READING nonblocking, no historical fill",
+    "batch165": "PASS_PENDING_LOCAL / PASS_BOUNDED_SOURCE_MODEL; P6=45/45/0; N165-ORDINARY-I11 not D00",
+    "batch164": "RETURN preserved, D00=[],83/83/0; R164-01/02 CLOSED_DOCUMENTATION_ONLY; composite PASS_PENDING_LOCAL",
+    "batch161": "RETURN preserved, R161-01/02 CLOSED_DOCUMENTATION_ONLY; composite PASS_PENDING_LOCAL",
+    "batch162_163": "PASS_PENDING_LOCAL; 163 SOURCE_HELPER_REQUEST bounded only",
+    "closed": "R159-01 CLOSED_DOCUMENTATION_ONLY_WITH_C12_RECONSTRUCTION_NOTE; R123/R152/R155/R158 preserved",
+    "DR002R": "RETURN/incomplete_delivery; technical_truth NOT_ASSESSED"
+  },
+  "new_D00": [],
+  "prior": [
+    {
+      "qualified_ids": [
+        "CORE-USER-PRINTF-INTEGER-FORMAT-92::PF92-F03",
+        "CORE-USER-PRINTF-INTEGER-FORMAT-92::PF92-U01",
+        "CORE-USER-PRINTF-INTEGER-FORMAT-92::PF92-U02",
+        "R92-S01"
+      ],
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "signed intermediate stages, extreme widths/bitfield conversion, actual varargs/ABI"
+    },
+    {
+      "qualified_ids": [
+        "CORE-USER-PRINTF-STRING-POINTER-93::SP93-U06",
+        "CORE-USER-PRINTF-STRING-POINTER-93::SP93-U08",
+        "R93-S03"
+      ],
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "output/varargs and real suffix object unknown"
+    },
+    {
+      "qualified_ids": [
+        "CORE-USER-PRINTK-FORMAT-BUFFER-94::PK94-F01",
+        "CORE-USER-PRINTK-FORMAT-BUFFER-94::PK94-U06",
+        "R94-S01"
+      ],
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN",
+      "limitation": "log prefix and abnormal integers/real objects/consumers not reclassified"
+    },
+    {
+      "qualified_ids": [
+        "CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163::SN163-NUMERIC",
+        "CORE-KERNEL-SCANF-NONNUMERIC-CONVERSION-163::SN163-BINDING"
+      ],
+      "disposition": "PRESERVED_OR_BOUNDED_UNKNOWN"
+    },
+    {
+      "qualified_ids": [
+        "CORE-KERNEL-BOOL-HEX-CONVERSION-166::BH166-U01",
+        "CORE-KERNEL-BOOL-HEX-CONVERSION-166::BH166-U02",
+        "CORE-KERNEL-BOOL-HEX-CONVERSION-166::BH166-U03"
+      ],
+      "disposition": "PRESERVED"
+    }
+  ],
+  "deferred": [
+    {
+      "id": "HO167-U01",
+      "state": "UNKNOWN",
+      "scope": "actual preprocessing, char set, ABI, conversions, effective config/link/object producers"
+    },
+    {
+      "id": "HO167-U02",
+      "state": "OUT_OF_SCOPE",
+      "scope": "larger sizes/invalid objects, grouped snprintf/get_unaligned, print_hex_dump/printk/log consumer/device"
+    },
+    {
+      "id": "HO167-U03",
+      "state": "NOT_RUN",
+      "scope": "project execution, compiler, Graphviz, QEMU, machine and real IO/timing"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+/*
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+followup_id: CORE-KERNEL-ATA-MULTIPLE-COUNT-191
+round: 191
+record_type: ata_multiple_count_path_graph
+evidence_class: 固定事实图的逐节点、逐边文本表示
+produced_by: gpt-6.2-sol
+authored_by: MYOS2-LEAD-002-CODEX-EXEC-51
+author_task_id: 01a26f16-0a61-70d0-9ed6-0d30e05884fa
+model_per_owner: gpt-6.2-sol / max
+client_model: gpt-6.2-sol
+client_reasoning_effort: max
+backend_attestation: UNATTESTED
+date: '2026-12-13'
+date_timezone: Asia/Shanghai
+phase: 2
+base_snapshot: time（分支名）
+source_pin_short12: a039d9803ade
+contract_release_short12: fd514e880535
+exec_parent_short12: 06c13a4e7176
+read_channel: mixed
+inputs_read:
+- facts-and-boundaries.yaml
+- agent-workspace/lead/MYOS2-LEAD-002/261-kernel-ata-multiple-count-contract.md
+- mykernel/drivers/ata/libata-core.c
+- mykernel/include/linux/kernel/log2.h
+- mykernel/include/linux/drivers/libata.h
+- mykernel/drivers/ata/libata-sff.c
+status: final
+publication_assignment: MYOS2-A-X15
+scope: 第 191 批选定配置段与注释定位
+open_questions:
+- CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-01 等待独立裁定。
+- CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-02 等待独立裁定。
+- CORE-KERNEL-ATA-SECTOR-GEOMETRY-190::R190-03 等待独立裁定。
+- MyOS2:191:U191-01。与固定源码相配的生效配置、头路径和已装入对象待证。
+- MyOS2:191:U191-02。同一设备的原字、配置前后字段及实际传输消费待证。
+input_versions:
+  FY191:
+    path: facts-and-boundaries.yaml
+    version_scope: SAME_BATCH_FROZEN_BYTES
+    blob_short12: fb89d8504415
+    sha256_short12: 0675824dbef9
+    bytes: 112623
+    identity_lines:
+    - 3
+    - 5
+    - 7
+    - 10
+    uses:
+    - {data: 新事实的证据键定义及固定来源, lines: [898, 913]}
+    - {data: 新事实图的节点及三字段, lines: [1169, 1183]}
+    - {data: 新事实图的边、有序案集及证据键, lines: [1185, 1201]}
+  I261:
+    path: agent-workspace/lead/MYOS2-LEAD-002/261-kernel-ata-multiple-count-contract.md
+    version_short12: fd514e880535
+    blob_short12: 45ea815d69e5
+    sha256_short12: c36e5d9bd5ba
+    bytes: 44228
+    identity_lines:
+    - 4
+    - 7
+    - 8
+    - 15
+    uses:
+    - {data: 合同定义的双图字段与注释边, lines: [283, 284]}
+    - {data: FIXTURE 给定八案、首停、旧值和独立模型范围, lines: [247, 260]}
+  C:
+    path: mykernel/drivers/ata/libata-core.c
+    version_short12: a039d9803ade
+    blob_short12: 7a887ba536b6
+    sha256_short12: 024bf7b1c0ed
+    bytes: 14040
+    identity_lines:
+    - 110
+    - 126
+    - 148
+    - 181
+    - 220
+    uses:
+    - {data: E01 四个相邻字段的清零与本字段的行注释, lines: [295, 299]}
+    - {data: E02 外层短路与两个低字节取值, lines: [336, 338]}
+    - {data: E03 两次幂判定、计数上限与写回, lines: [340, 342]}
+  LOG:
+    path: mykernel/include/linux/kernel/log2.h
+    version_short12: a039d9803ade
+    blob_short12: 2a356cdf8877
+    sha256_short12: 8d8ba1089305
+    bytes: 6968
+    identity_lines:
+    - 39
+    uses:
+    - {data: E04 非零守卫和单一置位判断, lines: [40, 40]}
+  L:
+    path: mykernel/include/linux/drivers/libata.h
+    version_short12: a039d9803ade
+    blob_short12: 5dc4e0c52afc
+    sha256_short12: 6f97920a0ea2
+    bytes: 72567
+    identity_lines:
+    - 587
+    - 932
+    - 963
+    - 1772
+    uses:
+    - {data: FIELD 字段为 unsigned int，注释中的单位为扇区数, lines: [963, 964]}
+  SFF:
+    path: mykernel/drivers/ata/libata-sff.c
+    version_short12: a039d9803ade
+    blob_short12: 0b4c4c8e3b9a
+    sha256_short12: d8082b7064f9
+    bytes: 14870
+    identity_lines:
+    - 519
+    uses:
+    - {data: E05 零值警告与最小值计算均处于行注释内, lines: [525, 528]}
+    - {data: PIO 函数体中涉及字段的两行注释、注释内的上下文与边界, lines: [519, 535]}
+graphviz: NOT_RUN
+---
+*/
+digraph ata_multiple_count {
+  rankdir=LR;
+  "drivers.ata.multi_before" [id="drivers.ata.multi_before", label="配置段入口的 multi_count 旧值", kind="scenario_input"];
+  "drivers.ata.multi_w47" [id="drivers.ata.multi_w47", label="比较 W47 高字节", kind="source_gate"];
+  "drivers.ata.multi_w59" [id="drivers.ata.multi_w59", label="检查 W59 的位 8", kind="source_gate"];
+  "drivers.ata.multi_max_power" [id="drivers.ata.multi_max_power", label="已提取 max、cnt，先判 max 的幂", kind="source_gate"];
+  "drivers.ata.multi_cnt_power" [id="drivers.ata.multi_cnt_power", label="再判 cnt 的幂", kind="source_gate"];
+  "drivers.ata.multi_limit" [id="drivers.ata.multi_limit", label="检查 cnt <= max", kind="source_gate"];
+  "drivers.ata.multi_skip" [id="drivers.ata.multi_skip", label="本段跳过写入", kind="scenario_step"];
+  "drivers.ata.multi_retained" [id="drivers.ata.multi_retained", label="段末字段保留旧值", kind="scenario_output"];
+  "drivers.ata.multi_written" [id="drivers.ata.multi_written", label="已执行 multi_count 赋值", kind="source_assignment"];
+  "drivers.ata.multi_changed" [id="drivers.ata.multi_changed", label="新值与旧值不同", kind="scenario_output"];
+  "drivers.ata.multi_equal" [id="drivers.ata.multi_equal", label="新值与旧值相等", kind="scenario_output"];
+  "drivers.ata.multi_declaration" [id="drivers.ata.multi_declaration", label="结构声明中的字段和单位", kind="declaration"];
+  "drivers.ata.multi_pio_text" [id="drivers.ata.multi_pio_text", label="ata_pio_sectors 的注释文字", kind="line_comment"];
+  "drivers.ata.multi_warn_text" [id="drivers.ata.multi_warn_text", label="检查零计数的注释", kind="line_comment"];
+  "drivers.ata.multi_min_text" [id="drivers.ata.multi_min_text", label="限制扇区数的注释", kind="line_comment"];
+  "drivers.ata.multi_before" -> "drivers.ata.multi_w47" [id="count.entry", source="drivers.ata.multi_before", target="drivers.ata.multi_w47", kind="source_path", condition="到达所选配置段", value_expr="本段入口 old 仍保留，四个相邻字段清零", case_ids="[\"M01\", \"M02\", \"M03\", \"M04\", \"M05\", \"M06\", \"M07\", \"M08\"]", evidence_keys="[\"E01\", \"E02\"]"];
+  "drivers.ata.multi_w47" -> "drivers.ata.multi_skip" [id="count.w47_fail", source="drivers.ata.multi_w47", target="drivers.ata.multi_skip", kind="source_branch", condition="(W47 >> 8) != 0x80", value_expr="W59 位 8 和两个低字节未求值", case_ids="[\"M01\"]", evidence_keys="[\"E02\"]"];
+  "drivers.ata.multi_w47" -> "drivers.ata.multi_w59" [id="count.w47_pass", source="drivers.ata.multi_w47", target="drivers.ata.multi_w59", kind="source_branch", condition="(W47 >> 8) == 0x80", value_expr="求 W59 & 0x100", case_ids="[\"M02\", \"M03\", \"M04\", \"M05\", \"M06\", \"M07\", \"M08\"]", evidence_keys="[\"E02\"]"];
+  "drivers.ata.multi_w59" -> "drivers.ata.multi_skip" [id="count.w59_fail", source="drivers.ata.multi_w59", target="drivers.ata.multi_skip", kind="source_branch", condition="(W59 & 0x100) == 0", value_expr="两个低字节未求值", case_ids="[\"M02\"]", evidence_keys="[\"E02\"]"];
+  "drivers.ata.multi_w59" -> "drivers.ata.multi_max_power" [id="count.low_bytes", source="drivers.ata.multi_w59", target="drivers.ata.multi_max_power", kind="source_step", condition="(W59 & 0x100) != 0", value_expr="max = W47 & 0xff，cnt = W59 & 0xff", case_ids="[\"M03\", \"M04\", \"M05\", \"M06\", \"M07\", \"M08\"]", evidence_keys="[\"E02\", \"E03\"]"];
+  "drivers.ata.multi_max_power" -> "drivers.ata.multi_skip" [id="count.max_fail", source="drivers.ata.multi_max_power", target="drivers.ata.multi_skip", kind="source_branch", condition="is_power_of_2(max) 为假", value_expr="cnt 的幂和上限未求值", case_ids="[\"M03\", \"M04\"]", evidence_keys="[\"E03\", \"E04\"]"];
+  "drivers.ata.multi_max_power" -> "drivers.ata.multi_cnt_power" [id="count.max_pass", source="drivers.ata.multi_max_power", target="drivers.ata.multi_cnt_power", kind="source_branch", condition="is_power_of_2(max) 为真", value_expr="计算 is_power_of_2(cnt)", case_ids="[\"M05\", \"M06\", \"M07\", \"M08\"]", evidence_keys="[\"E03\", \"E04\"]"];
+  "drivers.ata.multi_cnt_power" -> "drivers.ata.multi_skip" [id="count.cnt_fail", source="drivers.ata.multi_cnt_power", target="drivers.ata.multi_skip", kind="source_branch", condition="is_power_of_2(cnt) 为假", value_expr="cnt <= max 未求值", case_ids="[\"M05\"]", evidence_keys="[\"E03\", \"E04\"]"];
+  "drivers.ata.multi_cnt_power" -> "drivers.ata.multi_limit" [id="count.cnt_pass", source="drivers.ata.multi_cnt_power", target="drivers.ata.multi_limit", kind="source_branch", condition="is_power_of_2(cnt) 为真", value_expr="计算 cnt <= max", case_ids="[\"M06\", \"M07\", \"M08\"]", evidence_keys="[\"E03\", \"E04\"]"];
+  "drivers.ata.multi_limit" -> "drivers.ata.multi_skip" [id="count.limit_fail", source="drivers.ata.multi_limit", target="drivers.ata.multi_skip", kind="source_branch", condition="cnt > max", value_expr="跳过 dev->multi_count = cnt", case_ids="[\"M06\"]", evidence_keys="[\"E03\"]"];
+  "drivers.ata.multi_skip" -> "drivers.ata.multi_retained" [id="count.retain", source="drivers.ata.multi_skip", target="drivers.ata.multi_retained", kind="model_retention", condition="首个守卫失败且本段未写入", value_expr="field_after = old", case_ids="[\"M01\", \"M02\", \"M03\", \"M04\", \"M05\", \"M06\"]", evidence_keys="[\"FIXTURE\", \"E01\", \"E02\", \"E03\", \"E04\"]"];
+  "drivers.ata.multi_limit" -> "drivers.ata.multi_written" [id="count.write", source="drivers.ata.multi_limit", target="drivers.ata.multi_written", kind="static_assignment", condition="前置门均通过且 cnt <= max", value_expr="dev->multi_count = cnt", case_ids="[\"M07\", \"M08\"]", evidence_keys="[\"E03\", \"FIELD\"]"];
+  "drivers.ata.multi_written" -> "drivers.ata.multi_changed" [id="count.changed", source="drivers.ata.multi_written", target="drivers.ata.multi_changed", kind="model_comparison", condition="cnt != old", value_expr="store_performed = true，value_changed = true", case_ids="[\"M07\"]", evidence_keys="[\"FIXTURE\", \"E03\"]"];
+  "drivers.ata.multi_written" -> "drivers.ata.multi_equal" [id="count.equal", source="drivers.ata.multi_written", target="drivers.ata.multi_equal", kind="model_comparison", condition="cnt == old", value_expr="store_performed = true，value_changed = false", case_ids="[\"M08\"]", evidence_keys="[\"FIXTURE\", \"E03\"]"];
+  "drivers.ata.multi_pio_text" -> "drivers.ata.multi_warn_text" [id="text.pio_warn", source="drivers.ata.multi_pio_text", target="drivers.ata.multi_warn_text", kind="line_comment", condition="仅源码注释定位", value_expr="// WARN_ON_ONCE 对 multi_count == 0 的文字", case_ids="[]", evidence_keys="[\"E05\", \"PIO\"]"];
+  "drivers.ata.multi_pio_text" -> "drivers.ata.multi_min_text" [id="text.pio_min", source="drivers.ata.multi_pio_text", target="drivers.ata.multi_min_text", kind="line_comment", condition="仅源码注释定位", value_expr="// min 的第二实参文字 qc->dev->multi_count", case_ids="[]", evidence_keys="[\"E05\", \"PIO\"]"];
+  "drivers.ata.multi_declaration" -> "drivers.ata.multi_before" [id="text.field_decl", source="drivers.ata.multi_declaration", target="drivers.ata.multi_before", kind="source_declaration", condition="仅单位和类型", value_expr="unsigned int，单位为 READ/WRITE MULTIPLE 的扇区数", case_ids="[]", evidence_keys="[\"FIELD\"]"];
+}
