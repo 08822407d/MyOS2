@@ -1,0 +1,150 @@
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+record_type: publication_checkpoint
+produced_by: MYOS2-A-X15
+evidence_class: 固定发表回读、独审原件与设计交接
+status: final
+publication_assignment: MYOS2-A-X15（流程核验、采纳和发表）
+model_per_owner: gpt-6.3-astra / ultra
+backend_attestation: UNATTESTED
+date: '2026-12-13'
+date_timezone: Asia/Shanghai
+base_snapshot: time @ a039d9803ade（短12）
+source_pin_short12: a039d9803ade
+phase: 2
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/261-kernel-ata-multiple-count-contract.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-multiple-count-191/MANIFEST.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-multiple-count-191/kernel-ata-multiple-count.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-multiple-count-191/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-multiple-count-191/kernel-ata-multiple-count-paths.dot
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-multiple-count-191/deferred-findings.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-ata-multiple-count-191/evidence.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-ATA-MULTIPLE-COUNT-191-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/262-kernel-ata-taskfile-address-contract.md
+open_questions:
+- MyOS2:191:U191-01。活动配置、真实选用的头和匹配装入对象待证。
+- MyOS2:191:U191-02。同一设备两原字、一次配置前后字段和相应传输消费者及时点待证。
+- 38 笔既有技术待证沿原完整 ID 和重开条件接续。
+followup_id: CORE-KERNEL-ATA-MULTIPLE-COUNT-191
+role_instances:
+  coordinator:
+    task_id: 01a26a95-55c4-74d2-9dcc-b5e70c61629d
+    canonical: MYOS2-A-X15
+    client_model: gpt-6.3-astra
+    client_effort: ultra
+    backend_attestation: UNATTESTED
+  author:
+    task_id: 01a26f16-0a61-70d0-9ed6-0d30e05884fa
+    canonical: MYOS2-LEAD-002-CODEX-EXEC-51
+    client_model: gpt-6.2-sol
+    client_effort: max
+    backend_attestation: UNATTESTED
+  review:
+    task_id: 01a26f2c-6447-7380-8146-0994b018ce37
+    canonical: MYOS2-LEAD-002-CODEX-REVIEW-191
+    client_model: gpt-6.2-astra
+    client_effort: max
+    backend_attestation: UNATTESTED
+  design:
+    task_id: 01a26f3c-2ed9-79c0-9638-60cf9c5fa448
+    canonical: MYOS2-LEAD-002-CODEX-DESIGN-192
+    client_model: gpt-6.2-astra
+    client_effort: max
+    backend_attestation: UNATTESTED
+author: MYOS2-LEAD-002-CODEX-EXEC-51
+independent_review_by: MYOS2-LEAD-002-CODEX-REVIEW-191
+successor_design_by: MYOS2-LEAD-002-CODEX-DESIGN-192
+published_by: MYOS2-A-X15
+reviewed_exec_short12: bca848e9ff22
+technical_acceptance: PASS_BOUNDED_SOURCE_MODEL
+formal_acceptance: RETURN_DOCUMENTATION
+author_P6: 8/8/0
+independent_recheck_P6: 8/8/0
+independent_report_sha256_short12: bf5ccb9b97eb
+designed_contract_sha256_short12: 0f6a45a30f5c
+D00:
+- R191-01
+- R191-02
+closed_items:
+- R190-01
+- R190-02
+- R190-03
+actual_exec_G04: PASS
+lead_G04_at_publication: PENDING_POST_PUBLICATION
+full_local_P9: NOT_RUN
+next_batch: 192
+---
+
+# 第191批回读与第192批启动入口
+
+191 的八案、七项合计和连续配置经两路独立复算相合。技术裁定 PASS_BOUNDED_SOURCE_MODEL，正式裁定 RETURN_DOCUMENTATION。R190-01、R190-02、R190-03 签闭。R191-01 退回本批双图版本入口，R191-02 退回七条源码用途登记。D00 为 R191-01、R191-02。P6 为 8/8/0，完整本地 P9 与项目运行均为 NOT_RUN。 262 用八组普通字段检验 ATA 任务文件的 28 位和 48 位扇区地址，以及高位字段的取数条件。R191-01 和 R191-02 各有独立判闭条件。191 裁定与 262 同轮发表回读后，五批进度为 1/5，192 另行派作者。
+
+[独审及采纳](../reviews/CORE-KERNEL-ATA-MULTIPLE-COUNT-191-review.md) · [后继合同](../262-kernel-ata-taskfile-address-contract.md) · [作者回执](https://github.com/08822407d/MyOS2/pull/17#issuecomment-7671380004)
+
+执行 G04 已核固定提交、活动分支、API Blob。原 2470 个执行非树对象逐项保留。
+
+| 分支 | 发表前短12 | 非树对象 |
+| --- | --- | ---: |
+| lead | `fd514e880535` | 1962 |
+| exec | `bca848e9ff22` | 2476 |
+| time | `a039d9803ade` | 1107 |
+| master | `265f8a5a04cd` | 1256 |
+
+| 讨论 | issue 评论数 | reviews | 行评 | 正文 UTF-16 长度 | 正文指纹 | 原评论四字段指纹 |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| PR16 | 28 | 1 | 0 | 65532 | `3c8e3dd980873053` | `c539666103a38126` |
+| PR17 | 384 | 30 | 0 | 65507 | `e242a2cbaab799f2` | `3d7df4a7a0ad458c` |
+
+两 PR 全部分页核至空页。执行 G04 时 PR17 有 287 个唯一正项和 246 个零命中负项。
+本轮正式发令经 G04 后计 1/5。后继作者在同轮发令及 G04 后另行派单。
+
+PR17 发令精确标记
+
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / INDEPENDENT_REVIEW`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / PASS_BOUNDED_SOURCE_MODEL`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / RETURN_DOCUMENTATION`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / R190_01_CLOSED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / R190_02_CLOSED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / R190_03_CLOSED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / D00_190_CLOSED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / DOCUMENTATION_RETURN_R191_01`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / DOCUMENTATION_RETURN_R191_02`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / TASK_RELEASE`
+
+后置回读零命中项
+
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / PASS_PENDING_LOCAL`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / R191_01_CLOSED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / R191_02_CLOSED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / D00_191_CLOSED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / DOCUMENTATION_RETURN_R190_01`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / DOCUMENTATION_RETURN_R190_02`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / DOCUMENTATION_RETURN_R190_03`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-MULTIPLE-COUNT-191 / FIVE_BATCH_HOLD`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / EXECUTOR_ASSIGNED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / INDEPENDENT_REVIEW`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / PASS_BOUNDED_SOURCE_MODEL`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / PASS_PENDING_LOCAL`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / RETURN_DOCUMENTATION`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / R191_01_CLOSED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / R191_02_CLOSED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / D00_191_CLOSED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FIVE_BATCH_HOLD`
+- `MYOS2-LEAD-002 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / SEVEN_BATCH_HOLD`
+- `MYOS2-LEAD-002-CODEX-EXEC-39 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-40 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-41 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-42 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-43 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-44 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-45 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-46 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-47 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-48 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-49 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-50 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-51 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-52 / CORE-KERNEL-ATA-TASKFILE-ADDRESS-192 / FORMAL_DELIVERY`

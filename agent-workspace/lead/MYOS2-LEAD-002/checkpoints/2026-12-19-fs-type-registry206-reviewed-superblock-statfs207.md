@@ -1,0 +1,154 @@
+---
+task_id: MYOS2-LEAD-002-CORE-CHECK-01
+track_id: MYOS2-LEAD-002
+record_type: publication_checkpoint
+produced_by: MYOS2-A-X16
+evidence_class: 固定发表回读、独审原件与设计交接
+status: final
+publication_assignment: MYOS2-A-X16（流程核验、采纳和发表）
+model_per_owner: gpt-6.3-astra / ultra
+backend_attestation: UNATTESTED
+date: '2026-12-19'
+date_timezone: Asia/Shanghai
+base_snapshot: time @ a039d9803ade（短12）
+source_pin_short12: a039d9803ade
+phase: 2
+inputs_read:
+- agent-workspace/lead/MYOS2-LEAD-002/276-kernel-fs-type-registry-contract.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fs-type-registry-206/MANIFEST.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fs-type-registry-206/kernel-fs-type-registry.md
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fs-type-registry-206/facts-and-boundaries.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fs-type-registry-206/kernel-fs-type-registry-paths.dot
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fs-type-registry-206/deferred-findings.yaml
+- agent-workspace/results/MYOS2-LEAD-002-CORE-CHECK-01/kernel-fs-type-registry-206/evidence.md
+- agent-workspace/lead/MYOS2-LEAD-002/reviews/CORE-KERNEL-FS-TYPE-REGISTRY-206-review.md
+- agent-workspace/lead/MYOS2-LEAD-002/277-kernel-superblock-statfs-contract.md
+open_questions:
+- MyOS2:206:U206-01 待 Owner 单独授权，取得同一构建、装入对象和类型注册表的有序实例证据后按所证范围重开。
+- MyOS2:205:U205-01 及其余 54 项既有技术待证仍分别依照承接原行的授权与证据条件重开。
+- 完整本地 P9 和项目运行均为 NOT_RUN，正式结论止于 PASS_PENDING_LOCAL。
+followup_id: CORE-KERNEL-FS-TYPE-REGISTRY-206
+role_instances:
+  coordinator:
+    task_id: 01a2774a-a608-7312-9911-47c115a34886
+    canonical: MYOS2-A-X16
+    client_model: gpt-6.3-astra
+    client_effort: ultra
+    backend_attestation: UNATTESTED
+  author:
+    task_id: 01a28c7b-1db8-7093-8c63-00b029d6a914
+    canonical: MYOS2-LEAD-002-CODEX-EXEC-66
+    client_model: gpt-6.2-sol
+    client_effort: max
+    backend_attestation: UNATTESTED
+  review:
+    task_id: 01a28c94-b819-7bc0-8a53-d0896face415
+    canonical: MYOS2-LEAD-002-CODEX-REVIEW-206
+    client_model: gpt-6.2-astra
+    client_effort: max
+    backend_attestation: UNATTESTED
+  design:
+    task_id: 01a28ca5-8194-7e50-b2fe-e7b4732d93ce
+    canonical: MYOS2-LEAD-002-CODEX-DESIGN-207
+    client_model: gpt-6.2-astra
+    client_effort: max
+    backend_attestation: UNATTESTED
+author: MYOS2-LEAD-002-CODEX-EXEC-66
+independent_review_by: MYOS2-LEAD-002-CODEX-REVIEW-206
+successor_design_by: MYOS2-LEAD-002-CODEX-DESIGN-207
+published_by: MYOS2-A-X16
+reviewed_exec_short12: f0a53e9be8cc
+technical_acceptance: PASS_BOUNDED_SOURCE_MODEL
+formal_acceptance: PASS_PENDING_LOCAL
+author_P6: 5/5/0
+independent_recheck_P6: 5/5/0
+independent_report_sha256_short12: b44527d83335
+designed_contract_sha256_short12: 01d073fd97c1
+D00: []
+closed_items:
+- R205-01
+- R205-02
+actual_exec_G04: PASS
+lead_G04_at_publication: PENDING_POST_PUBLICATION
+full_local_P9: NOT_RUN
+next_batch: 207
+---
+
+# 第206批回读与第207批启动入口
+
+第 206 批在固定源码和给定普通值范围通过。两路各复得 35 次写入、24 次值变化和 11 次等值写。R205-01 九处来源及 R205-02 八条历史状态逐项签闭。审后为 69 项已闭文档、0 项开放文档、56 项技术待证。正式裁定为 PASS_PENDING_LOCAL。 277 号合同验收 pseudo、bdev 和 tmpfs 的超级块操作表选择，以及两个 statfs 回调对同一缓冲区的容量写入与保留。206 两项 R205 均已独审签闭，审后 69/0/56。206 裁定与 277 实际发表回读后为 1/5、X16 累计 6、交接周期 6/20。207 作者届时另行绑定。
+
+[独审及采纳](../reviews/CORE-KERNEL-FS-TYPE-REGISTRY-206-review.md) · [后继合同](../277-kernel-superblock-statfs-contract.md) · [作者回执](https://github.com/08822407d/MyOS2/pull/17#issuecomment-7860874614)
+
+执行 G04 已核固定提交、活动分支、API Blob。原 2560 个执行非树对象逐项保留。
+
+| 分支 | 发表前短12 | 非树对象 |
+| --- | --- | ---: |
+| lead | `ab7c231e3cc5` | 2007 |
+| exec | `f0a53e9be8cc` | 2566 |
+| time | `a039d9803ade` | 1107 |
+| master | `265f8a5a04cd` | 1256 |
+
+| 讨论 | issue 评论数 | reviews | 行评 | 正文 UTF-16 长度 | 正文指纹 | 原评论四字段指纹 |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| PR16 | 43 | 1 | 0 | 65532 | `3c8e3dd980873053` | `01d9baec3ad60b4b` |
+| PR17 | 414 | 30 | 0 | 65507 | `e242a2cbaab799f2` | `edb6fe8d873cb005` |
+
+两 PR 全部分页核至空页。执行 G04 时 PR17 有 473 个唯一正项和 725 个零命中负项。
+本轮正式发令经 G04 后计 1/5。后继作者在同轮发令及 G04 后另行派单。
+
+自第 201 批起每次推进五批，本次回读后为换代周期的第 6/20 批。若分析仍在继续，在第 220、240、260、280 批的各席收尾、发表回读后办理新老对话交接。第 300 批或全部分析提前完成时停止本安排。交接不解除五批暂停。
+
+PR17 发令精确标记
+
+- `MYOS2-LEAD-002 / CORE-KERNEL-FS-TYPE-REGISTRY-206 / INDEPENDENT_REVIEW`
+- `MYOS2-LEAD-002 / CORE-KERNEL-FS-TYPE-REGISTRY-206 / PASS_BOUNDED_SOURCE_MODEL`
+- `MYOS2-LEAD-002 / CORE-KERNEL-FS-TYPE-REGISTRY-206 / PASS_PENDING_LOCAL`
+- `MYOS2-LEAD-002 / CORE-KERNEL-FS-TYPE-REGISTRY-206 / R205_01_CLOSED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-FS-TYPE-REGISTRY-206 / R205_02_CLOSED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-FS-TYPE-REGISTRY-206 / D00_205_CLOSED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / TASK_RELEASE`
+
+后置回读零命中项
+
+- `MYOS2-LEAD-002 / CORE-KERNEL-FS-TYPE-REGISTRY-206 / RETURN_DOCUMENTATION`
+- `MYOS2-LEAD-002 / CORE-KERNEL-FS-TYPE-REGISTRY-206 / DOCUMENTATION_RETURN_R205_01`
+- `MYOS2-LEAD-002 / CORE-KERNEL-FS-TYPE-REGISTRY-206 / DOCUMENTATION_RETURN_R205_02`
+- `MYOS2-LEAD-002 / CORE-KERNEL-FS-TYPE-REGISTRY-206 / SEVEN_BATCH_HOLD`
+- `MYOS2-LEAD-002 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / EXECUTOR_ASSIGNED`
+- `MYOS2-LEAD-002 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / INDEPENDENT_REVIEW`
+- `MYOS2-LEAD-002 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / PASS_BOUNDED_SOURCE_MODEL`
+- `MYOS2-LEAD-002 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / PASS_PENDING_LOCAL`
+- `MYOS2-LEAD-002 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / RETURN_DOCUMENTATION`
+- `MYOS2-LEAD-002 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FIVE_BATCH_HOLD`
+- `MYOS2-LEAD-002 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / SEVEN_BATCH_HOLD`
+- `MYOS2-LEAD-002-CODEX-EXEC-39 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-40 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-41 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-42 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-43 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-44 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-45 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-46 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-47 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-48 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-49 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-50 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-51 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-52 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-53 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-54 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-55 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-56 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-57 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-58 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-59 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-60 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-61 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-62 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-63 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-64 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-65 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-66 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
+- `MYOS2-LEAD-002-CODEX-EXEC-67 / CORE-KERNEL-SUPERBLOCK-STATFS-207 / FORMAL_DELIVERY`
